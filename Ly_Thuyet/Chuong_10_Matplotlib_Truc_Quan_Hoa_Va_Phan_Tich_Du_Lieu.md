@@ -230,6 +230,12 @@ plt.close(fig)
 
 ## 10.7. Đồ thị giám sát tích hợp ngưỡng cảnh báo, tách mẫu lỗi và lưu báo cáo `TXT`
 
+Trong hệ thống giám sát cảm biến thực tế, một đồ thị đạt chuẩn vận hành phải phối hợp chặt bốn yếu tố:
+1. **Tách riêng dữ liệu hợp lệ trước khi nối đường:** Dùng `Boolean Mask` (Chương 9) lọc các mẫu nằm trong giới hạn phần cứng để vẽ đường `ax.plot()`; các mẫu hỏng ngoài giới hạn tuyệt đối không được nối vào đường dữ liệu tin cậy.
+2. **Hiển thị đường ngưỡng tham chiếu:** Dùng `ax.axhline(y_threshold, linestyle="--")` để kỹ sư nhận ra ngay ranh giới an toàn.
+3. **Đánh dấu nổi bật sự kiện bất thường:** Dùng `ax.scatter()` với màu sắc, kích thước và hình dạng (`marker="X"`) riêng biệt kết hợp `ax.annotate()` để chỉ rõ vị trí cảnh báo và mẫu lỗi.
+4. **Xuất song song ảnh đồ thị và báo cáo văn bản:** Lưu ảnh bằng `fig.savefig()` (trước khi đóng cửa sổ) và ghi tóm tắt thống kê ra tệp `TXT` để lưu hồ sơ vận hành.
+
 ### Ví dụ 10.5: Đồ thị giám sát 24 giờ tách riêng mẫu lỗi kỹ thuật (`62.0 °C`) và đánh dấu cảnh báo
 
 Khi chuỗi đo có mẫu ngoài giới hạn kỹ thuật (`62.0 °C` vượt dải `0–50 °C`), tuyệt đối **không nối trực tiếp mẫu lỗi vào đường dữ liệu hợp lệ**. Hình 10.5 cho thấy cách kết hợp `Boolean Mask` (Chương 9) với `plot()`, `axhline()`, `scatter()` và `annotate()`:

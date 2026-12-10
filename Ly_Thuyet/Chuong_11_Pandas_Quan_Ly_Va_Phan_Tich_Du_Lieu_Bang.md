@@ -108,6 +108,17 @@ print("\nThống kê mô tả các cột số:\n", df[["Temperature_C", "Humidit
 
 ## 11.6. Truy xuất (`loc`/`iloc`), tìm kiếm, lọc đa điều kiện và sắp xếp
 
+Sau khi đã đọc và khảo sát bảng dữ liệu, người lập trình thường cần trích xuất đúng tập con bản ghi phục vụ phân tích. `Pandas` cung cấp bốn nhóm thao tác nền tảng:
+
+| Thao tác | Cú pháp chuẩn | Nguyên tắc sử dụng |
+| :--- | :--- | :--- |
+| **Truy xuất theo nhãn** | `df.loc[row_label, ["col1", "col2"]]` | Dùng tên nhãn hàng và tên cột tường minh |
+| **Truy xuất theo vị trí số** | `df.iloc[0:5, 0:3]` | Dùng chỉ số nguyên `0-based` (giống lát cắt `NumPy`) |
+| **Lọc đa điều kiện** | `df[(dk1) & (dk2)]` | Dùng `&`, `\|`, `~` kèm ngoặc đơn `()` cho từng điều kiện con |
+| **Sắp xếp & tìm cực trị** | `df.sort_values(by="col", ascending=False)` · `df["col"].idxmax()` | Giữ nguyên liên kết toàn bộ các cột của mỗi bản ghi; `idxmax()` trả về nhãn hàng đạt cực đại |
+
+Khi xuất bảng kết quả lọc ra tệp `CSV` bằng `to_csv("output/...", index=False)`, luôn kèm tham số **`index=False`** để không ghi thừa cột chỉ số hàng vào tệp đầu ra.
+
 ### Ví dụ 11.3: Lọc theo trạm, lọc đa điều kiện, sắp xếp và tìm cực trị (`idxmax`)
 
 ```python

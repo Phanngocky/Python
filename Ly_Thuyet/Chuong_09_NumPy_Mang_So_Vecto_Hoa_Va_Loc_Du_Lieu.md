@@ -36,6 +36,17 @@ Sau khi hoàn thành Chương 9, sinh viên có khả năng:
 
 ## 9.4. Khởi tạo, truy cập (`Indexing`) và cắt lát (`Slicing`)
 
+Để làm việc với `NumPy`, trước hết ta cần biết cách khởi tạo mảng `ndarray`, kiểm tra các thuộc tính mô tả cấu trúc mảng và trích xuất chính xác từng phần tử hoặc đoạn dữ liệu đo:
+
+1. **Khởi tạo mảng 1 chiều (`1D`):**
+   - `np.array(list_data)`: chuyển trực tiếp một danh sách Python thành mảng đồng nhất `ndarray`.
+   - `np.arange(start, stop, step)`: tạo dãy số cách đều theo bước `step` (không gồm `stop`), thường dùng tạo trục thời gian 24 giờ `np.arange(0, 24)`.
+   - `np.linspace(start, stop, num)`: tạo đúng `num` điểm chia đều từ `start` đến `stop` (bao gồm cả hai đầu mút), phù hợp khi vẽ đồ thị hàm số hoặc chia dải điện áp.
+2. **Bốn thuộc tính cốt lõi của `ndarray`:** `dtype` (kiểu dữ liệu đồng nhất như `float64`, `int64`), `ndim` (số chiều mảng), `size` (tổng số phần tử) và `shape` (bộ kích thước từng chiều, ví dụ `(24,)`).
+3. **Truy cập (`Indexing`) và cắt lát (`Slicing`):**
+   - Trong Python, **chỉ số mảng bắt đầu từ `0`** (`0-based`), trong khi kỹ sư thường đếm **số thứ tự lần đo từ `1`** (`1-based`). Do đó luôn quy đổi: $\text{chỉ số mảng} = \text{thứ tự lần đo} - 1$ (ví dụ lần đo thứ 10 nằm ở `t[9]`, phần tử cuối ở `t[-1]`).
+   - Cú pháp cắt lát `t[start:stop:step]` lấy từ chỉ số `start` đến **`stop - 1`** (nửa khoảng `[start, stop)`) theo bước nhảy `step` (ví dụ `t[4:12]` lấy 8 mẫu từ lần đo thứ 5 đến thứ 12; `t[::2]` lấy các mẫu tại chỉ số chẵn).
+
 ### Ví dụ 9.1: Khởi tạo mảng 24 mẫu nhiệt độ, khảo sát thuộc tính và trích xuất theo quy ước chỉ số
 
 ```python
@@ -57,6 +68,12 @@ print("Các thời điểm chẵn (t[::2]):", t[::2].size, "mẫu")
 ---
 
 ## 9.5. Phép toán vectơ hóa, chuyển đổi ADC và độ lệch chuẩn (`ddof=0` vs `ddof=1`)
+
+Điểm mạnh nổi bật nhất của `NumPy` là cơ chế **tính toán vectơ hóa (*vectorization*)** kết hợp **lan truyền vô hướng (*broadcasting* cơ bản)**: khi thực hiện phép toán số học (`+`, `-`, `*`, `/`, `**`) giữa một mảng `ndarray` với một hằng số hoặc với một mảng khác cùng kích thước, `NumPy` tự động thực hiện phép tính đồng loạt trên từng phần tử tương ứng bằng mã C đã biên dịch.
+
+- **Không cần viết vòng lặp `for`** và không cần tạo danh sách rỗng rồi gọi `append()`.
+- **Bảo toàn mảng gốc:** biểu thức như `v_corr = voltage - 0.02` tạo ra một mảng kết quả mới, giữ nguyên giá trị trong mảng `voltage` ban đầu.
+- **Các hàm thống kê nền tảng trên mảng:** `np.sum()` (tổng), `np.mean()` (trung bình cộng), `np.min()` / `np.max()` (cực trị) và `np.std()` (độ lệch chuẩn).
 
 ### Ví dụ 9.2: Hiệu chỉnh sai lệch điện áp `-0.02 V` và khuếch đại `× 2`
 
