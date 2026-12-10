@@ -59,7 +59,34 @@ Khi ghép bảng đo `measurements_missing.csv` (trái) với bảng trạm `sta
 2. **`left_only`:** Mã trạm xuất hiện trong bảng đo nhưng **không tồn tại** trong danh mục trạm (ví dụ 2 bản ghi `S99` do lỗi cấu hình cảm biến).
 3. **`right_only`:** Mã trạm có trong danh mục trạm nhưng **chưa ghi nhận bản ghi đo nào** (ví dụ trạm mới lắp chưa gửi dữ liệu).
 
-### Ví dụ 12.1: Kết hợp `measurements_missing.csv` với `stations.csv` và kiểm soát tính nhất quán
+### Ví dụ 12.1 (Khởi đầu đơn giản): Ghép hai bảng nhỏ 3 trạm bằng `pd.merge()`
+
+Để nhìn thấy ngay cơ chế khớp khóa `Station_ID`, ta thử ghép một bảng danh mục 2 trạm (`S01`, `S02`) với một bảng đo 3 dòng (có chứa 1 mã lạ `S99`):
+
+```python
+import pandas as pd
+
+st_mini = pd.DataFrame({"Station_ID": ["S01", "S02"], "X": [10, 20], "Y": [10, 10]})
+ms_mini = pd.DataFrame({
+    "Station_ID": ["S01", "S02", "S99"],
+    "Temperature_C": [25.2, 26.1, 28.4],
+})
+
+mg_mini = pd.merge(ms_mini, st_mini, on="Station_ID", how="outer", indicator=True)
+print(mg_mini)
+```
+
+**Kết quả thực thi:**
+```text
+  Station_ID  Temperature_C     X     Y     _merge
+0        S01           25.2  10.0  10.0       both
+1        S02           26.1  20.0  10.0       both
+2        S99           28.4   NaN   NaN  left_only
+```
+
+Từ ví dụ 3 dòng này, ta thấy ngay dòng `S99` có `X, Y = NaN` và cột `_merge = left_only`. Áp dụng đúng cơ chế đó lên tệp đầy đủ 290 bản ghi ở Ví dụ 12.2:
+
+### Ví dụ 12.2: Kết hợp `measurements_missing.csv` với `stations.csv` (290 bản ghi) và kiểm soát tính nhất quán
 
 ```python
 import pandas as pd
@@ -88,7 +115,7 @@ Các bản ghi không có trong stations.csv:
 
 ### 12.5.2. Phân biệt ba góc nhìn phân tích dữ liệu
 
-### Ví dụ 12.2: Thống kê theo trạm, theo thời điểm và toàn hệ thống
+### Ví dụ 12.3: Thống kê theo trạm, theo thời điểm và toàn hệ thống
 
 ```python
 ms = pd.read_csv("data/measurements.csv")
@@ -115,7 +142,7 @@ $$\bar{x}_t = \frac{1}{w} \sum_{i=0}^{w-1} x_{t-i}$$
 
 **Ba lưu ý bắt buộc:** (1) Phải sắp xếp bảng tăng dần theo thời gian trước khi gọi `.rolling()`; (2) Với `window = 3`, **2 mẫu đầu tiên** không đủ 3 phần tử nên mang giá trị `NaN`; (3) Cửa sổ càng lớn đường càng mượt nhưng càng dễ làm trễ pha hoặc làm mờ các biến động nhanh.
 
-### Ví dụ 12.3: Tính trung bình trượt `window = 3` cho trạm `S01`
+### Ví dụ 12.4: Tính trung bình trượt `window = 3` cho trạm `S01`
 
 ```python
 s01 = df[df["Station_ID"] == "S01"].sort_values("Time").reset_index(drop=True).copy()
@@ -145,7 +172,25 @@ $$\text{MAE} = \frac{1}{n} \sum_{i=1}^{n} |y_i - \hat{y}_i|$$
 
 **Nguyên tắc bắt buộc cho chuỗi thời gian:** Phải chia tập huấn luyện (*Train*) và tập kiểm tra (*Test*) **theo đúng thứ tự thời gian** (ví dụ **18 mẫu đầu `00:00–17:00` để huấn luyện**, **6 mẫu cuối `18:00–23:00` để kiểm tra**). Tuyệt đối không xáo trộn ngẫu nhiên (`shuffle=True`) vì sẽ gây rò rỉ dữ liệu tương lai (*Data Leakage*).
 
-### Ví dụ 12.4: Hồi quy tuyến tính chia `18/6` trên 24 giờ trạm `S01` và phân tích giới hạn
+### Ví dụ 12.5 (Khởi đầu đơn giản): Khớp đường thẳng hồi quy trên 5 điểm đo tăng đều
+
+Trước khi áp dụng lên chuỗi 24 giờ thực tế, ta thử `LinearRegression` trên 5 điểm đo nhiệt độ tăng gần tuyến tính (`~1 °C/giờ`) để thấy rõ cách gọi `fit()` và `predict()`:
+
+```python
+import numpy as np
+from sklearn.linear_model import LinearRegression
+
+X_small = np.array([[0], [1], [2], [3], [4]])   # Giờ đo 0..4 (dạng ma trận 2D)
+y_small = np.array([25.0, 26.0, 27.1, 28.0, 29.1])
+
+lr_small = LinearRegression().fit(X_small, y_small)
+pred_h5 = lr_small.predict(np.array([[5]]))[0]
+print(f"Đường khớp: y = {lr_small.coef_[0]:.2f} * t + {lr_small.intercept_:.2f} | Dự báo giờ 5: {pred_h5:.2f} °C")
+```
+
+**Kết quả thực thi:** `y = 1.02 * t + 25.00 | Dự báo giờ 5: 30.10 °C`. Tiếp theo ta áp dụng lên chuỗi 24 giờ có chu kỳ ngày–đêm của trạm `S01` để quan sát giới hạn mô hình tuyến tính:
+
+### Ví dụ 12.6 (Tích hợp): Hồi quy tuyến tính chia `18/6` trên 24 giờ trạm `S01` và phân tích giới hạn
 
 ```python
 import numpy as np
@@ -187,7 +232,7 @@ $$w(u, v) = \sqrt{(x_u - x_v)^2 + (y_u - y_v)^2} \ge 0$$
 
 **Thuật toán Dijkstra** tìm **đường đi ngắn nhất giữa hai nút bất kỳ** (ví dụ từ `S01` đến `S12`) trong đồ thị có **trọng số không âm** bằng hàng đợi ưu tiên (`heapq`). Cần phân biệt rõ: Dijkstra **không phải** thuật toán tìm hành trình đi qua toàn bộ 12 trạm (bài toán người giao hàng – TSP) và cũng **không phải** thuật toán bố trí tối ưu vị trí trạm.
 
-### Ví dụ 12.5: Tính khoảng cách Euclid từ `stations.csv` và tìm tuyến ngắn nhất `S01 → S12`
+### Ví dụ 12.7 (Mở rộng): Tính khoảng cách Euclid từ `stations.csv` và tìm tuyến ngắn nhất `S01 → S12`
 
 ```python
 import heapq

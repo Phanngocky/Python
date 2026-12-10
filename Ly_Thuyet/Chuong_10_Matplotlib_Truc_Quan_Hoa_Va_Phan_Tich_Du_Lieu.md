@@ -62,7 +62,27 @@ plt.plot(x, y, format_string, **kwargs)
 | **Kích thước & độ trong suốt** | `linewidth` (`lw`), `markersize` (`ms`), `markerfacecolor` (`mfc`), `alpha` | `lw=2.0`, `ms=5.5`, `mfc="#93C5FD"`, `alpha=0.75` | Tăng độ sắc nét cho báo cáo và tránh che khuất điểm trùng |
 | **Hiệu chỉnh hệ trục & chú giải** | `title()`, `xlabel()`, `ylabel()`, `xlim()`, `ylim()`, `xticks()`, `grid()`, `legend()` | `xlim(0, 2*np.pi)`, `ylim(0, 3.45)`, `grid(True)` | Khóa dải hiển thị chuẩn, bắt buộc kèm đơn vị đo |
 
-### Ví dụ 10.1: Vẽ tín hiệu điện áp hình sin, hiệu chỉnh đầy đủ trục và chú thích điểm đỉnh (`annotate`)
+### Ví dụ 10.1 (Khởi đầu đơn giản): Vẽ biểu đồ đường đầu tiên chỉ với 6 dòng lệnh
+
+Trước khi hiệu chỉnh nhiều tham số, ta bắt đầu từ chương trình `Matplotlib` tối giản nhất: vẽ chuỗi 6 lần đo nhiệt độ theo giờ của một cảm biến với tiêu đề và nhãn trục kèm đơn vị:
+
+```python
+import matplotlib.pyplot as plt
+
+hours = [0, 4, 8, 12, 16, 20]
+temps = [24.0, 23.2, 26.5, 31.0, 31.8, 28.0]
+
+plt.plot(hours, temps, "b-o")          # Đường liền màu lam kèm chấm tròn
+plt.title("Nhiệt độ đo theo 6 mốc giờ")
+plt.xlabel("Giờ trong ngày")
+plt.ylabel("Nhiệt độ (°C)")
+plt.grid(True)
+plt.show()
+```
+
+**Giải thích từng bước:** Chuỗi định dạng `"b-o"` là cách viết rút gọn của `color="b"`, `linestyle="-"`, `marker="o"`. Từ khung 6 dòng cơ bản này, ta mở rộng dần sang các tham số tinh chỉnh chi tiết ở Ví dụ 10.2.
+
+### Ví dụ 10.2 (Nâng cao): Vẽ tín hiệu điện áp hình sin, hiệu chỉnh đầy đủ trục và chú thích điểm đỉnh (`annotate`)
 
 Hình 10.1 minh họa toàn bộ các thành phần chuẩn của một đồ thị kỹ thuật được tạo ra từ đoạn mã ngay bên dưới:
 
@@ -115,7 +135,7 @@ Khi cần quan sát đồng thời nhiều chuỗi đo hoặc nhiều đại lư
 2. **Chia lưới theo kiểu MATLAB bằng `plt.subplot(m, n, p)`:** Chia cửa sổ thành lưới $m$ hàng × $n$ cột và kích hoạt ô thứ $p$ (đếm từ `1`, trái sang phải, trên xuống dưới).
 3. **Chia lưới hướng đối tượng bằng `fig, axes = plt.subplots(m, n, sharex=True)` (khuyên dùng):** Trả về ngay mảng `axes` để điều khiển từng ô rõ ràng, dễ chia sẻ chung trục hoành `sharex=True` và tránh nhầm lẫn ô đang hoạt động.
 
-### Ví dụ 10.2: Biểu diễn đồng thời 3 đại lượng khác đơn vị bằng `plt.subplots(3, 1, sharex=True)`
+### Ví dụ 10.3: Biểu diễn đồng thời 3 đại lượng khác đơn vị bằng `plt.subplots(3, 1, sharex=True)`
 
 Một trạm cảm biến đo đồng thời nhiệt độ (`°C`), độ ẩm (`%`) và cường độ ánh sáng (`lux`). Nếu vẽ cả ba lên cùng một trục tung (`0–800`), đường nhiệt độ (`23–32`) bị ép phẳng sát đáy làm mất hoàn toàn thông tin biến thiên. Hình 10.2 cho thấy cách trình bày chuẩn trên ba hệ trục con thẳng hàng theo trục giờ:
 
@@ -162,7 +182,7 @@ Mỗi câu hỏi kỹ thuật đòi hỏi một loại biểu đồ phù hợp:
 | **Biểu đồ tròn (Pie)** | `ax.pie(sizes, labels, autopct)` | Thể hiện tỷ trọng phần trăm từng trạng thái | Tỷ lệ mẫu `Thấp` / `Bình thường` / `Cảnh báo` |
 | **Biểu đồ tần suất (Histogram)** | `ax.hist(data, bins=k)` | Quan sát phân bố mật độ của biến số liên tục | Phân bố `288` mẫu nhiệt độ toàn mạng 12 trạm |
 
-### Ví dụ 10.3: Lưới `2 × 2` tổng hợp bốn biểu đồ `bar`, `scatter + annotate`, `step` và `pie`
+### Ví dụ 10.4: Lưới `2 × 2` tổng hợp bốn biểu đồ `bar`, `scatter + annotate`, `step` và `pie`
 
 Hình 10.3 minh họa trực quan cả bốn dạng biểu đồ trên cùng một lưới `plt.subplots(2, 2)`:
 
@@ -204,7 +224,7 @@ fig.savefig("output/fig10_03_gallery.png")
 plt.close(fig)
 ```
 
-### Ví dụ 10.4: Phân tích phân bố `288` mẫu bằng `Histogram` (so sánh `bins = 10` và `bins = 20`)
+### Ví dụ 10.5: Phân tích phân bố `288` mẫu bằng `Histogram` (so sánh `bins = 10` và `bins = 20`)
 
 Cần phân biệt chặt: **`Bar Chart`** so sánh các **nhóm rời rạc** (`S01`–`S12`), còn **`Histogram`** chia miền giá trị của một **đại lượng liên tục** thành `bins` khoảng liền kề để đếm tần suất xuất hiện trong từng khoảng (Hình 10.4).
 
@@ -236,7 +256,7 @@ Trong hệ thống giám sát cảm biến thực tế, một đồ thị đạt
 3. **Đánh dấu nổi bật sự kiện bất thường:** Dùng `ax.scatter()` với màu sắc, kích thước và hình dạng (`marker="X"`) riêng biệt kết hợp `ax.annotate()` để chỉ rõ vị trí cảnh báo và mẫu lỗi.
 4. **Xuất song song ảnh đồ thị và báo cáo văn bản:** Lưu ảnh bằng `fig.savefig()` (trước khi đóng cửa sổ) và ghi tóm tắt thống kê ra tệp `TXT` để lưu hồ sơ vận hành.
 
-### Ví dụ 10.5: Đồ thị giám sát 24 giờ tách riêng mẫu lỗi kỹ thuật (`62.0 °C`) và đánh dấu cảnh báo
+### Ví dụ 10.6 (Tích hợp): Đồ thị giám sát 24 giờ tách riêng mẫu lỗi kỹ thuật (`62.0 °C`) và đánh dấu cảnh báo
 
 Khi chuỗi đo có mẫu ngoài giới hạn kỹ thuật (`62.0 °C` vượt dải `0–50 °C`), tuyệt đối **không nối trực tiếp mẫu lỗi vào đường dữ liệu hợp lệ**. Hình 10.5 cho thấy cách kết hợp `Boolean Mask` (Chương 9) với `plot()`, `axhline()`, `scatter()` và `annotate()`:
 

@@ -51,37 +51,37 @@ Sau khi hoàn thành Chương 11, sinh viên có khả năng:
 | **Lấy 1 cột (Series)** | `df["Temperature_C"]` | `pandas.Series` (1 chiều) |
 | **Lấy nhiều cột (DataFrame)** | `df[["Station_ID", "Temperature_C"]]` | `pandas.DataFrame` (2 chiều) |
 
-### Ví dụ 11.1: Chuyển `Dictionary` thành `DataFrame` và khảo sát cấu trúc bảng
+### Ví dụ 11.1 (Khởi đầu đơn giản): Tạo `Series` 4 mẫu đo và `DataFrame` 3 trạm
+
+Trước khi làm việc với tệp `288` bản ghi, ta khởi tạo một `Series` đơn giản và một bảng `DataFrame` nhỏ 3 hàng ngay trong bộ nhớ để thấy trực tiếp cách chọn cột và tính thống kê nhanh:
 
 ```python
 import pandas as pd
 
-data_dict = {
-    "Station_ID": ["S01", "S02", "S03", "S04"],
-    "Time": ["08:00", "08:00", "08:00", "08:00"],
-    "Temperature_C": [28.1, 28.5, 28.9, 29.3],
-    "Voltage_V": [1.29, 1.30, 1.31, 1.32],
-}
-df_small = pd.DataFrame(data_dict)
+# 1. Series: 1 cột dữ liệu nhiệt độ kèm chỉ số
+s_temp = pd.Series([25.2, 26.1, 28.4, 27.0], name="Temperature_C")
+print("Nhiệt độ TB (Series):", s_temp.mean(), "°C | Max:", s_temp.max(), "°C")
 
-print(df_small)
-print("Kích thước (hàng, cột):", df_small.shape)
-print("Tên các cột:", df_small.columns.tolist())
-print("Kiểu lấy 1 cột:", type(df_small["Temperature_C"]))
-print("Kiểu lấy 2 cột:", type(df_small[["Station_ID", "Temperature_C"]]))
+# 2. DataFrame: bảng 3 trạm tạo từ Dictionary
+df_mini = pd.DataFrame({
+    "Station_ID": ["S01", "S02", "S03"],
+    "Temperature_C": [28.1, 28.5, 31.2],
+    "Voltage_V": [1.29, 1.30, 1.35],
+})
+print(df_mini)
+print("Các trạm > 30 °C:\n", df_mini[df_mini["Temperature_C"] > 30.0])
 ```
 
 **Kết quả thực thi:**
 ```text
-  Station_ID   Time  Temperature_C  Voltage_V
-0        S01  08:00           28.1       1.29
-1        S02  08:00           28.5       1.30
-2        S03  08:00           28.9       1.31
-3        S04  08:00           29.3       1.32
-Kích thước (hàng, cột): (4, 4)
-Tên các cột: ['Station_ID', 'Time', 'Temperature_C', 'Voltage_V']
-Kiểu lấy 1 cột: <class 'pandas.core.series.Series'>
-Kiểu lấy 2 cột: <class 'pandas.core.frame.DataFrame'>
+Nhiệt độ TB (Series): 26.675 °C | Max: 28.4 °C
+  Station_ID  Temperature_C  Voltage_V
+0        S01           28.1       1.29
+1        S02           28.5       1.30
+2        S03           31.2       1.35
+Các trạm > 30 °C:
+   Station_ID  Temperature_C  Voltage_V
+2        S03           31.2       1.35
 ```
 
 ---
