@@ -84,6 +84,20 @@ print(f"Trung bình: {np.mean(voltages):.3f} V | Min: {np.min(voltages):.3f} V |
 
 ## 7.6. Boolean Mask, lọc đa điều kiện và phát hiện giá trị bất thường
 
+Ở các chương Python thuần, để lọc các mẫu nhiệt độ vượt ngưỡng `30 °C`, ta duyệt vòng lặp `for` kết hợp `if` và `append()`. Với `NumPy`, **Boolean Mask** thực hiện đúng cùng một ý tưởng lọc đó trên toàn bộ mảng chỉ trong hai dòng gọn gàng:
+
+```python
+# Python thuần: duyệt for + if + append
+high_py = []
+for t in [25.1, 28.5, 31.2, 29.0, 35.0]:
+    if t > 30:
+        high_py.append(t)
+
+# NumPy Boolean Mask: tạo mặt nạ logic rồi trích xuất trực tiếp
+temps = np.array([25.1, 28.5, 31.2, 29.0, 35.0])
+high_np = temps[temps > 30]   # array([31.2, 35.0])
+```
+
 Khi áp dụng phép so sánh lên một `ndarray`, NumPy trả về một **mảng Boolean (*Boolean Mask*)** có cùng kích thước, trong đó mỗi vị trí mang giá trị `True` nếu phần tử tương ứng thỏa điều kiện và `False` nếu không thỏa. Truyền mặt nạ này vào cặp ngoặc vuông `arr[mask]` sẽ trích xuất một mảng con mới mà **không làm thay đổi mảng gốc** (Hình 7.2).
 
 <p align="center"><img src="../assets/ch07/fig07_02_boolean_mask_va_loc_du_lieu_numpy.png" alt="Cơ chế Boolean Mask, kết hợp đa điều kiện và ứng dụng lọc giá trị bất thường" width="780"/></p>

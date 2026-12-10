@@ -41,7 +41,18 @@ Sau khi hoàn thành Chương 3, sinh viên có khả năng:
 
 ## 3.4. Chuỗi ký tự (`str`) và các thao tác chuẩn hóa
 
-### 3.4.1. Bản chất và tính bất biến của chuỗi
+### 3.4.1. Bản chất, bước chuyển từ dữ liệu đơn sang bản ghi chuỗi và tính bất biến
+
+Ở Chương 2, mỗi lần nhập chỉ nhận một đại lượng số rời rạc (`temp = float(input(...))`). Trong hệ thống đo lường thực tế, vi điều khiển thường gửi gộp nhiều thông số trên cùng một dòng văn bản dạng `"ST01,25.6,2500"`. Việc xử lý bản ghi mới không bỏ kiến thức cũ mà chỉ bổ sung bước tách chuỗi trước bước chuyển kiểu đã học:
+
+```python
+# Chương 2: một đại lượng đơn lẻ
+temp = float("25.6")
+
+# Chương 3: một bản ghi gộp nhiều trường -> tách bằng split(",") rồi mới chuyển kiểu
+fields = "ST01,25.6,2500".strip().split(",")
+sensor_id, temp, adc = fields[0], float(fields[1]), int(fields[2])
+```
 
 Chuỗi ký tự (`str`) biểu diễn một dãy ký tự có thứ tự. Cần phân biệt rõ chuỗi chứa chữ số `"2500"` với số nguyên `2500`: chuỗi không dùng trực tiếp được trong phép tính số học cho đến khi chuyển kiểu bằng `int()` hoặc `float()`.
 

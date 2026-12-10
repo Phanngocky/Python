@@ -59,7 +59,16 @@ Trực quan hóa hỗ trợ quan sát xu hướng, phân bố và mẫu cần ki
 
 ## 8.5. Quản lý và phân tích dữ liệu bảng bằng `Pandas` (Buổi 11)
 
-Khi dữ liệu gồm nhiều thuộc tính (`Sample`, `Sensor_ID`, `Temperature_C`, `Voltage_V`), việc giữ nhiều mảng `NumPy` song song dễ gây lệch vị trí khi lọc hoặc sắp xếp. **`Pandas DataFrame`** lưu trữ dữ liệu thành bảng hai chiều đồng bộ theo từng hàng (mỗi hàng là một lần đo, mỗi cột là một `Series` thuộc tính).
+Khi dữ liệu gồm nhiều thuộc tính (`Sample`, `Sensor_ID`, `Temperature_C`, `Voltage_V`), việc giữ nhiều mảng `NumPy` song song dễ gây lệch vị trí khi lọc hoặc sắp xếp. **`Pandas DataFrame`** tổ chức toàn bộ các mảng cùng độ dài đó thành một bảng hai chiều đồng bộ theo từng hàng:
+
+```python
+# NumPy (nhiều mảng song song ở Buổi 09): phải áp cùng một mask cho từng mảng
+mask = temperature > 30
+sel_id, sel_t, sel_v = sensor_id[mask], temperature[mask], voltage[mask]
+
+# Pandas DataFrame (Buổi 11): lọc một lần, toàn bộ cột đi theo cùng bản ghi
+high_df = df[df["Temperature_C"] > 30]
+```
 
 ### 8.5.1. Đọc CSV, khảo sát và nguyên tắc xử lý giá trị thiếu (`NaN`)
 
@@ -86,7 +95,16 @@ Lưu ý phân biệt `count()` (chỉ đếm giá trị không thiếu `non-null
 
 ## 8.6. Nhập môn Học máy có giám sát và mạng nơ-ron `MLP` (Buổi 12)
 
-Khác với lập trình theo quy tắc cứng (`if temperature > 30: status = "Warning"`), **học máy có giám sát (*Supervised Learning*)** cung cấp tập dữ liệu đã gắn nhãn gồm ma trận đặc trưng đầu vào `X` và véc-tơ nhãn đầu ra `y` để thuật toán tự học mối quan hệ dự đoán.
+Khác với lập trình theo quy tắc cứng, **học máy có giám sát (*Supervised Learning*)** cung cấp tập dữ liệu đã gắn nhãn gồm ma trận đặc trưng đầu vào `X` và véc-tơ nhãn đầu ra `y` để mô hình tự học quy luật phân loại:
+
+```python
+# Lập trình theo quy tắc (Buổi 02–11): người lập trình viết tường minh ngưỡng
+status = "Warning" if (temp > 32 or volt > 2.8) else "Normal"
+
+# Học máy có giám sát (Buổi 12): mô hình học từ dữ liệu gán nhãn rồi dự đoán mẫu mới
+model.fit(X_train_scaled, y_train)
+predicted_status = model.predict(X_new_scaled)
+```
 
 ### 8.6.1. Cấu trúc một neuron và mạng `MLP`
 

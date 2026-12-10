@@ -41,7 +41,25 @@ Sau khi hoàn thành Chương 6, sinh viên có khả năng:
 
 ## 6.4. Ba cấp độ tổ chức dữ liệu cảm biến với `Dictionary`
 
-Hình 6.1 đối chiếu ba cấu trúc dữ liệu nền tảng cùng tiêu chí lựa chọn cho bài toán đo lường:
+Để thấy rõ bước chuyển từ **nhiều danh sách song song** (Chương 3–5) sang **`Dictionary`**, xét cùng thao tác tra cứu nhiệt độ của cảm biến `ST02`:
+
+```python
+# Cách cũ (3 List song song): phải nhớ đúng chỉ số vị trí i = 1 của ST02
+sensor_ids   = ["ST01", "ST02", "ST03"]
+temperatures = [25.6,   27.4,   29.1]
+adc_values   = [2500,   3120,   1800]
+temp_st02 = temperatures[1]
+
+# Cách mới (Nested Dictionary): tra cứu trực tiếp bằng mã định danh và tên trường
+sensors = {
+    "ST01": {"temperature_c": 25.6, "adc_value": 2500},
+    "ST02": {"temperature_c": 27.4, "adc_value": 3120},
+    "ST03": {"temperature_c": 29.1, "adc_value": 1800},
+}
+temp_st02 = sensors["ST02"]["temperature_c"]
+```
+
+Khi thêm bớt hoặc sắp xếp cảm biến, `Dictionary` loại bỏ hoàn toàn nguy cơ lệch chỉ số giữa các danh sách. Hình 6.1 đối chiếu ba cấu trúc dữ liệu nền tảng cùng tiêu chí lựa chọn cho bài toán đo lường:
 1. **`Dictionary` đơn:** Lưu nhiều thuộc tính của **một cảm biến** hoặc một bản ghi đo.
 2. **`List of Dictionaries`:** Lớp ngoài là `list` lưu tuần tự nhiều bản ghi (phù hợp dữ liệu đọc từng dòng từ tệp CSV), mỗi phần tử là một `dict` có cùng bộ khóa.
 3. **`Nested Dictionary`:** Khóa tầng ngoài là **mã định danh cảm biến** (`"ST01"`, `"ST02"`...), giá trị tương ứng là một `dict` chứa các thông số đo của cảm biến đó.
