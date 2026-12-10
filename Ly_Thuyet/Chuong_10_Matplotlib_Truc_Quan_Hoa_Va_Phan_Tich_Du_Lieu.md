@@ -1,16 +1,16 @@
 # CHƯƠNG 10: MATPLOTLIB – TRỰC QUAN HÓA VÀ PHÂN TÍCH DỮ LIỆU KỸ THUẬT
 
-> **Thời lượng dự kiến:** 1 giờ lên lớp (chốt cốt lõi & thảo luận) / 3 giờ tự học trước ở nhà (Lớp học đảo ngược)  
+> **Phần III:** Xử lý dữ liệu số và trực quan hóa  
 > **Liên kết thực hành:** Buổi 10 (`Thuc_Hanh/Buoi_10/`)  
-> **Ngữ cảnh xuyên suốt:** Biểu diễn và diễn giải dữ liệu đo của hệ thống 12 trạm cảm biến (`S01`–`S12`, 24 thời điểm/trạm = 288 bản ghi) gồm nhiệt độ (`°C`), độ ẩm (`%`), cường độ ánh sáng (`lux`) và điện áp (`V`), kết hợp trực tiếp mặt nạ lọc từ Chương 9.
+> **Ngữ cảnh xuyên suốt:** Biểu diễn, hiệu chỉnh và diễn giải dữ liệu đo của hệ thống 12 trạm cảm biến (`S01`–`S12`, 24 thời điểm/trạm = 288 bản ghi), tín hiệu điện áp hình sin và xung số `3.3 V`, kết hợp trực tiếp mặt nạ lọc `NumPy` từ Chương 9.
 
 ---
 
 ## 10.1. Giới thiệu chương
 
-Sau Chương 9, người lập trình đã có thể tính trung bình, độ lệch chuẩn và đếm số mẫu vượt ngưỡng bằng `NumPy`. Tuy nhiên, **các con số thống kê đơn lẻ dễ che giấu đặc điểm vật lý quan trọng của tín hiệu đo**: hai chuỗi nhiệt độ có thể cùng trung bình `27.5 °C`, nhưng một chuỗi ổn định quanh `27.5 °C` suốt ngày còn chuỗi kia dao động mạnh từ `22 °C` ban đêm lên `36 °C` buổi trưa kèm một xung nhiễu `62 °C`.
+Sau Chương 9, người lập trình đã có thể tính trung bình, độ lệch chuẩn và đếm số mẫu vượt ngưỡng bằng `NumPy`. Tuy nhiên, **các con số thống kê đơn lẻ dễ che giấu đặc điểm vật lý quan trọng của tín hiệu đo**: hai chuỗi nhiệt độ có thể cùng trung bình `27.5 °C`, nhưng một chuỗi ổn định suốt ngày còn chuỗi kia dao động mạnh từ `22 °C` ban đêm lên `36 °C` buổi trưa kèm một xung nhiễu `62 °C`.
 
-**Trực quan hóa dữ liệu** bằng thư viện **`Matplotlib`** không chỉ nhằm "vẽ ra một hình cho đẹp", mà là công cụ giúp kỹ sư trả lời nhanh các câu hỏi kỹ thuật: đại lượng thay đổi thế nào theo thời gian, ba đại lượng đo có liên hệ xu hướng ra sao, trạm nào nóng hơn mặt bằng chung, phân bố toàn mạng tập trung ở vùng nào và điểm nào vượt ngưỡng cảnh báo hay lỗi phần cứng.
+**Matplotlib** (phát triển từ năm 2003, mô phỏng phong cách tập lệnh đồ họa khoa học của MATLAB trong Python; cài đặt bằng `pip install matplotlib`) là thư viện chuẩn để trực quan hóa dữ liệu đo lường. Chương 10 hướng dẫn đầy đủ từ **phân cấp đối tượng (`Figure` → `Axes` → `Plot`)**, cú pháp chi tiết của `plot(x, y, format_string, **kwargs)`, bảng hiệu chỉnh màu/đường/điểm đánh dấu, tổ chức nhiều đồ thị (`figure()`, `subplot(m, n, p)` và `subplots(m, n)`), các hàm vẽ chuyên dụng (`bar`, `scatter`, `step`, `pie`, `hist`), chú thích mũi tên (`annotate`) cho đến đồ thị giám sát tách mẫu lỗi và xuất tệp ảnh `savefig()`.
 
 ---
 
@@ -18,218 +18,251 @@ Sau Chương 9, người lập trình đã có thể tính trung bình, độ l�
 
 Sau khi hoàn thành Chương 10, sinh viên có khả năng:
 
-1. Hiểu kiến trúc cơ bản của `Matplotlib` (`Figure`, `Axes`, `plt.subplots()`) và tiêu chuẩn bắt buộc của một biểu đồ kỹ thuật.
-2. Lựa chọn đúng loại biểu đồ theo mục đích phân tích: **Line** (biến thiên theo thời gian), **Scatter** (quan hệ hai đại lượng hoặc đánh dấu điểm), **Bar** (so sánh giữa các trạm/nhóm) và **Histogram** (phân bố tần suất trên dữ liệu số đủ lớn).
-3. Biểu diễn nhiều đại lượng khác đơn vị (nhiệt độ `°C`, độ ẩm `%`, ánh sáng `lux`) bằng nhiều hệ trục con (`plt.subplots(3, 1)`), tránh sai lầm gộp chung một trục tung.
-4. Kết hợp `Boolean Mask` (Chương 9) để vẽ đồ thị giám sát có đường ngưỡng (`plt.axhline()`), tô nổi điểm cảnh báo và **tách riêng điểm ngoài giới hạn kỹ thuật** (không nối liền vào đường đo hợp lệ).
-5. Lưu biểu đồ ra tệp ảnh (`plt.savefig()`), xuất báo cáo phân tích `TXT` và viết nhận xét kỹ thuật định lượng dựa trên biểu đồ.
+1. Hiểu phân cấp đối tượng cốt lõi của `Matplotlib`: **`Figure`** (cửa sổ đồ thị), **`Axes`** (hệ trục tọa độ) và **`Plot`** (đường/điểm dữ liệu, chú thích, lưới).
+2. Thành thạo cú pháp `plot(x, y, format_string, **kwargs)` cùng đầy đủ tham số hiệu chỉnh (`title`, `xlabel`, `ylabel`, `xlim`, `ylim`, `xticks`, `grid`, `legend`, `linewidth`, `markersize`, `markerfacecolor`).
+3. Tổ chức được nhiều đồ thị độc lập (`plt.figure()`) hoặc nhiều đồ thị con trên cùng cửa sổ (`plt.subplot(m, n, p)` và `fig, axes = plt.subplots(m, n, sharex=True)`).
+4. Lựa chọn đúng loại biểu đồ kỹ thuật: **`plot`** (đường theo thời gian / hàm số), **`bar`** (so sánh trạm), **`scatter`** (quan hệ hai đại lượng), **`step`** (xung vuông / tín hiệu số), **`pie`** (tỷ lệ trạng thái) và **`hist`** (phân bố tần suất trên dữ liệu đủ lớn).
+5. Đánh dấu điểm đặc biệt bằng **`annotate()`**, kết hợp `Boolean Mask` (Chương 9) để tách mẫu ngoài giới hạn kỹ thuật khỏi đường hợp lệ, lưu ảnh bằng `savefig()` và diễn giải định lượng biểu đồ.
 
 ---
 
 ## 10.3. Kiến thức tiên quyết và Phạm vi kiến thức
 
-- **Kiến thức tiên quyết:** Mảng `NumPy` 1D, `np.arange()`, `Boolean Mask`, thống kê mô tả (Chương 9) và ghi tệp `TXT` (Chương 6).
-- **Phạm vi và giới hạn kiến thức:**
-
-| Nhóm kiến thức | Nội dung cụ thể | Yêu cầu tại Chương 10 |
-| :--- | :--- | :--- |
-| **Kiến thức chính thức** | `import matplotlib.pyplot as plt`, `plt.plot()`, `plt.scatter()`, `plt.bar()`, `plt.hist()`, `plt.axhline()`, `plt.subplots()`, `title`, `xlabel/ylabel`, `legend`, `grid`, `savefig()` | Chọn đúng loại biểu đồ, đủ thành phần chuẩn kỹ thuật và diễn giải được ý nghĩa |
-| **Tích hợp kế thừa** | Kết hợp `Boolean Mask` (Buổi 09) và xuất báo cáo `TXT` (Lab 8 gốc / Buổi 05) | Tách riêng dữ liệu hợp lệ, cảnh báo và ngoài giới hạn kỹ thuật trước khi vẽ |
-| **Chưa yêu cầu** | Biểu đồ 3D, hoạt ảnh (*animation*), `Seaborn`, `Plotly`, thiết kế *dashboard* web tương tác | Không đưa vào phạm vi bắt buộc |
+- **Kiến thức tiên quyết:** Mảng `NumPy` 1D, `np.arange()`, `np.linspace()`, `np.sin()`, `Boolean Mask` (Chương 9) và ghi tệp `TXT` (Chương 6).
+- **Phạm vi:** Tập trung hoàn toàn vào đồ họa 2D phục vụ đo lường và phân tích dữ liệu kỹ thuật; chưa yêu cầu đồ họa 3D, hoạt ảnh hay `Seaborn`/`Plotly`.
 
 ---
 
-## 10.4. Kiến trúc `Figure` – `Axes` và nguyên tắc chọn loại biểu đồ
+## 10.4. Phân cấp đối tượng (`Figure` – `Axes` – `Plot`) và cú pháp `plot()`
 
-Trong `Matplotlib`, mỗi khung ảnh xuất ra là một đối tượng **`Figure`** (tờ giấy vẽ), bên trong chứa một hoặc nhiều hệ trục tọa độ **`Axes`** (khung đồ thị có trục hoành $X$, trục tung $Y$, tiêu đề, lưới và chú giải).
+### 10.4.1. Phân cấp đối tượng trong `Matplotlib`
 
-Cách viết chuẩn mực và dễ mở rộng nhất là dùng **`fig, ax = plt.subplots(...)`**:
-- Khi vẽ 1 đồ thị đơn: `fig, ax = plt.subplots(figsize=(8, 4.5))`.
-- Khi vẽ $m$ hàng × $n$ cột đồ thị con (ví dụ 3 đại lượng xếp dọc hoặc 2 Histogram cạnh nhau): `fig, axes = plt.subplots(m, n, figsize=(...))`.
+Mọi đồ thị trong `Matplotlib` đều tổ chức theo ba tầng phân cấp rõ ràng:
+1. **`Figure` (Cửa sổ / tờ giấy vẽ):** Đối tượng ngoài cùng quản lý kích thước (`figsize=(w, h)`), độ phân giải (`dpi`) và lưu tệp ảnh (`fig.savefig()`). Một `Figure` có thể chứa một hoặc nhiều `Axes`.
+2. **`Axes` (Hệ trục tọa độ):** Khung đồ thị thực sự chứa trục hoành `X`, trục tung `Y`, tiêu đề (`title`), lưới (`grid`), chú giải (`legend`) và các đối tượng vẽ bên trong.
+3. **`Plot` (Các phần tử vẽ):** Đường dữ liệu (`line`), điểm đánh dấu (`marker`), cột (`bar`), điểm phân tán (`scatter`) và ghi chú mũi tên (`annotate`).
 
-| Câu hỏi kỹ thuật cần trả lời | Loại biểu đồ phù hợp | Hàm `Matplotlib` | Lưu ý kỹ thuật bắt buộc |
+### 10.4.2. Cú pháp đầy đủ của `plot(x, y, format_string, **kwargs)`
+
+```python
+import matplotlib.pyplot as plt
+plt.plot(x, y, format_string, **kwargs)
+```
+
+- **`x`:** Dữ liệu trục hoành (`list`, `tuple`, mảng `NumPy` hoặc cột `Pandas`). **Nếu bỏ qua `x`**, Python tự lấy chỉ số `0, 1, ..., len(y) - 1`.
+- **`y`:** Dữ liệu trục tung (**tham số bắt buộc**).
+- **`format_string`:** Chuỗi viết tắt kết hợp nhanh `[màu][kiểu đường][kiểu điểm]` (ví dụ `"r--o"` = đường nét đứt màu đỏ kèm chấm tròn).
+- **`**kwargs`:** Các tham số từ khóa tường minh giúp mã dễ đọc và tinh chỉnh chính xác hơn.
+
+| Nhóm hiệu chỉnh | Mã viết tắt / Tham số `**kwargs` | Các giá trị thông dụng | Ý nghĩa kỹ thuật |
 | :--- | :--- | :--- | :--- |
-| Đại lượng thay đổi thế nào theo giờ trong ngày? | **Biểu đồ đường (Line)** | `ax.plot(x, y, marker="o")` | Trục hoành phải ghi rõ là *giờ đo* hay *thứ tự mẫu* |
-| Ba đại lượng khác đơn vị (`°C`, `%`, `lux`) biến thiên ra sao? | **Nhiều đồ thị con (Subplots)** | `plt.subplots(3, 1, sharex=True)` | **Tuyệt đối không** gộp chung một trục tung khác đơn vị |
-| Trạm nào có nhiệt độ trung bình cao nhất? | **Biểu đồ cột (Bar)** | `ax.bar(stations, means)` | Có thể kèm đường trung bình toàn mạng bằng `axhline()` |
-| Phân bố của 288 mẫu nhiệt độ tập trung ở khoảng nào? | **Biểu đồ tần suất (Histogram)** | `ax.hist(data, bins=k)` | Chỉ dùng khi đủ nhiều mẫu; phân biệt rõ với Bar Chart |
-| Điểm nào vượt ngưỡng cảnh báo hoặc lỗi cảm biến? | **Đồ thị giám sát tích hợp** | `plot` + `axhline` + `scatter` | Dùng mặt nạ tách mẫu lỗi, **không nối** vào đường hợp lệ |
+| **Kiểu đường (`linestyle` / `ls`)** | `"-"` · `"--"` · `"-."` · `":"` | Nét liền · nét đứt · gạch chấm · chấm chấm | Phân biệt tín hiệu đo (nét liền) với đường ngưỡng (nét đứt) |
+| **Màu sắc (`color` / `c`)** | `"r"`, `"g"`, `"b"`, `"k"`, `"c"`, `"m"`, `"y"` hoặc mã hex `"#1D4ED8"` | Đỏ, lục, lam, đen, xanh lơ, tím, vàng | Tạo tương phản rõ giữa các kênh đo và cảnh báo |
+| **Điểm đánh dấu (`marker`)** | `"o"`, `"s"`, `"^"`, `"d"`, `"+"`, `"x"`, `"*"` | Tròn, vuông, tam giác, thoi, cộng, chéo, sao | Làm rõ vị trí từng mẫu rời rạc trên đường đo |
+| **Kích thước & độ trong suốt** | `linewidth` (`lw`), `markersize` (`ms`), `markerfacecolor` (`mfc`), `alpha` | `lw=2.0`, `ms=5.5`, `mfc="#93C5FD"`, `alpha=0.75` | Tăng độ sắc nét cho báo cáo và tránh che khuất điểm trùng |
+| **Hiệu chỉnh hệ trục & chú giải** | `title()`, `xlabel()`, `ylabel()`, `xlim()`, `ylim()`, `xticks()`, `grid()`, `legend()` | `xlim(0, 2*np.pi)`, `ylim(0, 3.45)`, `grid(True)` | Khóa dải hiển thị chuẩn, bắt buộc kèm đơn vị đo |
 
-Hình 10.1 (phần trên) tổng hợp ba biểu đồ nền tảng của `Matplotlib` cùng quy trình bảng `Pandas` sẽ học nối tiếp ở Chương 11:
+### Ví dụ 10.1: Vẽ tín hiệu điện áp hình sin, hiệu chỉnh đầy đủ trục và chú thích điểm đỉnh (`annotate`)
 
-<p align="center"><img src="assets/ch08/fig08_01_truc_quan_hoa_matplotlib_va_bang_pandas.png" alt="Tổng hợp các biểu đồ chuẩn Matplotlib và quy trình xử lý bảng Pandas" width="780"/></p>
-<p align="center"><em>Hình 10.1: Các dạng biểu đồ chuẩn kỹ thuật trong <code>Matplotlib</code> (Buổi 10) và quy trình xử lý bảng <code>Pandas</code> (Buổi 11).</em></p>
+Hình 10.1 minh họa toàn bộ các thành phần chuẩn của một đồ thị kỹ thuật được tạo ra từ đoạn mã ngay bên dưới:
 
-**Tiêu chuẩn chất lượng bắt buộc cho MỌI biểu đồ kỹ thuật:**
-1. Có **tiêu đề** (`set_title`) nêu rõ nội dung đo và đối tượng.
-2. Có **nhãn trục kèm đơn vị** (`set_xlabel`, `set_ylabel` với `°C`, `%`, `lux`, `V`, `giờ`).
-3. Có **chú giải** (`legend()`) khi biểu diễn từ hai chuỗi dữ liệu trở lên.
-4. Có **lưới tham chiếu** (`grid(True, linestyle="--", alpha=0.5)`) và thang đo hợp lý.
-5. Kèm **nhận xét kỹ thuật định lượng** (chỉ rõ thời điểm cực đại/cực tiểu, xu hướng hoặc trạm bất thường).
-
----
-
-## 10.5. Biểu đồ đường (`Line`) và biểu diễn nhiều đại lượng đo (`Subplots`)
-
-### Ví dụ 10.1: Biểu diễn sự biến thiên nhiệt độ trong 24 giờ (`Line Chart`)
-
-Xét dữ liệu nhiệt độ đo mỗi giờ từ `00:00` đến `23:00` của một trạm cảm biến:
+<p align="center"><img src="assets/ch10/fig10_01_cau_truc_va_hieu_chinh_do_thi.png" alt="Minh họa đầy đủ thành phần đồ thị kỹ thuật trong Matplotlib" width="780"/></p>
+<p align="center"><em>Hình 10.1: Đồ thị tín hiệu điện áp <code>v(t) = 1.65 + 1.25 sin(t)</code> minh họa đầy đủ <code>Line</code>, <code>Marker</code>, <code>Grid</code>, <code>xlim/ylim</code>, <code>Legend</code> và mũi tên chú thích <code>annotate()</code>.</em></p>
 
 ```python
 import numpy as np
 import matplotlib.pyplot as plt
 
-time_h = np.arange(0, 24)
-temp = np.array([
-    24.0, 23.8, 23.5, 23.3, 23.2, 23.5, 24.0, 25.0,
-    26.5, 28.0, 29.0, 30.0, 31.0, 31.5, 32.0, 32.2,
-    31.8, 31.0, 30.0, 29.0, 28.0, 27.0, 26.0, 25.0
-])
+t = np.linspace(0, 2 * np.pi, 40)
+v = 1.65 + 1.25 * np.sin(t)
+v_th = np.full_like(t, 2.50)
 
-fig, ax = plt.subplots(figsize=(8.2, 4.4), dpi=150)
-ax.plot(time_h, temp, marker="o", linewidth=1.8, color="#1D4ED8", label="Nhiệt độ đo")
-ax.set_title("Biến thiên nhiệt độ môi trường trong 24 giờ (00:00 – 23:00)")
-ax.set_xlabel("Thời điểm đo trong ngày (giờ)")
-ax.set_ylabel("Nhiệt độ (°C)")
-ax.set_xticks(range(0, 24, 2))
-ax.grid(True, linestyle="--", alpha=0.5)
-ax.legend()
+fig, ax = plt.subplots(figsize=(9.2, 4.9), dpi=180)
+ax.plot(t, v, color="#1D4ED8", linestyle="-", linewidth=2.2,
+        marker="o", markersize=5.5, markerfacecolor="#93C5FD",
+        label="Tín hiệu điện áp v(t) = 1.65 + 1.25 sin(t)")
+ax.plot(t, v_th, color="#DC2626", linestyle="--", linewidth=1.8,
+        label="Ngưỡng so sánh V_th = 2.50 V")
+
+# Đánh dấu điểm cực đại bằng scatter() và ghi chú mũi tên bằng annotate()
+idx_pk = int(np.argmax(v))
+ax.scatter([t[idx_pk]], [v[idx_pk]], color="#DC2626", s=95, zorder=5)
+ax.annotate(
+    f"Đỉnh cực đại: ({t[idx_pk]:.2f} rad, {v[idx_pk]:.2f} V)",
+    xy=(t[idx_pk], v[idx_pk]),
+    xytext=(t[idx_pk] + 0.85, v[idx_pk] + 0.18),
+    arrowprops=dict(arrowstyle="->", color="#DC2626", lw=1.8),
+)
+
+ax.set_title("Minh họa đầy đủ thành phần đồ thị kỹ thuật trong Matplotlib")
+ax.set_xlabel("Góc pha / Thời gian chuẩn hóa t (rad)")
+ax.set_ylabel("Điện áp v(t) (V)")
+ax.set_xlim(0, 2 * np.pi)
+ax.set_ylim(0.0, 3.45)
+ax.grid(True, linestyle="--", alpha=0.55)
+ax.legend(loc="lower left")
 fig.tight_layout()
-fig.savefig("output/bt10_1_line_24h.png")
+fig.savefig("output/fig10_01_demo.png")
 plt.close(fig)
-
-print(f"Thấp nhất: {temp.min():.1f} °C lúc {int(np.argmin(temp)):02d}:00")
-print(f"Cao nhất : {temp.max():.1f} °C lúc {int(np.argmax(temp)):02d}:00")
 ```
 
-**Kết quả thực thi & nhận xét kỹ thuật:**
-```text
-Thấp nhất: 23.2 °C lúc 04:00
-Cao nhất : 32.2 °C lúc 15:00
-```
-Nhiệt độ giảm nhẹ về gần sáng (đạt cực tiểu `23.2 °C` lúc `04:00`), tăng đều từ `06:00` đến giữa chiều (đạt đỉnh `32.2 °C` lúc `15:00`, biên độ ngày–đêm $9{,}0\text{ °C}$) rồi hạ dần về đêm.
+---
 
-### Ví dụ 10.2: Biểu diễn đồng thời ba đại lượng khác đơn vị bằng `plt.subplots(3, 1)`
+## 10.5. Tổ chức nhiều đồ thị: `plt.figure()`, `plt.subplot()` và `plt.subplots()`
 
-Một trạm đo đồng thời nhiệt độ (`°C`), độ ẩm (`%`) và cường độ ánh sáng (`lux`). Nếu vẽ cả ba trên cùng một trục tung (`0–800`), đường nhiệt độ (`23–32`) sẽ bị ép phẳng sát đáy trục hoành, làm mất toàn bộ thông tin biến thiên. Giải pháp chuẩn là dùng `plt.subplots(3, 1, sharex=True)`:
+Khi cần quan sát đồng thời nhiều chuỗi đo hoặc nhiều đại lượng, `Matplotlib` cung cấp ba cơ chế tổ chức:
+1. **Tạo nhiều cửa sổ độc lập bằng `plt.figure()`:** Mỗi lần gọi `plt.figure()` mở một khung đồ thị mới hoàn toàn tách biệt (phù hợp khi muốn xuất thành nhiều tệp ảnh riêng).
+2. **Chia lưới theo kiểu MATLAB bằng `plt.subplot(m, n, p)`:** Chia cửa sổ thành lưới $m$ hàng × $n$ cột và kích hoạt ô thứ $p$ (đếm từ `1`, trái sang phải, trên xuống dưới).
+3. **Chia lưới hướng đối tượng bằng `fig, axes = plt.subplots(m, n, sharex=True)` (khuyên dùng):** Trả về ngay mảng `axes` để điều khiển từng ô rõ ràng, dễ chia sẻ chung trục hoành `sharex=True` và tránh nhầm lẫn ô đang hoạt động.
+
+### Ví dụ 10.2: Biểu diễn đồng thời 3 đại lượng khác đơn vị bằng `plt.subplots(3, 1, sharex=True)`
+
+Một trạm cảm biến đo đồng thời nhiệt độ (`°C`), độ ẩm (`%`) và cường độ ánh sáng (`lux`). Nếu vẽ cả ba lên cùng một trục tung (`0–800`), đường nhiệt độ (`23–32`) bị ép phẳng sát đáy làm mất hoàn toàn thông tin biến thiên. Hình 10.2 cho thấy cách trình bày chuẩn trên ba hệ trục con thẳng hàng theo trục giờ:
+
+<p align="center"><img src="assets/ch10/fig10_02_ba_dai_luong_subplots.png" alt="Ba đồ thị con subplots(3,1) biểu diễn Nhiệt độ, Độ ẩm và Ánh sáng trạm S01" width="760"/></p>
+<p align="center"><em>Hình 10.2: Biểu diễn ba đại lượng khác đơn vị của trạm <code>S01</code> trong 24 giờ bằng <code>plt.subplots(3, 1, sharex=True)</code>.</em></p>
 
 ```python
 import pandas as pd
 
 df = pd.read_csv("data/measurements.csv")
-s01 = df[df["Station_ID"] == "S01"].reset_index(drop=True)
+s01 = df[df["Station_ID"] == "S01"].sort_values("Time").reset_index(drop=True)
 hours = np.arange(24)
 
-fig, axes = plt.subplots(3, 1, figsize=(8.5, 7.2), sharex=True, dpi=150)
+fig, axes = plt.subplots(3, 1, figsize=(9.2, 7.6), sharex=True, dpi=180)
+axes[0].plot(hours, s01["Temperature_C"], color="#DC2626", marker="o", ms=4.5, lw=2.0)
+axes[0].set_title("Trạm S01: Biến thiên Nhiệt độ, Độ ẩm và Cường độ ánh sáng (24 giờ)")
+axes[0].set_ylabel("Nhiệt độ (°C)"); axes[0].grid(True, linestyle="--", alpha=0.5)
 
-axes[0].plot(hours, s01["Temperature_C"], marker="o", markersize=3.5, color="#DC2626")
-axes[0].set_ylabel("Nhiệt độ (°C)")
-axes[0].set_title("Trạm S01: Biến thiên Nhiệt độ, Độ ẩm và Ánh sáng trong 24 giờ")
-axes[0].grid(True, linestyle="--", alpha=0.5)
+axes[1].plot(hours, s01["Humidity_pct"], color="#0284C7", marker="s", ms=4.5, lw=2.0)
+axes[1].set_ylabel("Độ ẩm (%)"); axes[1].grid(True, linestyle="--", alpha=0.5)
 
-axes[1].plot(hours, s01["Humidity_pct"], marker="s", markersize=3.5, color="#0284C7")
-axes[1].set_ylabel("Độ ẩm (%)")
-axes[1].grid(True, linestyle="--", alpha=0.5)
-
-axes[2].plot(hours, s01["Light_lux"], marker="^", markersize=3.5, color="#D97706")
-axes[2].set_ylabel("Ánh sáng (lux)")
-axes[2].set_xlabel("Thời điểm đo trong ngày (giờ)")
-axes[2].set_xticks(range(0, 24, 2))
-axes[2].grid(True, linestyle="--", alpha=0.5)
+axes[2].plot(hours, s01["Light_lux"], color="#D97706", marker="^", ms=5.0, lw=2.0)
+axes[2].set_ylabel("Ánh sáng (lux)"); axes[2].set_xlabel("Thời điểm đo trong ngày (giờ)")
+axes[2].set_xticks(range(0, 24, 2)); axes[2].grid(True, linestyle="--", alpha=0.5)
 
 fig.tight_layout()
 fig.savefig("output/bt10_2_three_quantities_s01.png")
 plt.close(fig)
 ```
 
-**Phân tích kỹ thuật:** Tham số `sharex=True` giúp ba đồ thị thẳng hàng tuyệt đối theo trục giờ: khi cường độ ánh sáng tăng mạnh vào khung `07:00–13:00`, nhiệt độ tăng theo pha trễ khoảng 1–2 giờ còn độ ẩm tương đối biến thiên nghịch chiều (giảm xuống mức thấp nhất vào buổi trưa).
+**Phân tích kỹ thuật:** Khi ánh sáng đạt đỉnh vào `11:00–13:00` (~`800 lux`), nhiệt độ tăng lên cực đại khoảng `31 °C` (trễ pha nhẹ ~1 giờ) còn độ ẩm tương đối giảm xuống mức thấp nhất (~`58%`) — quy luật vật lý ngược chiều hiện ra ngay lập tức nhờ dùng chung trục hoành `sharex=True`.
 
 ---
 
-## 10.6. So sánh nhiều trạm (`Line` + `Bar`) và phân tích phân bố (`Histogram`)
+## 10.6. Các loại biểu đồ chuyên dụng trong kỹ thuật (`bar`, `scatter`, `step`, `pie`, `hist`)
 
-### Ví dụ 10.3: So sánh diễn biến (`Line`) và giá trị trung bình (`Bar`) giữa ba trạm `S01`, `S02`, `S03`
+Mỗi câu hỏi kỹ thuật đòi hỏi một loại biểu đồ phù hợp:
+
+| Loại biểu đồ | Hàm `Matplotlib` | Câu hỏi kỹ thuật giải quyết | Ví dụ ứng dụng Điện tử |
+| :--- | :--- | :--- | :--- |
+| **Biểu đồ cột (Bar)** | `ax.bar(x, height)` | So sánh giá trị tổng hợp giữa các nhóm rời rạc | So sánh nhiệt độ trung bình 12 trạm `S01`–`S12` |
+| **Biểu đồ phân tán (Scatter)** | `ax.scatter(x, y, s, color, marker)` | Khảo sát quan hệ giữa 2 đại lượng số | Quan hệ Nhiệt độ (`°C`) ↔ Điện áp cảm biến (`V`) |
+| **Biểu đồ bậc thang (Step)** | `ax.step(x, y, where="post")` | Biểu diễn tín hiệu chuyển mức tức thời | Xung vuông `PWM`, tín hiệu số `0/3.3 V`, bậc `ADC` |
+| **Biểu đồ tròn (Pie)** | `ax.pie(sizes, labels, autopct)` | Thể hiện tỷ trọng phần trăm từng trạng thái | Tỷ lệ mẫu `Thấp` / `Bình thường` / `Cảnh báo` |
+| **Biểu đồ tần suất (Histogram)** | `ax.hist(data, bins=k)` | Quan sát phân bố mật độ của biến số liên tục | Phân bố `288` mẫu nhiệt độ toàn mạng 12 trạm |
+
+### Ví dụ 10.3: Lưới `2 × 2` tổng hợp bốn biểu đồ `bar`, `scatter + annotate`, `step` và `pie`
+
+Hình 10.3 minh họa trực quan cả bốn dạng biểu đồ trên cùng một lưới `plt.subplots(2, 2)`:
+
+<p align="center"><img src="assets/ch10/fig10_03_bon_loai_bieu_do_ky_thuat.png" alt="Lưới 2x2 minh họa 4 biểu đồ kỹ thuật: Bar, Scatter có Annotate, Step xung số và Pie tỷ lệ trạng thái" width="780"/></p>
+<p align="center"><em>Hình 10.3: Bốn dạng biểu đồ chuyên dụng trên dữ liệu hệ 12 trạm và tín hiệu xung số <code>3.3 V</code> (<code>bar</code>, <code>scatter + annotate</code>, <code>step</code> và <code>pie</code>).</em></p>
 
 ```python
-fig, axes = plt.subplots(1, 2, figsize=(10.5, 4.4), dpi=150)
-means = []
-for sid, clr in [("S01", "#1D4ED8"), ("S02", "#0D9488"), ("S03", "#DC2626")]:
-    sub = df[df["Station_ID"] == sid].reset_index(drop=True)
-    axes[0].plot(hours, sub["Temperature_C"], linewidth=1.8, label=sid, color=clr)
-    means.append(float(sub["Temperature_C"].mean()))
+fig, axes = plt.subplots(2, 2, figsize=(11.2, 8.2), dpi=180)
 
-axes[0].set_title("Diễn biến 24 giờ: S01, S02, S03")
-axes[0].set_xlabel("Giờ"); axes[0].set_ylabel("Nhiệt độ (°C)")
-axes[0].grid(True, linestyle="--", alpha=0.5); axes[0].legend()
+# 1. Bar Chart: so sánh 12 trạm + đường trung bình toàn mạng
+st_means = df.groupby("Station_ID")["Temperature_C"].mean()
+axes[0, 0].bar(st_means.index, st_means.values, color="#3B82F6", edgecolor="#1E3A8A")
+axes[0, 0].axhline(df["Temperature_C"].mean(), color="#DC2626", ls="--", lw=1.6)
+axes[0, 0].set_title("1. Bar: Nhiệt độ TB 12 trạm")
 
-axes[1].bar(["S01", "S02", "S03"], means, color=["#1D4ED8", "#0D9488", "#DC2626"], width=0.5)
-axes[1].set_title("Nhiệt độ trung bình 3 trạm")
-axes[1].set_xlabel("Mã trạm"); axes[1].set_ylabel("Nhiệt độ TB (°C)")
-axes[1].grid(axis="y", linestyle="--", alpha=0.5)
+# 2. Scatter + Annotate: quan hệ Nhiệt độ - Điện áp (288 mẫu)
+axes[0, 1].scatter(df["Temperature_C"], df["Voltage_V"], color="#0D9488", alpha=0.72)
+idx_m = int(df["Temperature_C"].idxmax())
+tm, vm = df.loc[idx_m, "Temperature_C"], df.loc[idx_m, "Voltage_V"]
+axes[0, 1].annotate(f"Max ({tm:.1f}°C, {vm:.2f}V)", xy=(tm, vm), xytext=(23.3, 1.385),
+                    arrowprops=dict(arrowstyle="->", color="#DC2626", lw=1.6))
+axes[0, 1].set_title("2. Scatter: Nhiệt độ – Điện áp")
+
+# 3. Step Plot: tín hiệu xung vuông số 0 / 3.3 V
+t_clk = np.arange(0, 12)
+pwm = np.array([0, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 0]) * 3.3
+axes[1, 0].step(t_clk, pwm, where="post", color="#7C3AED", lw=2.4)
+axes[1, 0].set_title("3. Step: Tín hiệu xung số 3.3 V")
+
+# 4. Pie Chart: tỷ lệ 3 trạng thái trên 288 mẫu
+n_low = int((df["Temperature_C"] < 25.0).sum())
+n_norm = int(((df["Temperature_C"] >= 25.0) & (df["Temperature_C"] <= 30.0)).sum())
+n_warn = int((df["Temperature_C"] > 30.0).sum())
+axes[1, 1].pie([n_low, n_norm, n_warn], labels=["Thấp", "Bình thường", "Cảnh báo"], autopct="%1.1f%%")
+axes[1, 1].set_title("4. Pie: Tỷ lệ trạng thái (288 mẫu)")
 
 fig.tight_layout()
-fig.savefig("output/bt10_3_compare_s01_s02_s03.png")
+fig.savefig("output/fig10_03_gallery.png")
 plt.close(fig)
 ```
 
-**Phân tích kỹ thuật:** `Line Chart` (trái) cho biết cả ba trạm cùng chung nhịp chu kỳ ngày–đêm nhưng `S03` luôn dịch cao hơn `S01`; `Bar Chart` (phải) lượng hóa trực tiếp chênh lệch trung bình giữa các trạm.
+### Ví dụ 10.4: Phân tích phân bố `288` mẫu bằng `Histogram` (so sánh `bins = 10` và `bins = 20`)
 
-### Ví dụ 10.4: Phân tích phân bố 288 mẫu nhiệt độ bằng `Histogram` (so sánh `bins = 10` và `bins = 20`)
+Cần phân biệt chặt: **`Bar Chart`** so sánh các **nhóm rời rạc** (`S01`–`S12`), còn **`Histogram`** chia miền giá trị của một **đại lượng liên tục** thành `bins` khoảng liền kề để đếm tần suất xuất hiện trong từng khoảng (Hình 10.4).
 
-Cần phân biệt rõ: **`Bar Chart`** so sánh các **nhóm rời rạc** (`S01`, `S02`, `S03`), còn **`Histogram`** chia một **biến số liên tục** (nhiệt độ của `288` bản ghi) thành `bins` khoảng liền kề nhau để đếm tần suất xuất hiện trong từng khoảng.
+<p align="center"><img src="assets/ch10/fig10_04_histogram_288_mau.png" alt="So sánh Histogram trên 288 mẫu nhiệt độ với bins=10 và bins=20" width="780"/></p>
+<p align="center"><em>Hình 10.4: Ảnh hưởng của tham số <code>bins</code> (<code>10</code> so với <code>20</code>) khi quan sát phân bố <code>288</code> mẫu nhiệt độ toàn mạng 12 trạm.</em></p>
 
 ```python
 temps_288 = df["Temperature_C"].to_numpy()
-
-fig, axes = plt.subplots(1, 2, figsize=(10, 4.3), dpi=150)
+fig, axes = plt.subplots(1, 2, figsize=(10.2, 4.4), dpi=180)
 for ax_i, b_cnt, clr in [(axes[0], 10, "#0EA5E9"), (axes[1], 20, "#10B981")]:
-    ax_i.hist(temps_288, bins=b_cnt, color=clr, edgecolor="#1E293B", alpha=0.85)
+    ax_i.hist(temps_288, bins=b_cnt, color=clr, edgecolor="#1E293B", alpha=0.88)
     ax_i.set_title(f"Phân bố 288 mẫu nhiệt độ (bins = {b_cnt})")
-    ax_i.set_xlabel("Nhiệt độ (°C)")
-    ax_i.set_ylabel("Tần suất (số mẫu)")
+    ax_i.set_xlabel("Nhiệt độ (°C)"); ax_i.set_ylabel("Tần suất (số mẫu)")
     ax_i.grid(axis="y", linestyle="--", alpha=0.5)
-
 fig.tight_layout()
 fig.savefig("output/bt10_4_histogram_288.png")
 plt.close(fig)
-print(f"288 mẫu -> TB = {temps_288.mean():.2f} °C | Độ lệch chuẩn = {temps_288.std():.2f} °C")
 ```
 
-**Phân tích kỹ thuật:** Với `bins = 10`, hình dạng phân bố tổng quát hiện rõ (vùng tập trung chính quanh `25–31 °C`); khi tăng lên `bins = 20`, chi tiết cục bộ hiện rõ hơn nhưng từng cột ít mẫu hơn. Không kết luận dữ liệu tuân theo phân bố chuẩn (*Gaussian*) chỉ từ việc nhìn mắt thường một `Histogram`.
+**Phân tích kỹ thuật:** Nhiệt độ toàn mạng có **hai vùng tập trung (hai đỉnh cục bộ)** quanh `24–26 °C` (khung giờ ban đêm) và `31–33 °C` (khung giờ ban ngày) — đặc trưng tự nhiên của dữ liệu có chu kỳ ngày–đêm. Không được vội kết luận dữ liệu có phân bố chuẩn (*Gaussian*) chỉ qua một hình Histogram.
 
 ---
 
 ## 10.7. Đồ thị giám sát tích hợp ngưỡng cảnh báo, tách mẫu lỗi và lưu báo cáo `TXT`
 
-### Ví dụ 10.5: Đồ thị giám sát nhiệt độ 24 giờ tách riêng mẫu ngoài giới hạn kỹ thuật
+### Ví dụ 10.5: Đồ thị giám sát 24 giờ tách riêng mẫu lỗi kỹ thuật (`62.0 °C`) và đánh dấu cảnh báo
 
-Khi chuỗi đo có **mẫu ngoài giới hạn kỹ thuật** (ví dụ `62.0 °C` vượt giới hạn cảm biến `0–50 °C`), nếu vẽ liền một đường `plt.plot(hours, t_raw)` sẽ tạo ra một đường nối giả nối dữ liệu tin cậy với dữ liệu hỏng. Cách làm chuẩn kỹ thuật là dùng `Boolean Mask` (Chương 9) để vẽ đường nối chỉ trên các mẫu hợp lệ, còn mẫu cảnh báo và mẫu không hợp lệ được đánh dấu riêng bằng `scatter`:
+Khi chuỗi đo có mẫu ngoài giới hạn kỹ thuật (`62.0 °C` vượt dải `0–50 °C`), tuyệt đối **không nối trực tiếp mẫu lỗi vào đường dữ liệu hợp lệ**. Hình 10.5 cho thấy cách kết hợp `Boolean Mask` (Chương 9) với `plot()`, `axhline()`, `scatter()` và `annotate()`:
+
+<p align="center"><img src="assets/ch10/fig10_05_do_thi_giam_sat_nguong_va_loi.png" alt="Đồ thị giám sát 24 giờ tách riêng mẫu lỗi 62°C và đánh dấu điểm vượt ngưỡng cảnh báo 32°C" width="780"/></p>
+<p align="center"><em>Hình 10.5: Đồ thị giám sát nhiệt độ 24 giờ: đường nối chỉ vẽ trên các mẫu hợp lệ (<code>0–50 °C</code>), tách riêng mẫu lỗi <code>62.0 °C</code> và tô nổi 2 mẫu cảnh báo <code>&gt; 32.0 °C</code>.</em></p>
 
 ```python
-t_mon = temp.copy()
-t_mon[14], t_mon[15] = 35.8, 36.4   # 2 mẫu hợp lệ vượt ngưỡng cảnh báo (> 32.0 °C)
-t_mon[9] = 62.0                     # 1 mẫu ngoài giới hạn kỹ thuật (> 50.0 °C)
-
+t_mon = np.array([
+    24.0, 23.8, 23.5, 23.3, 23.2, 23.5, 24.0, 25.0,
+    26.5, 62.0, 29.0, 30.0, 31.0, 31.5, 35.8, 36.4,
+    31.8, 31.0, 30.0, 29.0, 28.0, 27.0, 26.0, 25.0
+])
 valid_m = (t_mon >= 0.0) & (t_mon <= 50.0)
 warn_m = valid_m & (t_mon > 32.0)
 inv_m = ~valid_m
 
-fig, ax = plt.subplots(figsize=(8.8, 4.6), dpi=150)
-ax.plot(time_h[valid_m], t_mon[valid_m], color="#334155", linewidth=1.8, marker="o", markersize=4, label="Dữ liệu hợp lệ (0–50 °C)")
-ax.axhline(32.0, color="#D97706", linestyle="--", linewidth=1.6, label="Ngưỡng cảnh báo (32.0 °C)")
-ax.scatter(time_h[warn_m], t_mon[warn_m], color="#F59E0B", s=80, zorder=4, label=f"Vượt cảnh báo ({int(warn_m.sum())} mẫu)")
-ax.scatter(time_h[inv_m], t_mon[inv_m], color="#DC2626", marker="X", s=110, zorder=5, label=f"Ngoài giới hạn ({int(inv_m.sum())} mẫu)")
-ax.set_title("Đồ thị giám sát nhiệt độ 24 giờ: Ngưỡng cảnh báo và mẫu không hợp lệ")
-ax.set_xlabel("Thời điểm đo trong ngày (giờ)")
-ax.set_ylabel("Nhiệt độ (°C)")
-ax.set_xticks(range(0, 24, 2))
-ax.grid(True, linestyle="--", alpha=0.5)
-ax.legend()
+fig, ax = plt.subplots(figsize=(9.2, 4.9), dpi=180)
+ax.plot(hours[valid_m], t_mon[valid_m], color="#334155", lw=2.0, marker="o", ms=4.5, label="Dữ liệu hợp lệ (0–50 °C)")
+ax.axhline(32.0, color="#D97706", ls="--", lw=1.8, label="Ngưỡng cảnh báo (32.0 °C)")
+ax.scatter(hours[warn_m], t_mon[warn_m], color="#F59E0B", s=95, zorder=4, label=f"Vượt cảnh báo ({int(warn_m.sum())} mẫu)")
+ax.scatter(hours[inv_m], t_mon[inv_m], color="#DC2626", marker="X", s=130, zorder=5, label=f"Ngoài giới hạn ({int(inv_m.sum())} mẫu)")
+ax.annotate("Mẫu lỗi 62.0 °C (tách riêng,\nkhông nối vào đường hợp lệ)",
+            xy=(9, 62.0), xytext=(0.4, 53.5),
+            arrowprops=dict(arrowstyle="->", color="#DC2626", lw=1.8))
+ax.set_title("Đồ thị giám sát 24 giờ: Tách riêng mẫu lỗi kỹ thuật và đánh dấu cảnh báo")
+ax.set_xlabel("Thời điểm đo trong ngày (giờ)"); ax.set_ylabel("Nhiệt độ (°C)")
+ax.set_ylim(20, 68); ax.grid(True, ls="--", alpha=0.5); ax.legend(loc="upper right")
 fig.tight_layout()
 fig.savefig("output/bt10_5_monitoring_alert.png")
 plt.close(fig)
 
-# Xuất kèm báo cáo phân tích TXT (kế thừa Lab 8 & Chương 6)
+# Xuất kèm báo cáo phân tích TXT (kế thừa Chương 6)
 with open("output/bt10_5_monitoring_report.txt", "w", encoding="utf-8") as f:
     f.write("BÁO CÁO GIÁM SÁT NHIỆT ĐỘ 24 GIỜ\n")
     f.write(f"Hợp lệ: {int(valid_m.sum())}/24 | Ngoài giới hạn: {int(inv_m.sum())} | Cảnh báo: {int(warn_m.sum())}\n")
@@ -238,65 +271,38 @@ with open("output/bt10_5_monitoring_report.txt", "w", encoding="utf-8") as f:
 
 ---
 
-
-### Ví dụ 10.6: Biểu đồ phân tán (`Scatter`) quan hệ Nhiệt độ – Điện áp và chú thích điểm đặc biệt (`annotate`)
-
-Khi cần khảo sát mối liên hệ giữa hai đại lượng đo (nhiệt độ `°C` và điện áp ngõ ra cảm biến `V`) đồng thời đánh dấu trực tiếp điểm đạt nhiệt độ cực đại bằng mũi tên chú thích `ax.annotate()`:
-
-```python
-fig, ax = plt.subplots(figsize=(7.8, 4.5), dpi=150)
-ax.scatter(df["Temperature_C"], df["Voltage_V"], alpha=0.75, color="#0D9488", edgecolor="#134E4A")
-idx_max = int(df["Temperature_C"].idxmax())
-t_max, v_max = df.loc[idx_max, "Temperature_C"], df.loc[idx_max, "Voltage_V"]
-ax.annotate(
-    f"Cực đại: ({t_max:.1f} °C, {v_max:.2f} V)",
-    xy=(t_max, v_max), xytext=(t_max - 4.0, v_max - 0.08),
-    arrowprops=dict(arrowstyle="->", color="#DC2626", lw=1.6),
-    fontsize=9.5, color="#DC2626", fontweight="bold"
-)
-ax.set_title("Quan hệ giữa Nhiệt độ và Điện áp cảm biến (288 mẫu)")
-ax.set_xlabel("Nhiệt độ (°C)")
-ax.set_ylabel("Điện áp ngõ ra (V)")
-ax.grid(True, linestyle="--", alpha=0.5)
-fig.tight_layout()
-fig.savefig("output/bt10_scatter_temp_volt.png")
-plt.close(fig)
-```
-
----
-
 ## 10.8. Lỗi thường gặp và cách khắc phục
 
 | Lỗi thường gặp | Nguyên nhân | Cách khắc phục |
 | :--- | :--- | :--- |
-| Vẽ chung `Temperature_C`, `Humidity_pct`, `Light_lux` trên một trục tung | Không để ý chênh lệch thang đo (`30 °C` vs `800 lux`) | Dùng `plt.subplots(3, 1, sharex=True)` tạo trục riêng cho từng đại lượng |
-| Ảnh lưu bằng `savefig()` bị trắng tinh | Gọi `plt.show()` trước `plt.savefig()` làm xóa bộ đệm khung vẽ | Luôn gọi `fig.savefig(...)` **trước** `plt.show()` (hoặc `plt.close(fig)`) |
-| Nhãn trục bị cắt mất ở mép ảnh | Tiêu đề hoặc nhãn trục dài tràn khung mặc định | Luôn gọi `fig.tight_layout()` trước khi `savefig()` |
+| Vẽ chung `Temperature_C`, `Humidity_pct`, `Light_lux` trên một trục tung | Chênh lệch thang đo quá lớn (`30 °C` vs `800 lux`) | Dùng `plt.subplots(3, 1, sharex=True)` tạo trục riêng cho từng đại lượng |
+| Ảnh lưu bằng `savefig()` bị trắng tinh | Gọi `plt.show()` trước `plt.savefig()` làm xóa bộ đệm vẽ | Luôn gọi `fig.savefig(...)` **trước** `plt.show()` (hoặc `plt.close(fig)`) |
+| Nhãn chú thích `annotate()` đè lên dữ liệu hoặc `legend()` | Không chọn vùng trống cho `xytext` | Đặt `xytext` vào khoảng trống trên đồ thị và kiểm tra lại ảnh xuất |
 | Đường đồ thị nối thẳng qua điểm cảm biến hỏng (`62 °C`) | Vẽ trực tiếp mảng thô chưa tách mặt nạ hợp lệ | Vẽ `plot` trên `arr[valid_m]` và vẽ `scatter` riêng cho `arr[~valid_m]` |
-| Vẽ `Histogram` trên chỉ 8–10 mẫu rồi kết luận phân bố | Cỡ mẫu quá nhỏ không đủ đại diện cho tần suất khoảng | Dùng đủ 288 mẫu toàn mạng (12 trạm × 24 giờ) và thử ít nhất hai mức `bins` |
+| Dùng `plot()` để vẽ xung vuông tín hiệu số | `plot()` nối chéo giữa mức `0 V` và `3.3 V` | Dùng `ax.step(t, pwm, where="post")` cho tín hiệu rời rạc chuyển mức |
 
 ---
 
 ## 10.9. Tổng kết kiến thức và Liên kết kế thừa
 
-- **`Matplotlib`** biến các mảng số `NumPy` thành công cụ chẩn đoán trực quan: `Line` cho xu hướng thời gian, `Subplots` cho nhiều đại lượng khác đơn vị, `Bar` cho so sánh trạm, `Histogram` cho phân bố 288 mẫu và đồ thị giám sát cho ngưỡng cảnh báo + điểm lỗi.
-- **Cầu nối sang Chương 11 (`Pandas`):** Khi phải đồng thời lọc theo mã trạm, xử lý giá trị thiếu `NaN`, sắp xếp và tổng hợp bảng 7 cột trên 288 bản ghi, thao tác từng mảng rời trở nên cồng kềnh — đó là lúc ta chuyển sang quản lý dữ liệu dạng bảng với **`Pandas`** ở Chương 11.
+- **`Matplotlib`** tổ chức theo ba tầng `Figure` → `Axes` → `Plot`, hỗ trợ đầy đủ 6 dạng biểu đồ kỹ thuật (`plot`, `bar`, `scatter`, `step`, `pie`, `hist`), `subplots`, `annotate`, `axhline` và `savefig`.
+- **Cầu nối sang Chương 11 (`Pandas`):** Khi phải đồng thời lọc theo mã trạm, xử lý giá trị thiếu `NaN`, sắp xếp và tổng hợp bảng 7 cột trên 288 bản ghi trước khi vẽ, ta chuyển sang quản lý dữ liệu dạng bảng bằng **`Pandas`** ở Chương 11.
 
 ---
 
 ## 10.10. Câu hỏi ôn tập
 
-1. Phân biệt rõ mục đích sử dụng của bốn loại biểu đồ: `Line Chart`, `Scatter Plot`, `Bar Chart` và `Histogram`.
-2. Vì sao không nên vẽ nhiệt độ (`°C`), độ ẩm (`%`) và ánh sáng (`lux`) trên cùng một trục tung? Giải pháp chuẩn trong `Matplotlib` là gì?
-3. Nêu năm thành phần bắt buộc của một biểu đồ kỹ thuật đạt chuẩn.
-4. Vì sao trong đồ thị giám sát cảm biến không nên nối mẫu ngoài giới hạn kỹ thuật (`62 °C`) vào đường dữ liệu hợp lệ?
-5. Vì sao gọi `plt.show()` trước `plt.savefig()` thường khiến tệp ảnh xuất ra bị trắng?
+1. Trình bày mối quan hệ giữa ba đối tượng `Figure`, `Axes` và `Plot` trong `Matplotlib`.
+2. Giải thích các tham số trong `plot(x, y, format_string, **kwargs)`. Điều gì xảy ra khi bỏ qua tham số `x`?
+3. Khi nào dùng `plt.step()` thay cho `plt.plot()`? Phân biệt `Bar Chart` với `Histogram`.
+4. Vì sao không nên vẽ nhiệt độ (`°C`), độ ẩm (`%`) và ánh sáng (`lux`) trên cùng một trục tung?
+5. Giải thích ý nghĩa các tham số `xy`, `xytext`, `arrowprops` trong `ax.annotate()` và vì sao không nối mẫu lỗi kỹ thuật (`62 °C`) vào đường đo hợp lệ.
 
 ---
 
 ## 10.11. Bài tập thực hành tương ứng
 
-- **Buổi 10 (`Thuc_Hanh/Buoi_10/`):** `BT10.1` (Line 24h), `BT10.2` (3 đại lượng trên `subplots(3, 1)` kế thừa Lab 8), `BT10.3` (so sánh 3 trạm Line + Bar), `BT10.4` (Histogram 288 mẫu so sánh `bins`), `BT10.5` (đồ thị giám sát tách mẫu lỗi + lưu ảnh PNG & báo cáo `TXT`) và `HW10.1`–`HW10.3`.
+- **Buổi 10 (`Thuc_Hanh/Buoi_10_Matplotlib_Truc_Quan_Hoa_Du_Lieu_Do.md`):** `BT10.1` (Line 24h), `BT10.2` (3 đại lượng trên `subplots(3, 1)`), `BT10.3` (so sánh 3 trạm Line + Bar), `BT10.4` (Histogram 288 mẫu so sánh `bins`), `BT10.5` (đồ thị giám sát tách mẫu lỗi + lưu ảnh PNG & báo cáo `TXT`) và `HW10.1`–`HW10.3`.
 
 ---
 
