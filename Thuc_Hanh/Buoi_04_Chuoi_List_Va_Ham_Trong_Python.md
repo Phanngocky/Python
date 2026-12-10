@@ -2,18 +2,18 @@
 
 - **Thời lượng:** 1 tiết lý thuyết định hướng + 3 tiết thực hành tại lớp
 - **Liên kết lý thuyết:** [Chương 4–5 – Chuỗi, List và Hàm trong Python](../Ly_Thuyet/Chuong_05_Ham_Va_To_Chuc_Chuong_Trinh.md)
+- **Quy ước nhật ký chạy mẫu:** Phần chương trình in ra hiển thị chữ thường; phần dữ liệu người dùng nhập từ bàn phím được **in đậm**.
 
 ---
 
 ## PHẦN A. BÀI TẬP THỰC HÀNH TẠI LỚP
 
-BUỔI 04 – BÀI TẬP THỰC HÀNH TẠI LỚP (BT4.1 → BT4.5)
-
 Chủ đề: Xây dựng và sử dụng Hàm trong Python (100% tiếng Việt)
 
 Quy ước trình bày nhật ký chạy mẫu: phần chương trình in ra viết thường; nếu bài tập có nhập liệu từ bàn phím, phần người dùng nhập được in đậm.
 
-Bài 4.1 (Nền tảng – Mức M2/M3): Xây dựng hàm chuyển đổi ADC sang điện áp
+
+### Bài 4.1 (Nền tảng – Mức M2/M3): Xây dựng hàm chuyển đổi ADC sang điện áp
 
 Mục tiêu: Khai báo hàm có tham số, tính theo công thức ADC 12 bit (V_ref = 3.3 V) và trả kết quả bằng return.
 
@@ -24,14 +24,21 @@ Dữ liệu cho sẵn: adc_values = [1250, 2100, 3050, 4095, 0]
 Nhật ký chạy mẫu:
 
 
-| ADC = 1250 -> Điện áp = 1.007 V ADC = 2100 -> Điện áp = 1.692 V ADC = 3050 -> Điện áp = 2.458 V ADC = 4095 -> Điện áp = 3.300 V ADC = 0 -> Điện áp = 0.000 V |
-| --- |
+<pre>
+ADC = 1250 -&gt; Điện áp = 1.007 V
+ADC = 2100 -&gt; Điện áp = 1.692 V
+ADC = 3050 -&gt; Điện áp = 2.458 V
+ADC = 4095 -&gt; Điện áp = 3.300 V
+ADC = 0 -&gt; Điện áp = 0.000 V
+</pre>
 
-Hàm / cú pháp gợi ý: def, return, for, print, f-string (:.3f)
+
+> **Hàm / cú pháp gợi ý:** `def`, `return`, `for`, `print`, `f-string (:.3f)`
 
 Tiêu chí chấm (10 điểm): khai báo hàm (2đ); tham số đúng (2đ); công thức (2đ); return đúng (2đ); gọi hàm và in đủ 5 mẫu (2đ).
 
-Bài 4.2 (Vận dụng – Mức M3, mã khuyết): Xây dựng hàm phân loại trạng thái điện áp
+
+### Bài 4.2 (Vận dụng – Mức M3, mã khuyết): Xây dựng hàm phân loại trạng thái điện áp
 
 Quy ước ngưỡng: LOW (V < 3.0 V), NORMAL (3.0 <= V <= 3.3 V), HIGH (V > 3.3 V).
 
@@ -40,37 +47,63 @@ Dữ liệu cho sẵn: voltages = [2.8, 3.0, 3.1, 3.3, 3.4, 2.9, 3.2]
 Hoàn thiện đoạn mã khuyết sau:
 
 
-| def classify_voltage(voltage):     if __________________:         return "LOW"     elif __________________:         return "NORMAL"     else:         return "HIGH"  voltages = [2.8, 3.0, 3.1, 3.3, 3.4, 2.9, 3.2] for v in voltages:     print(f"{v:.1f} V -> {classify_voltage(v)}") |
-| --- |
+<pre>
+def classify_voltage(voltage):
+    if __________________:
+        return &quot;LOW&quot;
+    elif __________________:
+        return &quot;NORMAL&quot;
+    else:
+        return &quot;HIGH&quot;
+
+voltages = [2.8, 3.0, 3.1, 3.3, 3.4, 2.9, 3.2]
+for v in voltages:
+    print(f&quot;{v:.1f} V -&gt; {classify_voltage(v)}&quot;)
+</pre>
 
 Nhật ký chạy mẫu:
 
 
-| 2.8 V -> LOW 3.0 V -> NORMAL 3.1 V -> NORMAL 3.3 V -> NORMAL 3.4 V -> HIGH 2.9 V -> LOW 3.2 V -> NORMAL Thống kê: LOW = 2, NORMAL = 4, HIGH = 1 |
-| --- |
+<pre>
+2.8 V -&gt; LOW
+3.0 V -&gt; NORMAL
+3.1 V -&gt; NORMAL
+3.3 V -&gt; NORMAL
+3.4 V -&gt; HIGH
+2.9 V -&gt; LOW
+3.2 V -&gt; NORMAL
+Thống kê: LOW = 2, NORMAL = 4, HIGH = 1
+</pre>
 
-Hàm / cú pháp gợi ý: def, if/elif/else, return, for, print
+
+> **Hàm / cú pháp gợi ý:** `def`, `if/elif/else`, `return`, `for`, `print`
 
 Tiêu chí chấm (10 điểm): điều kiện đúng kể cả giá trị biên 3.0 và 3.3 (3đ); return đúng (2đ); gọi hàm (2đ); duyệt List (1đ); kết quả đúng (2đ).
 
-Bài 4.3 (Vận dụng – Mức M3/M4): Xây dựng hàm đếm số lần vượt ngưỡng
+
+### Bài 4.3 (Vận dụng – Mức M3/M4): Xây dựng hàm đếm số lần vượt ngưỡng
 
 Dữ liệu cho sẵn: temperatures = [24.5, 25.0, 31.2, 28.5, 35.0, 29.0, 32.5, 26.0, 38.0, 27.5]
 
 - Viết hàm count_alerts(values, threshold) đếm số phần tử lớn hơn chặt (>) ngưỡng threshold và trả về số lượng.
 - Gọi hàm với hai ngưỡng 30 °C và 35 °C rồi in kết quả so sánh.
-- Lưu ý: mẫu có giá trị bằng đúng ngưỡng (35.0 °C với ngưỡng 35 °C) KHÔNG tính là vượt ngưỡng.
+> **Lưu ý:** mẫu có giá trị bằng đúng ngưỡng (35.0 °C với ngưỡng 35 °C) KHÔNG tính là vượt ngưỡng.
+
 Nhật ký chạy mẫu:
 
 
-| Số mẫu vượt ngưỡng 30 °C: 4 Số mẫu vượt ngưỡng 35 °C: 1 |
-| --- |
+<pre>
+Số mẫu vượt ngưỡng 30 °C: 4
+Số mẫu vượt ngưỡng 35 °C: 1
+</pre>
 
-Hàm / cú pháp gợi ý: def, tham số (values, threshold), for, if (>), biến đếm, return
+
+> **Hàm / cú pháp gợi ý:** `def`, `tham số (values`, `threshold)`, `for`, `if (>)`, `biến đếm`, `return`
 
 Tiêu chí chấm (10 điểm): định nghĩa hàm (2đ); hai tham số (2đ); duyệt và đếm đúng điều kiện > (3đ); return (1đ); kiểm thử đủ hai ngưỡng (2đ).
 
-Bài 4.4 (Nâng cao – Mức M4): Xây dựng bộ hàm thống kê nhiệt độ
+
+### Bài 4.4 (Nâng cao – Mức M4): Xây dựng bộ hàm thống kê nhiệt độ
 
 Dữ liệu cho sẵn: temperatures = [26.1, 28.4, 30.5, 29.8, 31.2, 27.6, 30.0, 32.4]
 
@@ -80,14 +113,21 @@ Dữ liệu cho sẵn: temperatures = [26.1, 28.4, 30.5, 29.8, 31.2, 27.6, 30.0,
 Nhật ký chạy mẫu:
 
 
-| Số mẫu: 8 Tổng nhiệt độ: 236.0 °C Nhiệt độ trung bình: 29.50 °C Nhiệt độ nhỏ nhất: 26.1 °C Nhiệt độ lớn nhất: 32.4 °C |
-| --- |
+<pre>
+Số mẫu: 8
+Tổng nhiệt độ: 236.0 °C
+Nhiệt độ trung bình: 29.50 °C
+Nhiệt độ nhỏ nhất: 26.1 °C
+Nhiệt độ lớn nhất: 32.4 °C
+</pre>
 
-Hàm / cú pháp gợi ý: def, for, len, return, None, if len(values) == 0
+
+> **Hàm / cú pháp gợi ý:** `def`, `for`, `len`, `return`, `None`, `if len(values) == 0`
 
 Tiêu chí chấm (10 điểm): phân tách đúng 4 hàm (2đ); thuật toán đúng (4đ); gọi hàm đúng (2đ); báo cáo chính xác (2đ).
 
-Bài 4.5 (Tích hợp – Mức M4/M5): Tích hợp các hàm phân tích dữ liệu cảm biến
+
+### Bài 4.5 (Tích hợp – Mức M4/M5): Tích hợp các hàm phân tích dữ liệu cảm biến
 
 Dữ liệu cho sẵn: adc_values = [2500, 3120, 1800, 3000, 0, 4095]
 
@@ -97,10 +137,19 @@ Dữ liệu cho sẵn: adc_values = [2500, 3120, 1800, 3000, 0, 4095]
 Nhật ký chạy mẫu:
 
 
-| ADC = 2500 -> 2.015 V | Trạng thái: LOW ADC = 3120 -> 2.514 V | Trạng thái: LOW ADC = 1800 -> 1.451 V | Trạng thái: LOW ADC = 3000 -> 2.418 V | Trạng thái: LOW ADC =    0 -> 0.000 V | Trạng thái: LOW ADC = 4095 -> 3.300 V | Trạng thái: NORMAL Điện áp trung bình: 1.950 V Số mẫu vượt ngưỡng 2.5 V: 2 |
-| --- |
+<pre>
+ADC = 2500 -&gt; 2.015 V | Trạng thái: LOW
+ADC = 3120 -&gt; 2.514 V | Trạng thái: LOW
+ADC = 1800 -&gt; 1.451 V | Trạng thái: LOW
+ADC = 3000 -&gt; 2.418 V | Trạng thái: LOW
+ADC =    0 -&gt; 0.000 V | Trạng thái: LOW
+ADC = 4095 -&gt; 3.300 V | Trạng thái: NORMAL
+Điện áp trung bình: 1.950 V
+Số mẫu vượt ngưỡng 2.5 V: 2
+</pre>
 
-Hàm / cú pháp gợi ý: def, main(), append, for, if/elif/else, return, None, f-string
+
+> **Hàm / cú pháp gợi ý:** `def`, `main()`, `append`, `for`, `if/elif/else`, `return`, `None`, `f-string`
 
 Tiêu chí chấm (10 điểm): xây dựng đủ 4 hàm (4đ); phối hợp trong main() (2đ); xử lý List (1đ); thống kê đúng (1đ); trình bày báo cáo (2đ).
 
@@ -108,11 +157,10 @@ Tiêu chí chấm (10 điểm): xây dựng đủ 4 hàm (4đ); phối hợp tro
 
 ## PHẦN B. BÀI TẬP VỀ NHÀ
 
-BUỔI 04 – BÀI TẬP VỀ NHÀ (HW4.1 → HW4.3)
-
 Củng cố – Vận dụng mở rộng – Cầu nối sang Buổi 05 (Đọc/ghi tệp TXT/CSV)
 
-HW4.1 (Củng cố & mở rộng): Bộ hàm phân tích 8 mẫu ADC
+
+### HW4.1 (Củng cố & mở rộng): Bộ hàm phân tích 8 mẫu ADC
 
 Dữ liệu cho sẵn: adc_values = [1250, 2100, 3050, 4095, 0, 2750, 3300, 1800]
 
@@ -122,18 +170,33 @@ Dữ liệu cho sẵn: adc_values = [1250, 2100, 3050, 4095, 0, 2750, 3300, 1800
 Kết quả tham chiếu:
 
 
-| Tổng ADC: 18345 | Trung bình ADC: 2293.125 | Min: 0 | Max: 4095 Số mẫu ADC > 3000: 3 | Số mẫu ADC == 0: 1 Điện áp trung bình: 1.848 V | Min: 0.000 V | Max: 3.300 V Kiểm thử List rỗng: None |
-| --- |
+<pre>
+Tổng ADC: 18345 | Trung bình ADC: 2293.125 | Min: 0 | Max: 4095
+Số mẫu ADC &gt; 3000: 3 | Số mẫu ADC == 0: 1
+Điện áp trung bình: 1.848 V | Min: 0.000 V | Max: 3.300 V
+Kiểm thử List rỗng: None
+</pre>
 
-Hàm / cú pháp gợi ý: def, return, None, for, append, if, f-string
 
-HW4.2 (Vận dụng kế thừa Buổi 03): Đóng gói quy trình kiểm định bản ghi thành hàm
+> **Hàm / cú pháp gợi ý:** `def`, `return`, `None`, `for`, `append`, `if`, `f-string`
+
+
+### HW4.2 (Vận dụng kế thừa Buổi 03): Đóng gói quy trình kiểm định bản ghi thành hàm
 
 Dữ liệu cho sẵn:
 
 
-| records = [     "ST01,25.6,2500",     "ST02,27.4,3120",     "ST03,abc,3100",     "ST04,29.1,4200",     "ST05,24.8,1800",     "ST06,,2500",     "ST07,31.2,0", ] |
-| --- |
+<pre>
+records = [
+    &quot;ST01,25.6,2500&quot;,
+    &quot;ST02,27.4,3120&quot;,
+    &quot;ST03,abc,3100&quot;,
+    &quot;ST04,29.1,4200&quot;,
+    &quot;ST05,24.8,1800&quot;,
+    &quot;ST06,,2500&quot;,
+    &quot;ST07,31.2,0&quot;,
+]
+</pre>
 
 - Viết 4 hàm độc lập tương ứng 4 tầng kiểm tra đã học ở Buổi 03:
 - 1. has_three_fields(fields): trả về True nếu len(fields) == 3, ngược lại False.
@@ -144,12 +207,16 @@ Dữ liệu cho sẵn:
 Kết quả tham chiếu:
 
 
-| Bản ghi hợp lệ (4): ['ST01', 'ST02', 'ST05', 'ST07'] Bản ghi không hợp lệ (3): ST03 (sai kiểu), ST04 (ADC ngoài miền), ST06 (trường rỗng) |
-| --- |
+<pre>
+Bản ghi hợp lệ (4): [&#x27;ST01&#x27;, &#x27;ST02&#x27;, &#x27;ST05&#x27;, &#x27;ST07&#x27;]
+Bản ghi không hợp lệ (3): ST03 (sai kiểu), ST04 (ADC ngoài miền), ST06 (trường rỗng)
+</pre>
 
-Hàm / cú pháp gợi ý: def, return True/False/None, strip, split, try-except ValueError, for
 
-HW4.3 (Cầu nối sang Buổi 05 – Không viết mã đọc tệp): Thiết kế kiến trúc hàm
+> **Hàm / cú pháp gợi ý:** `def`, `return True/False/None`, `strip`, `split`, `try-except ValueError`, `for`
+
+
+### HW4.3 (Cầu nối sang Buổi 05 – Không viết mã đọc tệp): Thiết kế kiến trúc hàm
 
 - Lấy bài BT4.5 làm cơ sở, vẽ sơ đồ phân rã chương trình thành các hàm (tên hàm, nhiệm vụ, tham số đầu vào, kết quả trả về).
 - Chỉ ra rõ những hàm nào trong BT4.5 và HW4.2 có thể tái sử dụng nguyên vẹn khi chuyển sang đọc dữ liệu từ tệp TXT/CSV ở Buổi 05.

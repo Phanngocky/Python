@@ -1,39 +1,75 @@
 # BUỔI 10: MATPLOTLIB – TRỰC QUAN HÓA VÀ PHÂN TÍCH DỮ LIỆU ĐO LƯỜNG
 
 - **Thời lượng:** 1 tiết lý thuyết định hướng + 3 tiết thực hành tại lớp
-- **Liên kết lý thuyết:** [Chương 10 – Matplotlib: Trực quan hóa và phân tích dữ liệu](../Ly_Thuyet/Chuong_10_Matplotlib_Truc_Quan_Hoa_Va_Phan_Tich_Du_Lieu.md)
+- **Phân bổ thực hành:** Tiết 1 (`BT10.1`, `BT10.2`) · Tiết 2 (`BT10.3`) · Tiết 3 (`BT10.4` nâng cao, `BT10.5` tích hợp)
+- **Liên kết lý thuyết:** [Chương 10 – Matplotlib: Trực quan hóa và phân tích dữ liệu kỹ thuật](../Ly_Thuyet/Chuong_10_Matplotlib_Truc_Quan_Hoa_Va_Phan_Tich_Du_Lieu.md)
 - **Dữ liệu chuẩn hệ 12 trạm (288 bản ghi):** [`data/He_12_Tram/`](data/He_12_Tram/)
 
 ---
 
 ## PHẦN A. BÀI TẬP THỰC HÀNH TẠI LỚP
 
-5 bài tập chuẩn 6 thành phần (giữ lại biểu đồ 3 đại lượng & xuất báo cáo TXT từ Lab 8 gốc)
+### Bài 1 (BT10.1 – Bắt buộc) – Biểu diễn biến thiên nhiệt độ trong 24 giờ (`Line Chart`)
 
+Vẽ đồ thị đường nhiệt độ theo giờ (`00:00` → `23:00`) có điểm đánh dấu (`marker`), tiêu đề, nhãn trục kèm đơn vị (`giờ`, `°C`), lưới và nhận xét thời điểm cao nhất/thấp nhất.
 
-### Danh mục 5 bài tập trên lớp
+**Dữ liệu đầu vào:**
+```python
+time = np.arange(0, 24)
+temperature = np.array([
+    24.0, 23.8, 23.5, 23.3, 23.2, 23.5, 24.0, 25.0,
+    26.5, 28.0, 29.0, 30.0, 31.0, 31.5, 32.0, 32.2,
+    31.8, 31.0, 30.0, 29.0, 28.0, 27.0, 26.0, 25.0
+])
+```
 
+**Đầu ra cần nộp:** Ảnh `bt10_1_line_24h.png` + 2 câu nhận xét (cực tiểu `23.2 °C` lúc `04:00`, cực đại `32.2 °C` lúc `15:00`).
 
-| Mã bài | Mức độ | Yêu cầu chính & Sản phẩm |
-| --- | --- | --- |
-| BT10.1 | Bắt buộc | Line Chart nhiệt độ 24 giờ [24.0..25.0] °C; có marker, lưới, đơn vị, nhận xét giờ max/min -> bt10_1_line_24h.png |
-| BT10.2 | Bắt buộc | 3 đại lượng (Nhiệt độ, Độ ẩm, Ánh sáng) trạm S01 trên plt.subplots(3,1) (không gộp trục tung) -> bt10_2_three_quantities_s01.png |
-| BT10.3 | Bắt buộc | So sánh 3 trạm S01, S02, S03: Line Chart 24h + Bar Chart trung bình -> bt10_3_compare_s01_s02_s03.png |
-| BT10.4 | Nâng cao | Histogram trên đủ 288 mẫu (12 trạm × 24h), so sánh bins=10 và 20, phân biệt Histogram vs Bar -> bt10_4_histogram_288.png |
-| BT10.5 | Tích hợp | Đồ thị giám sát có ngưỡng 32°C, không nối mẫu lỗi 62°C vào đường hợp lệ, lưu PNG & báo cáo TXT -> bt10_5_monitoring_alert.png |
+> **Hàm / cú pháp hữu ích:** `plt.subplots()`, `ax.plot(..., marker="o")`, `set_title()`, `set_xlabel()`, `set_ylabel()`, `grid()`, `savefig()`
+
+---
+
+### Bài 2 (BT10.2 – Bắt buộc) – Biểu diễn đồng thời 3 đại lượng đo bằng `subplots`
+
+Từ [`data/He_12_Tram/measurements.csv`](data/He_12_Tram/measurements.csv), lấy 24 giờ của trạm `S01` và vẽ **Nhiệt độ (`°C`)**, **Độ ẩm (`%`)** và **Cường độ ánh sáng (`lux`)** trên ba đồ thị con xếp dọc (`plt.subplots(3, 1, sharex=True)`).
+
+> **Lưu ý kỹ thuật:** Không gộp 3 đại lượng khác đơn vị lên cùng một trục tung.
+
+**Đầu ra cần nộp:** Ảnh `bt10_2_three_quantities_s01.png` + nhận xét mối liên hệ xu hướng giữa ánh sáng, nhiệt độ và độ ẩm.
+
+---
+
+### Bài 3 (BT10.3 – Bắt buộc) – So sánh dữ liệu nhiều trạm (`Line` + `Bar`)
+
+So sánh ba trạm `S01`, `S02` và `S03` trong 24 giờ trên hai đồ thị cạnh nhau (`plt.subplots(1, 2)`): bên trái vẽ **3 đường nhiệt độ theo giờ** có `legend`, bên phải vẽ **biểu đồ cột nhiệt độ trung bình** của 3 trạm.
+
+**Đầu ra cần nộp:** Ảnh `bt10_3_compare_s01_s02_s03.png` + nhận xét trạm nóng nhất và sự khác biệt giữa `Line` và `Bar`.
+
+---
+
+### Bài 4 (BT10.4 – Nâng cao) – Phân tích phân bố 288 mẫu bằng `Histogram`
+
+Tập hợp toàn bộ **288 mẫu nhiệt độ** (12 trạm × 24 giờ), vẽ 2 biểu đồ `Histogram` cạnh nhau với `bins = 10` và `bins = 20`, tính trung bình – độ lệch chuẩn và phân biệt rõ `Histogram` với `Bar Chart`.
+
+**Đầu ra cần nộp:** Ảnh `bt10_4_histogram_288.png` + nhận xét vùng tập trung giá trị.
+
+---
+
+### Bài 5 (BT10.5 – Tích hợp) – Đồ thị giám sát ngưỡng cảnh báo, mẫu lỗi và xuất báo cáo `TXT`
+
+Cho chuỗi nhiệt độ 24 giờ có 2 mẫu vượt ngưỡng cảnh báo (`> 32.0 °C`) và 1 mẫu ngoài giới hạn kỹ thuật (`62.0 °C` vượt `0–50 °C`). Dùng `Boolean Mask` vẽ đường nối **chỉ trên các mẫu hợp lệ** (không nối mẫu lỗi `62.0 °C`), thêm đường ngưỡng `axhline(32.0)`, đánh dấu riêng mẫu cảnh báo và mẫu lỗi bằng `scatter()`, lưu ảnh PNG và ghi báo cáo thống kê ra tệp `TXT`.
+
+> **Hàm / cú pháp hữu ích:** `ax.axhline()`, `ax.scatter()`, `ax.annotate()`, `fig.savefig()`, `with open(..., "w")`
 
 ---
 
 ## PHẦN B. BÀI TẬP VỀ NHÀ
 
-3 bài tập củng cố 3 đại lượng, so sánh 12 trạm và xuất đồ thị giám sát
+### Bài 1 (HW10.1 – Củng cố) – Trực quan hóa 3 đại lượng đo của trạm `S04`
+Vẽ 3 đồ thị riêng cho nhiệt độ, độ ẩm và ánh sáng trong 24 giờ của trạm `S04` kèm nhận xét xu hướng.
 
+### Bài 2 (HW10.2 – Mở rộng) – Biểu đồ cột xếp hạng cả 12 trạm
+Tính nhiệt độ trung bình của cả 12 trạm (`S01`–`S12`), sắp xếp giảm dần, vẽ `Bar Chart` kèm đường trung bình toàn mạng và chỉ ra trạm cao nhất/thấp nhất.
 
-### Danh mục 3 bài tập về nhà
-
-
-| Mã bài | Yêu cầu thực hiện |
-| --- | --- |
-| HW10.1 | Vẽ 3 đồ thị riêng cho nhiệt độ, độ ẩm, ánh sáng (24h) của trạm S04 và nhận xét xu hướng. |
-| HW10.2 | Tính nhiệt độ trung bình cả 12 trạm, sắp xếp và vẽ Bar Chart; xác định trạm cao nhất/thấp nhất. |
-| HW10.3 | Vẽ đồ thị giám sát có đường ngưỡng, đánh dấu bất thường, lưu file ảnh PNG và viết nhận xét kỹ thuật. |
+### Bài 3 (HW10.3 – Tích hợp) – Biểu đồ phân tán (`Scatter`) Nhiệt độ – Điện áp
+Vẽ biểu đồ `Scatter` khảo sát quan hệ `Temperature_C` và `Voltage_V` trên 288 mẫu, dùng `annotate()` đánh dấu điểm nhiệt độ cực đại và lưu tệp ảnh.
