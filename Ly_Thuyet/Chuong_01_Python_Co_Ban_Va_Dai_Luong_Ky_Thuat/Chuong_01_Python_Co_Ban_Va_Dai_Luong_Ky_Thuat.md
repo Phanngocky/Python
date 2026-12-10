@@ -40,13 +40,9 @@ Sau khi hoàn thành Chương 1, sinh viên có khả năng:
 
 ---
 
-## 1.4. Tổng quan, cài đặt Python và luồng thực thi chương trình
+## 1.4. Cài đặt, giới thiệu Python và luồng thực thi chương trình
 
-### 1.4.1. Vai trò của Python trong kỹ thuật Điện – Điện tử
-
-Python là ngôn ngữ lập trình bậc cao chạy thông qua trình thông dịch (interpreter). Trong chuỗi công việc của kỹ sư Điện – Điện tử, Python thường đảm nhiệm phần xử lý ở tầng máy tính: đọc dữ liệu đo gửi lên từ vi điều khiển hoặc cảm biến, đổi giá trị đếm số sang đơn vị vật lý, lọc nhiễu, thống kê, vẽ đồ thị và xây dựng các mô hình phân loại trạng thái hoạt động của thiết bị.
-
-### 1.4.2. Cài đặt Python và thiết lập môi trường lập trình
+### 1.4.1. Cài đặt Python và thiết lập môi trường lập trình
 
 Trước khi viết chương trình đầu tiên, ta chuẩn bị môi trường làm việc thống nhất trên máy tính (khuyến nghị **Python 3.10 trở lên**):
 
@@ -83,6 +79,27 @@ Trước khi viết chương trình đầu tiên, ta chuẩn bị môi trường
 5. **Chạy kiểm chứng chương trình đầu tiên:**
    Tạo tệp `hello.py` chứa dòng lệnh `print("Python ready for Electronics!")` và chạy bằng `python hello.py` trong Terminal (hoặc nhấn nút *Run* trong VS Code). Khi dòng chữ hiển thị sạch trên màn hình, môi trường đã sẵn sàng cho toàn bộ học phần.
 
+### 1.4.2. Giới thiệu Python và phân biệt ngôn ngữ biên dịch với ngôn ngữ thông dịch
+
+**Python** là ngôn ngữ lập trình bậc cao, cú pháp ngắn gọn, dễ đọc và sở hữu hệ sinh thái thư viện phong phú (`NumPy`, `Pandas`, `Matplotlib`, `scikit-learn`...). Trong chuỗi công việc của kỹ sư Điện – Điện tử, Python thường đảm nhiệm tầng xử lý ở máy tính: thu thập dữ liệu đo gửi lên từ vi điều khiển hoặc cảm biến, đổi giá trị đếm số sang đơn vị vật lý, lọc nhiễu, thống kê, vẽ đồ thị và xây dựng mô hình phân loại trạng thái thiết bị.
+
+Để hiểu rõ vị trí của Python so với các ngôn ngữ lập trình quen thuộc trong ngành (đặc biệt là **C/C++** dùng lập trình vi điều khiển STM32), ta cần phân biệt **ngôn ngữ biên dịch** (*Compiled Language*) và **ngôn ngữ thông dịch** (*Interpreted Language*):
+
+- **Ngôn ngữ biên dịch (ví dụ: C, C++):** Toàn bộ tệp mã nguồn (`.c`, `.cpp`) phải đi qua **trình biên dịch** (*Compiler*, như GCC, Keil ARMCC) để dịch một lần sang mã máy nhị phân (`.exe`, `.hex`, `.bin`) trước khi chạy. CPU thực thi trực tiếp mã máy này nên tốc độ rất cao và kiểm soát sát phần cứng.
+- **Ngôn ngữ thông dịch (ví dụ: Python):** Không cần bước biên dịch riêng thành tệp thực thi `.exe` trước khi chạy. Khi chạy lệnh `python script.py`, **trình thông dịch** (*Interpreter*, cụ thể là CPython) chuyển mã nguồn sang mã trung gian (*bytecode*) trong bộ nhớ rồi thực thi tuần tự từng lệnh. Cách làm này cho phép thử nghiệm nhanh, chạy tương tác từng dòng lệnh và gỡ lỗi thuận tiện.
+
+Bảng 1.1 đối chiếu những khác biệt cốt lõi giữa hai nhóm ngôn ngữ trong thực tế kỹ thuật Điện – Điện tử.
+
+| Tiêu chí so sánh | Ngôn ngữ biên dịch (C / C++) | Ngôn ngữ thông dịch (Python) |
+| :--- | :--- | :--- |
+| **Cơ chế thực thi** | Dịch toàn bộ mã nguồn sang mã máy (`.exe`, `.hex`) trước rồi mới chạy | Trình thông dịch đọc và thực thi trực tiếp từng câu lệnh lúc chạy (*runtime*) |
+| **Thời điểm phát hiện lỗi** | Phát hiện lỗi cú pháp và lỗi kiểu dữ liệu toàn cục ngay ở bước biên dịch | Phát hiện lỗi cú pháp trước khi chạy; lỗi kiểu và lỗi logic chỉ xuất hiện khi luồng chạy đi tới dòng lệnh đó |
+| **Tốc độ thực thi** | Rất nhanh, tối ưu bộ nhớ và định thời thời gian thực | Chậm hơn ở vòng lặp thuần, nhưng đạt tốc độ cao khi gọi thư viện viết bằng C/C++ (như NumPy) |
+| **Tính di động** | Tệp mã máy phụ thuộc hệ điều hành và kiến trúc CPU (x86, ARM Cortex-M) | Cùng một tệp `.py` chạy được trên Windows, Linux, macOS miễn có trình thông dịch Python |
+| **Vai trò trong Điện – Điện tử** | Viết firmware thời gian thực trên vi điều khiển (STM32, ESP32), điều khiển ngắt, PWM, ADC phần cứng | Thu thập log, tính toán khoa học, phân tích dữ liệu đo, trực quan hóa, kiểm thử tự động và học máy |
+
+Trong kỹ thuật hiện đại, hai nhóm ngôn ngữ này **bổ trợ lẫn nhau** chứ không thay thế nhau: C/C++ chạy trực tiếp trên vi điều khiển để đọc cảm biến theo thời gian thực, còn Python chạy trên máy tính để phân tích, trực quan hóa và đánh giá dữ liệu thu được.
+
 ### 1.4.3. Thứ tự thực thi tuần tự và luồng xử lý bốn bước
 
 Một chương trình Python cơ bản gồm chuỗi các câu lệnh được thực hiện lần lượt từ trên xuống dưới. Khi viết chương trình xử lý phép đo ở Chương 1, ta tổ chức mã nguồn theo bốn bước chuẩn thể hiện ở Hình 1.1: **Nhập dữ liệu → Chuyển đổi kiểu → Tính toán biểu thức → Hiển thị kết quả kèm đơn vị**.
@@ -116,7 +133,7 @@ Quy tắc đặt tên biến hợp lệ trong Python:
 
 ### 1.5.2. Bốn kiểu dữ liệu cơ bản và hàm `type()`
 
-Mỗi giá trị trong Python đều thuộc một kiểu dữ liệu xác định. Kiểu dữ liệu quyết định những phép toán nào có thể thực hiện trên giá trị đó. Bảng 1.1 tổng hợp bốn kiểu dữ liệu cơ bản dùng trong Chương 1.
+Mỗi giá trị trong Python đều thuộc một kiểu dữ liệu xác định. Kiểu dữ liệu quyết định những phép toán nào có thể thực hiện trên giá trị đó. Bảng 1.2 tổng hợp bốn kiểu dữ liệu cơ bản dùng trong Chương 1.
 
 | Kiểu dữ liệu | Tên đầy đủ | Bản chất lưu trữ | Ví dụ trong kỹ thuật Điện – Điện tử |
 | :--- | :--- | :--- | :--- |
@@ -187,7 +204,7 @@ Ngược lại, hàm `str()` chuyển một giá trị số thành chuỗi khi c
 
 ### 1.7.1. Hệ thống toán tử số học
 
-Bảng 1.2 trình bày bảy toán tử số học cơ bản trong Python và ngữ cảnh ứng dụng kỹ thuật.
+Bảng 1.3 trình bày bảy toán tử số học cơ bản trong Python và ngữ cảnh ứng dụng kỹ thuật.
 
 | Phép toán | Toán tử | Ví dụ biểu thức | Kết quả | Ứng dụng kỹ thuật |
 | :--- | :-: | :--- | :-: | :--- |
