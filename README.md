@@ -16,8 +16,6 @@ Chứa trực tiếp 8 chương lý thuyết độc lập (kèm hình minh họa
 - [Chương 8 – Matplotlib, Pandas, Phân tích thời gian, Dự báo và Tối ưu hóa](Ly_Thuyet/Chuong_08_Matplotlib_Pandas_Va_Nhap_Mon_ML_DL.md)
 
 ### 2. [`Thuc_Hanh/`](Thuc_Hanh/) — Bài tập thực hành theo từng buổi (Buổi 01 – Buổi 12)
-Mỗi thư mục `Buoi_01/` → `Buoi_12/` gồm trọn bộ 8 tệp chuẩn (`01_Theory.docx`, `02_Lecture_Examples.ipynb`, `03_Class_Exercises.docx`, `04_Homework.docx`, `05_Data_Standard.docx`, `06_Answer_Key.ipynb`, `07_Test_Cases.xlsx`, `08_Teaching_Guide.docx`), dữ liệu mẫu (`data/`) và kết quả kiểm chứng (`output/`):
-- [Bảng ánh xạ 9 Lab gốc và hồ sơ hiệu chỉnh 12 buổi](Thuc_Hanh/Bang_Anh_Xa_9_Lab_Va_Hieu_Chinh_12_Buoi.md)
-- [Bộ dữ liệu chuẩn mạng lưới 12 trạm cảm biến (`data_standard/`)](Thuc_Hanh/data_standard/Data_Dictionary_12_Stations.md)
+Mỗi thư mục `Buoi_01/` → `Buoi_12/` chỉ chứa bài tập thực hành tại lớp (`03_Class_Exercises.docx`), bài tập về nhà (`04_Homework.docx`), tệp dữ liệu đầu vào (`data/`) và mục lục (`README.md`):
 - [Buổi 01](Thuc_Hanh/Buoi_01/) | [Buổi 02](Thuc_Hanh/Buoi_02/) | [Buổi 03](Thuc_Hanh/Buoi_03/) | [Buổi 04](Thuc_Hanh/Buoi_04/) | [Buổi 05](Thuc_Hanh/Buoi_05/) | [Buổi 06](Thuc_Hanh/Buoi_06/)
 - [Buổi 07](Thuc_Hanh/Buoi_07/) | [Buổi 08](Thuc_Hanh/Buoi_08/) | [Buổi 09](Thuc_Hanh/Buoi_09/) | [Buổi 10](Thuc_Hanh/Buoi_10/) | [Buổi 11](Thuc_Hanh/Buoi_11/) | [Buổi 12](Thuc_Hanh/Buoi_12/)

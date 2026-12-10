@@ -1,12 +1,6 @@
 # BUỔI 10 – MATPLOTLIB: TRỰC QUAN HÓA VÀ PHÂN TÍCH DỮ LIỆU ĐO LƯỜNG
 
-- **Liên kết lý thuyết:** [Chương 8 – Trực quan hóa (`Matplotlib`), Dữ liệu bảng (`Pandas`) và Phân tích – Dự báo dữ liệu](../../Ly_Thuyet/Chuong_08_Matplotlib_Pandas_Va_Nhap_Mon_ML_DL.md)
-- **Thời lượng:** 1 tiết lý thuyết định hướng + 3 tiết thực hành tại lớp
-- **Dữ liệu chuẩn:** Mạng lưới 12 trạm cảm biến (`data/measurements.csv`, `data/stations.csv`)
-- **Trọng tâm:** `plt.plot()`, `plt.scatter()`, `plt.bar()`, `plt.hist()` (so sánh `bins`), `plt.axhline()`, tiêu chuẩn biểu đồ kỹ thuật có đơn vị/chú giải/lưới và biểu đồ tích hợp đánh dấu mẫu bất thường `2σ` kế thừa Buổi 09.
-
----
-
-## Danh mục 8 tệp chuẩn & biểu đồ xuất thực (`output/`)
-- `01_Theory.docx`, `02_Lecture_Examples.ipynb`, `03_Class_Exercises.docx`, `04_Homework.docx`, `05_Data_Standard.docx`, `06_Answer_Key.ipynb`, `07_Test_Cases.xlsx` (`5/5 PASS`), `08_Teaching_Guide.docx`.
-- Biểu đồ đã chạy thực: `bt10_1_line_s01.png`, `bt10_2_multi_station.png`, `bt10_3_bar_12stations.png`, `bt10_4_histogram_bins.png`, `bt10_5_anomaly_s01.png`.
+- **Liên kết lý thuyết:** [Chương 8 – Matplotlib, Pandas, Phân tích thời gian, Dự báo và Tối ưu hóa](../../Ly_Thuyet/Chuong_08_Matplotlib_Pandas_Va_Nhap_Mon_ML_DL.md)
+- **Phân bổ 3 tiết thực hành:** Tiết 1 (`BT10.1`, `BT10.2`) | Tiết 2 (`BT10.3`) | Tiết 3 (`BT10.4` nâng cao, `BT10.5` tích hợp).
+- **Trọng tâm:** Line 24h (`BT10.1`), 3 đại lượng Nhiệt độ – Độ ẩm – Ánh sáng trên `subplots(3, 1)` kế thừa Lab 8 (`BT10.2`), so sánh 3 trạm Line + Bar (`BT10.3`), Histogram trên đủ **288 mẫu** (`BT10.4`), đồ thị giám sát tách mẫu không hợp lệ + xuất báo cáo `TXT` (`BT10.5`).
+- **Bộ 8 tệp chuẩn & sản phẩm (`output/`):** `01_Theory.docx` → `08_Teaching_Guide.docx` (`07_Test_Cases.xlsx`: **5/5 PASS**), 5 ảnh PNG & `bt10_5_monitoring_report.txt`.

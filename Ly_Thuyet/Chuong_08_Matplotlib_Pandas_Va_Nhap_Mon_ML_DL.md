@@ -226,9 +226,9 @@ Kết thúc Chương 8, sinh viên đã hoàn thiện toàn bộ chuỗi năng l
 
 ## 8.13. Bài tập vận dụng và Thực hành tương ứng
 
-- **Buổi 10 (`Thuc_Hanh/Buoi_10/`):** `BT10.1`–`BT10.5` & `HW10.1`–`HW10.3` (biểu đồ đường, so sánh nhiều trạm, biểu đồ cột 12 trạm, `Histogram` so sánh `bins`, biểu đồ tích hợp đánh dấu ngưỡng `32.0 °C` và mẫu bất thường `2σ`).
-- **Buổi 11 (`Thuc_Hanh/Buoi_11/`):** `BT11.1`–`BT11.5` & `HW11.1`–`HW11.3` (tạo `DataFrame`, khảo sát `measurements.csv` 578 bản ghi, phân biệt 4 nhóm lỗi dữ liệu, `dropna(subset=...)`, `groupby("Sensor_ID").agg()`, xuất báo cáo CSV và tạo bảng cầu nối `forecast_prep_s01.csv`).
-- **Buổi 12 (`Thuc_Hanh/Buoi_12/`):** `BT12.1`–`BT12.5` & `HW12.1`–`HW12.3` (`merge` phát hiện `S99`, phân tích thời gian theo khung giờ/phân khu, trung bình trượt `rolling`, dự báo `LinearRegression` chia theo thời gian + `MAE`/`RMSE`, tối ưu tuyến `Dijkstra` mở rộng và định hướng khái niệm `Deep Learning`).
+- **Buổi 10 (`Thuc_Hanh/Buoi_10/`):** `BT10.1`–`BT10.5` & `HW10.1`–`HW10.3` (Line 24h, 3 đại lượng Nhiệt độ – Độ ẩm – Ánh sáng trên `subplots(3, 1)` kế thừa Lab 8, so sánh 3 trạm Line + Bar, `Histogram` trên đủ **288 mẫu**, đồ thị giám sát tách mẫu không hợp lệ và xuất báo cáo `TXT`).
+- **Buổi 11 (`Thuc_Hanh/Buoi_11/`):** `BT11.1`–`BT11.5` & `HW11.1`–`HW11.3` (tạo `DataFrame` từ `Dictionary` kế thừa Lab 9, khảo sát `measurements.csv` **288 bản ghi**, lọc/sắp xếp/`idxmax()`, xử lý thiếu trên `measurements_missing.csv` + `groupby("Station_ID")`, xuất `temperature_warning.csv`, `sensor_summary.csv` và `sensor_dataset.csv`).
+- **Buổi 12 (`Thuc_Hanh/Buoi_12/`):** `BT12.1`–`BT12.5` & `HW12.1`–`HW12.3` (`merge` kiểm tra 3 trường hợp khóa, phân tích 3 góc nhìn trạm/giờ/hệ thống, trung bình trượt `window = 3`, hồi quy tuyến tính chia **18/6 theo thời gian** + `MAE`, bài mở rộng `Dijkstra` tính khoảng cách Euclid từ tọa độ `(X, Y)` và định hướng khái niệm `Deep Learning`).
 
 ---
 

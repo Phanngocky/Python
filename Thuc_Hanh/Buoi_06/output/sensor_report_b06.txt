@@ -1,4 +1,0 @@
-BÁO CÁO TÁI CẤU TRÚC BUỔI 06
-Tổng bản ghi: 7 | Hợp lệ: 4 | Lỗi: 3
-Nhiệt độ TB: 27.25 °C | Điện áp TB: 1.495 V
-Chi tiết lỗi: ['ST03,abc,3100 (Sai kiểu dữ liệu)', 'ST04,29.1,4200 (ADC ngoài miền)', 'ST06,,2500 (Trường rỗng)']

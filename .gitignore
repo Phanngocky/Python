@@ -1,13 +1,25 @@
-# Chỉ theo dõi thư mục Lý thuyết (Ly_Thuyet/) và Bài tập thực hành (Thuc_Hanh/)
+# Chỉ theo dõi Lý thuyết (Ly_Thuyet/) và Bài tập thực hành theo từng buổi (Thuc_Hanh/Buoi_XX/)
 *
 !.gitignore
 !README.md
-!Ly_Thuyet/
-!Ly_Thuyet/**
-!Thuc_Hanh/
-!Thuc_Hanh/**
 
-# Bỏ qua tệp tạm hệ thống / Python bên trong hai thư mục trên
+# 1. Thư mục Lý thuyết (8 chương trực tiếp + hình ảnh)
+!Ly_Thuyet/
+!Ly_Thuyet/README.md
+!Ly_Thuyet/Chuong_*.md
+!Ly_Thuyet/assets/
+!Ly_Thuyet/assets/**
+
+# 2. Thư mục Thực hành (chỉ chứa bài tập & dữ liệu đầu vào theo từng buổi; không đẩy đáp án/hướng dẫn GV/tệp nội bộ)
+!Thuc_Hanh/
+!Thuc_Hanh/Buoi_*/
+!Thuc_Hanh/Buoi_*/README.md
+!Thuc_Hanh/Buoi_*/03_Class_Exercises.docx
+!Thuc_Hanh/Buoi_*/04_Homework.docx
+!Thuc_Hanh/Buoi_*/data/
+!Thuc_Hanh/Buoi_*/data/**
+
+# Bỏ qua tệp tạm hệ thống / Office / Python
 **/__pycache__/
 **/*.pyc
 **/.ipynb_checkpoints/

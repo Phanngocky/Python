@@ -1,3 +1,0 @@
-ST03,abc,3100 | Lý do: sai kiểu dữ liệu
-ST04,29.1,4200 | Lý do: ngoài miền hợp lệ
-ST06,,2500 | Lý do: trường rỗng
