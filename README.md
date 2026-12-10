@@ -23,6 +23,16 @@ Kho học liệu học phần **Python và Ứng dụng** cho sinh viên khối 
 - [Phần phụ lục (Cài đặt, tra cứu lệnh, quy ước CSV, công thức & thuật ngữ)](Ly_Thuyet/13_Phan_Phu_Luc.md)
 
 ## 2. [`Thuc_Hanh/`](Thuc_Hanh/) — Bài tập thực hành theo từng buổi (Buổi 01 – Buổi 12)
-Mỗi thư mục `Buoi_01/` → `Buoi_12/` chứa bài tập thực hành tại lớp (`03_Class_Exercises.docx`), bài tập về nhà (`04_Homework.docx`), tệp dữ liệu đầu vào (`data/`) và mục lục (`README.md`):
-- [Buổi 01](Thuc_Hanh/Buoi_01/) | [Buổi 02](Thuc_Hanh/Buoi_02/) | [Buổi 03](Thuc_Hanh/Buoi_03/) | [Buổi 04](Thuc_Hanh/Buoi_04/) | [Buổi 05](Thuc_Hanh/Buoi_05/) | [Buổi 06](Thuc_Hanh/Buoi_06/)
-- [Buổi 07](Thuc_Hanh/Buoi_07/) | [Buổi 08](Thuc_Hanh/Buoi_08/) | [Buổi 09](Thuc_Hanh/Buoi_09/) | [Buổi 10](Thuc_Hanh/Buoi_10/) | [Buổi 11](Thuc_Hanh/Buoi_11/) | [Buổi 12](Thuc_Hanh/Buoi_12/)
+Chứa trực tiếp 12 tệp bài tập theo từng buổi (kèm tệp dữ liệu đầu vào trong [`Thuc_Hanh/data/`](Thuc_Hanh/data/)):
+- [BUỔI 01: PYTHON CƠ BẢN VÀ CÁC ĐẠI LƯỢNG KỸ THUẬT](Thuc_Hanh/Buoi_01_Python_Co_Ban_Va_Dai_Luong_Ky_Thuat.md)
+- [BUỔI 02: CẤU TRÚC ĐIỀU KIỆN VÀ XỬ LÝ LOGIC](Thuc_Hanh/Buoi_02_Cau_Truc_Dieu_Kien_Va_Xu_Ly_Logic.md)
+- [BUỔI 03: CẤU TRÚC LẶP VÀ XỬ LÝ CHUỖI DỮ LIỆU](Thuc_Hanh/Buoi_03_Cau_Truc_Lap_Va_Xu_Ly_Chuoi_Du_Lieu.md)
+- [BUỔI 04: CHUỖI, LIST VÀ HÀM TRONG PYTHON](Thuc_Hanh/Buoi_04_Chuoi_List_Va_Ham_Trong_Python.md)
+- [BUỔI 05: ĐỌC, GHI VÀ XỬ LÝ TỆP TXT, CSV](Thuc_Hanh/Buoi_05_Doc_Ghi_Va_Xu_Ly_Tep_TXT_CSV.md)
+- [BUỔI 06: DICTIONARY VÀ TỔ CHỨC DỮ LIỆU NHIỀU CẢM BIẾN](Thuc_Hanh/Buoi_06_Dictionary_Va_To_Chuc_Du_Lieu_Cam_Bien.md)
+- [BUỔI 07: XỬ LÝ DỮ LIỆU BẰNG PYTHON THUẦN](Thuc_Hanh/Buoi_07_Xu_Ly_Du_Lieu_Bang_Python_Thuan.md)
+- [BUỔI 08: NUMPY CƠ BẢN – MẢNG SỐ VÀ TÍNH TOÁN VECTOR HÓA](Thuc_Hanh/Buoi_08_NumPy_Co_Ban_Va_Tinh_Toan_Vector_Hoa.md)
+- [BUỔI 09: NUMPY – LỌC, PHÂN LOẠI VÀ KIỂM TRA CHẤT LƯỢNG DỮ LIỆU](Thuc_Hanh/Buoi_09_NumPy_Loc_Thong_Ke_Va_Phat_Hien_Bat_Thuong.md)
+- [BUỔI 10: MATPLOTLIB – TRỰC QUAN HÓA VÀ PHÂN TÍCH DỮ LIỆU ĐO LƯỜNG](Thuc_Hanh/Buoi_10_Matplotlib_Truc_Quan_Hoa_Du_Lieu_Do.md)
+- [BUỔI 11: PANDAS – QUẢN LÝ, LỌC VÀ PHÂN TÍCH DỮ LIỆU DẠNG BẢNG](Thuc_Hanh/Buoi_11_Pandas_Quan_Ly_Va_Phan_Tich_Du_Lieu_Bang.md)
+- [BUỔI 12: ỨNG DỤNG PYTHON TRONG PHÂN TÍCH, DỰ BÁO VÀ GIẢI QUYẾT BÀI TOÁN KỸ THUẬT](Thuc_Hanh/Buoi_12_Tich_Hop_Phan_Tich_Du_Bao_Va_Toi_Uu_Hoa.md)
