@@ -1,0 +1,20 @@
+{
+  "tong_so_mau": 10,
+  "dien_ap_tb_v": 220.88,
+  "dien_ap_min_v": 207.8,
+  "dien_ap_max_v": 233.4,
+  "cong_suat_tb_w": 850.12,
+  "so_mau_canh_bao": 2,
+  "chi_tiet_canh_bao": [
+    {
+      "timestamp": "2026-05-01 08:03",
+      "loai": "THAP_AP",
+      "voltage_v": 207.8
+    },
+    {
+      "timestamp": "2026-05-01 08:06",
+      "loai": "QUA_AP",
+      "voltage_v": 233.4
+    }
+  ]
+}

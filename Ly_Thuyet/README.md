@@ -1,0 +1,41 @@
+# THƯ MỤC LÝ THUYẾT — GIÁO TRÌNH PYTHON CHO SINH VIÊN KỸ THUẬT
+
+- **Kho lưu trữ:** https://github.com/Phanngocky/Python
+- **Mô hình giảng dạy:** Project-Based Learning (PBL) kết hợp Lớp học đảo ngược (Flipped Classroom).
+- **Nguyên tắc tổ chức:** Tách bạch **2 cấu trúc độc lập nhưng liên kết**:
+  - `Ly_Thuyet/` tổ chức theo **8 Chương kiến thức khoa học** (tài liệu chuẩn sách giáo khoa phục vụ sinh viên tự đọc trước ở nhà và tra cứu lâu dài).
+  - `Thuc_Hanh/` tổ chức theo **12 Buổi thực hành PBL** (`Buoi_01` → `Buoi_12`, mỗi buổi 1 tiết định hướng + 3 tiết thực hành, bàn giao đủ 8 tệp chuẩn).
+
+---
+
+## 1. Cấu trúc 8 Chương Lý thuyết & Bảng quản lý liên kết Lý thuyết – Thực hành
+
+| Chương Lý thuyết | Thư mục | Buổi thực hành sử dụng | Nhóm A (Chính thức) | Nhóm B / C (Cầu nối / Hỗ trợ) |
+| :-: | :--- | :-: | :--- | :--- |
+| **Chương 1** | `Chuong_01_Python_Co_Ban_Va_Dai_Luong_Ky_Thuat` | Buổi 01 | Biến, `int/float/str/bool`, `input()`, chuyển kiểu, toán tử, `print()`, f-string | Nhận diện lỗi kiểu dữ liệu & lỗi miền giá trị (`HW1.3`) |
+| **Chương 2** | `Chuong_02_Cau_Truc_Dieu_Khien_Va_Kiem_Tra_Du_Lieu` | Buổi 02 – 03 | `if/elif/else`, toán tử logic (B02); `for/while`, biến đếm/tích lũy, `try/except` (B03) | Quan sát nhu cầu lưu nhiều mẫu vào danh sách |
+| **Chương 3** | `Chuong_03_Chuoi_Va_Danh_Sach` | Buổi 04 | `str` (`strip`, `split`, `join`), `list`, duyệt, lọc, cập nhật dãy mẫu đo | Nhận diện thao tác lặp lại để dẫn sang Hàm |
+| **Chương 4** | `Chuong_04_Xu_Ly_Tep_TXT_CSV` | Buổi 05 | `with open`, đọc/ghi TXT và CSV, lọc bản ghi lỗi, xuất báo cáo | Cấu trúc hóa chương trình thành các chức năng |
+| **Chương 5** | `Chuong_05_Ham_Va_To_Chuc_Chuong_Trinh` | Buổi 06 | `def`, tham số, `return`, docstring, tái cấu trúc chương trình đọc tệp thành bộ hàm | Nhu cầu tổ chức dữ liệu nhiều cảm biến theo khóa |
+| **Chương 6** | `Chuong_06_Dictionary_Va_Du_Lieu_Nhieu_Cam_Bien` | Buổi 07 | `dict`, `List of Dicts`, `Nested Dict`, truy xuất & thống kê đa cảm biến | Chuẩn bị dữ liệu mảng số cho tính toán hàng loạt |
+| **Chương 7** | `Chuong_07_NumPy_Mang_So_Va_Loc_Du_Lieu` | Buổi 08 – 09 | `ndarray`, vector hóa chuyển đổi ADC (B08); Boolean Mask, lọc đa điều kiện & phát hiện bất thường thống kê (B09) | Đối chiếu Python thuần vs NumPy |
+| **Chương 8** | `Chuong_08_Matplotlib_Pandas_Va_Nhap_Mon_ML_DL` | Buổi 10 – 12 | Matplotlib trực quan hóa (B10); Pandas `DataFrame`, xử lý thiếu, `groupby` (B11); Pipeline ML/MLP `Normal/Warning` (B12) | Khung mã hướng dẫn `StandardScaler` & `MLPClassifier` |
+
+---
+
+## 2. Cấu trúc chuẩn 14 thành phần cho mỗi Chương Lý thuyết
+
+1. Giới thiệu chương
+2. Mục tiêu học tập
+3. Kiến thức tiên quyết
+4. Nội dung lý thuyết theo các mục và tiểu mục
+5. Giải thích khái niệm và bản chất
+6. Cú pháp và nguyên tắc sử dụng
+7. Ví dụ minh họa từng bước
+8. Ví dụ ứng dụng trong kỹ thuật Điện – Điện tử
+9. Phân tích kết quả và ý nghĩa
+10. Lỗi thường gặp và cách khắc phục
+11. Tổng kết kiến thức
+12. Câu hỏi ôn tập
+13. Bài tập vận dụng
+14. Tài liệu tham khảo
