@@ -1,0 +1,8 @@
+sensor_id,temperature_c,adc_value
+ST01,25.6,2500
+ST02,27.4,3120
+ST03,abc,3100
+ST04,29.1,4200
+ST05,24.8,1800
+ST06,,2500
+ST07,31.2,0

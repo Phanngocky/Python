@@ -1,0 +1,6 @@
+BÁO CÁO THỐNG KÊ NHIỆT ĐỘ
+Số mẫu: 8
+Trung bình: 29.50 °C
+Nhỏ nhất: 26.10 °C
+Lớn nhất: 32.40 °C
+Số mẫu > 30 °C: 3

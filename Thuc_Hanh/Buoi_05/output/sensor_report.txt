@@ -1,0 +1,7 @@
+BÁO CÁO XỬ LÝ DỮ LIỆU CẢM BIẾN
+--------------------------------
+Tổng số bản ghi dữ liệu: 8
+Bản ghi hợp lệ: 6
+Bản ghi không hợp lệ: 2
+Nhiệt độ trung bình: 28.32 °C | Nhỏ nhất: 24.80 °C | Lớn nhất: 32.40 °C | > 30 °C: 2
+ADC trung bình: 2419.17 | Điện áp trung bình: 1.950 V
