@@ -19,10 +19,11 @@ Chương 4 trình bày cơ chế mở, đọc, ghi và quản lý tệp văn b�
 Sau khi hoàn thành Chương 4, sinh viên có khả năng:
 
 1. Giải thích vai trò của tệp trong lưu trữ dữ liệu đo lường; phân biệt tệp văn bản thuần (`TXT`) và tệp dữ liệu có cấu trúc (`CSV`).
-2. Sử dụng đúng `with open(..., mode, encoding="utf-8")` và phân biệt chính xác ba chế độ mở tệp `"r"`, `"w"`, `"a"`.
+2. Sử dụng đúng `with open(..., mode, encoding="utf-8")`; phân biệt chính xác các chế độ mở tệp (`"r"`, `"w"`, `"a"`, `"x"`, `"r+"`, `"a+"`) và giải thích cơ chế **con trỏ tệp** (`tell()`, `seek()`).
 3. Lựa chọn phù hợp giữa bốn phương thức đọc: `read()`, `readline()`, `readlines()` và duyệt từng dòng `for line in file`.
-4. Kết hợp đọc tệp với `strip()`, `split(",")`, chuyển đổi kiểu và kiểm định bốn tầng để lọc bản ghi hợp lệ khỏi bản ghi lỗi.
-5. Ghi báo cáo thống kê và xuất tách dữ liệu ra tệp mới bằng `write()`, `writelines()` kèm ký tự xuống dòng `\n`, đồng thời xử lý lỗi không tìm thấy tệp bằng `try-except FileNotFoundError`.
+4. Trình bày bản chất lưu trữ tuần tự của tệp văn bản và vận dụng đúng quy trình **ghi thêm (`append`), chèn dòng, cập nhật dòng và xóa dòng** mà vẫn bảo toàn dữ liệu gốc (xuất tệp mới hoặc ghi qua tệp tạm `os.replace()`).
+5. Kết hợp đọc tệp với `strip()`, `split(",")`, chuyển đổi kiểu và kiểm định bốn tầng để lọc bản ghi hợp lệ khỏi bản ghi lỗi.
+6. Ghi báo cáo thống kê và xuất tách dữ liệu ra tệp mới bằng `write()`, `writelines()` kèm ký tự xuống dòng `\n`, đồng thời xử lý lỗi tệp bằng `try-except FileNotFoundError` và `FileExistsError`.
 
 ---
 
@@ -34,7 +35,7 @@ Sau khi hoàn thành Chương 4, sinh viên có khả năng:
 | Nhóm kiến thức | Nội dung cụ thể | Yêu cầu tại Chương 4 |
 | :--- | :--- | :--- |
 | **Ôn tập** | `strip()`, `split(",")`, `int()`, `float()`, `list`, vòng lặp `for`, `try-except ValueError` | Vận dụng trực tiếp trên từng dòng đọc từ tệp |
-| **Kiến thức chính thức** | `open()`, `with open()`, chế độ `"r"`/`"w"`/`"a"`, `encoding="utf-8"`, `read()`, `readline()`, `readlines()`, `for line in file`, `write()`, `writelines()`, `FileNotFoundError` | Hiểu bản chất, đọc/ghi tệp chuẩn UTF-8, lọc bản ghi lỗi và tạo báo cáo độc lập |
+| **Kiến thức chính thức** | `open()`, `with open()`, chế độ `"r"`/`"w"`/`"a"`/`"x"`/`"r+"`/`"a+"`, `encoding="utf-8"`, con trỏ tệp (`tell()`, `seek()`), `read()`, `readline()`, `readlines()`, `for line in file`, `write()`, `writelines()`, thao tác ghi thêm – chèn – cập nhật – xóa dòng, `FileNotFoundError`, `FileExistsError` | Hiểu bản chất dòng byte tuần tự, đọc/ghi/chỉnh sửa tệp chuẩn UTF-8 an toàn, lọc bản ghi lỗi và bảo toàn dữ liệu gốc |
 | **Kiến thức chưa học** | Thư viện `csv`, `Pandas`, `NumPy`, đọc tệp Excel, duyệt cây thư mục đa cấp, kết nối cơ sở dữ liệu | Không sử dụng trong phần bắt buộc; tự tách dòng CSV bằng `split(",")` để nắm bản chất trước khi dùng thư viện |
 
 ---
@@ -90,11 +91,31 @@ with open("temperature.txt", "r", encoding="utf-8") as file:
 print("Số phép đo:", count)
 ```
 
+### 4.5.3. Con trỏ tệp (*File Pointer*) và bảng mở rộng các chế độ mở tệp
+
+Mỗi khi mở tệp, hệ điều hành duy trì một **con trỏ tệp** (*file pointer / cursor*) đánh dấu vị trí byte hiện tại đang đọc hoặc ghi. Trong Python:
+- `file.tell()` trả về vị trí hiện tại của con trỏ (tính theo byte từ đầu tệp).
+- `file.seek(0)` đưa con trỏ quay về đầu tệp (thường dùng khi cần đọc lại từ đầu mà không đóng/mở lại tệp).
+
+Ngoài ba chế độ cơ bản `"r"`, `"w"`, `"a"`, lập trình viên kỹ thuật cần nắm rõ chế độ tạo mới an toàn `"x"` và nhóm chế độ đọc–ghi kết hợp (`"r+"`, `"w+"`, `"a+"`) trong Bảng 4.1:
+
+| Chế độ | Chức năng chính | Nếu tệp chưa tồn tại | Nếu tệp đã tồn tại | Vị trí con trỏ ban đầu |
+| :--- | :--- | :--- | :--- | :--- |
+| `"r"` | Chỉ đọc (*read*) | Báo `FileNotFoundError` | Giữ nguyên nội dung | Đầu tệp (`0`) |
+| `"w"` | Chỉ ghi (*write*) | Tự tạo tệp mới | **Xóa trắng toàn bộ nội dung cũ** | Đầu tệp (`0`) |
+| `"a"` | Ghi nối tiếp (*append*) | Tự tạo tệp mới | Giữ nguyên nội dung cũ | Cuối tệp |
+| `"x"` | Tạo mới độc quyền (*exclusive create*) | Tự tạo tệp mới | Báo `FileExistsError` (tránh ghi đè nhầm) | Đầu tệp (`0`) |
+| `"r+"` | Đọc và ghi | Báo `FileNotFoundError` | Giữ nguyên nội dung (ghi sẽ **đè theo byte** từ vị trí con trỏ) | Đầu tệp (`0`) |
+| `"w+"` | Ghi và đọc | Tự tạo tệp mới | **Xóa trắng nội dung cũ** | Đầu tệp (`0`) |
+| `"a+"` | Ghi nối tiếp và đọc | Tự tạo tệp mới | Giữ nguyên nội dung cũ (mọi lệnh ghi luôn đẩy về cuối tệp) | Cuối tệp (phải `seek(0)` trước khi đọc) |
+
+> **Lưu ý học thuật quan trọng:** Khi mở bằng `"r+"`, lệnh `file.write()` không "đẩy lùi" dữ liệu phía sau mà **ghi đè trực tiếp lên các byte kế tiếp**, rất dễ làm hỏng cấu trúc dòng CSV nếu chuỗi mới dài hoặc ngắn hơn chuỗi cũ. Vì vậy, trong thực tế kỹ thuật, thao tác cập nhật/chèn/xóa dòng trong tệp văn bản **không dùng `"r+"` ghi đè tại chỗ** mà tuân theo mô hình xử lý theo danh sách dòng ở Mục 4.6.3.
+
 ---
 
-## 4.6. Ghi dữ liệu ra tệp và xử lý lỗi `FileNotFoundError`
+## 4.6. Ghi, ghi thêm, chèn, cập nhật, xóa dòng và xử lý lỗi tệp
 
-### 4.6.1. Ghi tệp bằng `write()` và `writelines()`
+### 4.6.1. Ghi mới bằng `write()`, `writelines()` và ghi thêm (`"a"`) an toàn
 
 Cả hai phương thức `write(s)` và `writelines(list_of_strings)` đều **không tự động chèn ký tự xuống dòng**. Khi ghi từng dòng báo cáo hoặc dòng CSV, người lập trình phải chủ động thêm `\n` ở cuối chuỗi:
 
@@ -104,16 +125,96 @@ with open("sensor_report.txt", "w", encoding="utf-8") as file:
     file.write("Số bản ghi hợp lệ: 6\n")
 ```
 
-Để bổ sung dòng nhật ký vào cuối tệp báo cáo mà không làm mất nội dung trước đó, ta mở tệp bằng chế độ `"a"`:
+Khi **ghi thêm (append)** một bản ghi đo mới vào cuối tệp nhật ký (`"a"`), có hai chi tiết kỹ thuật quan trọng thường bị bỏ sót:
+1. **Nếu tệp chưa tồn tại (hoặc rỗng):** cần ghi dòng tiêu đề cột trước rồi mới ghi dòng dữ liệu.
+2. **Nếu tệp đã tồn tại nhưng dòng cuối chưa kết thúc bằng `\n`:** ghi nối tiếp ngay sẽ khiến dòng mới bị dính liền vào cuối dòng cũ (`ST03,29.1,1800ST04,30.2,2100`). Do đó, nên kiểm tra ký tự cuối hoặc luôn kết thúc mọi dòng ghi bằng `\n`.
 
 ```python
-with open("sensor_report.txt", "a", encoding="utf-8") as file:
-    file.write("Trạng thái: Đã kiểm định xong.\n")
+import os
+
+log_path = "sensor_log.csv"
+is_new_or_empty = (not os.path.exists(log_path)) or (os.path.getsize(log_path) == 0)
+
+with open(log_path, "a", encoding="utf-8") as file:
+    if is_new_or_empty:
+        file.write("sensor_id,temperature_c,adc_value\n")
+    file.write("ST09,28.4,2640\n")
 ```
 
-### 4.6.2. Xử lý lỗi khi tệp đầu vào không tồn tại
+### 4.6.2. Tại sao tệp văn bản không thể chèn hoặc xóa dòng trực tiếp tại chỗ?
 
-Khi mở tệp ở chế độ `"r"` mà sai tên tệp hoặc sai thư mục làm việc, Python phát sinh ngoại lệ `FileNotFoundError`. Ta bọc thao tác mở tệp bằng khối `try-except FileNotFoundError` để thông báo rõ nguyên nhân:
+Về mặt tổ chức dữ liệu ở mức hệ điều hành, một tệp văn bản (`TXT`/`CSV`) là một **dòng byte tuần tự liên tiếp** trên đĩa; mỗi dòng có độ dài ký tự khác nhau và được phân tách bởi ký tự xuống dòng (`\n` hoặc `\r\n`). Hệ thống tệp **không cung cấp phép toán "chèn thêm vài byte vào giữa tệp" hay "rút gọn vài byte ở giữa tệp"** — nếu muốn chèn hoặc xóa một dòng ở vị trí bất kỳ, toàn bộ phần dữ liệu nằm phía sau vị trí đó đều phải dịch chuyển.
+
+Do đó, trong lập trình Python, mọi thao tác **chèn dòng**, **cập nhật (sửa) dòng** và **xóa dòng** trên tệp văn bản cỡ nhỏ và vừa đều thực hiện theo **quy trình 3 bước chuẩn**:
+1. **Đọc** toàn bộ các dòng hiện có vào danh sách `lines` (bằng `file.readlines()`).
+2. **Biến đổi** danh sách `lines` trong bộ nhớ (dùng `insert()`, gán cập nhật phần tử, hoặc lọc bỏ các dòng cần xóa).
+3. **Ghi** danh sách `lines` đã xử lý ra tệp đích (ưu tiên ghi sang **tệp mới** để bảo toàn tệp gốc, hoặc ghi vào **tệp tạm rồi thay thế an toàn** bằng `os.replace()`).
+
+### 4.6.3. Kỹ thuật chèn dòng, cập nhật dòng và xóa dòng trong tệp văn bản
+
+#### (a) Chèn dòng vào vị trí xác định (đầu tệp hoặc giữa tệp)
+
+Ví dụ: chèn dòng tiêu đề bị thiếu vào đầu tệp (`index = 0`) hoặc chèn một bản ghi đo bù vào vị trí ngay sau dòng tiêu đề (`index = 1`):
+
+```python
+with open("sensor_log.csv", "r", encoding="utf-8") as file:
+    lines = file.readlines()
+
+# Chèn một bản ghi hiệu chuẩn ngay sau dòng tiêu đề (chỉ số 1)
+new_record = "ST00,25.0,2482\n"
+lines.insert(1, new_record)
+
+with open("sensor_log_inserted.csv", "w", encoding="utf-8") as file:
+    file.writelines(lines)
+```
+
+#### (b) Cập nhật (sửa) nội dung một dòng theo điều kiện
+
+Ví dụ: cảm biến `ST02` được đo lại với giá trị chính xác `26.8 °C`, `ADC = 2510`; chương trình duyệt qua từng dòng và chỉ thay thế dòng bắt đầu bằng `"ST02,"`:
+
+```python
+with open("sensor_log.csv", "r", encoding="utf-8") as file:
+    lines = file.readlines()
+
+updated_lines = []
+for line in lines:
+    if line.startswith("ST02,"):
+        updated_lines.append("ST02,26.8,2510\n")
+    else:
+        updated_lines.append(line)
+
+with open("sensor_log_updated.csv", "w", encoding="utf-8") as file:
+    file.writelines(updated_lines)
+```
+
+#### (c) Xóa dòng theo điều kiện (giữ nguyên dòng tiêu đề)
+
+Ví dụ: loại bỏ toàn bộ bản ghi của cảm biến hỏng `ST04` hoặc các dòng trống khỏi tệp nhật ký:
+
+```python
+with open("sensor_log.csv", "r", encoding="utf-8") as file:
+    lines = file.readlines()
+
+kept_lines = []
+for idx, line in enumerate(lines):
+    if idx == 0:
+        kept_lines.append(line)  # Luôn giữ dòng tiêu đề
+    elif line.strip() != "" and not line.startswith("ST04,"):
+        kept_lines.append(line)
+
+with open("sensor_log_cleaned.csv", "w", encoding="utf-8") as file:
+    file.writelines(kept_lines)
+```
+
+#### (d) Ghi tệp lớn và thay thế nguyên tử an toàn (`os.replace()`)
+
+- **Khi tệp có dung lượng rất lớn** (hàng triệu dòng, không nên nạp hết bằng `readlines()`): ta mở đồng thời tệp nguồn ở chế độ `"r"` và tệp tạm (`sensor_log.tmp`) ở chế độ `"w"`, duyệt từng dòng theo luồng (`for line in src:`), bỏ qua dòng cần xóa hoặc ghi thêm dòng cần chèn vào `dst`. Cách này chỉ tốn bộ nhớ bằng đúng **1 dòng** tại mỗi thời điểm ($O(1)$ RAM).
+- **Khi bắt buộc phải cập nhật chính tệp hiện có:** thay vì mở trực tiếp tệp gốc bằng `"w"` (nếu mất điện hoặc lỗi giữa chừng sẽ mất sạch cả dữ liệu cũ lẫn mới), ta ghi hoàn chỉnh sang tệp tạm `sensor_log.tmp`, đóng tệp rồi gọi `os.replace("sensor_log.tmp", "sensor_log.csv")` để hệ điều hành tráo đổi nguyên tử (*atomic replace*).
+- **Nguyên tắc trong bài thực hành đo lường:** luôn ưu tiên xuất ra **tệp mới độc lập** (`valid_data.csv`, `sensor_report.txt`) và giữ nguyên tệp đo gốc (*Data Integrity*).
+
+### 4.6.4. Xử lý lỗi tệp (`FileNotFoundError`, `FileExistsError`)
+
+Khi mở tệp ở chế độ `"r"` mà sai tên tệp hoặc sai thư mục làm việc, Python phát sinh ngoại lệ `FileNotFoundError`; khi tạo tệp bằng chế độ `"x"` mà tệp đã tồn tại, Python phát sinh `FileExistsError`. Ta bọc thao tác mở tệp bằng khối `try-except` để thông báo rõ nguyên nhân:
 
 ```python
 try:
@@ -130,7 +231,7 @@ except FileNotFoundError:
 
 ### 4.7.1. Bước chuyển từ dữ liệu đơn trường (`TXT`) sang dữ liệu nhiều trường có cấu trúc (`CSV`)
 
-Trước khi đi vào quy trình đầy đủ cho tệp `CSV`, cần làm rõ mối liên hệ giữa việc đọc tệp `TXT` (đã thực hiện ở Ví dụ 4.1) và đọc tệp `CSV`: **về bản chất lưu trữ, `CSV` vẫn là tệp văn bản thuần** — Python mở, đọc từng dòng và đóng tệp bằng đúng cùng một cấu trúc `with open(..., "r", encoding="utf-8")`. Điểm khác biệt duy nhất nằm ở **cấu trúc bên trong mỗi dòng** (Bảng 4.1).
+Trước khi đi vào quy trình đầy đủ cho tệp `CSV`, cần làm rõ mối liên hệ giữa việc đọc tệp `TXT` (đã thực hiện ở Ví dụ 4.1) và đọc tệp `CSV`: **về bản chất lưu trữ, `CSV` vẫn là tệp văn bản thuần** — Python mở, đọc từng dòng và đóng tệp bằng đúng cùng một cấu trúc `with open(..., "r", encoding="utf-8")`. Điểm khác biệt duy nhất nằm ở **cấu trúc bên trong mỗi dòng** (Bảng 4.2).
 
 | Tiêu chí so sánh | Dữ liệu lưu ở tệp `TXT` (đơn trường / tự do) | Dữ liệu lưu ở tệp `CSV` (nhiều trường có cấu trúc) |
 | :--- | :--- | :--- |
@@ -246,7 +347,9 @@ if valid_count > 0:
 | :--- | :--- | :--- |
 | Mất toàn bộ dữ liệu cũ trong tệp nhật ký | Mở tệp bằng chế độ `"w"` khi mục đích là bổ sung dòng mới | Chuyển sang chế độ `"a"` để ghi nối tiếp |
 | Lỗi `ValueError` ngay ở dòng đầu tiên của CSV | Quên bỏ qua dòng tiêu đề `sensor_id,temperature_c,adc_value` | Gọi `file.readline()` một lần trước vòng lặp `for line in file:` |
-| Dữ liệu ghép dính trên một dòng khi ghi tệp | `write()` và `writelines()` không tự thêm xuống dòng | Chủ động thêm `\n` ở cuối mỗi dòng chuỗi |
+| Dữ liệu ghép dính trên một dòng khi ghi tệp hoặc `append` | `write()`/`writelines()` không tự thêm `\n`, hoặc tệp cũ thiếu `\n` ở dòng cuối | Chủ động thêm `\n` ở cuối mỗi dòng chuỗi và kiểm tra tệp rỗng khi ghi tiêu đề |
+| Hỏng cấu trúc dòng khi dùng `"r+"` sửa giữa tệp | `"r+"` ghi đè theo từng byte chứ không tự dịch chuyển dữ liệu phía sau | Đọc các dòng vào danh sách (hoặc duyệt từng dòng sang tệp tạm), biến đổi rồi ghi lại qua tệp mới / `os.replace()` |
+| Mất sạch dữ liệu gốc khi chương trình lỗi giữa chừng lúc ghi đè | Mở trực tiếp tệp gốc bằng `"w"` để cập nhật tại chỗ | Ghi sang tệp đầu ra mới (hoặc ghi xong tệp `.tmp` rồi mới gọi `os.replace()`) |
 | Lỗi `FileNotFoundError` dù tệp có tồn tại | Thư mục làm việc hiện tại khác thư mục chứa tệp | Kiểm tra đường dẫn tương đối (`data/sensor_log.csv`) và bọc `try-except FileNotFoundError` |
 | Lỗi `ZeroDivisionError` khi tệp toàn dòng lỗi | Không kiểm tra `valid_count > 0` trước khi tính trung bình | Luôn kiểm tra số bản ghi hợp lệ lớn hơn `0` trước khi chia |
 | Bỏ qua sai mọi loại lỗi trong im lặng | Dùng `except:` tổng quát cho toàn bộ chương trình | Tách riêng `FileNotFoundError` và `ValueError`, in rõ lý do loại bản ghi |
@@ -273,6 +376,9 @@ if valid_count > 0:
 4. Khi nào nên dùng `file.readline()`, khi nào dùng `file.read()` và khi nào dùng `for line in file:`?
 5. Vì sao phải gọi `line.strip()` trước khi gọi `line.split(",")`?
 6. Điều gì xảy ra nếu mở một tệp có 100 dòng hợp lệ và 10 dòng lỗi mà không có kiểm tra cấu trúc và `try-except ValueError`?
+7. Giải thích vì sao tệp văn bản không thể chèn hoặc xóa một dòng ở giữa tệp trực tiếp tại chỗ, và trình bày quy trình 3 bước chuẩn để chèn/cập nhật/xóa dòng.
+8. So sánh ưu và nhược điểm giữa việc cập nhật tệp bằng cách mở trực tiếp chế độ `"w"` với cách ghi qua tệp tạm `.tmp` rồi thay thế bằng `os.replace()`.
+9. Khi một tệp nhật ký đo có hàng triệu dòng cần xóa các dòng lỗi, vì sao không nên dùng `readlines()` mà nên mở đồng thời hai luồng tệp (`src` và `dst`)?
 
 ---
 
