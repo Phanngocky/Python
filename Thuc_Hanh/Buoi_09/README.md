@@ -1,6 +1,6 @@
 # BUỔI 09 – NUMPY: LỌC DỮ LIỆU, THỐNG KÊ VÀ PHÁT HIỆN GIÁ TRỊ BẤT THƯỜNG
 
-- **Liên kết lý thuyết:** [Chương 7 – NumPy: Mảng số (`ndarray`), Vectơ hóa và Lọc dữ liệu đo](../../Ly_Thuyet/Chuong_07_NumPy_Mang_So_Va_Loc_Du_Lieu/Chuong_07_NumPy_Mang_So_Va_Loc_Du_Lieu.md)
+- **Liên kết lý thuyết:** [Chương 7 – NumPy: Mảng số (`ndarray`), Vectơ hóa và Lọc dữ liệu đo](../../Ly_Thuyet/Chuong_07_NumPy_Mang_So_Va_Loc_Du_Lieu.md)
 - **Thời lượng:** 1 tiết lý thuyết định hướng + 3 tiết thực hành tại lớp (PBL + Lớp học đảo ngược)
 - **Trọng tâm:** Boolean Mask, kết hợp đa điều kiện `&`/`|`/`~`, `np.count_nonzero()`, `np.where(mask)[0]`, phân biệt 3 nhóm trạng thái (cảnh báo, ngoài giới hạn kỹ thuật, khác biệt thống kê $|x_i - \mu| > k\sigma$) và bảo toàn dữ liệu gốc.
 

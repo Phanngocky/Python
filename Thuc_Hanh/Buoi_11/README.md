@@ -1,6 +1,6 @@
 # BUỔI 11 – PANDAS: QUẢN LÝ, TỔ CHỨC VÀ PHÂN TÍCH DỮ LIỆU DẠNG BẢNG
 
-- **Liên kết lý thuyết:** [Chương 8 – Trực quan hóa (`Matplotlib`), Dữ liệu bảng (`Pandas`) và Phân tích – Dự báo dữ liệu](../../Ly_Thuyet/Chuong_08_Matplotlib_Pandas_Va_Nhap_Mon_ML_DL/Chuong_08_Matplotlib_Pandas_Va_Nhap_Mon_ML_DL.md)
+- **Liên kết lý thuyết:** [Chương 8 – Trực quan hóa (`Matplotlib`), Dữ liệu bảng (`Pandas`) và Phân tích – Dự báo dữ liệu](../../Ly_Thuyet/Chuong_08_Matplotlib_Pandas_Va_Nhap_Mon_ML_DL.md)
 - **Thời lượng:** 1 tiết lý thuyết định hướng + 3 tiết thực hành tại lớp
 - **Dữ liệu chuẩn:** Mạng lưới 12 trạm cảm biến (`data/measurements.csv` – 578 bản ghi, `data/voltage_measurements.csv`)
 - **Trọng tâm:** `Series`, `DataFrame`, `read_csv()`, `to_csv(index=False)`, khảo sát chất lượng & phân biệt 4 loại lỗi dữ liệu, `dropna(subset=...)`, `sort_values()`, `groupby("Sensor_ID").agg(...)` và tạo bảng cầu nối `forecast_prep_s01.csv` (`HW11.3`) cho Buổi 12.

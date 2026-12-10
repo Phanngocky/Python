@@ -1,6 +1,6 @@
 # BUỔI 08 – NUMPY: MẢNG SỐ, VECTƠ HÓA VÀ XỬ LÝ DỮ LIỆU ĐO
 
-- **Liên kết lý thuyết:** [Chương 7 – NumPy: Mảng số (`ndarray`), Vectơ hóa và Lọc dữ liệu đo](../../Ly_Thuyet/Chuong_07_NumPy_Mang_So_Va_Loc_Du_Lieu/Chuong_07_NumPy_Mang_So_Va_Loc_Du_Lieu.md)
+- **Liên kết lý thuyết:** [Chương 7 – NumPy: Mảng số (`ndarray`), Vectơ hóa và Lọc dữ liệu đo](../../Ly_Thuyet/Chuong_07_NumPy_Mang_So_Va_Loc_Du_Lieu.md)
 - **Thời lượng:** 1 tiết lý thuyết định hướng + 3 tiết thực hành tại lớp (PBL + Lớp học đảo ngược)
 - **Trọng tâm:** `ndarray`, `np.array`/`arange`/`linspace`, `ndim`/`shape`/`size`/`dtype`, slicing, vectơ hóa ADC 12 bit, `np.sum/mean/min/max/std`, kiểm chứng `np.testing.assert_allclose()` và làm quen Boolean Mask đơn điều kiện.
 - **Giới hạn kiến thức:** Chưa dùng `Pandas`, `Matplotlib`, lọc đa điều kiện chuyên sâu (Buổi 09) hay học máy.

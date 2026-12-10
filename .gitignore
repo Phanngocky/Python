@@ -1,15 +1,17 @@
-.obsidian/
-__pycache__/
-*.pyc
-.ipynb_checkpoints/
-.venv/
-~$*.docx
-~$*.xlsx
-~$*.pptx
-Thumbs.db
-.DS_Store
+# Chỉ theo dõi thư mục Lý thuyết (Ly_Thuyet/) và Bài tập thực hành (Thuc_Hanh/)
+*
+!.gitignore
+!README.md
+!Ly_Thuyet/
+!Ly_Thuyet/**
+!Thuc_Hanh/
+!Thuc_Hanh/**
 
-# Khong day tai lieu ca nhan / khong lien quan hoc phan
-Lab/lab1/TTr cu di du tuyen TS PhanNgocKy.doc
-Lab/lab1/Phu luc thong bao tuyen trinh do tien si.docx
-Lab/lab1/Thông báo tuyển sinh đào tạo trình độ TS 2026.pdf
+# Bỏ qua tệp tạm hệ thống / Python bên trong hai thư mục trên
+**/__pycache__/
+**/*.pyc
+**/.ipynb_checkpoints/
+**/~$*.docx
+**/~$*.xlsx
+**/.DS_Store
+**/Thumbs.db

@@ -1,7 +1,7 @@
 # THỰC HÀNH BUỔI 01: PYTHON CƠ BẢN VÀ CÁC ĐẠI LƯỢNG KỸ THUẬT
 
 - **Thời lượng:** 1 tiết lý thuyết (45 phút) + 3 tiết thực hành (150 phút)
-- **Liên kết lý thuyết:** [Chương 1 – Python cơ bản và các đại lượng kỹ thuật](../../Ly_Thuyet/Chuong_01_Python_Co_Ban_Va_Dai_Luong_Ky_Thuat/Chuong_01_Python_Co_Ban_Va_Dai_Luong_Ky_Thuat.md)
+- **Liên kết lý thuyết:** [Chương 1 – Python cơ bản và các đại lượng kỹ thuật](../../Ly_Thuyet/Chuong_01_Python_Co_Ban_Va_Dai_Luong_Ky_Thuat.md)
 - **Quy ước nhật ký chạy mẫu:** Phần chương trình in ra hiển thị chữ thường; phần dữ liệu người dùng nhập từ bàn phím được **in đậm**.
 - **Giới hạn kiến thức:** Chỉ viết chương trình **tuần tự**; không sử dụng `if`, vòng lặp, danh sách, từ điển, hàm `def` hay `try-except`.
 
