@@ -1,9 +1,9 @@
-# THỰC HÀNH BUỔI 01 (LAB 1): PYTHON CƠ BẢN VÀ CÁC ĐẠI LƯỢNG KỸ THUẬT
+# THỰC HÀNH BUỔI 01: PYTHON CƠ BẢN VÀ CÁC ĐẠI LƯỢNG KỸ THUẬT
 
 - **Thời lượng:** 1 tiết lý thuyết (45 phút) + 3 tiết thực hành (150 phút)
 - **Liên kết lý thuyết:** [Chương 1 – Python cơ bản và các đại lượng kỹ thuật](../../Ly_Thuyet/Chuong_01_Python_Co_Ban_Va_Dai_Luong_Ky_Thuat/Chuong_01_Python_Co_Ban_Va_Dai_Luong_Ky_Thuat.md)
-- **Quy ước nhật ký chạy mẫu:** Trong các tệp Word (`03_Class_Exercises.docx`, `04_Homework.docx`), dữ liệu người dùng nhập được **in đậm và gạch chân**; trong Markdown dưới đây được đặt trong cặp **`<...>`** hoặc ghi chú rõ ngay trên dòng nhập.
-- **Giới hạn kiến thức:** Chỉ viết chương trình **tuần tự**; không dùng `if`, vòng lặp, `list`, `dict`, `def` hay `try-except`.
+- **Quy ước nhật ký chạy mẫu:** Phần chương trình in ra hiển thị chữ thường; phần dữ liệu người dùng nhập từ bàn phím được **<u>in đậm và gạch chân</u>**.
+- **Giới hạn kiến thức:** Chỉ viết chương trình **tuần tự**; không sử dụng `if`, vòng lặp, danh sách, từ điển, hàm `def` hay `try-except`.
 
 ---
 
@@ -11,19 +11,19 @@
 
 ### Bài 1 (BT1.1) – Nhập và hiển thị thông tin cảm biến *(15 phút)*
 
-Viết chương trình Python đọc mã cảm biến (chuỗi) và nhiệt độ đo được (số thực, °C), sau đó hiển thị lại thông tin với nhiệt độ làm tròn 2 chữ số thập phân.
+Viết chương trình Python đọc mã cảm biến (chuỗi) và nhiệt độ đo được (số thực, đơn vị °C) từ bàn phím, sau đó hiển thị lại thông tin cảm biến với nhiệt độ làm tròn đến 2 chữ số thập phân. Nhật ký chạy mẫu (dữ liệu người dùng nhập được **<u>in đậm và gạch chân</u>**):
 
-```text
-Enter sensor ID: ST01
-Enter temperature (C): 25.6
-Sensor: ST01
-Temperature: 25.60 C
+<pre>
+Nhập mã cảm biến: <b><u>ST01</u></b>
+Nhập nhiệt độ (°C): <b><u>25.6</u></b>
+Cảm biến: ST01
+Nhiệt độ: 25.60 °C
 
-Enter sensor ID: ST04
-Enter temperature (C): 24.85
-Sensor: ST04
-Temperature: 24.85 C
-```
+Nhập mã cảm biến: <b><u>ST04</u></b>
+Nhập nhiệt độ (°C): <b><u>24.85</u></b>
+Cảm biến: ST04
+Nhiệt độ: 24.85 °C
+</pre>
 
 **Hàm / cú pháp gợi ý:** `input`, `float`, `print`, `f-string (:.2f)`
 
@@ -31,25 +31,25 @@ Temperature: 24.85 C
 
 ### Bài 2 (BT1.2) – Chuyển đổi giá trị ADC 12 bit sang điện áp *(25 phút)*
 
-Viết chương trình đọc giá trị ADC 12 bit (`0–4095`, $V_{\text{ref}} = 3.3\text{ V}$), tính điện áp theo công thức $V = \frac{ADC}{4095} \times 3.3$ và hiển thị kết quả đến 3 chữ số thập phân.
+Một vi điều khiển sử dụng bộ ADC 12 bit (giá trị nguyên từ `0` đến `4095`) với điện áp tham chiếu $V_{\text{ref}} = 3.3\text{ V}$. Viết chương trình đọc một giá trị ADC từ bàn phím, tính điện áp tương ứng theo công thức lý tưởng $V = \frac{ADC}{4095} \times 3.3$ và hiển thị kết quả đến 3 chữ số thập phân. Nhật ký chạy mẫu (dữ liệu người dùng nhập được **<u>in đậm và gạch chân</u>**):
 
-```text
-Enter ADC value: 0
-ADC: 0
-Voltage: 0.000 V
+<pre>
+Nhập giá trị ADC: <b><u>0</u></b>
+Giá trị ADC: 0
+Điện áp: 0.000 V
 
-Enter ADC value: 1000
-ADC: 1000
-Voltage: 0.806 V
+Nhập giá trị ADC: <b><u>1000</u></b>
+Giá trị ADC: 1000
+Điện áp: 0.806 V
 
-Enter ADC value: 2500
-ADC: 2500
-Voltage: 2.015 V
+Nhập giá trị ADC: <b><u>2500</u></b>
+Giá trị ADC: 2500
+Điện áp: 2.015 V
 
-Enter ADC value: 4095
-ADC: 4095
-Voltage: 3.300 V
-```
+Nhập giá trị ADC: <b><u>4095</u></b>
+Giá trị ADC: 4095
+Điện áp: 3.300 V
+</pre>
 
 **Hàm / cú pháp gợi ý:** `input`, `int`, `print`, `f-string (:.3f)`, toán tử số học (`/`, `*`)
 
@@ -57,19 +57,19 @@ Voltage: 3.300 V
 
 ### Bài 3 (BT1.3) – Tính dòng điện theo định luật Ohm *(25 phút)*
 
-Viết chương trình đọc điện áp $V$ (V) và điện trở $R$ ($\Omega$, giả định $R > 0$), tính dòng điện $I = V / R$ và hiển thị theo cả đơn vị A (4 chữ số thập phân) và mA (2 chữ số thập phân).
+Viết chương trình đọc điện áp $V$ (đơn vị V) và điện trở $R$ (đơn vị ohm, giả định $R > 0$) từ bàn phím, tính cường độ dòng điện theo định luật Ohm $I = V / R$ và hiển thị kết quả theo cả đơn vị A (4 chữ số thập phân) và mA (2 chữ số thập phân). Nhật ký chạy mẫu (dữ liệu người dùng nhập được **<u>in đậm và gạch chân</u>**):
 
-```text
-Enter voltage (V): 5
-Enter resistance (ohm): 1000
-Current: 0.0050 A
-Current: 5.00 mA
+<pre>
+Nhập điện áp (V): <b><u>5</u></b>
+Nhập điện trở (ohm): <b><u>1000</u></b>
+Dòng điện: 0.0050 A
+Dòng điện: 5.00 mA
 
-Enter voltage (V): 3.3
-Enter resistance (ohm): 330
-Current: 0.0100 A
-Current: 10.00 mA
-```
+Nhập điện áp (V): <b><u>3.3</u></b>
+Nhập điện trở (ohm): <b><u>330</u></b>
+Dòng điện: 0.0100 A
+Dòng điện: 10.00 mA
+</pre>
 
 **Hàm / cú pháp gợi ý:** `input`, `float`, `print`, `f-string (:.4f, :.2f)`, toán tử số học (`/`, `*`)
 
@@ -77,17 +77,17 @@ Current: 10.00 mA
 
 ### Bài 4 (BT1.4) – Tính tổng và trung bình năm phép đo nhiệt độ *(35 phút)*
 
-Viết chương trình đọc lần lượt năm giá trị nhiệt độ (°C) bằng năm biến riêng biệt, sau đó tính và in tổng cùng giá trị trung bình (2 chữ số thập phân).
+Viết chương trình đọc lần lượt năm giá trị nhiệt độ (°C) từ bàn phím bằng năm biến riêng biệt, sau đó tính và hiển thị tổng cùng giá trị trung bình (2 chữ số thập phân). Nhật ký chạy mẫu (dữ liệu người dùng nhập được **<u>in đậm và gạch chân</u>**):
 
-```text
-Measurement 1 (C): 24.5
-Measurement 2 (C): 25.0
-Measurement 3 (C): 25.5
-Measurement 4 (C): 26.0
-Measurement 5 (C): 24.0
-Total: 125.00 C
-Average: 25.00 C
-```
+<pre>
+Nhập phép đo 1 (°C): <b><u>24.5</u></b>
+Nhập phép đo 2 (°C): <b><u>25.0</u></b>
+Nhập phép đo 3 (°C): <b><u>25.5</u></b>
+Nhập phép đo 4 (°C): <b><u>26.0</u></b>
+Nhập phép đo 5 (°C): <b><u>24.0</u></b>
+Tổng: 125.00 °C
+Trung bình: 25.00 °C
+</pre>
 
 **Hàm / cú pháp gợi ý:** `input`, `float`, `print`, `f-string (:.2f)`, dấu ngoặc `()`, toán tử số học (`+`, `/`)
 
@@ -95,23 +95,23 @@ Average: 25.00 C
 
 ### Bài 5 (BT1.5) – Tổng hợp thông tin ba cảm biến *(35 phút)*
 
-Viết chương trình đọc mã và nhiệt độ (°C) của ba cảm biến bằng các biến tường minh, tính nhiệt độ trung bình của ba cảm biến và hiển thị thành bảng kết quả.
+Viết chương trình đọc mã và nhiệt độ (°C) của ba cảm biến bằng các biến tường minh, tính nhiệt độ trung bình của ba cảm biến và hiển thị thành bảng kết quả. Nhật ký chạy mẫu (dữ liệu người dùng nhập được **<u>in đậm và gạch chân</u>**):
 
-```text
-Sensor 1 ID: ST01
-Sensor 1 temperature (C): 24.5
-Sensor 2 ID: ST02
-Sensor 2 temperature (C): 25.1
-Sensor 3 ID: ST03
-Sensor 3 temperature (C): 26.3
-SENSOR MEASUREMENT
+<pre>
+Nhập mã cảm biến 1: <b><u>ST01</u></b>
+Nhập nhiệt độ cảm biến 1 (°C): <b><u>24.5</u></b>
+Nhập mã cảm biến 2: <b><u>ST02</u></b>
+Nhập nhiệt độ cảm biến 2 (°C): <b><u>25.1</u></b>
+Nhập mã cảm biến 3: <b><u>ST03</u></b>
+Nhập nhiệt độ cảm biến 3 (°C): <b><u>26.3</u></b>
+BẢNG ĐO CẢM BIẾN
 ------------------------------
-ST01: 24.50 C
-ST02: 25.10 C
-ST03: 26.30 C
+ST01: 24.50 °C
+ST02: 25.10 °C
+ST03: 26.30 °C
 ------------------------------
-Average temperature: 25.30 C
-```
+Nhiệt độ trung bình: 25.30 °C
+</pre>
 
 **Hàm / cú pháp gợi ý:** `input`, `float`, `print`, `f-string (:.2f)`, toán tử số học (`+`, `/`)
 
@@ -121,21 +121,21 @@ Average temperature: 25.30 C
 
 ### Bài 1 (HW1.1 – Củng cố) – Tính điện áp và điện áp trung bình từ năm giá trị ADC
 
-Viết chương trình nhập riêng đúng năm giá trị ADC 12 bit ($V_{\text{ref}} = 3.3\text{ V}$), tính điện áp tương ứng cho từng mẫu và điện áp trung bình đến 3 chữ số thập phân.
+Viết chương trình nhập riêng đúng năm giá trị ADC 12 bit ($V_{\text{ref}} = 3.3\text{ V}$), tính điện áp tương ứng cho từng mẫu và điện áp trung bình đến 3 chữ số thập phân. Nhật ký chạy mẫu (dữ liệu người dùng nhập được **<u>in đậm và gạch chân</u>**):
 
-```text
-ADC 1: 500
-ADC 2: 1200
-ADC 3: 2000
-ADC 4: 2800
-ADC 5: 3500
-ADC 1 (500): 0.403 V
-ADC 2 (1200): 0.967 V
-ADC 3 (2000): 1.612 V
-ADC 4 (2800): 2.256 V
-ADC 5 (3500): 2.821 V
-Average voltage: 1.612 V
-```
+<pre>
+Nhập giá trị ADC 1: <b><u>500</u></b>
+Nhập giá trị ADC 2: <b><u>1200</u></b>
+Nhập giá trị ADC 3: <b><u>2000</u></b>
+Nhập giá trị ADC 4: <b><u>2800</u></b>
+Nhập giá trị ADC 5: <b><u>3500</u></b>
+Mẫu 1 (ADC = 500): 0.403 V
+Mẫu 2 (ADC = 1200): 0.967 V
+Mẫu 3 (ADC = 2000): 1.612 V
+Mẫu 4 (ADC = 2800): 2.256 V
+Mẫu 5 (ADC = 3500): 2.821 V
+Điện áp trung bình: 1.612 V
+</pre>
 
 **Hàm / cú pháp gợi ý:** `input`, `int`, `print`, `f-string (:.3f)`, toán tử số học (`+`, `/`, `*`)
 
@@ -143,18 +143,18 @@ Average voltage: 1.612 V
 
 ### Bài 2 (HW1.2 – Vận dụng) – Phân tích chuỗi năm phép đo nhiệt độ
 
-Viết chương trình nhập riêng năm giá trị nhiệt độ (°C), tính tổng, trung bình và độ chênh lệch giữa mẫu thứ năm và mẫu thứ nhất ($t_5 - t_1$).
+Viết chương trình nhập riêng năm giá trị nhiệt độ (°C), tính tổng, trung bình và độ chênh lệch giữa mẫu thứ năm và mẫu thứ nhất ($t_5 - t_1$). Nhật ký chạy mẫu (dữ liệu người dùng nhập được **<u>in đậm và gạch chân</u>**):
 
-```text
-Temperature 1 (C): 23.8
-Temperature 2 (C): 24.2
-Temperature 3 (C): 24.5
-Temperature 4 (C): 25.1
-Temperature 5 (C): 24.9
-Total: 122.50 C
-Average: 24.50 C
-Difference (t5 - t1): 1.10 C
-```
+<pre>
+Nhập nhiệt độ 1 (°C): <b><u>23.8</u></b>
+Nhập nhiệt độ 2 (°C): <b><u>24.2</u></b>
+Nhập nhiệt độ 3 (°C): <b><u>24.5</u></b>
+Nhập nhiệt độ 4 (°C): <b><u>25.1</u></b>
+Nhập nhiệt độ 5 (°C): <b><u>24.9</u></b>
+Tổng: 122.50 °C
+Trung bình: 24.50 °C
+Chênh lệch (mẫu 5 - mẫu 1): 1.10 °C
+</pre>
 
 **Hàm / cú pháp gợi ý:** `input`, `float`, `print`, `f-string (:.2f)`, toán tử số học (`+`, `-`, `/`)
 
