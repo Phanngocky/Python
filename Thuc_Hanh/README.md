@@ -1,5 +1,9 @@
 # HỆ THỐNG BÀI TẬP THỰC HÀNH THEO TỪNG BUỔI (BUỔI 01 – BUỔI 12)
 
+> **Quy định thực hành bắt buộc:**
+> - Sinh viên **phải mang theo máy tính cá nhân** mỗi buổi học để làm bài tập tại lớp và **nộp bài lên hệ thống LMS theo đúng thời gian quy định**.
+> - Sinh viên **phải làm và nộp đầy đủ bài tập tự nghiên cứu sau mỗi buổi học**; đây là **điều kiện bắt buộc để được tham gia bài kiểm tra cuối kỳ bằng hình thức báo cáo đồ án (*Project*)**.
+
 Mỗi tệp `Buoi_XX_...md` chứa đầy đủ **Bài tập thực hành tại lớp** và **Bài tập về nhà** của buổi tương ứng. Tệp dữ liệu đầu vào dùng cho sinh viên nằm tại [`data/`](data/).
 
 | Buổi | Nội dung thực hành | Chương lý thuyết liên kết |

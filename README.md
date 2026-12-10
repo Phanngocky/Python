@@ -2,6 +2,8 @@
 
 Kho học liệu học phần **Python và Ứng dụng** cho sinh viên năm thứ hai khối ngành Kỹ thuật Điện – Điện tử, Điện tử – Viễn thông và Kỹ thuật máy tính (mới làm quen với Python, **đã có nền tảng lập trình C** về kiểu biến, biến cục bộ/toàn cục, lưu đồ, điều kiện và vòng lặp) — gồm 12 Chương lý thuyết cân đối chuẩn xuất bản và 12 Buổi thực hành.
 
+> **Quy định học phần:** Sinh viên bắt buộc mang theo **máy tính cá nhân** mỗi buổi học để làm bài tập tại lớp và nộp lên **LMS** đúng thời gian quy định; đồng thời phải hoàn thành và nộp đầy đủ **bài tập tự nghiên cứu sau mỗi buổi học** như điều kiện bắt buộc để tham gia bài kiểm tra cuối kỳ bằng hình thức **báo cáo đồ án (*Project*)**.
+
 ## 1. [`Ly_Thuyet/`](Ly_Thuyet/) — Giáo trình lý thuyết (12 Chương + Mở đầu & Phụ lục)
 - [Phần mở đầu](Ly_Thuyet/00_Phan_Mo_Dau.md)
 - **Phần I. Nền tảng lập trình Python:**

@@ -19,9 +19,12 @@ Sau khi hoàn thành giáo trình, sinh viên có khả năng:
 6. Sử dụng `Pandas` để quản lý, xử lý dữ liệu thiếu có căn cứ và tổng hợp dữ liệu bảng nhiều trạm.
 7. Tích hợp thành quy trình hoàn chỉnh từ đầu vào đa nguồn đến báo cáo, dự báo tuyến tính cơ bản và nhận thức rõ giới hạn khoa học của mô hình.
 
-## 4. Hướng dẫn sử dụng giáo trình và nguyên tắc liên kết Lý thuyết – Thực hành
+## 4. Hướng dẫn sử dụng giáo trình và quy định tham gia học phần
 - Giáo trình lý thuyết (**12 Chương**) và hệ thống thực hành (**12 Buổi**) liên kết chặt chẽ nhưng tổ chức độc lập tương đối: một kiến thức (ví dụ `Matplotlib` hoặc hàm cơ bản) có thể được sử dụng sớm trong bài thực hành theo mã mẫu có hướng dẫn, sau đó được giải thích đầy đủ bản chất, nguyên lý và lỗi thường gặp tại chương lý thuyết tương ứng.
 - Sinh viên cần đọc trước mục tiêu, nguyên lý và ví dụ của chương liên quan trước giờ lên lớp, tự chạy lại toàn bộ mã nguồn ví dụ và kiểm tra câu hỏi ôn tập cuối chương.
+- **Quy định thực hành bắt buộc và điều kiện dự thi cuối kỳ:**
+  - Sinh viên **bắt buộc mang theo máy tính cá nhân** trong mỗi buổi học để thực hành, hoàn thành bài tập tại lớp và **nộp bài lên hệ thống LMS theo đúng thời gian quy định**.
+  - Sinh viên **phải thực hiện và nộp đầy đủ bài tập tự nghiên cứu sau mỗi buổi học** theo tiến độ trên LMS; việc hoàn thành đầy đủ chuỗi bài tập này là **điều kiện bắt buộc để được tham gia bài kiểm tra cuối kỳ bằng hình thức báo cáo đồ án (*Project*)**.
 
 ## 5. Quy ước trình bày mã nguồn, đơn vị và dữ liệu xuyên suốt
 - **Bối cảnh xuyên suốt:** Hệ thống giám sát gồm **12 trạm cảm biến** (`S01`–`S12`) bố trí trong khu vực hình chữ nhật ($X \in \{10, 20, 30, 40\}$, $Y \in \{10, 20, 30\}$, đơn vị `m`), ghi nhận 4 đại lượng (`Temperature_C` `°C`, `Humidity_pct` `%`, `Light_lux` `lux`, `Voltage_V` `V`) trong `24` thời điểm (`00:00` → `23:00`) = **`288` bản ghi**. Không sử dụng tên thành phố hoặc địa danh có thật.
