@@ -97,7 +97,7 @@ Mỗi khi mở tệp, hệ điều hành duy trì một **con trỏ tệp** (*fi
 - `file.tell()` trả về vị trí hiện tại của con trỏ (tính theo byte từ đầu tệp).
 - `file.seek(0)` đưa con trỏ quay về đầu tệp (thường dùng khi cần đọc lại từ đầu mà không đóng/mở lại tệp).
 
-Ngoài ba chế độ cơ bản `"r"`, `"w"`, `"a"`, lập trình viên kỹ thuật cần nắm rõ chế độ tạo mới an toàn `"x"` và nhóm chế độ đọc–ghi kết hợp (`"r+"`, `"w+"`, `"a+"`) trong Bảng 4.1:
+Ngoài ba chế độ cơ bản `"r"`, `"w"`, `"a"`, người lập trình cần nắm rõ chế độ tạo mới an toàn `"x"` và nhóm chế độ đọc–ghi kết hợp (`"r+"`, `"w+"`, `"a+"`) trong Bảng 4.1:
 
 | Chế độ | Chức năng chính | Nếu tệp chưa tồn tại | Nếu tệp đã tồn tại | Vị trí con trỏ ban đầu |
 | :--- | :--- | :--- | :--- | :--- |
