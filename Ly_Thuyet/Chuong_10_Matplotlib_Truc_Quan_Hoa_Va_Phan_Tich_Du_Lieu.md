@@ -166,7 +166,7 @@ fig.savefig("output/bt10_2_three_quantities_s01.png")
 plt.close(fig)
 ```
 
-**Phân tích kỹ thuật:** Khi ánh sáng đạt đỉnh vào `11:00–13:00` (~`800 lux`), nhiệt độ tăng lên cực đại khoảng `31 °C` (trễ pha nhẹ ~1 giờ) còn độ ẩm tương đối giảm xuống mức thấp nhất (~`58%`) — quy luật vật lý ngược chiều hiện ra ngay lập tức nhờ dùng chung trục hoành `sharex=True`.
+**Phân tích kỹ thuật:** Khi ánh sáng đạt đỉnh vào `11:00–13:00` (khoảng `800 lux`), nhiệt độ tăng lên cực đại khoảng `31 °C` (trễ pha nhẹ khoảng `1 giờ`) còn độ ẩm tương đối giảm xuống mức thấp nhất (khoảng `58%`) — quy luật vật lý ngược chiều hiện ra ngay lập tức nhờ dùng chung trục hoành `sharex=True`.
 
 ---
 
