@@ -84,19 +84,32 @@ print(f"Trung bình: {np.mean(voltages):.3f} V | Min: {np.min(voltages):.3f} V |
 
 ## 7.6. Boolean Mask, lọc đa điều kiện và phát hiện giá trị bất thường
 
-Ở các chương Python thuần, để lọc các mẫu nhiệt độ vượt ngưỡng `30 °C`, ta duyệt vòng lặp `for` kết hợp `if` và `append()`. Với `NumPy`, **Boolean Mask** thực hiện đúng cùng một ý tưởng lọc đó trên toàn bộ mảng chỉ trong hai dòng gọn gàng:
+### 7.6.1. Bước chuyển từ lọc bằng vòng lặp `for + if` sang `NumPy Boolean Mask`
+
+Ở các chương Python thuần, để tách các mẫu vượt ngưỡng, ta phải tạo danh sách rỗng, duyệt từng phần tử bằng `for`, kiểm tra `if` và gọi `append()`. Với `NumPy`, **Boolean Mask** giữ nguyên logic điều kiện đã học nhưng thực hiện song song trên toàn bộ mảng (Bảng 7.1).
+
+| Tiêu chí so sánh | Lọc bằng `for + if` (Python thuần) | Lọc bằng `Boolean Mask` (`NumPy`) |
+| :--- | :--- | :--- |
+| **Cách thực hiện** | Duyệt từng phần tử, kiểm tra `if` rồi `append()` vào `list` mới | Tạo mảng mặt nạ `True/False` rồi trích xuất một lần bằng `arr[mask]` |
+| **Kết hợp nhiều điều kiện** | Dùng từ khóa `and`, `or`, `not` | Bắt buộc dùng `&`, `|`, `~` và bọc từng điều kiện trong ngoặc đơn `()` |
+| **Đếm & lấy vị trí mẫu** | Dùng biến đếm `count += 1` và chỉ số `i` | Dùng `np.count_nonzero(mask)` (hoặc `np.sum(mask)`) và `np.where(mask)[0]` |
+| **Bảo toàn dữ liệu gốc** | Phải tự tạo `list` mới để không ghi đè `list` gốc | `arr[mask]` mặc định trả về mảng mới, giữ nguyên mảng gốc |
 
 ```python
-# Python thuần: duyệt for + if + append
+# 1. Python thuần: duyệt for + if + append
 high_py = []
 for t in [25.1, 28.5, 31.2, 29.0, 35.0]:
     if t > 30:
         high_py.append(t)
 
-# NumPy Boolean Mask: tạo mặt nạ logic rồi trích xuất trực tiếp
+# 2. NumPy Boolean Mask: biểu diễn đúng cùng điều kiện trên toàn bộ mảng
 temps = np.array([25.1, 28.5, 31.2, 29.0, 35.0])
 high_np = temps[temps > 30]   # array([31.2, 35.0])
 ```
+
+Nhìn theo mạch này, Boolean Mask chính là dạng vectơ hóa của vòng lặp lọc `for + if` quen thuộc.
+
+### 7.6.2. Cơ chế mặt nạ logic và quy tắc kết hợp đa điều kiện
 
 Khi áp dụng phép so sánh lên một `ndarray`, NumPy trả về một **mảng Boolean (*Boolean Mask*)** có cùng kích thước, trong đó mỗi vị trí mang giá trị `True` nếu phần tử tương ứng thỏa điều kiện và `False` nếu không thỏa. Truyền mặt nạ này vào cặp ngoặc vuông `arr[mask]` sẽ trích xuất một mảng con mới mà **không làm thay đổi mảng gốc** (Hình 7.2).
 

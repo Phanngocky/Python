@@ -41,16 +41,26 @@ Sau khi hoàn thành Chương 6, sinh viên có khả năng:
 
 ## 6.4. Ba cấp độ tổ chức dữ liệu cảm biến với `Dictionary`
 
-Để thấy rõ bước chuyển từ **nhiều danh sách song song** (Chương 3–5) sang **`Dictionary`**, xét cùng thao tác tra cứu nhiệt độ của cảm biến `ST02`:
+### 6.4.1. Bước chuyển từ nhiều `List` song song sang `Dictionary` và `Nested Dictionary`
+
+Ở Chương 3 đến Chương 5, dữ liệu nhiều cảm biến được quản lý bằng các danh sách song song (`sensor_ids`, `temperatures`, `adc_values`). Cách làm này vẫn sử dụng cùng các kiểu dữ liệu cơ bản (`str`, `float`, `int`), nhưng buộc người lập trình phải đồng bộ chỉ số vị trí thủ công. Bảng 6.1 làm rõ bước chuyển sang cấu trúc khóa – giá trị của `Dictionary`.
+
+| Tiêu chí so sánh | Nhiều `List` song song (Chương 3–5) | `Dictionary` / `Nested Dictionary` (Chương 6) |
+| :--- | :--- | :--- |
+| **Cách tổ chức dữ liệu** | Tách mỗi đại lượng sang một `list` riêng theo cùng chỉ số `i` | Gom mọi đại lượng của cùng một cảm biến vào một khối gắn khóa định danh |
+| **Cách truy xuất** | Phải biết chỉ số vị trí (`temperatures[1]`) | Truy xuất trực tiếp theo mã và tên trường (`sensors["ST02"]["temperature_c"]`) |
+| **Rủi ro khi cập nhật / xóa** | Xóa hoặc sắp xếp nhầm một `list` sẽ làm lệch toàn bộ quan hệ dữ liệu | Thêm, sửa hoặc xóa trường của một cảm biến không ảnh hưởng cảm biến khác |
+| **Rủi ro lỗi mới** | Lỗi vượt biên chỉ số (`IndexError`) | Lỗi khóa không tồn tại (`KeyError`) → khắc phục bằng `in` và `get(key, None)` |
+| **Khi nào sử dụng** | Chuỗi mẫu số cùng loại của một đại lượng đơn | Đối tượng nhiều thuộc tính hoặc hệ thống nhiều cảm biến cần tra cứu theo mã |
 
 ```python
-# Cách cũ (3 List song song): phải nhớ đúng chỉ số vị trí i = 1 của ST02
+# 1. Cách cũ (3 List song song): phải nhớ đúng chỉ số vị trí i = 1 của ST02
 sensor_ids   = ["ST01", "ST02", "ST03"]
 temperatures = [25.6,   27.4,   29.1]
 adc_values   = [2500,   3120,   1800]
 temp_st02 = temperatures[1]
 
-# Cách mới (Nested Dictionary): tra cứu trực tiếp bằng mã định danh và tên trường
+# 2. Cách mới (Nested Dictionary): tra cứu trực tiếp bằng mã định danh và tên trường
 sensors = {
     "ST01": {"temperature_c": 25.6, "adc_value": 2500},
     "ST02": {"temperature_c": 27.4, "adc_value": 3120},
@@ -59,7 +69,11 @@ sensors = {
 temp_st02 = sensors["ST02"]["temperature_c"]
 ```
 
-Khi thêm bớt hoặc sắp xếp cảm biến, `Dictionary` loại bỏ hoàn toàn nguy cơ lệch chỉ số giữa các danh sách. Hình 6.1 đối chiếu ba cấu trúc dữ liệu nền tảng cùng tiêu chí lựa chọn cho bài toán đo lường:
+Như vậy, `Dictionary` không thay thế hoàn toàn `List` mà giải quyết đúng bài toán tổ chức nhiều thuộc tính gắn với từng cảm biến.
+
+### 6.4.2. Ba cấp độ tổ chức dữ liệu bằng `Dictionary`
+
+Hình 6.1 đối chiếu ba cấu trúc dữ liệu nền tảng cùng tiêu chí lựa chọn cho bài toán đo lường:
 1. **`Dictionary` đơn:** Lưu nhiều thuộc tính của **một cảm biến** hoặc một bản ghi đo.
 2. **`List of Dictionaries`:** Lớp ngoài là `list` lưu tuần tự nhiều bản ghi (phù hợp dữ liệu đọc từng dòng từ tệp CSV), mỗi phần tử là một `dict` có cùng bộ khóa.
 3. **`Nested Dictionary`:** Khóa tầng ngoài là **mã định danh cảm biến** (`"ST01"`, `"ST02"`...), giá trị tương ứng là một `dict` chứa các thông số đo của cảm biến đó.

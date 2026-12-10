@@ -41,26 +41,37 @@ Sau khi hoàn thành Chương 3, sinh viên có khả năng:
 
 ## 3.4. Chuỗi ký tự (`str`) và các thao tác chuẩn hóa
 
-### 3.4.1. Bản chất, bước chuyển từ dữ liệu đơn sang bản ghi chuỗi và tính bất biến
+### 3.4.1. Bước chuyển từ dữ liệu đơn lẻ sang bản ghi chuỗi nhiều trường
 
-Ở Chương 2, mỗi lần nhập chỉ nhận một đại lượng số rời rạc (`temp = float(input(...))`). Trong hệ thống đo lường thực tế, vi điều khiển thường gửi gộp nhiều thông số trên cùng một dòng văn bản dạng `"ST01,25.6,2500"`. Việc xử lý bản ghi mới không bỏ kiến thức cũ mà chỉ bổ sung bước tách chuỗi trước bước chuyển kiểu đã học:
+Ở Chương 2, mỗi lần nhập chỉ tiếp nhận một đại lượng số rời rạc (`temp = float(input(...))`). Trong hệ thống đo lường thực tế, vi điều khiển hoặc bộ ghi dữ liệu thường truyền gộp nhiều thông số trên cùng một dòng chuỗi dạng `"ST01,25.6,2500"`. Về bản chất, quy trình xử lý không bỏ kiến thức Chương 2 mà chỉ bổ sung bước làm sạch và tách chuỗi trước bước chuyển kiểu đã học (Bảng 3.1).
+
+| Tiêu chí so sánh | Dữ liệu đơn lẻ (Chương 1–2) | Bản ghi chuỗi nhiều trường (Chương 3) |
+| :--- | :--- | :--- |
+| **Hình dạng đầu vào** | Một giá trị riêng (`"25.6"` hoặc `"2500"`) | Nhiều trường gộp trên 1 dòng ngăn cách bởi dấu phẩy (`"ST01,25.6,2500"`) |
+| **Bước xử lý trước khi tính** | Ép kiểu trực tiếp `float()` / `int()` | Gọi `strip()` → tách trường bằng `split(",")` → kiểm tra đủ trường → mới ép kiểu từng cột |
+| **Rủi ro lỗi mới** | Sai kiểu số (`ValueError`), ngoài miền giá trị | Thêm lỗi thiếu/thừa trường (`IndexError`) và lỗi trường rỗng (`"ST06,,2200"`) |
+| **Vai trò kỹ thuật** | Luyện phép tính và điều kiện trên từng đại lượng | Nền tảng trực tiếp để đọc từng dòng tệp CSV ở Chương 4 |
 
 ```python
-# Chương 2: một đại lượng đơn lẻ
+# 1. Chương 2: xử lý một đại lượng đơn lẻ
 temp = float("25.6")
 
-# Chương 3: một bản ghi gộp nhiều trường -> tách bằng split(",") rồi mới chuyển kiểu
+# 2. Chương 3: bản ghi nhiều trường -> chỉ thêm bước strip() và split(",") trước ép kiểu
 fields = "ST01,25.6,2500".strip().split(",")
 sensor_id, temp, adc = fields[0], float(fields[1]), int(fields[2])
 ```
+
+Như vậy, xử lý bản ghi chuỗi là phần mở rộng trực tiếp của quy trình chuyển kiểu ở Chương 2, kết hợp thêm các phương thức chuỗi cơ bản dưới đây.
+
+### 3.4.2. Bản chất và tính bất biến của chuỗi
 
 Chuỗi ký tự (`str`) biểu diễn một dãy ký tự có thứ tự. Cần phân biệt rõ chuỗi chứa chữ số `"2500"` với số nguyên `2500`: chuỗi không dùng trực tiếp được trong phép tính số học cho đến khi chuyển kiểu bằng `int()` hoặc `float()`.
 
 **Tính bất biến (*immutable*):** Sau khi tạo chuỗi, ta không thể sửa trực tiếp một ký tự bên trong bằng phép gán `s[0] = "A"`. Mọi phương thức như `strip()`, `upper()`, `replace()` đều trả về một **chuỗi mới**, giữ nguyên chuỗi ban đầu nếu không gán lại.
 
-### 3.4.2. Chỉ số, cắt lát và các phương thức thông dụng
+### 3.4.3. Chỉ số, cắt lát và các phương thức thông dụng
 
-Bảng 3.1 tổng hợp các thao tác chuỗi sử dụng thường xuyên khi xử lý dữ liệu cảm biến.
+Bảng 3.2 tổng hợp các thao tác chuỗi sử dụng thường xuyên khi xử lý dữ liệu cảm biến.
 
 | Cú pháp | Ý nghĩa | Ví dụ kỹ thuật | Kết quả |
 | :--- | :--- | :--- | :--- |

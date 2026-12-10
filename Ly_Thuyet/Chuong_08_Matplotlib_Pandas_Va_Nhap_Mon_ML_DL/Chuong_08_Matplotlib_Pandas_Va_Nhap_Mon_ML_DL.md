@@ -59,24 +59,33 @@ Trực quan hóa hỗ trợ quan sát xu hướng, phân bố và mẫu cần ki
 
 ## 8.5. Quản lý và phân tích dữ liệu bảng bằng `Pandas` (Buổi 11)
 
-Khi dữ liệu gồm nhiều thuộc tính (`Sample`, `Sensor_ID`, `Temperature_C`, `Voltage_V`), việc giữ nhiều mảng `NumPy` song song dễ gây lệch vị trí khi lọc hoặc sắp xếp. **`Pandas DataFrame`** tổ chức toàn bộ các mảng cùng độ dài đó thành một bảng hai chiều đồng bộ theo từng hàng:
+### 8.5.1. Bước chuyển từ nhiều mảng `NumPy` song song sang `Pandas DataFrame`
+
+Ở Buổi 09, khi một phép đo có đồng thời mã cảm biến, nhiệt độ và điện áp, ta phải lưu thành nhiều mảng `NumPy` riêng và tự áp cùng một mặt nạ lên từng mảng. **`Pandas DataFrame`** giữ nguyên tư duy lọc bằng mặt nạ điều kiện (`&`, `|`) của `NumPy`, nhưng gộp các mảng đó thành một bảng hai chiều đồng bộ theo hàng (Bảng 8.1).
+
+| Tiêu chí so sánh | Nhiều mảng `NumPy` song song (Buổi 08–09) | Bảng `Pandas DataFrame` (Buổi 11) |
+| :--- | :--- | :--- |
+| **Lưu trữ nhiều cột khác kiểu** | Mỗi cột một mảng riêng (`str` và `float` tách nhau) | Gộp chung nhiều cột khác kiểu trong cùng một bảng `df` |
+| **Lọc dữ liệu theo điều kiện** | Phải lọc thủ công từng mảng bằng cùng một `mask` | Lọc một lần `df[df["Temperature_C"] > 30]`, toàn bộ cột đi theo đồng bộ |
+| **Thống kê theo nhóm cảm biến** | Tự lấy `np.unique()` và viết vòng lặp `for` tính từng nhóm | Dùng trực tiếp `df.groupby("Sensor_ID").agg(...)` |
+| **Xử lý giá trị thiếu (`NaN`)** | Phải tự lọc kiểm tra thủ công trước khi tính | Hỗ trợ sẵn `isna()`, `dropna(subset=...)` và tự bỏ qua `NaN` trong `mean()` |
 
 ```python
-# NumPy (nhiều mảng song song ở Buổi 09): phải áp cùng một mask cho từng mảng
+# 1. NumPy (Buổi 09): áp cùng một mask lên từng mảng riêng lẻ
 mask = temperature > 30
 sel_id, sel_t, sel_v = sensor_id[mask], temperature[mask], voltage[mask]
 
-# Pandas DataFrame (Buổi 11): lọc một lần, toàn bộ cột đi theo cùng bản ghi
+# 2. Pandas DataFrame (Buổi 11): giữ nguyên biểu thức điều kiện, lọc đồng bộ cả bảng
 high_df = df[df["Temperature_C"] > 30]
 ```
 
-### 8.5.1. Đọc CSV, khảo sát và nguyên tắc xử lý giá trị thiếu (`NaN`)
+### 8.5.2. Đọc CSV, khảo sát và nguyên tắc xử lý giá trị thiếu (`NaN`)
 
 Sau khi gọi `df = pd.read_csv("measurements.csv")`, ta luôn khảo sát bằng `df.shape`, `df.dtypes`, `df.info()`, `df.describe()` và `df.isna().sum()`.
 
 **Nguyên tắc xử lý dữ liệu thiếu:** Không tự ý gọi `df.fillna(0)`, vì `0 °C` hoặc `0 V` là giá trị đo có nghĩa vật lý, không đồng nghĩa với mất dữ liệu. Thay vào đó, chỉ loại các bản ghi thiếu đúng đại lượng đang tính bằng `df.dropna(subset=["Temperature_C"])`.
 
-### 8.5.2. Lọc điều kiện, `groupby().agg()` và xuất CSV
+### 8.5.3. Lọc điều kiện, `groupby().agg()` và xuất CSV
 
 ```python
 summary = df.groupby("Sensor_ID").agg(
@@ -95,18 +104,27 @@ Lưu ý phân biệt `count()` (chỉ đếm giá trị không thiếu `non-null
 
 ## 8.6. Nhập môn Học máy có giám sát và mạng nơ-ron `MLP` (Buổi 12)
 
-Khác với lập trình theo quy tắc cứng, **học máy có giám sát (*Supervised Learning*)** cung cấp tập dữ liệu đã gắn nhãn gồm ma trận đặc trưng đầu vào `X` và véc-tơ nhãn đầu ra `y` để mô hình tự học quy luật phân loại:
+### 8.6.1. Bước chuyển từ lập trình theo quy tắc cứng sang học máy có giám sát
+
+Từ Buổi 02 đến Buổi 11, chương trình phân loại trạng thái cảm biến dựa vào quy tắc ngưỡng do người lập trình viết tường minh. Khi hệ thống có nhiều đại lượng tương tác phức tạp khó đặt ngưỡng thủ công, **học máy có giám sát (*Supervised Learning*)** tiếp nhận tập dữ liệu đã gắn nhãn `(X, y)` để mô hình tự tìm quy luật phân loại (Bảng 8.2).
+
+| Tiêu chí so sánh | Lập trình theo quy tắc cứng (Buổi 02–11) | Học máy có giám sát — `MLP` (Buổi 12) |
+| :--- | :--- | :--- |
+| **Đầu vào thiết kế** | Dữ liệu đo + **quy tắc `if/elif`** do kỹ sư viết sẵn | Dữ liệu đo **`X` + nhãn mẫu `y`** đã gán sẵn |
+| **Cơ chế ra quyết định** | So sánh trực tiếp theo ngưỡng cố định | Tối ưu trọng số mạng nơ-ron qua huấn luyện (`fit()`) rồi dự đoán (`predict()`) |
+| **Khi ngưỡng hoặc quan hệ thay đổi** | Phải tự sửa lại mã nguồn điều kiện | Huấn luyện lại mô hình trên tập dữ liệu mới |
+| **Yêu cầu kiểm định** | Kiểm thử các ca biên (`0`, `30`, `4095`) | Chia `Train/Test` độc lập, chuẩn hóa `StandardScaler`, đánh giá `Accuracy` & `Confusion Matrix` |
 
 ```python
-# Lập trình theo quy tắc (Buổi 02–11): người lập trình viết tường minh ngưỡng
+# 1. Lập trình theo quy tắc (Buổi 02–11): viết tường minh điều kiện ngưỡng
 status = "Warning" if (temp > 32 or volt > 2.8) else "Normal"
 
-# Học máy có giám sát (Buổi 12): mô hình học từ dữ liệu gán nhãn rồi dự đoán mẫu mới
+# 2. Học máy có giám sát (Buổi 12): học từ dữ liệu gán nhãn rồi dự đoán mẫu mới
 model.fit(X_train_scaled, y_train)
 predicted_status = model.predict(X_new_scaled)
 ```
 
-### 8.6.1. Cấu trúc một neuron và mạng `MLP`
+### 8.6.2. Cấu trúc một neuron và mạng `MLP`
 
 Mạng nơ-ron truyền thẳng nhiều lớp (**MLP – *Multi-Layer Perceptron***) gồm lớp đầu vào (*Input layer*), một hoặc nhiều lớp ẩn (*Hidden layers*) và lớp đầu ra (*Output layer*). Mỗi neuron tính tổ hợp tuyến tính theo trọng số và hệ số dịch, sau đó đi qua hàm kích hoạt phi tuyến (như `ReLU`):
 
@@ -114,7 +132,7 @@ $$z = w_1 x_1 + w_2 x_2 + \cdots + w_n x_n + b, \qquad a = f(z)$$
 
 Trong quá trình huấn luyện qua nhiều vòng lặp (*epochs*), mạng so sánh dự đoán với nhãn thực để tính hàm mất mát, dùng **lan truyền ngược (*Backpropagation*)** và bộ tối ưu (như `Adam`) để cập nhật trọng số nhằm giảm sai số.
 
-### 8.6.2. Quy trình chống rò rỉ dữ liệu và đánh giá mô hình
+### 8.6.3. Quy trình chống rò rỉ dữ liệu và đánh giá mô hình
 
 Hình 8.2 tóm lược bốn công đoạn bắt buộc của một quy trình huấn luyện `MLPClassifier` hợp chuẩn kỹ thuật:
 
