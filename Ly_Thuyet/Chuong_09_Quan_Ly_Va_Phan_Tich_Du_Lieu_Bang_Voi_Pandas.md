@@ -1,0 +1,251 @@
+# CHƯƠNG 9: QUẢN LÝ, LỌC VÀ PHÂN TÍCH DỮ LIỆU DẠNG BẢNG VỚI `PANDAS`
+
+> **Thời lượng dự kiến:** 1 giờ lên lớp (chốt cốt lõi & thảo luận) / 3 giờ tự học trước ở nhà (Lớp học đảo ngược)  
+> **Liên kết thực hành:** Buổi 11 (`Thuc_Hanh/Buoi_11/`)  
+> **Ngữ cảnh xuyên suốt:** Quản lý, khảo sát chất lượng, tìm kiếm, lọc, sắp xếp, xử lý dữ liệu thiếu (`NaN`) và tổng hợp báo cáo trên bảng dữ liệu chuẩn 12 trạm cảm biến × 24 giờ (`measurements.csv` – 288 bản ghi và `measurements_missing.csv`).
+
+---
+
+## 9.1. Giới thiệu chương
+
+Ở Chương 6 và Chương 7, dữ liệu đo được lưu dưới dạng `Dictionary` hoặc các mảng `NumPy` rời nhau (`station_ids`, `temps`, `volts`, `humidities`). Khi bảng đo mở rộng lên **7 cột khác kiểu dữ liệu** (`Sample_ID`, `Time`, `Station_ID`, `Temperature_C`, `Humidity_pct`, `Light_lux`, `Voltage_V`) trên **288 bản ghi** kèm các ô bị thiếu (`NaN`), việc đồng bộ 7 mảng song song mỗi khi lọc hay sắp xếp trở nên rất dễ sai lệch chỉ số.
+
+**Pandas** (*Python Data Analysis Library*) đánh dấu bước chuyển tư duy quan trọng: chuyển từ quản lý các mảng rời rạc sang **quản lý dữ liệu có cấu trúc dạng bảng (`DataFrame`)** — nơi mỗi **hàng** là một bản ghi đo hoàn chỉnh và mỗi **cột** là một thuộc tính kỹ thuật có tên và kiểu dữ liệu riêng. Toàn bộ các thao tác đọc/ghi CSV, tìm kiếm, lọc, sắp xếp và liên kết từ điển (kế thừa từ Lab 9 gốc) nay được thực hiện gọn gàng, an toàn và nhất quán trên một cấu trúc thống nhất.
+
+---
+
+## 9.2. Mục tiêu học tập
+
+Sau khi hoàn thành Chương 9, sinh viên có khả năng:
+
+1. Phân biệt rõ hai cấu trúc lõi của `Pandas`: **`Series`** (một cột dữ liệu kèm chỉ số) và **`DataFrame`** (bảng dữ liệu 2 chiều dạng dài *long format*), cũng như mối liên hệ trực tiếp giữa **`Dictionary`** và **`DataFrame`**.
+2. Đọc tệp `CSV` bằng `pd.read_csv()` và khảo sát toàn diện chất lượng dữ liệu bằng `head()`, `tail()`, `shape`, `columns`, `dtypes`, `info()`, `describe()`, `isna().sum()` và `nunique()`.
+3. Truy xuất cột/hàng bằng `loc[]`, `iloc[]`, lọc đa điều kiện (`&`, `|`, `~`), sắp xếp `sort_values()` và tìm bản ghi cực trị bằng `idxmax()` / `idxmin()`.
+4. Phân biệt bốn nhóm vấn đề chất lượng dữ liệu (thiếu dữ liệu, sai kiểu, ngoài phạm vi kỹ thuật, bất thường thống kê) và xử lý thiếu có căn cứ bằng `dropna(subset=[...])` (không tự ý `fillna(0)`).
+5. Tổng hợp thống kê theo từng trạm bằng `groupby("Station_ID").agg(...)`, xuất báo cáo sạch bằng `to_csv(..., index=False)` mà vẫn bảo toàn dữ liệu gốc.
+
+---
+
+## 9.3. Kiến thức tiên quyết và Phạm vi kiến thức
+
+- **Kiến thức tiên quyết:** Tệp `CSV` (Chương 4), `Dictionary` (Chương 6), `NumPy` và `Boolean Mask` (Chương 7).
+- **Phạm vi và giới hạn kiến thức:**
+
+| Nhóm kiến thức | Nội dung cụ thể | Yêu cầu tại Chương 9 |
+| :--- | :--- | :--- |
+| **Kiến thức chính thức** | `import pandas as pd`, `Series`, `DataFrame`, `read_csv()`, `to_csv(index=False)`, `head/tail/shape/columns/dtypes/info/describe/nunique`, `loc/iloc`, lọc `&`/`\|`/`~`, `sort_values()`, `idxmax()`, `isna/notna/dropna/fillna`, `groupby().agg()` | Hiểu bản chất quản lý bảng, tự viết quy trình kiểm định và xuất báo cáo |
+| **Kế thừa Lab 9 gốc** | Chuyển đổi `Dictionary` → `DataFrame`, tìm kiếm, lọc, sắp xếp, tổng hợp CSV | Bảo toàn trọn vẹn tư duy tổ chức dữ liệu |
+| **Chưa dạy sâu tại Chương 9** | Kết hợp nhiều bảng `merge()`, phân tích chuỗi thời gian `pd.to_datetime()`, trung bình trượt `rolling()`, hồi quy tuyến tính | Chuyển sang Chương 10 (Buổi 12) |
+
+---
+
+## 9.4. Cấu trúc `Series`, `DataFrame` và mối liên hệ với `Dictionary`
+
+- **`Series`** là một mảng một chiều có nhãn chỉ số (*index*), tương ứng với **một cột** duy nhất (ví dụ `df["Temperature_C"]`).
+- **`DataFrame`** là bảng hai chiều gồm nhiều `Series` dùng chung chỉ số hàng. Cấu trúc chuẩn được áp dụng xuyên suốt là **dạng dài (*long format*)**: mỗi hàng biểu diễn một lần đo tại một trạm ở một thời điểm.
+
+| Cấu trúc | Khai báo / Truy xuất | Kiểu trả về |
+| :--- | :--- | :--- |
+| **Dictionary** (Chương 6) | `{"Station_ID": ["S01", "S02"], "Temperature_C": [25.2, 26.1]}` | `dict` (mô tả cấu trúc thô) |
+| **DataFrame** | `df = pd.DataFrame(data_dict)` | `pandas.DataFrame` (2 chiều) |
+| **Lấy 1 cột (Series)** | `df["Temperature_C"]` | `pandas.Series` (1 chiều) |
+| **Lấy nhiều cột (DataFrame)** | `df[["Station_ID", "Temperature_C"]]` | `pandas.DataFrame` (2 chiều) |
+
+### Ví dụ 9.1: Chuyển `Dictionary` thành `DataFrame` và khảo sát cấu trúc bảng
+
+```python
+import pandas as pd
+
+data_dict = {
+    "Station_ID": ["S01", "S02", "S03", "S04"],
+    "Time": ["08:00", "08:00", "08:00", "08:00"],
+    "Temperature_C": [28.1, 28.5, 28.9, 29.3],
+    "Voltage_V": [1.29, 1.30, 1.31, 1.32],
+}
+df_small = pd.DataFrame(data_dict)
+
+print(df_small)
+print("Kích thước (hàng, cột):", df_small.shape)
+print("Tên các cột:", df_small.columns.tolist())
+print("Kiểu lấy 1 cột:", type(df_small["Temperature_C"]))
+print("Kiểu lấy 2 cột:", type(df_small[["Station_ID", "Temperature_C"]]))
+```
+
+**Kết quả thực thi:**
+```text
+  Station_ID   Time  Temperature_C  Voltage_V
+0        S01  08:00           28.1       1.29
+1        S02  08:00           28.5       1.30
+2        S03  08:00           28.9       1.31
+3        S04  08:00           29.3       1.32
+Kích thước (hàng, cột): (4, 4)
+Tên các cột: ['Station_ID', 'Time', 'Temperature_C', 'Voltage_V']
+Kiểu lấy 1 cột: <class 'pandas.core.series.Series'>
+Kiểu lấy 2 cột: <class 'pandas.core.frame.DataFrame'>
+```
+
+---
+
+## 9.5. Đọc `CSV` và khảo sát toàn diện chất lượng dữ liệu đầu vào
+
+Trước khi thực hiện bất kỳ phép lọc hay thống kê nào, người lập trình **bắt buộc phải khảo sát bảng dữ liệu** bằng năm lệnh cơ bản: `shape`, `info()`, `describe()`, `isna().sum()` và `nunique()`. Không bao giờ dùng riêng `describe()` làm công cụ duy nhất vì `describe()` mặc định bỏ qua cột chuỗi và không chỉ rõ vị trí các ô thiếu.
+
+### Ví dụ 9.2: Khảo sát tệp chuẩn `measurements.csv` (288 bản ghi)
+
+```python
+df = pd.read_csv("data/measurements.csv")
+
+print("Kích thước bảng:", df.shape)
+print("Số mã trạm duy nhất:", df["Station_ID"].nunique())
+print("Số ô thiếu từng cột:\n", df.isna().sum())
+print("\n5 bản ghi đầu:\n", df.head())
+print("\nThống kê mô tả các cột số:\n", df[["Temperature_C", "Humidity_pct", "Light_lux", "Voltage_V"]].describe().round(2))
+```
+
+**Phân tích kỹ thuật:** `shape = (288, 7)` và `nunique() = 12` xác nhận đủ 12 trạm (`S01`–`S12`) × 24 giờ; `isna().sum()` bằng `0` trên cả 7 cột xác nhận đây là bộ dữ liệu sạch chuẩn.
+
+---
+
+## 9.6. Truy xuất (`loc`/`iloc`), tìm kiếm, lọc đa điều kiện và sắp xếp
+
+### Ví dụ 9.3: Lọc theo trạm, lọc đa điều kiện, sắp xếp và tìm cực trị (`idxmax`)
+
+```python
+# 1. Lấy dữ liệu của riêng trạm S01
+df_s01 = df[df["Station_ID"] == "S01"]
+
+# 2. Lọc đa điều kiện: nhiệt độ > 30 °C VÀ điện áp > 1.3 V, sắp xếp giảm dần theo nhiệt độ
+df_hot = df[(df["Temperature_C"] > 30.0) & (df["Voltage_V"] > 1.3)].sort_values(
+    by="Temperature_C", ascending=False
+)
+
+# 3. Tìm bản ghi có nhiệt độ lớn nhất toàn hệ thống bằng idxmax()
+max_idx = df["Temperature_C"].idxmax()
+max_record = df.loc[max_idx, ["Time", "Station_ID", "Temperature_C", "Voltage_V"]]
+
+print("Số bản ghi S01:", len(df_s01))
+print("Số bản ghi T > 30 °C & V > 1.3 V:", len(df_hot))
+print("Bản ghi nóng nhất:", max_record.to_dict())
+
+# Xuất kết quả lọc ra CSV (bắt buộc index=False để không sinh cột chỉ số thừa)
+df_hot.to_csv("output/bt11_3_filtered_sorted.csv", index=False)
+```
+
+**Phân tích kỹ thuật:** `loc[]` truy xuất theo **nhãn hàng/tên cột** (ví dụ `df.loc[max_idx, ["Time", "Temperature_C"]]`), còn `iloc[]` truy xuất theo **vị trí số nguyên** (ví dụ `df.iloc[0:5, 0:3]`). Tham số `index=False` trong `to_csv()` giúp tệp đầu ra sạch, không sinh thêm cột `Unnamed: 0` khi đọc lại.
+
+---
+
+## 9.7. Xử lý dữ liệu thiếu (`NaN`) có căn cứ và tổng hợp theo nhóm (`groupby`)
+
+### 9.7.1. Nguyên tắc xử lý dữ liệu thiếu trong đo lường kỹ thuật
+
+Trong tệp `measurements_missing.csv` (có `6` ô thiếu `Temperature_C` và `4` ô thiếu `Voltage_V`), có hai sai lầm nghiêm trọng cần tránh:
+1. **Tự ý gọi `df.fillna(0)`:** Thay ô nhiệt độ bị thiếu bằng `0 °C` hoặc điện áp bị thiếu bằng `0 V` sẽ **làm sai lệch hoàn toàn** giá trị trung bình và biến lỗi mất tín hiệu thành một phép đo vật lý giả (`0 °C` có nghĩa là nước đóng băng!).
+2. **Gọi `df.dropna()` không chỉ định `subset`:** Nếu chỉ đang tính thống kê nhiệt độ mà gọi `df.dropna()`, cả 4 hàng chỉ bị thiếu điện áp (nhưng nhiệt độ vẫn hoàn toàn hợp lệ) cũng bị xóa oan.
+
+Cách làm chuẩn là **chỉ lọc theo đúng cột đang phân tích**: `df.dropna(subset=["Temperature_C"])`, đồng thời báo cáo rõ số lượng và tỷ lệ phần trăm dữ liệu thiếu theo từng trạm.
+
+### Ví dụ 9.4: Đếm dữ liệu thiếu, tính tỷ lệ thiếu theo trạm và thống kê `groupby`
+
+```python
+df_m = pd.read_csv("data/measurements_missing.csv")
+df_m12 = df_m[df_m["Station_ID"] != "S99"].copy()
+
+print("Số ô thiếu nhiệt độ:", int(df_m12["Temperature_C"].isna().sum()))
+print("Số ô thiếu điện áp :", int(df_m12["Voltage_V"].isna().sum()))
+
+# Tổng hợp theo từng trạm: phân biệt count() (chỉ đếm non-null) với tổng số hàng
+miss_summary = df_m12.groupby("Station_ID").agg(
+    Total_Rows=("Sample_ID", "count"),
+    Valid_Temp=("Temperature_C", "count"),
+    Missing_Temp_Pct=("Temperature_C", lambda s: round(float(s.isna().mean() * 100), 2)),
+    Mean_Temp=("Temperature_C", "mean"),
+).round(2).reset_index()
+
+print(miss_summary.head(6))
+```
+
+**Phân tích kỹ thuật:** Trong `groupby()`, hàm `count()` chỉ đếm các giá trị **không bị thiếu (`non-null`)**, còn `size` đếm **tất cả các hàng** kể cả hàng có `NaN`. Nhờ vậy ta dễ dàng phát hiện chính xác trạm nào bị mất gói tin nhiều nhất.
+
+---
+
+## 9.8. Ví dụ tổng hợp: Quy trình quản lý dữ liệu 12 trạm và xuất báo cáo `CSV`
+
+### Ví dụ 9.5: Đọc `measurements.csv`, lọc cảnh báo và xuất `temperature_warning.csv` + `sensor_summary.csv`
+
+```python
+df = pd.read_csv("data/measurements.csv")
+
+# 1. Tách danh sách cảnh báo (> 30.0 °C) sắp xếp giảm dần
+df_warn = df[df["Temperature_C"] > 30.0].sort_values(by="Temperature_C", ascending=False)
+df_warn.to_csv("output/temperature_warning.csv", index=False)
+
+# 2. Tổng hợp báo cáo chuẩn 5 cột theo từng trạm
+summary = df.groupby("Station_ID").agg(
+    Sample_Count=("Temperature_C", "count"),
+    Mean_Temperature=("Temperature_C", "mean"),
+    Max_Temperature=("Temperature_C", "max"),
+    Warning_Count=("Temperature_C", lambda s: int((s > 30.0).sum())),
+).round(2).sort_values(by="Mean_Temperature", ascending=False).reset_index()
+
+summary.to_csv("output/sensor_summary.csv", index=False)
+print("Đã xuất", len(df_warn), "mẫu cảnh báo và bảng tổng hợp", len(summary), "trạm.")
+print(summary.head(4))
+```
+
+### Ví dụ 9.6: Tạo bảng đặc trưng và nhãn trạng thái (`sensor_dataset.csv`) làm cầu nối sang Chương 10
+
+```python
+import numpy as np
+
+dataset = df[["Temperature_C", "Humidity_pct", "Voltage_V"]].dropna().copy()
+dataset["Status"] = np.where(
+    (dataset["Temperature_C"] > 30.0) | (dataset["Voltage_V"] > 1.40),
+    "Warning",
+    "Normal",
+)
+print("Phân bố nhãn trạng thái:\n", dataset["Status"].value_counts())
+dataset.to_csv("output/sensor_dataset.csv", index=False)
+```
+
+---
+
+## 9.9. Lỗi thường gặp và cách khắc phục
+
+| Lỗi thường gặp | Nguyên nhân | Cách khắc phục |
+| :--- | :--- | :--- |
+| Lỗi `KeyError` khi chọn cột | Gõ sai chính tả hoặc hoa/thường tên cột (`Temperature` thay vì `Temperature_C`) | Kiểm tra chính xác tên cột bằng `df.columns.tolist()` |
+| Tự ý gọi `df.fillna(0)` trên cột đo | Biến dữ liệu mất tín hiệu thành giá trị vật lý giả `0 °C` / `0 V` | Dùng `dropna(subset=[...])` hoặc ghi rõ quy tắc thay thế có căn cứ |
+| Xuất tệp CSV xuất hiện cột `Unnamed: 0` | Quên `index=False` trong `df.to_csv(...)` | Luôn viết `df.to_csv("output/...", index=False)` |
+| Cảnh báo `SettingWithCopyWarning` | Gán cột mới trực tiếp lên lát cắt chưa sao chép | Gọi `.copy()` khi tạo bảng con từ bảng gốc (`sub = df[...].copy()`) |
+| Nhầm lẫn giữa `count()` và `size` | Cho rằng cả hai đều đếm tổng số dòng | `count()` bỏ qua `NaN`, còn `size` đếm cả `NaN` |
+
+---
+
+## 9.10. Tổng kết kiến thức và Liên kết kế thừa
+
+- **`Pandas`** hoàn thiện kỹ năng quản lý bảng dữ liệu đo có cấu trúc: đọc/khảo sát chất lượng CSV, lọc đa điều kiện, sắp xếp, xử lý thiếu có căn cứ và tổng hợp `groupby().agg()`.
+- **Cầu nối sang Chương 10 (Buổi 12):** Khi thông tin tọa độ trạm nằm ở tệp riêng (`stations.csv`) còn dữ liệu đo theo thời gian nằm ở `measurements.csv`, ta cần kết hợp bảng (`merge()`), phân tích chuỗi thời gian, làm trơn xu hướng (`rolling`), dự báo tuyến tính và giải bài toán đồ thị — đó là nội dung tích hợp của **Chương 10**.
+
+---
+
+## 9.11. Câu hỏi ôn tập
+
+1. Phân biệt `Series` và `DataFrame`; cho ví dụ về mối liên hệ giữa `Dictionary` và `DataFrame`.
+2. Vì sao không nên chỉ dựa vào `df.describe()` để kết luận một tệp CSV không có lỗi chất lượng?
+3. Phân biệt `loc[]` và `iloc[]`; phân biệt `count()` và `size` trong `groupby()`.
+4. Giải thích vì sao gọi `df.fillna(0)` cho cột nhiệt độ bị thiếu là sai về mặt vật lý và đo lường.
+5. Tham số `index=False` trong `to_csv()` có tác dụng gì?
+
+---
+
+## 9.12. Bài tập thực hành tương ứng
+
+- **Buổi 11 (`Thuc_Hanh/Buoi_11/`):** `BT11.1` (tạo `DataFrame` từ `Dictionary`, kế thừa Lab 9), `BT11.2` (khảo sát `measurements.csv` 288 bản ghi), `BT11.3` (lọc đa điều kiện, sắp xếp, `idxmax()`, xuất CSV), `BT11.4` (tỷ lệ thiếu theo trạm trên `measurements_missing.csv` & `groupby`), `BT11.5` (xuất `temperature_warning.csv` & `sensor_summary.csv`) và `HW11.1`–`HW11.3`.
+
+---
+
+## 9.13. Tài liệu tham khảo
+
+1. Pandas Development Team, *10 Minutes to Pandas — Official User Guide*, https://pandas.pydata.org/docs/user_guide/10min.html.
+2. Wes McKinney, *Python for Data Analysis* (3rd Edition), O'Reilly Media, 2022.

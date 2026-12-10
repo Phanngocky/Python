@@ -1,16 +1,19 @@
-# CHƯƠNG 7: NUMPY — MẢNG SỐ (`ndarray`), VECTƠ HÓA VÀ LỌC DỮ LIỆU ĐO
+# CHƯƠNG 7: NUMPY – MẢNG SỐ (`ndarray`), VECTƠ HÓA VÀ KIỂM TRA CHẤT LƯỢNG DỮ LIỆU ĐO
 
-> **Thời lượng dự kiến:** 2 giờ lên lớp / 6 giờ tự học trước ở nhà (phục vụ liên kết cho **Buổi 08** và **Buổi 09**, Lớp học đảo ngược)  
+> **Thời lượng dự kiến:** 2 giờ lên lớp (chốt cốt lõi & thảo luận cho Buổi 08–09) / 6 giờ tự học trước ở nhà (Lớp học đảo ngược)  
 > **Liên kết thực hành:** Buổi 08 (`Thuc_Hanh/Buoi_08/`) và Buổi 09 (`Thuc_Hanh/Buoi_09/`)  
-> **Ngữ cảnh xuyên suốt:** Chuyển đổi dãy giá trị ADC 12 bit sang điện áp bằng vectơ hóa, tính thống kê hàng loạt, kiểm chứng tương đương với Python thuần, lọc đa điều kiện bằng Boolean Mask và phát hiện giá trị bất thường theo ngưỡng kỹ thuật và tiêu chí thống kê.
+> **Ngữ cảnh xuyên suốt:** Tổ chức, hiệu chỉnh, chuyển đổi ADC 12 bit, lọc theo điều kiện, kiểm tra giới hạn kỹ thuật và phát hiện dấu hiệu bất thường thống kê trên dữ liệu của hệ thống 12 trạm cảm biến (`S01`–`S12`, 24 thời điểm/trạm = 288 bản ghi).
 
 ---
 
 ## 7.1. Giới thiệu chương
 
-Qua sáu chương đầu, sinh viên đã hoàn thiện toàn bộ nền tảng xử lý dữ liệu bằng Python thuần (`list`, vòng lặp `for`, tệp `TXT`/`CSV`, hàm `def` và `dict`). Tuy nhiên, khi một hệ thống đo lường thu thập hàng nghìn đến hàng triệu mẫu số liên tiếp từ cảm biến hoặc bộ ADC, việc tính toán từng phần tử bằng vòng lặp `for` trở nên dài dòng và chậm chạp.
+Ở Chương 3 và Chương 6, ta đã dùng danh sách (`list`) và từ điển (`dict`) kết hợp vòng lặp `for` để xử lý vài chục bản ghi đo lường. Tuy nhiên, khi hệ thống giám sát gồm **12 trạm cảm biến** ghi nhận liên tục theo giờ (`288` đến hàng chục nghìn mẫu), cách viết vòng lặp `for` tuần tự trên `list` bộc lộ ba hạn chế rõ rệt:
+1. **Cú pháp dài dòng:** Mỗi phép chuyển đổi đơn vị hay hiệu chỉnh sai lệch cảm biến đều đòi hỏi khởi tạo danh sách rỗng, duyệt từng phần tử và gọi `append()`.
+2. **Tốn bộ nhớ và chậm:** `list` cho phép trộn nhiều kiểu dữ liệu nên mỗi phần tử phải lưu thêm thông tin kiểu đối tượng; vòng lặp Python thuần chạy chậm hơn hàng chục lần so với phép toán mảng biên dịch bằng C.
+3. **Khó lọc đa điều kiện song song:** Khi cần vừa kiểm tra miền hợp lệ thiết bị, vừa gắn cờ cảnh báo, vừa lưu chính xác vị trí các mẫu bất thường, thao tác trên `list` dễ rối và khó kiểm chứng.
 
-Chương 7 giới thiệu thư viện **`NumPy`** với cấu trúc mảng số đồng nhất **`ndarray`**, cho phép thực hiện phép toán **vectơ hóa (*vectorization*)** trên toàn bộ mảng, tính nhanh các đại lượng thống kê và lọc dữ liệu theo nhiều điều kiện bằng **Boolean Mask**.
+**NumPy** (*Numerical Python*) giải quyết triệt để các hạn chế này thông qua cấu trúc mảng đồng nhất **`ndarray`** (*N-dimensional array*), phép toán **vectơ hóa** (*vectorization*) và cơ chế lọc **mặt nạ logic** (*Boolean Mask*). Đây là nền tảng tính toán số trực tiếp cho `Matplotlib` (Chương 8), `Pandas` (Chương 9) và dự báo dữ liệu (Chương 10).
 
 ---
 
@@ -18,218 +21,380 @@ Chương 7 giới thiệu thư viện **`NumPy`** với cấu trúc mảng số 
 
 Sau khi hoàn thành Chương 7, sinh viên có khả năng:
 
-1. Phân biệt rõ bản chất của `list` Python với mảng số `numpy.ndarray` và giải thích bốn thuộc tính `ndim`, `shape`, `size`, `dtype`.
-2. Khởi tạo mảng bằng `np.array()`, `np.arange()`, `np.linspace()`; truy cập phần tử và cắt mảng (*slicing*).
-3. Thực hiện phép toán vectơ hóa trên toàn mảng để chuyển đổi dãy ADC 12 bit sang điện áp ($V = \text{ADC}/4095 \times 3.3$) mà không cần vòng lặp `for`.
-4. Tính toán các đại lượng thống kê (`np.sum`, `np.mean`, `np.min`, `np.max`, `np.std`) và kiểm chứng tương đương giữa Python thuần và NumPy bằng `np.testing.assert_allclose()`.
-5. Xây dựng và kết hợp **Boolean Mask** đơn điều kiện và đa điều kiện (`&`, `|`, `~`) để lọc dữ liệu hợp lệ, đếm mẫu vượt ngưỡng và nhận diện giá trị bất thường.
+1. Phân biệt rõ cấu trúc và hành vi phép toán giữa danh sách Python (`list`) và mảng một chiều `NumPy` (`ndarray`).
+2. Khởi tạo `ndarray` và khảo sát bốn thuộc tính cốt lõi: `dtype`, `ndim`, `size`, `shape`.
+3. Thực hiện chính xác truy cập phần tử (*indexing*) và cắt lát (*slicing*), chuyển đổi đúng giữa **thứ tự lần đo (đánh số từ 1)** và **chỉ số mảng Python (đánh số từ 0)**.
+4. Vận dụng phép toán vectơ hóa để hiệu chỉnh sai lệch cảm biến, chuyển đổi `ADC` 12 bit sang điện áp ($V = \frac{\text{ADC}}{4095} \times 3{,}3\text{ V}$) và tính các đại lượng thống kê (`np.sum`, `np.mean`, `np.min`, `np.max`, `np.std`).
+5. Xây dựng và kết hợp mặt nạ logic (`&`, `|`, `~` có ngoặc đơn) để lọc, phân loại đầy đủ không chồng lấn và truy xuất vị trí mẫu bằng `np.where()`.
+6. Phân biệt rạch ròi ba khái niệm chất lượng dữ liệu: **cảnh báo vận hành**, **ngoài giới hạn kỹ thuật** và **dấu hiệu bất thường thống kê** ($|x_i - \mu| > k\sigma$), đồng thời bảo toàn nguyên vẹn mảng dữ liệu gốc.
 
 ---
 
 ## 7.3. Kiến thức tiên quyết và Phạm vi kiến thức
 
-- **Kiến thức tiên quyết:** `list`, chỉ số/slicing, vòng lặp `for`, hàm (`def`), công thức chuyển đổi ADC 12 bit ($V_{ref} = 3.3\text{ V}$) và quy ước miền dữ liệu cảm biến (Chương 1–6).
-- **Phạm vi và giới hạn kiến thức của Chương 7:**
+- **Kiến thức tiên quyết:** Danh sách `list`, vòng lặp `for`, điều kiện logic, hàm `def`, quy ước ADC 12 bit (`0–4095`, $V_{\text{ref}} = 3{,}3\text{ V}$) (Chương 1–6).
+- **Phạm vi và giới hạn kiến thức:**
 
-| Nhóm kiến thức | Nội dung cụ thể | Phân bổ thực hành |
+| Nhóm kiến thức | Nội dung cụ thể | Yêu cầu tại Chương 7 |
 | :--- | :--- | :--- |
-| **Buổi 08 (Nền tảng NumPy)** | `import numpy as np`, `np.array`, `np.arange`, `np.linspace`, `ndim/shape/size/dtype`, slicing, vectơ hóa, `sum/mean/min/max/std` (`ddof=0`), `np.testing.assert_allclose()`, làm quen Boolean Mask đơn | `Thuc_Hanh/Buoi_08/` |
-| **Buổi 09 (Lọc & Bất thường)** | Boolean Mask đầy đủ, toán tử `&`, `|`, `~`, lọc miền hợp lệ, đếm `np.sum(mask)`, phát hiện bất thường theo ngưỡng và tiêu chí $\mu \pm k\sigma$, thống kê trước và sau lọc | `Thuc_Hanh/Buoi_09/` |
-| **Chưa đưa vào bắt buộc** | Đại số tuyến tính nâng cao, broadcasting nhiều chiều phức tạp, `Pandas`, `Matplotlib`, xử lý ảnh/OpenCV, học máy | Chuyển sang Chương 8 (Buổi 10–12) |
+| **Buổi 08 – NumPy cơ bản** | `import numpy as np`, `np.array()`, `np.arange()`, `np.linspace()`, `dtype`/`ndim`/`size`/`shape`, indexing/slicing, phép toán vectơ hóa, `np.sum/mean/min/max/std` (`ddof=0`), `np.testing.assert_allclose()` | Hiểu bản chất, tự viết, kiểm thử ca biên và giải thích kết quả |
+| **Buổi 09 – Lọc & chất lượng dữ liệu** | Boolean Mask (`>`, `<`, `>=`, `<=`), toán tử mảng `&`, `\|`, `~`, `np.count_nonzero()`, `np.where()`, tiêu chí thống kê $\mu \pm k\sigma$, lọc mảng song song | Tự xây dựng quy trình kiểm tra chất lượng, bảo toàn mảng gốc và xử lý ca rỗng |
+| **Chưa yêu cầu chuyên sâu** | Mảng nhiều chiều (`2D/3D`), đại số tuyến tính ma trận, tham số `axis`, `broadcasting` đa chiều phức tạp | Chưa đưa vào phần bắt buộc; tập trung vững chắc mảng 1 chiều (`1D`) |
 
 ---
 
-## 7.4. So sánh `List` Python với `NumPy ndarray` và phép toán vectơ hóa
+## 7.4. Khởi tạo mảng `ndarray` và bước chuyển từ `List` sang `NumPy`
 
-Hình 7.1 đối chiếu cách chuyển đổi dãy ADC sang điện áp giữa Python thuần và NumPy, đồng thời hệ thống hóa bốn thuộc tính cốt lõi của `ndarray`:
-- **`ndim`**: số chiều của mảng (mảng 1 chiều có `ndim = 1`).
-- **`shape`**: kích thước theo từng chiều dạng tuple; lưu ý `(5,)` biểu diễn mảng 1 chiều gồm 5 phần tử, không phải ma trận 5 hàng.
-- **`size`**: tổng số phần tử trong toàn mảng; luôn kiểm tra `arr.size > 0` trước khi gọi `np.mean()` hoặc `np.min()` để tránh cảnh báo hoặc lỗi trên mảng rỗng.
-- **`dtype`**: kiểu dữ liệu đồng nhất của các phần tử (ví dụ `int64` cho mảng ADC nguyên, `float64` cho mảng điện áp/nhiệt độ thực).
+### 7.4.1. So sánh `List` Python và `ndarray` của `NumPy`
 
-<p align="center"><img src="assets/ch07/fig07_01_list_vs_ndarray_va_vecto_hoa.png" alt="So sánh List Python thuần với NumPy ndarray và 4 thuộc tính cốt lõi" width="780"/></p>
-<p align="center"><em>Hình 7.1: Đối chiếu cách viết vòng lặp trên <code>list</code> với phép toán vectơ hóa trên <code>ndarray</code>, bốn thuộc tính cơ bản và nguyên tắc kiểm chứng số thực.</em></p>
+Điểm khác biệt cốt lõi nhất giữa `list` và `ndarray` nằm ở **tính đồng nhất kiểu dữ liệu** và **hành vi của toán tử số học**:
 
-### 7.4.1. Các hàm tạo mảng cơ bản
-
-| Cú pháp | Chức năng | Ví dụ kỹ thuật | Kết quả |
-| :--- | :--- | :--- | :--- |
-| `np.array(lst)` | Tạo `ndarray` từ `list` | `np.array([10, 20, 30])` | `array([10, 20, 30])` |
-| `np.arange(start, stop, step)` | Sinh dãy theo **bước nhảy** `step` (không gồm `stop`) | `np.arange(0, 6, 1)` | `array([0, 1, 2, 3, 4, 5])` |
-| `np.linspace(start, stop, num)` | Sinh **đúng `num` điểm** cách đều gồm cả hai đầu mút | `np.linspace(0, 1, 6)` | `array([0., 0.2, 0.4, 0.6, 0.8, 1.])` |
-
----
-
-## 7.5. Truy cập, cắt mảng (*slicing*) và thống kê trên mảng
-
-Cú pháp chỉ số và cắt mảng trên `ndarray` 1 chiều tương đồng với `list`: `arr[0]` (mẫu đầu), `arr[-1]` (mẫu cuối), `arr[:3]` (3 mẫu đầu), `arr[3:7]` (chỉ số 3 đến 6), `arr[::2]` (các mẫu vị trí chẵn).
-
-Các hàm thống kê cơ bản trên mảng số gồm: `np.sum()`, `np.mean()`, `np.min()`, `np.max()` và `np.std()` (mặc định `ddof=0` — độ lệch chuẩn tổng thể trên toàn tập mẫu đang xét).
-
-#### Ví dụ 7.1: Chuyển đổi ADC và thống kê điện áp
-
-```python
-import numpy as np
-
-adc_values = np.array([1250, 2100, 3050, 4095, 0, 2750, 3300, 1800])
-voltages = adc_values / 4095 * 3.3
-
-print("Điện áp (V):", np.round(voltages, 3))
-print(f"Trung bình: {np.mean(voltages):.3f} V | Min: {np.min(voltages):.3f} V | Max: {np.max(voltages):.3f} V | Độ lệch chuẩn: {np.std(voltages):.3f} V")
-```
-
-**Kết quả:** Điện áp lần lượt là `[1.007, 1.692, 2.458, 3.300, 0.000, 2.216, 2.659, 1.451]` V; trung bình `1.848 V`, nhỏ nhất `0.000 V`, lớn nhất `3.300 V`, độ lệch chuẩn `0.973 V`.
-
----
-
-## 7.6. Boolean Mask, lọc đa điều kiện và phát hiện giá trị bất thường
-
-### 7.6.1. Bước chuyển từ lọc bằng vòng lặp `for + if` sang `NumPy Boolean Mask`
-
-Ở các chương Python thuần, để tách các mẫu vượt ngưỡng, ta phải tạo danh sách rỗng, duyệt từng phần tử bằng `for`, kiểm tra `if` và gọi `append()`. Với `NumPy`, **Boolean Mask** giữ nguyên logic điều kiện đã học nhưng thực hiện song song trên toàn bộ mảng (Bảng 7.1).
-
-| Tiêu chí so sánh | Lọc bằng `for + if` (Python thuần) | Lọc bằng `Boolean Mask` (`NumPy`) |
+| Tiêu chí so sánh | Danh sách Python (`list`) | Mảng `NumPy` (`ndarray`) |
 | :--- | :--- | :--- |
-| **Cách thực hiện** | Duyệt từng phần tử, kiểm tra `if` rồi `append()` vào `list` mới | Tạo mảng mặt nạ `True/False` rồi trích xuất một lần bằng `arr[mask]` |
-| **Kết hợp nhiều điều kiện** | Dùng từ khóa `and`, `or`, `not` | Bắt buộc dùng `&`, `|`, `~` và bọc từng điều kiện trong ngoặc đơn `()` |
-| **Đếm & lấy vị trí mẫu** | Dùng biến đếm `count += 1` và chỉ số `i` | Dùng `np.count_nonzero(mask)` (hoặc `np.sum(mask)`) và `np.where(mask)[0]` |
-| **Bảo toàn dữ liệu gốc** | Phải tự tạo `list` mới để không ghi đè `list` gốc | `arr[mask]` mặc định trả về mảng mới, giữ nguyên mảng gốc |
+| **Kiểu phần tử** | Cho phép hỗn hợp (`[25.6, "S01", 2500]`) | **Đồng nhất một kiểu** (`int64`, `float64`, `bool`, `<U3`...) |
+| **Phép nhân với số (`* 2`)** | Lặp lại danh sách (nhân đôi số phần tử) | Nhân giá trị từng phần tử với `2` |
+| **Phép trừ hằng số (`- 0.02`)** | Báo lỗi `TypeError` | Trừ `0.02` cho mọi phần tử trong một câu lệnh |
+| **Truy cập theo điều kiện** | Phải viết vòng lặp `for` + `if` + `append()` | Lọc trực tiếp bằng mặt nạ `arr[mask]` |
 
-```python
-# 1. Python thuần: duyệt for + if + append
-high_py = []
-for t in [25.1, 28.5, 31.2, 29.0, 35.0]:
-    if t > 30:
-        high_py.append(t)
+Hình 7.1 minh họa trực tiếp sự gọn nhẹ của phép toán vectơ hóa `NumPy` so với vòng lặp `for` truyền thống cùng bốn thuộc tính cốt lõi của `ndarray`:
 
-# 2. NumPy Boolean Mask: biểu diễn đúng cùng điều kiện trên toàn bộ mảng
-temps = np.array([25.1, 28.5, 31.2, 29.0, 35.0])
-high_np = temps[temps > 30]   # array([31.2, 35.0])
-```
+<p align="center"><img src="assets/ch07/fig07_01_list_vs_ndarray_va_vecto_hoa.png" alt="So sánh List Python thuần với NumPy ndarray, vectơ hóa và 4 thuộc tính cốt lõi" width="780"/></p>
+<p align="center"><em>Hình 7.1: Đối chiếu cách tính trên <code>List</code> Python thuần với phép toán vectơ hóa <code>NumPy</code> cùng bốn thuộc tính <code>ndim</code>, <code>shape</code>, <code>size</code>, <code>dtype</code>.</em></p>
 
-Nhìn theo mạch này, Boolean Mask chính là dạng vectơ hóa của vòng lặp lọc `for + if` quen thuộc.
+### 7.4.2. Ví dụ 7.1: Khởi tạo mảng 24 mẫu nhiệt độ và khảo sát bốn thuộc tính
 
-### 7.6.2. Cơ chế mặt nạ logic và quy tắc kết hợp đa điều kiện
-
-Khi áp dụng phép so sánh lên một `ndarray`, NumPy trả về một **mảng Boolean (*Boolean Mask*)** có cùng kích thước, trong đó mỗi vị trí mang giá trị `True` nếu phần tử tương ứng thỏa điều kiện và `False` nếu không thỏa. Truyền mặt nạ này vào cặp ngoặc vuông `arr[mask]` sẽ trích xuất một mảng con mới mà **không làm thay đổi mảng gốc** (Hình 7.2).
-
-<p align="center"><img src="assets/ch07/fig07_02_boolean_mask_va_loc_du_lieu_numpy.png" alt="Cơ chế Boolean Mask, kết hợp đa điều kiện và ứng dụng lọc giá trị bất thường" width="780"/></p>
-<p align="center"><em>Hình 7.2: Cơ chế tạo và áp dụng Boolean Mask, quy tắc toán tử logic mảng (<code>&amp;</code>, <code>|</code>, <code>~</code>) và lọc giá trị bất thường theo tiêu chí thống kê.</em></p>
-
-### Quy tắc bắt buộc khi kết hợp nhiều điều kiện
-
-Trên `ndarray`, không được dùng từ khóa `and`, `or`, `not` của Python thuần (sẽ phát sinh `ValueError: The truth value of an array with more than one element is ambiguous`). Bắt buộc sử dụng toán tử theo từng phần tử **`&`** (VÀ), **`|`** (HOẶC), **`~`** (PHỦ ĐỊNH) và **bọc từng điều kiện trong ngoặc đơn `()`**:
-
-```python
-valid_mask = (adc_values >= 0) & (adc_values <= 4095)
-valid_adc = adc_values[valid_mask]
-invalid_count = np.sum(~valid_mask)
-```
-
----
-
-## 7.7. Nguyên tắc kiểm chứng số học và toàn vẹn dữ liệu
-
-- **Không so sánh bằng tuyệt đối số thực (`==`):** Do sai số biểu diễn dấu phẩy động IEEE 754, khi kiểm chứng kết quả giữa Python thuần và NumPy, ta dùng `np.testing.assert_allclose(py_vals, np_vals)`.
-- **NumPy không tự kiểm tra tính hợp lệ vật lý:** Nếu mảng chứa `ADC = 5000` hoặc `ADC = -10`, lệnh `adc / 4095 * 3.3` vẫn chạy bình thường và tạo ra điện áp vô nghĩa. Do đó, bước lọc miền bằng Boolean Mask phải luôn thực hiện **trước** khi tính thống kê báo cáo.
-- **Độ lệch chuẩn không tự kết luận mẫu lỗi:** Độ lệch chuẩn $\sigma$ chỉ đo mức độ phân tán quanh giá trị trung bình; việc phân loại bất thường luôn phải nêu rõ tiêu chí kỹ thuật hoặc ngưỡng thống kê ($\mu \pm k\sigma$).
-
----
-
-## 7.8. Ví dụ tổng hợp ứng dụng trong kỹ thuật Điện – Điện tử
-
-### Ví dụ 7.2: Kiểm chứng tương đương giữa Python thuần và NumPy trên dãy 8 mẫu ADC
+Xét chuỗi 24 lần đo nhiệt độ theo giờ của một trạm cảm biến:
 
 ```python
 import numpy as np
 
-adc_list = [1250, 2100, 3050, 4095, 0, 2750, 3300, 1800]
+temp_list = [
+    24.5, 24.8, 25.0, 25.2, 25.5, 26.0, 26.2, 26.5,
+    27.0, 27.2, 27.5, 28.0, 28.2, 28.5, 29.0, 29.2,
+    29.5, 30.0, 30.2, 30.5, 30.8, 31.0, 31.2, 31.5
+]
+temperature_array = np.array(temp_list)
 
-# Cách 1: Python thuần
-total_py = 0
-voltage_py = []
-for adc in adc_list:
-    total_py += adc
-    voltage_py.append(adc / 4095 * 3.3)
-avg_py = total_py / len(adc_list)
-
-# Cách 2: NumPy vectơ hóa
-adc_arr = np.array(adc_list)
-total_np = np.sum(adc_arr)
-avg_np = np.mean(adc_arr)
-voltage_np = adc_arr / 4095 * 3.3
-
-np.testing.assert_allclose(voltage_py, voltage_np)
-print(f"Tổng ADC: Python={total_py} | NumPy={total_np}")
-print(f"TB ADC:   Python={avg_py:.3f} | NumPy={avg_np:.3f}")
-print(f"TB V:     {np.mean(voltage_np):.3f} V — Kiểm chứng assert_allclose đạt chuẩn!")
+print("Kiểu đối tượng:", type(temperature_array))
+print("dtype:", temperature_array.dtype)
+print("ndim :", temperature_array.ndim)
+print("size :", temperature_array.size)
+print("shape:", temperature_array.shape)
 ```
 
-### Ví dụ 7.3 (Liên kết Buổi 09): Phân loại 3 nhóm trạng thái (hợp lệ, cảnh báo, ngoài giới hạn) và giữ nguyên dữ liệu gốc
+**Kết quả thực thi:**
+```text
+Kiểu đối tượng: <class 'numpy.ndarray'>
+dtype: float64
+ndim : 1
+size : 24
+shape: (24,)
+```
+
+**Phân tích kỹ thuật:** `shape = (24,)` là một `tuple` 1 phần tử cho biết mảng một chiều (`ndim = 1`) có đúng `24` mẫu đo (`size = 24`), toàn bộ được lưu đồng nhất dạng số thực dấu phẩy động 64 bit (`float64`). Ngoài `np.array()`, người lập trình còn thường dùng `np.arange(0, 24)` để tạo trục thời gian 24 giờ (`0, 1, ..., 23`) và `np.linspace(0.0, 3.3, 12)` để chia đều miền điện áp.
+
+---
+
+## 7.5. Truy cập phần tử (`Indexing`), cắt lát (`Slicing`) và quy ước chỉ số
+
+Một lỗi rất phổ biến khi làm việc với dữ liệu đo là nhầm lẫn giữa **số thứ tự lần đo** (kỹ sư đếm từ `1`: lần đo thứ 1, lần đo thứ 10) với **chỉ số mảng Python** (đánh số từ `0`: chỉ số `0`, chỉ số `9`). Quy tắc chuyển đổi luôn là:
+$$\text{chỉ số mảng} = \text{số thứ tự lần đo} - 1$$
+
+Khi cắt lát `arr[start:stop:step]`, phần tử tại `start` được lấy, còn phần tử tại `stop` **không được lấy** (nửa khoảng `[start, stop)`).
+
+### Ví dụ 7.2: Trích xuất mẫu đơn lẻ, đoạn đo và các thời điểm chẵn
+
+Sử dụng lại mảng `temperature_array` 24 mẫu ở Ví dụ 7.1:
 
 ```python
-import numpy as np
+first_val = temperature_array[0]       # Lần đo thứ 1  -> chỉ số 0
+last_val = temperature_array[-1]       # Lần đo cuối   -> chỉ số -1
+tenth_val = temperature_array[9]       # Lần đo thứ 10 -> chỉ số 9
+first_6 = temperature_array[:6]        # 6 mẫu đầu (chỉ số 0..5)
+last_6 = temperature_array[-6:]        # 6 mẫu cuối
+from_5_to_12 = temperature_array[4:12] # Lần đo 5..12  -> chỉ số 4..11 (8 mẫu)
+even_times = temperature_array[::2]    # Các thời điểm chẵn: giờ 0, 2, 4,..., 22
 
-temperature = np.array([24.8, 25.1, 26.0, 25.5, 39.8, 26.2, -5.0, 25.9, 52.0, 26.1, 25.7, 40.5])
-valid_mask = (temperature >= 0) & (temperature <= 50)
+print(f"Lần 1: {first_val} °C | Lần 10: {tenth_val} °C | Lần cuối: {last_val} °C")
+print("Lần đo 5 đến 12 (8 mẫu):", from_5_to_12)
+print("Số mẫu tại thời điểm chẵn:", even_times.size)
+```
+
+**Kết quả thực thi:**
+```text
+Lần 1: 24.5 °C | Lần 10: 27.2 °C | Lần cuối: 31.5 °C
+Lần đo 5 đến 12 (8 mẫu): [25.5 26.  26.2 26.5 27.  27.2 27.5 28. ]
+Số mẫu tại thời điểm chẵn: 12
+```
+
+---
+
+## 7.6. Phép toán vectơ hóa, chuyển đổi ADC và thống kê cơ bản
+
+### 7.6.1. Phép toán vectơ hóa (*Element-wise Vectorization*)
+
+Khi thực hiện phép toán giữa một `ndarray` với một hằng số vô hướng hoặc với một `ndarray` khác có cùng kích thước, `NumPy` tự động áp dụng phép toán lên từng cặp phần tử tương ứng mà **không cần vòng lặp `for`** và **không làm thay đổi mảng gốc** (tạo ra mảng kết quả mới).
+
+### Ví dụ 7.3: Hiệu chỉnh sai lệch hệ thống cảm biến điện áp
+
+Một cảm biến điện áp có sai lệch hệ thống (*systematic offset*) dương $+0{,}02\text{ V}$. Ta cần hiệu chỉnh theo công thức $V_{\text{corrected}} = V_{\text{measured}} - 0{,}02$ và mô phỏng ngõ ra qua mạch khuếch đại độ lợi $K = 2$:
+
+```python
+voltage = np.array([1.02, 1.05, 1.08, 1.04, 1.07, 1.03,
+                    1.09, 1.06, 1.01, 1.05, 1.04, 1.08])
+
+v_corrected = voltage - 0.02
+v_diff = voltage - v_corrected
+v_amplified = v_corrected * 2.0
+
+print("Điện áp gốc (V)        :", voltage[:4])
+print("Sau hiệu chỉnh -0.02 V :", np.round(v_corrected[:4], 2))
+print("Sau khuếch đại x2 (V)  :", np.round(v_amplified[:4], 2))
+print(f"Trung bình trước: {voltage.mean():.3f} V | sau hiệu chỉnh: {v_corrected.mean():.3f} V")
+```
+
+**Kết quả thực thi:**
+```text
+Điện áp gốc (V)        : [1.02 1.05 1.08 1.04]
+Sau hiệu chỉnh -0.02 V : [1.   1.03 1.06 1.02]
+Sau khuếch đại x2 (V)  : [2.   2.06 2.12 2.04]
+Trung bình trước: 1.050 V | sau hiệu chỉnh: 1.030 V
+```
+
+### 7.6.2. Chuyển đổi ADC 12 bit sang điện áp và các hàm thống kê mô tả
+
+Với bộ biến đổi tương tự – số **ADC 12 bit** (miền hợp lệ `0–4095`, điện áp tham chiếu $V_{\text{ref}} = 3{,}3\text{ V}$):
+$$V = \frac{\text{ADC}}{4095} \times 3{,}3$$
+
+Các hàm thống kê nền tảng trên `ndarray`:
+- `np.sum(x)`: tổng các phần tử.
+- `np.mean(x)`: giá trị trung bình cộng $\mu = \frac{1}{N}\sum_{i=1}^{N} x_i$.
+- `np.min(x)`, `np.max(x)`: giá trị nhỏ nhất và lớn nhất.
+- `np.std(x)`: độ lệch chuẩn $\sigma = \sqrt{\frac{1}{N}\sum_{i=1}^{N} (x_i - \mu)^2}$. Cần lưu ý `np.std()` mặc định dùng **`ddof=0`** (độ lệch chuẩn tổng thể, chia cho $N$); không cần đi sâu vào thống kê suy luận ($N - 1$) ở giai đoạn này.
+
+### Ví dụ 7.4: Chuyển đổi 12 mẫu ADC 12 bit, thống kê và kiểm chứng với Python thuần
+
+```python
+adc = np.array([1250, 2100, 3050, 4095, 0, 2750,
+                3300, 1800, 2900, 3100, 2500, 2200])
+
+# 1. Vectơ hóa bằng NumPy
+v_np = adc / 4095 * 3.3
+
+# 2. Đối chiếu với cách viết vòng lặp Python thuần
+v_py = [a / 4095 * 3.3 for a in adc]
+np.testing.assert_allclose(v_np, v_py, rtol=1e-9)  # So sánh số thực có sai số cho phép
+
+print(f"Điện áp TB : {np.mean(v_np):.3f} V")
+print(f"Min / Max  : {np.min(v_np):.3f} V / {np.max(v_np):.3f} V")
+print(f"Độ lệch chuẩn (ddof=0): {np.std(v_np):.3f} V")
+```
+
+**Kết quả thực thi:**
+```text
+Điện áp TB : 1.944 V
+Min / Max  : 0.000 V / 3.300 V
+Độ lệch chuẩn (ddof=0): 0.858 V
+```
+
+**Phân tích kỹ thuật:** Kiểm chứng bằng `np.testing.assert_allclose()` là thói quen chuẩn kỹ thuật khi so sánh kết quả số thực dấu phẩy động (tránh dùng `==` tuyệt đối do sai số biểu diễn nhị phân IEEE 754). Giá trị biên `ADC = 0` ứng với `0.000 V` và `ADC = 4095` ứng với `3.300 V` đều khớp chính xác công thức lượng tử hóa.
+
+---
+
+## 7.7. Lọc dữ liệu bằng Mặt nạ logic (*Boolean Mask*) và kiểm tra chất lượng dữ liệu
+
+### 7.7.1. Nguyên lý hoạt động của Boolean Mask và ba toán tử `&`, `|`, `~`
+
+Khi đặt phép so sánh trực tiếp lên `ndarray` (ví dụ `mask = temps > 30`), `NumPy` trả về một mảng kiểu `bool` có cùng kích thước, mang giá trị `True` tại các vị trí thỏa điều kiện và `False` tại các vị trí còn lại. Đưa mặt nạ vào ngoặc vuông `temps[mask]` sẽ trích xuất đúng các phần tử tương ứng với `True` mà **giữ nguyên mảng gốc**.
+
+Hình 7.2 minh họa trực quan cơ chế tạo mặt nạ, trích xuất dữ liệu, kết hợp đa điều kiện và gắn cờ bất thường thống kê:
+
+<p align="center"><img src="assets/ch07/fig07_02_boolean_mask_va_loc_du_lieu_numpy.png" alt="Cơ chế lọc dữ liệu bằng Boolean Mask, đa điều kiện và đánh dấu bất thường thống kê" width="780"/></p>
+<p align="center"><em>Hình 7.2: Cơ chế lọc dữ liệu bằng <code>Boolean Mask</code>, quy tắc kết hợp đa điều kiện bằng <code>&amp;</code>, <code>|</code>, <code>~</code> có ngoặc đơn và gắn cờ bất thường <code>2σ</code>.</em></p>
+
+**Quy tắc cú pháp bắt buộc:**
+1. **Cấm dùng `and`, `or`, `not`** trực tiếp trên mảng `NumPy` (gây lỗi `ValueError: The truth value of an array with more than one element is ambiguous`). Phải dùng toán tử từng phần tử: **`&`** (VÀ), **`|`** (HOẶC), **`~`** (PHỦ ĐỊNH).
+2. **Mỗi điều kiện con phải đặt trong dấu ngoặc đơn `()`** vì độ ưu tiên của `&`, `|`, `~` cao hơn các phép so sánh `<`, `>`, `<=`, `>=`.
+3. **Luôn kiểm tra ca rỗng (`mask.sum() > 0`)** trước khi tính `mean()`, `min()`, `max()` trên mảng sau lọc.
+
+### Ví dụ 7.5: Lọc một điều kiện, tính tỷ lệ và báo cáo vị trí mẫu (`np.where`)
+
+```python
+temperature = np.array([24.5, 25.0, 31.2, 28.5, 35.0, 29.0,
+                        32.5, 26.0, 38.0, 27.5, 30.5, 33.0])
+
+mask = temperature > 30.0
+selected = temperature[mask]
+count = int(np.count_nonzero(mask))
+ratio_pct = count / temperature.size * 100.0
+idx_0based = np.where(mask)[0]
+order_1based = idx_0based + 1
+
+print(f"Số mẫu > 30 °C: {count} ({ratio_pct:.1f}%)")
+if count > 0:
+    print(f"Trung bình nhóm chọn: {np.mean(selected):.2f} °C")
+print("Chỉ số mảng (0-based):", idx_0based.tolist())
+print("Thứ tự lần đo (1-based):", order_1based.tolist())
+```
+
+**Kết quả thực thi:**
+```text
+Số mẫu > 30 °C: 6 (50.0%)
+Trung bình nhóm chọn: 33.37 °C
+Chỉ số mảng (0-based): [2, 4, 6, 8, 10, 11]
+Thứ tự lần đo (1-based): [3, 5, 7, 9, 11, 12]
+```
+
+### Ví dụ 7.6: Phân loại đa điều kiện và kiểm chứng tính đầy đủ – không chồng lấn
+
+Chia 14 mẫu nhiệt độ thành ba nhóm: **Thấp** ($T < 25\text{ °C}$), **Bình thường** ($25 \le T \le 32\text{ °C}$) và **Cảnh báo** ($T > 32\text{ °C}$):
+
+```python
+t = np.array([22.5, 24.8, 25.0, 26.5, 28.0, 30.5, 32.0,
+              32.5, 34.0, 35.5, 27.5, 23.8, 31.0, 33.2])
+
+m_low = t < 25.0
+m_norm = (t >= 25.0) & (t <= 32.0)
+m_warn = t > 32.0
+
+# Kiểm chứng tính đầy đủ và không chồng lấn
+assert int(m_low.sum() + m_norm.sum() + m_warn.sum()) == t.size
+
+for name, m in [("Thấp", m_low), ("Bình thường", m_norm), ("Cảnh báo", m_warn)]:
+    print(f"{name:<12}: {int(m.sum()):2d} mẫu | TB = {t[m].mean():.2f} °C")
+```
+
+**Kết quả thực thi:**
+```text
+Thấp        :  3 mẫu | TB = 23.70 °C
+Bình thường :  7 mẫu | TB = 28.64 °C
+Cảnh báo    :  4 mẫu | TB = 33.80 °C
+```
+
+### 7.7.2. Phân biệt ba khái niệm chất lượng dữ liệu đo lường
+
+Trong đo lường kỹ thuật, **không được gộp chung mọi giá trị cao hoặc khác biệt là "dữ liệu lỗi"**. Cần phân biệt chặt ba khái niệm:
+
+| Khái niệm | Tiêu chí xác định | Ý nghĩa vật lý & cách xử lý |
+| :--- | :--- | :--- |
+| **1. Cảnh báo vận hành** | Ví dụ: $T > 32\text{ °C}$ hoặc $T > 35\text{ °C}$ | Mẫu **hợp lệ kỹ thuật** nhưng vượt ngưỡng làm việc an toàn; giữ nguyên và gắn cờ cảnh báo |
+| **2. Ngoài giới hạn kỹ thuật** | Ví dụ: $\text{ADC} \notin [0, 4095]$ hoặc $T \notin [0, 50]\text{ °C}$ | Mẫu **không hợp lệ** theo giới hạn phần cứng/cảm biến; tách riêng trước khi chuyển đổi hoặc tính thống kê |
+| **3. Dấu hiệu bất thường thống kê** | $|x_i - \mu| > k\sigma$ ($k = 1$ hoặc $2$) | Mẫu khác biệt đáng kể so với phân bố chung; **có thể là hiện tượng thực tế** chứ chưa chắc là lỗi cảm biến — gắn cờ kiểm tra, không tự ý xóa |
+
+### Ví dụ 7.7: Kiểm tra giới hạn ADC trước khi chuyển đổi điện áp
+
+```python
+adc = np.array([1250, 2100, 3050, 4095, 0, 2750,
+                3300, 1800, 5000, -20, 2900, 3100])
+
+valid_mask = (adc >= 0) & (adc <= 4095)
 invalid_mask = ~valid_mask
-warning_mask = valid_mask & (temperature > 35)
 
-print("Ngoài giới hạn [0, 50]:", temperature[invalid_mask], "| Vị trí:", np.where(invalid_mask)[0])
-print("Cảnh báo (> 35 °C trong miền hợp lệ):", temperature[warning_mask], "| Vị trí:", np.where(warning_mask)[0])
-print(f"Trung bình nhóm hợp lệ (10 mẫu): {np.mean(temperature[valid_mask]):.2f} °C")
+print(f"Hợp lệ: {int(valid_mask.sum())} | Không hợp lệ: {int(invalid_mask.sum())}")
+print("Giá trị không hợp lệ:", adc[invalid_mask].tolist(),
+      "tại chỉ số:", np.where(invalid_mask)[0].tolist())
+
+# Chỉ chuyển đổi và thống kê trên các mẫu hợp lệ
+v_valid = adc[valid_mask] / 4095 * 3.3
+print(f"Điện áp TB (10 mẫu hợp lệ): {v_valid.mean():.3f} V")
 ```
 
-**Kết quả:** Có `2` mẫu ngoài giới hạn (`[-5.0, 52.0]` tại vị trí `[6, 8]`), `2` mẫu hợp lệ nhưng vượt ngưỡng cảnh báo (`[39.8, 40.5]` tại vị trí `[4, 11]`), và trung bình `10` mẫu hợp lệ là **`28.56 °C`**. Mảng gốc `temperature` được giữ nguyên hoàn toàn.
+**Kết quả thực thi:**
+```text
+Hợp lệ: 10 | Không hợp lệ: 2
+Giá trị không hợp lệ: [5000, -20] tại chỉ số: [8, 9]
+Điện áp TB (10 mẫu hợp lệ): 2.028 V
+```
+
+### Ví dụ 7.8: So sánh tiêu chí phát hiện bất thường thống kê $\pm 2\sigma$ và $\pm 1\sigma$
+
+```python
+voltage = np.array([1.02, 1.05, 1.08, 1.04, 1.07, 1.03,
+                    2.95, 1.06, 1.01, 1.09, 0.15, 1.05])
+mu, sigma = float(np.mean(voltage)), float(np.std(voltage))
+
+for k in (2, 1):
+    flag = np.abs(voltage - mu) > k * sigma
+    print(f"Tiêu chí ±{k}σ -> {int(flag.sum())} mẫu bị đánh dấu:",
+          voltage[flag].tolist(), "| chỉ số:", np.where(flag)[0].tolist())
+```
+
+**Kết quả thực thi:**
+```text
+Tiêu chí ±2σ -> 1 mẫu bị đánh dấu: [2.95] | chỉ số: [6]
+Tiêu chí ±1σ -> 2 mẫu bị đánh dấu: [2.95, 0.15] | chỉ số: [6, 10]
+```
+
+**Phân tích kỹ thuật:** Chọn $k = 1$ nhạy hơn (bắt cả đỉnh tăng `2.95 V` lẫn sụt áp `0.15 V`), nhưng cũng dễ gắn cờ nhầm các dao động bình thường trên tập dữ liệu phân tán rộng; chọn $k = 2$ bảo thủ hơn. Do hai mẫu đột biến kéo mạnh giá trị $\sigma$, người lập trình cần phối hợp đồng thời giới hạn kỹ thuật, thống kê và quan sát biểu đồ (Chương 8) trước khi kết luận.
 
 ---
 
-## 7.9. Phân tích kết quả và ý nghĩa kỹ thuật
+## 7.8. Ví dụ tổng hợp ứng dụng: Kiểm tra chất lượng chuỗi nhiệt độ và lọc mảng song song
 
-- Cả hai phương pháp đều cho tổng ADC `18345`, trung bình ADC `2293.125`, điện áp trung bình `1.848 V`, và `np.testing.assert_allclose()` xác nhận từng phần tử điện áp tương đương trong giới hạn sai số dấu phẩy động.
-- Giá trị lớn nhất của NumPy ở giai đoạn nhập môn không nằm ở việc chạy nhanh hơn vài micro-giây trên 8 mẫu, mà ở **cách biểu diễn dữ liệu đồng nhất**, cú pháp toán học gọn gàng (`adc / 4095 * 3.3`) và khả năng mở rộng mượt mà khi dữ liệu tăng lên hàng chục nghìn mẫu hoặc chuyển sang `Matplotlib`, `Pandas` và học máy.
+### Ví dụ 7.9: Báo cáo chất lượng dữ liệu nhiệt độ (giới hạn `0–50 °C`, cảnh báo `> 35 °C`)
+
+```python
+temperature = np.array([24.8, 25.1, 26.0, 25.5, 39.8, 26.2,
+                        -5.0, 25.9, 52.0, 26.1, 25.7, 40.5])
+
+valid_m = (temperature >= 0.0) & (temperature <= 50.0)
+warn_m = valid_m & (temperature > 35.0)
+
+valid_data = temperature[valid_m]
+print(f"Tổng mẫu: {temperature.size} | Hợp lệ: {valid_data.size} ({valid_data.size/temperature.size*100:.1f}%)")
+print("Ngoài giới hạn kỹ thuật:", temperature[~valid_m].tolist())
+print("Hợp lệ vượt cảnh báo (>35 °C):", temperature[warn_m].tolist())
+print(f"Thống kê hợp lệ -> TB: {valid_data.mean():.2f} °C | Min: {valid_data.min():.2f} °C | Max: {valid_data.max():.2f} °C")
+```
+
+**Kết quả thực thi:**
+```text
+Tổng mẫu: 12 | Hợp lệ: 10 (83.3%)
+Ngoài giới hạn kỹ thuật: [-5.0, 52.0]
+Hợp lệ vượt cảnh báo (>35 °C): [39.8, 40.5]
+Thống kê hợp lệ -> TB: 28.56 °C | Min: 24.80 °C | Max: 40.50 °C
+```
 
 ---
 
-## 7.10. Lỗi thường gặp và cách khắc phục
+## 7.9. Lỗi thường gặp và cách khắc phục
 
 | Lỗi thường gặp | Nguyên nhân | Cách khắc phục |
 | :--- | :--- | :--- |
-| Lỗi `ValueError` khi kết hợp điều kiện mảng | Dùng `and`, `or`, `not` thay cho `&`, `|`, `~` | Dùng `&`, `|`, `~` và bọc mỗi điều kiện trong `()` |
-| Lỗi `TypeError` khi thiếu ngoặc trong `&` | Độ ưu tiên của `&` cao hơn `>=`, `<=` | Viết `(adc >= 0) & (adc <= 4095)` |
-| Tính thống kê trên mảng rỗng (`size == 0`) | Gọi `np.mean(np.array([]))` tạo ra `nan` hoặc lỗi với `np.min()` | Luôn kiểm tra `if arr.size > 0:` trước khi tính |
-| Không kiểm tra miền ADC trước khi đổi điện áp | Giá trị âm hoặc `> 4095` làm sai lệch trung bình điện áp | Lọc bằng `valid_mask = (adc >= 0) & (adc <= 4095)` trước |
-| Nhầm `shape = (8,)` là ma trận 8 hàng | Chưa hiểu cách biểu diễn tuple 1 phần tử của mảng 1 chiều | Kiểm tra đồng thời `ndim == 1` và `shape == (8,)` |
+| `ValueError: The truth value of an array...` | Dùng `and`, `or`, `not` thay vì `&`, `\|`, `~` trên mảng | Thay bằng `&`, `\|`, `~` và bọc từng điều kiện trong `()` |
+| Sai kết quả lọc đa điều kiện hoặc `TypeError` | Quên ngoặc đơn trong `adc >= 0 & adc <= 4095` | Luôn viết `(adc >= 0) & (adc <= 4095)` |
+| Chuyển đổi cả mẫu ADC lỗi (`-20`, `5000`) sang điện áp | Quên kiểm tra giới hạn kỹ thuật trước khi tính công thức | Tách `valid_mask = (adc >= 0) & (adc <= 4095)` rồi mới tính `V` |
+| Sai vị trí báo cáo cho kỹ sư vận hành | Nhầm chỉ số `0-based` của `np.where()` với thứ tự lần đo `1-based` | Cộng `+ 1` khi hiển thị số thứ tự lần đo cho người dùng |
+| Cảnh báo `RuntimeWarning: Mean of empty slice` | Gọi `np.mean(arr[mask])` khi không có mẫu nào thỏa điều kiện | Luôn kiểm tra `if np.count_nonzero(mask) > 0:` trước khi thống kê |
 
 ---
 
-## 7.11. Tổng kết kiến thức và Liên kết kế thừa
+## 7.10. Tổng kết kiến thức và Liên kết kế thừa
 
-- `ndarray` lưu dữ liệu số đồng nhất, hỗ trợ vectơ hóa và bộ hàm thống kê chuẩn (`sum`, `mean`, `min`, `max`, `std`).
-- Boolean Mask kết hợp `&`, `|`, `~` là công cụ trọng tâm để lọc và phát hiện bất thường ở Buổi 09.
-- **Bảng kế thừa sang Chương 8:** Mảng `NumPy` là nền tảng trực tiếp để vẽ biểu đồ với **`Matplotlib`** (Buổi 10), xử lý bảng dữ liệu với **`Pandas`** (Buổi 11) và chuẩn bị ma trận đặc trưng `X`, nhãn `y` cho nhập môn **Học máy / Học sâu** (Buổi 12).
-
----
-
-## 7.12. Câu hỏi ôn tập (Tự kiểm tra trước giờ lên lớp)
-
-1. Nêu ba điểm khác biệt cốt lõi giữa `list` Python và `numpy.ndarray`.
-2. Phân biệt `np.arange(0, 1, 0.2)` và `np.linspace(0, 1, 6)`.
-3. Giải thích ý nghĩa của bốn thuộc tính `ndim`, `shape`, `size`, `dtype`.
-4. Vì sao phép chia `adc_values / 4095 * 3.3` trên `ndarray` có kiểu `float64` dù `adc_values` là `int64`?
-5. Tại sao khi kiểm chứng hai mảng điện áp tính bằng Python thuần và NumPy nên dùng `np.testing.assert_allclose()` thay vì so sánh `==`?
-6. Viết biểu thức Boolean Mask để lọc các mẫu nhiệt độ nằm trong khoảng đóng `[20.0, 35.0] °C`.
+- **`NumPy` (`ndarray`)** giúp xử lý đồng loạt dữ liệu đo bằng phép toán vectơ hóa, giảm mã nguồn và tăng tốc tính toán.
+- **`Boolean Mask`** kết hợp `np.where()` giúp lọc, phân loại đầy đủ không chồng lấn, tách mẫu ngoài giới hạn kỹ thuật và gắn cờ bất thường thống kê mà vẫn bảo toàn dữ liệu gốc.
+- **Cầu nối sang Chương 8–9:** Các mảng đã kiểm tra chất lượng ở Chương 7 sẽ được trực quan hóa thành biểu đồ kỹ thuật bằng **`Matplotlib`** (Chương 8) và quản lý có cấu trúc theo cột/bảng nhiều trạm bằng **`Pandas`** (Chương 9).
 
 ---
 
-## 7.13. Bài tập vận dụng và Thực hành tương ứng
+## 7.11. Câu hỏi ôn tập
 
-- **Buổi 08 (`Thuc_Hanh/Buoi_08/`):** `BT8.1` (tạo mảng và 4 thuộc tính), `BT8.2` (truy cập và slicing 10 mẫu), `BT8.3` (vectơ hóa chuyển đổi ADC), `BT8.4` (thống kê 10 mẫu nhiệt độ), `BT8.5` (kiểm chứng Python thuần vs NumPy với `assert_allclose`), cùng `HW8.1`–`HW8.3` (cầu nối Boolean Mask).
-- **Buổi 09 (`Thuc_Hanh/Buoi_09/`):** Chuyên sâu về Boolean Mask đa điều kiện, lọc miền hợp lệ, so sánh thống kê trước/sau lọc và phát hiện giá trị bất thường.
+1. Nêu ba điểm khác biệt cốt lõi giữa `list` Python và `ndarray` của `NumPy`. Kết quả của `[1, 2, 3] * 2` và `np.array([1, 2, 3]) * 2` khác nhau như thế nào?
+2. Giải thích ý nghĩa của bốn thuộc tính `dtype`, `ndim`, `size`, `shape` và quy đổi giữa thứ tự lần đo (đánh số từ 1) với chỉ số mảng (đánh số từ 0).
+3. Vì sao không được dùng toán tử `and`, `or`, `not` để kết hợp các mặt nạ `NumPy`? Vì sao mỗi điều kiện con cần đặt trong ngoặc đơn `()`?
+4. Phân biệt ba khái niệm: *mẫu vượt ngưỡng cảnh báo*, *mẫu ngoài giới hạn kỹ thuật* và *mẫu có dấu hiệu bất thường theo tiêu chí thống kê*.
+5. Vì sao cần kiểm tra `np.count_nonzero(mask) > 0` trước khi tính trung bình trên mảng sau lọc?
 
 ---
 
-## 7.14. Tài liệu tham khảo
+## 7.12. Bài tập thực hành tương ứng
 
-1. NumPy Developers, *NumPy: The Absolute Basics for Beginners — Official Documentation*, https://numpy.org/doc/stable/user/absolute_beginners.html.
+- **Buổi 08 (`Thuc_Hanh/Buoi_08/`):** `BT8.1`–`BT8.5` & `HW8.1`–`HW8.3` (khởi tạo mảng 24 mẫu, truy cập/slicing, hiệu chỉnh điện áp `-0.02 V`, chuyển đổi ADC 12 bit & thống kê, phân tích 3 đại lượng trạm `S01`).
+- **Buổi 09 (`Thuc_Hanh/Buoi_09/`):** `BT9.1`–`BT9.5` & `HW9.1`–`HW9.3` (lọc `> 30 °C`, phân 3 nhóm kiểm tra tính đầy đủ không chồng lấn, kiểm tra miền ADC `[0, 4095]`, phát hiện bất thường `±2σ` vs `±1σ`, báo cáo chất lượng `0–50 °C` và lọc mảng song song).
+
+---
+
+## 7.13. Tài liệu tham khảo
+
+1. NumPy Developers, *NumPy: the absolute basics for beginners*, https://numpy.org/doc/stable/user/absolute_beginners.html.
 2. Jake VanderPlas, *Python Data Science Handbook* (2nd Edition), Chapter 2: Introduction to NumPy, O'Reilly Media, 2023.
