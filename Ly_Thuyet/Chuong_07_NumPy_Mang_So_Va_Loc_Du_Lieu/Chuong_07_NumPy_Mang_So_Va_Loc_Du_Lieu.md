@@ -138,6 +138,23 @@ print(f"TB ADC:   Python={avg_py:.3f} | NumPy={avg_np:.3f}")
 print(f"TB V:     {np.mean(voltage_np):.3f} V — Kiểm chứng assert_allclose đạt chuẩn!")
 ```
 
+### Ví dụ 7.3 (Liên kết Buổi 09): Phân loại 3 nhóm trạng thái (hợp lệ, cảnh báo, ngoài giới hạn) và giữ nguyên dữ liệu gốc
+
+```python
+import numpy as np
+
+temperature = np.array([24.8, 25.1, 26.0, 25.5, 39.8, 26.2, -5.0, 25.9, 52.0, 26.1, 25.7, 40.5])
+valid_mask = (temperature >= 0) & (temperature <= 50)
+invalid_mask = ~valid_mask
+warning_mask = valid_mask & (temperature > 35)
+
+print("Ngoài giới hạn [0, 50]:", temperature[invalid_mask], "| Vị trí:", np.where(invalid_mask)[0])
+print("Cảnh báo (> 35 °C trong miền hợp lệ):", temperature[warning_mask], "| Vị trí:", np.where(warning_mask)[0])
+print(f"Trung bình nhóm hợp lệ (10 mẫu): {np.mean(temperature[valid_mask]):.2f} °C")
+```
+
+**Kết quả:** Có `2` mẫu ngoài giới hạn (`[-5.0, 52.0]` tại vị trí `[6, 8]`), `2` mẫu hợp lệ nhưng vượt ngưỡng cảnh báo (`[39.8, 40.5]` tại vị trí `[4, 11]`), và trung bình `10` mẫu hợp lệ là **`28.56 °C`**. Mảng gốc `temperature` được giữ nguyên hoàn toàn.
+
 ---
 
 ## 7.9. Phân tích kết quả và ý nghĩa kỹ thuật

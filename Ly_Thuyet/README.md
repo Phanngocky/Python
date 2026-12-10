@@ -39,3 +39,20 @@
 12. Câu hỏi ôn tập
 13. Bài tập vận dụng
 14. Tài liệu tham khảo
+
+---
+
+## 3. Quy ước dữ liệu kỹ thuật xuyên suốt & Giải trình trình tự xoắn ốc
+
+### 3.1. Chuẩn dữ liệu kỹ thuật chung (Buổi 01 → Buổi 12)
+- **Bộ chuyển đổi ADC:** 12 bit nguyên không âm (`0` đến `4095`), điện áp tham chiếu $V_{ref} = 3.3\text{ V}$, công thức lý tưởng $V = \frac{\text{ADC}}{4095} \times 3.3$. Giá trị `ADC = 0` (`0.000 V`) và `ADC = 4095` (`3.300 V`) là **hai giá trị biên hợp lệ**.
+- **Trường dẫn xuất:** `voltage_v` luôn được tính từ `adc_value`, không xem là phép đo độc lập; khi `adc_value` thay đổi phải tính lại `voltage_v`.
+- **Phân biệt hai quy ước miền nhiệt độ:**
+  - *Miền cảm biến công nghiệp (`[-40, 125] °C`):* áp dụng ở Buổi 02, Buổi 03, Buổi 04 (ngữ cảnh IC cảm biến nhiệt độ công nghiệp).
+  - *Miền đo phòng thí nghiệm (`[0, 60] °C`):* áp dụng ở Buổi 05, Buổi 06, Buổi 07 (ngữ cảnh bài đo nhiệt độ môi trường phòng); các tài liệu đều ghi chú rõ đây là quy ước thực hành, không phải giới hạn vật lý của mọi cảm biến.
+- **Định danh bản ghi & Dữ liệu thiếu:** Khóa nhận diện bản ghi theo thời gian là tổ hợp `(timestamp, sensor_id)` (một `sensor_id` xuất hiện nhiều lần là hợp lệ); với dữ liệu thiếu dùng `None` / `NaN`, không tự ý thay bằng `0`.
+
+### 3.2. Giải trình trình tự xoắn ốc Buổi 04 – 05 – 06
+- **Buổi 04** (liên kết Chương 5): học nền tảng `def`, tham số, `return` vs `print()` trên `list` trong bộ nhớ để tránh quá tải cú pháp.
+- **Buổi 05** (liên kết Chương 4): tập trung hoàn toàn vào `with open()`, chế độ `r/w/a`, đọc từng dòng CSV và xử lý `FileNotFoundError`.
+- **Buổi 06** (liên kết Chương 5): nâng cấp Hàm lên mức kỹ sư (hàm trả Boolean, trả nhiều giá trị, hàm gọi hàm) và **tái cấu trúc trực tiếp** chương trình xử lý tệp của Buổi 05.

@@ -1,0 +1,4 @@
+Sensor_ID,sample_count,mean_temp,min_temp,max_temp,mean_voltage
+S01,5,30.0,25.1,38.0,1.25
+S02,5,30.160000000000004,27.8,35.2,1.505
+S03,4,28.0,25.5,33.5,1.394
