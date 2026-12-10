@@ -128,7 +128,43 @@ except FileNotFoundError:
 
 ## 4.7. Quy trình đọc, kiểm định và xuất báo cáo cho tệp CSV cảm biến
 
-Một chương trình xử lý dữ liệu đo từ tệp CSV tiêu chuẩn vận hành theo bốn công đoạn liên tiếp trên Hình 4.2: mở tệp và bỏ dòng tiêu đề bằng `file.readline()` → duyệt từng dòng và kiểm định bốn tầng (số trường, trường rỗng, chuyển kiểu `try-except ValueError`, miền kỹ thuật) → lưu các bản ghi hợp lệ vào danh sách và tính thống kê → xuất báo cáo ra tệp đầu ra độc lập.
+### 4.7.1. Bước chuyển từ dữ liệu đơn trường (`TXT`) sang dữ liệu nhiều trường có cấu trúc (`CSV`)
+
+Trước khi đi vào quy trình đầy đủ cho tệp `CSV`, cần làm rõ mối liên hệ giữa việc đọc tệp `TXT` (đã thực hiện ở Ví dụ 4.1) và đọc tệp `CSV`: **về bản chất lưu trữ, `CSV` vẫn là tệp văn bản thuần** — Python mở, đọc từng dòng và đóng tệp bằng đúng cùng một cấu trúc `with open(..., "r", encoding="utf-8")`. Điểm khác biệt duy nhất nằm ở **cấu trúc bên trong mỗi dòng** (Bảng 4.1).
+
+| Tiêu chí so sánh | Dữ liệu lưu ở tệp `TXT` (đơn trường / tự do) | Dữ liệu lưu ở tệp `CSV` (nhiều trường có cấu trúc) |
+| :--- | :--- | :--- |
+| **Hình dạng nội dung** | Mỗi dòng thường chứa 1 giá trị đo (`25.6`) hoặc dòng nhật ký tự do (`ST01: 25.6`) | Dòng đầu là tiêu đề cột (`sensor_id,temperature_c,adc_value`); mỗi dòng sau là 1 bản ghi nhiều trường ngăn cách bằng dấu phẩy (`ST01,25.6,2500`) |
+| **Xử lý dòng đầu tiên** | Thường đọc xử lý ngay từ dòng 1 (nếu không có tiêu đề) | Gọi `file.readline()` một lần trước vòng lặp để bỏ qua dòng tiêu đề |
+| **Bước xử lý mỗi dòng** | `line.strip()` → chuyển kiểu trực tiếp `float(line)` | `line.strip()` → **thêm bước tách cột `split(",")`** → kiểm tra số trường rồi mới chuyển kiểu từng cột |
+| **Rủi ro lỗi thường gặp** | Dòng trống, ký tự không phải số (`ValueError`) | Thêm lỗi cấu trúc bảng: thiếu/thừa cột (`IndexError`), một trường bị bỏ trống giữa hai dấu phẩy (`ST06,,2200`) |
+| **Khi nào sử dụng** | Nhật ký đo một đại lượng duy nhất, tệp báo cáo cho người đọc (`sensor_report.txt`) | Dữ liệu bảng nhiều đại lượng của nhiều cảm biến, đầu vào chuẩn cho `Pandas` ở Chương 8 |
+
+Sự chuyển giao mềm giữa hai định dạng thể hiện trực tiếp qua hai đoạn mã song song sau:
+
+```python
+# 1. Đọc tệp TXT đơn trường (temperature.txt)
+with open("temperature.txt", "r", encoding="utf-8") as file:
+    for line in file:
+        s = line.strip()
+        if s != "":
+            temp = float(s)
+
+# 2. Đọc tệp CSV nhiều trường (sensor_log.csv): chỉ bổ sung readline() và split(",")
+with open("sensor_log.csv", "r", encoding="utf-8") as file:
+    header = file.readline()          # Bước thêm 1: bỏ dòng tiêu đề
+    for line in file:
+        s = line.strip()
+        if s != "":
+            fields = s.split(",")     # Bước thêm 2: tách các trường theo dấu phẩy
+            sid, temp, adc = fields[0], float(fields[1]), int(fields[2])
+```
+
+Nhìn theo mạch này, đọc `CSV` không phải kỹ thuật tách rời mà là **phần mở rộng tự nhiên** của đọc `TXT` kết hợp với thao tác tách chuỗi `split(",")` đã học ở Chương 3.
+
+### 4.7.2. Quy trình bốn bước đọc, kiểm định và xuất báo cáo cho tệp CSV
+
+Khi tệp `CSV` thực tế có thể chứa dòng thiếu trường, trường rỗng, sai kiểu hoặc vượt miền đo, chương trình chuẩn vận hành theo bốn công đoạn liên tiếp trên Hình 4.2: mở tệp và bỏ dòng tiêu đề bằng `file.readline()` → duyệt từng dòng và kiểm định bốn tầng (số trường, trường rỗng, chuyển kiểu `try-except ValueError`, miền kỹ thuật) → lưu các bản ghi hợp lệ vào danh sách và tính thống kê → xuất báo cáo ra tệp đầu ra độc lập.
 
 <p align="center"><img src="../assets/ch04/fig04_01_luong_xu_ly_tep_txt_csv.png" alt="Luồng 4 bước đọc tệp CSV, kiểm định 4 tầng, thống kê và ghi báo cáo" width="780"/></p>
 <p align="center"><em>Hình 4.2: Luồng xử lý khép kín từ tệp dữ liệu cảm biến <code>CSV</code> qua bốn tầng kiểm định đến tệp báo cáo <code>TXT</code>.</em></p>
