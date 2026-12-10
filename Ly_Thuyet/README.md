@@ -13,10 +13,10 @@
 | Chương Lý thuyết | Thư mục | Buổi thực hành sử dụng | Nhóm A (Chính thức) | Nhóm B / C (Cầu nối / Hỗ trợ) |
 | :-: | :--- | :-: | :--- | :--- |
 | **Chương 1** | `Chuong_01_Python_Co_Ban_Va_Dai_Luong_Ky_Thuat` | Buổi 01 | Biến, `int/float/str/bool`, `input()`, chuyển kiểu, toán tử, `print()`, f-string | Nhận diện lỗi kiểu dữ liệu & lỗi miền giá trị (`HW1.3`) |
-| **Chương 2** | `Chuong_02_Cau_Truc_Dieu_Khien_Va_Kiem_Tra_Du_Lieu` | Buổi 02 – 03 | `if/elif/else`, toán tử logic (B02); `for/while`, biến đếm/tích lũy, `try/except` (B03) | Quan sát nhu cầu lưu nhiều mẫu vào danh sách |
-| **Chương 3** | `Chuong_03_Chuoi_Va_Danh_Sach` | Buổi 04 | `str` (`strip`, `split`, `join`), `list`, duyệt, lọc, cập nhật dãy mẫu đo | Nhận diện thao tác lặp lại để dẫn sang Hàm |
-| **Chương 4** | `Chuong_04_Xu_Ly_Tep_TXT_CSV` | Buổi 05 | `with open`, đọc/ghi TXT và CSV, lọc bản ghi lỗi, xuất báo cáo | Cấu trúc hóa chương trình thành các chức năng |
-| **Chương 5** | `Chuong_05_Ham_Va_To_Chuc_Chuong_Trinh` | Buổi 06 | `def`, tham số, `return`, docstring, tái cấu trúc chương trình đọc tệp thành bộ hàm | Nhu cầu tổ chức dữ liệu nhiều cảm biến theo khóa |
+| **Chương 2** | `Chuong_02_Cau_Truc_Dieu_Khien_Va_Kiem_Tra_Du_Lieu` | Buổi 02 | `if/elif/else`, toán tử logic, `for/while`, biến đếm/tích lũy, `try/except ValueError` | Quan sát nhu cầu lưu nhiều mẫu vào danh sách |
+| **Chương 3** | `Chuong_03_Chuoi_Va_Danh_Sach` | Buổi 03 | `str` (`strip`, `split`, `upper`, `replace`), `list`, duyệt, lọc, cập nhật dãy mẫu đo, phát hiện mã trùng | Nhận diện thao tác lặp lại để dẫn sang Hàm (`HW3.3`) |
+| **Chương 4** | `Chuong_04_Xu_Ly_Tep_TXT_CSV` | Buổi 05 | `with open`, đọc/ghi TXT và CSV, lọc bản ghi lỗi, xuất báo cáo | Tái sử dụng các hàm xử lý đã viết ở Buổi 04 |
+| **Chương 5** | `Chuong_05_Ham_Va_To_Chuc_Chuong_Trinh` | Buổi 04 & 06 | `def`, tham số, `return` vs `print()`, phạm vi biến, `main()` (B04); tái cấu trúc chương trình đọc tệp thành bộ hàm (B06) | Chuẩn bị tách phần đọc tệp khỏi phần xử lý (`HW4.3`) |
 | **Chương 6** | `Chuong_06_Dictionary_Va_Du_Lieu_Nhieu_Cam_Bien` | Buổi 07 | `dict`, `List of Dicts`, `Nested Dict`, truy xuất & thống kê đa cảm biến | Chuẩn bị dữ liệu mảng số cho tính toán hàng loạt |
 | **Chương 7** | `Chuong_07_NumPy_Mang_So_Va_Loc_Du_Lieu` | Buổi 08 – 09 | `ndarray`, vector hóa chuyển đổi ADC (B08); Boolean Mask, lọc đa điều kiện & phát hiện bất thường thống kê (B09) | Đối chiếu Python thuần vs NumPy |
 | **Chương 8** | `Chuong_08_Matplotlib_Pandas_Va_Nhap_Mon_ML_DL` | Buổi 10 – 12 | Matplotlib trực quan hóa (B10); Pandas `DataFrame`, xử lý thiếu, `groupby` (B11); Pipeline ML/MLP `Normal/Warning` (B12) | Khung mã hướng dẫn `StandardScaler` & `MLPClassifier` |
