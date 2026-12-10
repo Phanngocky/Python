@@ -108,100 +108,90 @@ Lưu ý phân biệt `count()` (chỉ đếm giá trị không thiếu `non-null
 
 Từ Buổi 02 đến Buổi 11, chương trình phân loại trạng thái cảm biến dựa vào quy tắc ngưỡng do người lập trình viết tường minh. Khi hệ thống có nhiều đại lượng tương tác phức tạp khó đặt ngưỡng thủ công, **học máy có giám sát (*Supervised Learning*)** tiếp nhận tập dữ liệu đã gắn nhãn `(X, y)` để mô hình tự tìm quy luật phân loại (Bảng 8.2).
 
-| Tiêu chí so sánh | Lập trình theo quy tắc cứng (Buổi 02–11) | Học máy có giám sát — `MLP` (Buổi 12) |
+| Tiêu chí so sánh | Lập trình theo quy tắc cứng (Buổi 02–11) | Phân tích xu hướng & Dự báo tuyến tính (Buổi 12) |
 | :--- | :--- | :--- |
-| **Đầu vào thiết kế** | Dữ liệu đo + **quy tắc `if/elif`** do kỹ sư viết sẵn | Dữ liệu đo **`X` + nhãn mẫu `y`** đã gán sẵn |
-| **Cơ chế ra quyết định** | So sánh trực tiếp theo ngưỡng cố định | Tối ưu trọng số mạng nơ-ron qua huấn luyện (`fit()`) rồi dự đoán (`predict()`) |
-| **Khi ngưỡng hoặc quan hệ thay đổi** | Phải tự sửa lại mã nguồn điều kiện | Huấn luyện lại mô hình trên tập dữ liệu mới |
-| **Yêu cầu kiểm định** | Kiểm thử các ca biên (`0`, `30`, `4095`) | Chia `Train/Test` độc lập, chuẩn hóa `StandardScaler`, đánh giá `Accuracy` & `Confusion Matrix` |
+| **Đầu vào thiết kế** | Dữ liệu đo + **quy tắc `if/elif`** do kỹ sư viết sẵn | Chuỗi dữ liệu đo theo thời gian (`Timestamp`, biến đầu vào `X`, giá trị mục tiêu `y`) |
+| **Cơ chế xử lý** | So sánh trực tiếp theo ngưỡng cố định | Kết hợp bảng (`merge`), làm mượt (`rolling`), ước lượng đường xu hướng (`LinearRegression`) |
+| **Yêu cầu kiểm định** | Kiểm thử các ca biên (`0`, `32`, `4095`) | Chia `Train/Test` **theo đúng trình tự thời gian** (không xáo trộn), tính sai số `MAE` và `RMSE` |
+| **Mở rộng & định hướng** | Quản lý từng trạm rời rạc | Tối ưu hóa tuyến kiểm tra 12 trạm bằng đồ thị trọng số (`Dijkstra`) và định hướng khái niệm `Deep Learning` |
 
-```python
-# 1. Lập trình theo quy tắc (Buổi 02–11): viết tường minh điều kiện ngưỡng
-status = "Warning" if (temp > 32 or volt > 2.8) else "Normal"
+### 8.6.2. Kết hợp bảng, phân tích chuỗi thời gian và làm mượt xu hướng
 
-# 2. Học máy có giám sát (Buổi 12): học từ dữ liệu gán nhãn rồi dự đoán mẫu mới
-model.fit(X_train_scaled, y_train)
-predicted_status = model.predict(X_new_scaled)
-```
+Khi làm việc với mạng lưới 12 trạm cảm biến (`stations.csv` và `measurements.csv`), quy trình phân tích tích hợp thực hiện tuần tự bốn bước:
 
-### 8.6.2. Cấu trúc một neuron và mạng `MLP`
+1. **Kết hợp bảng và kiểm soát khóa (`merge`):** Ghép bảng đo với tọa độ/phân khu trạm bằng `pd.merge(ms, st, on="Sensor_ID", how="left", indicator=True)`. Luôn kiểm tra số dòng không khớp (`_merge == "left_only"`, ví dụ mã `S99`) và bảo đảm không nhân bản bản ghi ngoài dự kiến.
+2. **Chuẩn hóa thời gian:** Chuyển `Timestamp` bằng `pd.to_datetime()` và sắp xếp tăng dần `sort_values(["Sensor_ID", "Timestamp"])` trước khi tính toán.
+3. **Làm mượt bằng trung bình trượt (`rolling`):** Tính `series.rolling(window=k).mean()` để lọc nhiễu ngắn hạn và làm rõ xu hướng tăng/giảm. Lưu ý $k - 1$ mẫu đầu tiên sẽ mang giá trị `NaN` vì chưa đủ cửa sổ $k$ mẫu.
+4. **Dự báo Hồi quy tuyến tính và đánh giá sai số:** Mô hình tuyến tính đơn giản $\hat{y} = a \cdot t + b$ được khớp trên phần đầu chuỗi thời gian (`Train`, ví dụ 80% đầu) và đánh giá trên phần sau (`Test`, 20% cuối — tuyệt đối không xáo trộn ngẫu nhiên để tránh rò rỉ tương lai):
 
-Mạng nơ-ron truyền thẳng nhiều lớp (**MLP – *Multi-Layer Perceptron***) gồm lớp đầu vào (*Input layer*), một hoặc nhiều lớp ẩn (*Hidden layers*) và lớp đầu ra (*Output layer*). Mỗi neuron tính tổ hợp tuyến tính theo trọng số và hệ số dịch, sau đó đi qua hàm kích hoạt phi tuyến (như `ReLU`):
+$$\text{MAE} = \frac{1}{n}\sum_{i=1}^{n} |y_i - \hat{y}_i|, \qquad \text{RMSE} = \sqrt{\frac{1}{n}\sum_{i=1}^{n} (y_i - \hat{y}_i)^2}$$
 
-$$z = w_1 x_1 + w_2 x_2 + \cdots + w_n x_n + b, \qquad a = f(z)$$
+### 8.6.3. Tối ưu hóa mạng lưới trạm (`Dijkstra`) và định hướng Học sâu (*Deep Learning*)
 
-Trong quá trình huấn luyện qua nhiều vòng lặp (*epochs*), mạng so sánh dự đoán với nhãn thực để tính hàm mất mát, dùng **lan truyền ngược (*Backpropagation*)** và bộ tối ưu (như `Adam`) để cập nhật trọng số nhằm giảm sai số.
+Hình 8.2 tóm lược bốn công đoạn của quy trình phân tích, dự báo và tối ưu hóa mạng lưới 12 trạm cảm biến tại Buổi 12:
 
-### 8.6.3. Quy trình chống rò rỉ dữ liệu và đánh giá mô hình
+<p align="center"><img src="../assets/ch08/fig08_02_quy_trinh_ml_mlp_va_chong_ro_ri_du_lieu.png" alt="Quy trình 4 bước phân tích chuỗi thời gian, dự báo tuyến tính và tối ưu hóa Dijkstra" width="780"/></p>
+<p align="center"><em>Hình 8.2: Quy trình 4 bước tích hợp trên mạng lưới 12 trạm cảm biến (<code>merge</code> → chuỗi thời gian &amp; trung bình trượt → hồi quy tuyến tính chia theo thời gian → tối ưu <code>Dijkstra</code> mở rộng) cùng giới hạn khoa học.</em></p>
 
-Hình 8.2 tóm lược bốn công đoạn bắt buộc của một quy trình huấn luyện `MLPClassifier` hợp chuẩn kỹ thuật:
-
-<p align="center"><img src="../assets/ch08/fig08_02_quy_trinh_ml_mlp_va_chong_ro_ri_du_lieu.png" alt="Quy trình 4 bước huấn luyện MLPClassifier và nguyên tắc chống rò rỉ dữ liệu" width="780"/></p>
-<p align="center"><em>Hình 8.2: Quy trình huấn luyện mạng <code>MLPClassifier</code> (<code>3 → 16 → 8 → 2</code>) trên dữ liệu cảm biến và ba nguyên tắc chống rò rỉ dữ liệu.</em></p>
-
-1. **Chống rò rỉ nhãn (*Label Leakage*):** Tuyệt đối không đưa cột `Status` vào tập đặc trưng `X`.
-2. **Chia tập trước khi chuẩn hóa:** Gọi `train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)` trước, sau đó chỉ gọi `scaler.fit_transform(X_train)` trên tập huấn luyện và `scaler.transform(X_test)` trên tập kiểm tra (tuyệt đối không `fit` trên tập kiểm tra hoặc toàn bộ dữ liệu).
-3. **Đánh giá gắn với bài toán giám sát:** Bên cạnh `Accuracy`, bắt buộc xem **Ma trận nhầm lẫn (*Confusion Matrix*)**, `Precision`, `Recall` và `F1-score` — đặc biệt là số mẫu `Warning` bị dự đoán nhầm thành `Normal` (bỏ sót cảnh báo).
+- **Tối ưu hóa tuyến kiểm tra (nội dung mở rộng):** Mạng lưới 12 trạm (`station_graph.csv`) được biểu diễn thành đồ thị vô hướng có trọng số không âm (khoảng cách mét dọc hành lang kỹ thuật). Thuật toán **Dijkstra** tìm đường đi ngắn nhất giữa hai trạm bất kỳ (ví dụ `S01 → S12`). Cần phân biệt rõ bài toán đường đi ngắn nhất giữa **hai trạm** (Dijkstra) với bài toán đi qua **toàn bộ các trạm** (TSP).
+- **Định hướng khái niệm Học sâu (*Deep Learning*):** Mạng nơ-ron nhiều lớp gồm lớp đầu vào nhận các đặc trưng (*Features* như nhiệt độ, điện áp, độ ẩm), các lớp ẩn học mối quan hệ phi tuyến và lớp đầu ra dự báo mục tiêu (*Target/Label* như trạng thái thiết bị). Độ tin cậy của mọi mô hình Học máy/Học sâu phụ thuộc trực tiếp vào chất lượng dữ liệu đã làm sạch ở các bước `NumPy` và `Pandas`. Trong học phần nhập môn này, sinh viên chỉ nắm vững khái niệm định hướng và chưa yêu cầu tự huấn luyện mạng sâu.
 
 ---
 
 ## 8.7. Ví dụ tổng hợp ứng dụng trong kỹ thuật Điện – Điện tử
 
-### Ví dụ 8.1: Quy trình khép kín phân loại trạng thái cảm biến bằng `Pandas` + `MLPClassifier`
+### Ví dụ 8.1: Kết hợp bảng, làm mượt và dự báo nhiệt độ trạm `S01` bằng Hồi quy tuyến tính
 
 ```python
 import numpy as np
 import pandas as pd
-from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import StandardScaler
-from sklearn.neural_network import MLPClassifier
-from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error, root_mean_squared_error
 
-df = pd.read_csv("data/sensor_ml.csv")
-X = df[["Temperature_C", "Voltage_V", "Humidity_pct"]]
-y = df["Status"]
+st = pd.read_csv("data/stations.csv")
+ms = pd.read_csv("data/measurements.csv")
+mg = pd.merge(ms, st, on="Sensor_ID", how="left", indicator=True)
 
-X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.2, random_state=42, stratify=y
-)
+# 1. Phát hiện bản ghi không khớp khóa Sensor_ID (ví dụ S99)
+unmatched = mg[mg["_merge"] == "left_only"]
+print("Số bản ghi không khớp mã trạm:", len(unmatched))
 
-scaler = StandardScaler()
-X_train_scaled = scaler.fit_transform(X_train)
-X_test_scaled = scaler.transform(X_test)
+# 2. Lọc trạm S01, chuẩn hóa thời gian và tính trung bình trượt window = 5
+s01 = mg[(mg["_merge"] == "both") & (mg["Sensor_ID"] == "S01")].dropna(subset=["Temperature_C"]).copy()
+s01["Timestamp"] = pd.to_datetime(s01["Timestamp"])
+s01 = s01.sort_values("Timestamp").reset_index(drop=True)
+s01["Temp_MA5"] = s01["Temperature_C"].rolling(window=5).mean()
 
-model = MLPClassifier(
-    hidden_layer_sizes=(16, 8),
-    activation="relu",
-    solver="adam",
-    max_iter=1000,
-    random_state=42,
-)
-model.fit(X_train_scaled, y_train)
+# 3. Chia Train/Test theo trình tự thời gian (80% đầu / 20% cuối, không xáo trộn)
+s01["Time_Index"] = np.arange(len(s01))
+split = int(len(s01) * 0.8)
+model = LinearRegression().fit(s01[["Time_Index"]].iloc[:split], s01["Temperature_C"].iloc[:split])
+y_pred = model.predict(s01[["Time_Index"]].iloc[split:])
 
-y_pred = model.predict(X_test_scaled)
-print(f"Độ chính xác (Accuracy): {accuracy_score(y_test, y_pred):.4f}")
-print("Ma trận nhầm lẫn [Normal, Warning]:\n", confusion_matrix(y_test, y_pred, labels=["Normal", "Warning"]))
+mae = mean_absolute_error(s01["Temperature_C"].iloc[split:], y_pred)
+rmse = root_mean_squared_error(s01["Temperature_C"].iloc[split:], y_pred)
+print(f"MAE = {mae:.2f} °C | RMSE = {rmse:.2f} °C")
 ```
 
 ---
 
 ## 8.8. Phân tích kết quả và giới hạn khoa học của mô hình
 
-- Khi dự đoán dữ liệu mới (`new_sensor_data.csv`), ta phải tái sử dụng **chính đối tượng `scaler` và `model` đã huấn luyện** (`scaler.transform(X_new)` → `model.predict(...)`), không tạo `StandardScaler` mới.
-- **Nhận thức giới hạn của dữ liệu mô phỏng:** Nếu nhãn `Status` trong bộ dữ liệu học thuật được sinh từ quy tắc `(Temperature_C > 32) | (Voltage_V > 2.8)`, thì `Accuracy` cao chỉ chứng minh mạng `MLP` tái tạo tốt quy tắc mô phỏng đó trên tập mẫu đã cho, **không chứng minh mô hình có thể chẩn đoán hư hỏng phần cứng thực tế** khi chưa được thu thập và kiểm định trên dữ liệu đo thực nghiệm.
+- **Giới hạn của hồi quy tuyến tính:** Mô hình $\hat{y} = a \cdot t + b$ chỉ phản ánh tốt xu hướng tuyến tính tổng quát; các dao động chu kỳ ngày–đêm hoặc đột biến tải cục bộ sẽ gây ra sai số `MAE`/`RMSE` nhất định.
+- **Không xáo trộn dữ liệu chuỗi thời gian:** Nếu dùng `train_test_split(..., shuffle=True)`, mô hình sẽ nhìn thấy dữ liệu tương lai khi huấn luyện (*Data Leakage*), làm sai số đánh giá nhỏ giả tạo và sai bản chất dự báo thực tế.
+- **Điều kiện áp dụng Dijkstra:** Mọi trọng số cạnh trên đồ thị phải **không âm** ($w \ge 0$).
 
 ---
 
 ## 8.9. Các bước triển khai sản phẩm tích hợp cuối học phần
 
-Sản phẩm tích hợp cuối kỳ kết nối toàn bộ 8 Chương kiến thức theo bảy bước:
-1. Đọc tệp dữ liệu đo `CSV` bằng `Pandas`.
-2. Kiểm tra kiểu dữ liệu, giá trị thiếu và giá trị ngoài miền kỹ thuật.
-3. Lọc, chọn đặc trưng và tính thống kê mô tả bằng `NumPy` và `Pandas`.
-4. Trực quan hóa phân bố và ngưỡng cảnh báo bằng `Matplotlib`.
-5. Tách `X`, `y`, chia `Train/Test` phân tầng (`stratify=y`) và chuẩn hóa bằng `StandardScaler`.
-6. Huấn luyện mô hình `MLPClassifier` và thử nghiệm so sánh cấu hình lớp ẩn.
-7. Đánh giá bằng `Accuracy`, `Confusion Matrix`, `Precision/Recall/F1` và dự đoán trên tệp dữ liệu mới.
+Sản phẩm tích hợp cuối học phần trên mạng lưới 12 trạm cảm biến kết nối toàn bộ 8 Chương theo sáu bước:
+1. Đọc và kết hợp `stations.csv` với `measurements.csv` bằng `pd.merge()`, báo cáo bản ghi không khớp.
+2. Kiểm tra kiểu dữ liệu, giá trị thiếu (`NaN`), lỗi `ADC` ngoài `[0, 4095]` và bất thường thống kê `2σ`.
+3. Chuyển đổi `Timestamp`, sắp xếp và tổng hợp thống kê theo trạm, khung giờ và phân khu.
+4. Trực quan hóa dữ liệu gốc, đường ngưỡng cảnh báo, `Histogram` và đường trung bình trượt (`rolling`).
+5. Xây dựng mô hình dự báo Hồi quy tuyến tính (chia theo thời gian), tính `MAE`/`RMSE` và viết nhận xét hạn chế.
+6. *(Mở rộng)* Mô hình hóa lưới 12 trạm bằng đồ thị có trọng số và tìm tuyến kiểm tra ngắn nhất bằng `Dijkstra`.
 
 ---
 
@@ -211,34 +201,34 @@ Sản phẩm tích hợp cuối kỳ kết nối toàn bộ 8 Chương kiến th
 | :--- | :--- | :--- |
 | Biểu đồ thiếu đơn vị, thiếu chú thích hoặc ẩn mẫu lỗi | Quên `xlabel/ylabel/legend` hoặc vẽ sau khi xóa mẫu ngoài miền | Giữ dữ liệu gốc, vẽ riêng nhóm cảnh báo/ngoài miền bằng `scatter` |
 | Tự ý thay giá trị thiếu `NaN` bằng `0` (`fillna(0)`) | Nhầm dữ liệu thiếu với giá trị đo `0 °C` hoặc `0 V` | Dùng `dropna(subset=[...])` chỉ trên cột cần tính |
-| Rò rỉ nhãn (*Label Leakage*) | Đưa cột `Status` vào tập đặc trưng `X` | Tách chặt `X` chỉ gồm các cột đặc trưng đầu vào |
-| Rò rỉ tập kiểm tra (*Data Leakage*) | Gọi `scaler.fit_transform(X)` trước khi chia tập hoặc trên `X_test` | Chỉ `fit_transform(X_train)`, sau đó `transform(X_test)` và `transform(X_new)` |
-| Chỉ báo cáo `Accuracy` khi đánh giá hệ thống cảnh báo | Bỏ qua số mẫu `Warning` bị đoán nhầm thành `Normal` | Luôn đọc thêm `confusion_matrix` và `Recall` của lớp `Warning` |
+| Nhân bản bản ghi hoặc bỏ sót mã lỗi khi `merge()` | Không kiểm tra khóa duy nhất hoặc dùng `inner` mà không kiểm tra dòng bị rơi | Dùng `how="left", indicator=True` để báo cáo rõ các mã không khớp (`S99`) |
+| Xáo trộn ngẫu nhiên chuỗi thời gian khi chia `Train/Test` | Dùng `shuffle=True` làm rò rỉ dữ liệu tương lai vào tập huấn luyện | Cắt theo chỉ số thời gian tăng dần (`[:split]` và `[split:]`) |
+| Nhầm đường đi ngắn nhất giữa 2 trạm với hành trình qua mọi trạm | Chưa phân biệt phạm vi bài toán của `Dijkstra` và `TSP` | Dùng `Dijkstra` cho cặp `(trạm đầu, trạm đích)` với trọng số không âm |
 
 ---
 
 ## 8.11. Tổng kết kiến thức toàn học phần
 
-Kết thúc Chương 8, sinh viên đã đi trọn chuỗi năng lực lập trình Python cho kỹ thuật Điện – Điện tử: từ biến, điều kiện, vòng lặp, chuỗi, danh sách, tệp `TXT/CSV`, hàm và `Dictionary` (Chương 1–6) đến hệ sinh thái dữ liệu khoa học `NumPy`, `Matplotlib`, `Pandas` và nhập môn `Scikit-learn / MLP` (Chương 7–8).
+Kết thúc Chương 8, sinh viên đã hoàn thiện toàn bộ chuỗi năng lực lập trình Python cho kỹ thuật Điện – Điện tử: từ lập trình cơ bản, cấu trúc điều khiển, chuỗi, danh sách, tệp `TXT/CSV`, hàm và `Dictionary` (Chương 1–6) đến mảng số `NumPy` (Chương 7), trực quan hóa `Matplotlib`, quản lý bảng `Pandas`, phân tích chuỗi thời gian, dự báo tuyến tính, tối ưu hóa `Dijkstra` và định hướng `Deep Learning` (Chương 8).
 
 ---
 
 ## 8.12. Câu hỏi ôn tập (Tự kiểm tra trước giờ lên lớp)
 
-1. Khi nào nên chọn biểu đồ đường (`plot`), biểu đồ phân tán (`scatter`) và biểu đồ cột (`bar`)?
+1. Khi nào nên chọn biểu đồ đường (`plot`), biểu đồ phân tán (`scatter`), biểu đồ cột (`bar`) và `Histogram` (`hist`)?
 2. Phân biệt `df["Temperature_C"]` và `df[["Temperature_C"]]`; phân biệt `count()` và `size` trong `groupby()`.
 3. Vì sao không nên gọi `df.fillna(0)` cho cột nhiệt độ hoặc điện áp bị thiếu?
-4. Rò rỉ nhãn (*Label Leakage*) là gì và vì sao không được gọi `scaler.fit_transform(X_test)`?
-5. Trong hệ thống giám sát cảm biến, vì sao cần đặc biệt quan tâm đến ô `(Thực tế = Warning, Dự đoán = Normal)` trong Ma trận nhầm lẫn?
-6. Vì sao `Accuracy` cao trên bộ dữ liệu mô phỏng chưa đủ để khẳng định mô hình chẩn đoán đúng lỗi cảm biến ngoài thực tế?
+4. Khi kết hợp `measurements.csv` và `stations.csv` bằng `pd.merge()`, làm thế nào để phát hiện các bản ghi có mã trạm không tồn tại?
+5. Vì sao trong bài toán dự báo chuỗi thời gian phải chia `Train/Test` theo trình tự thời gian thay vì xáo trộn ngẫu nhiên?
+6. Thuật toán `Dijkstra` đòi hỏi điều kiện gì ở trọng số cạnh và khác gì với bài toán đi qua toàn bộ 12 trạm?
 
 ---
 
 ## 8.13. Bài tập vận dụng và Thực hành tương ứng
 
-- **Buổi 10 (`Thuc_Hanh/Buoi_10/`):** `BT10.1`–`BT10.5` & `HW10.1`–`HW10.3` (vẽ `Line`, `Scatter`, `Bar`, ngưỡng cảnh báo `35 °C`, đánh dấu mẫu ngoài miền và chương trình giám sát).
-- **Buổi 11 (`Thuc_Hanh/Buoi_11/`):** `BT11.1`–`BT11.5` & `HW11.1`–`HW11.3` (xử lý `measurements.csv`, `dropna(subset=...)`, `groupby().agg()`, xuất `temperature_warning.csv`, `sensor_summary.csv` và tạo `sensor_dataset.csv`).
-- **Buổi 12 (`Thuc_Hanh/Buoi_12/`):** `BT12.1`–`BT12.5` & `HW12.1`–`HW12.3` (khảo sát `sensor_ml.csv`, tách `X/y`, chia tập, `StandardScaler`, huấn luyện `MLPClassifier(16, 8)`, đánh giá `Confusion Matrix` và dự đoán `new_sensor_data.csv`).
+- **Buổi 10 (`Thuc_Hanh/Buoi_10/`):** `BT10.1`–`BT10.5` & `HW10.1`–`HW10.3` (biểu đồ đường, so sánh nhiều trạm, biểu đồ cột 12 trạm, `Histogram` so sánh `bins`, biểu đồ tích hợp đánh dấu ngưỡng `32.0 °C` và mẫu bất thường `2σ`).
+- **Buổi 11 (`Thuc_Hanh/Buoi_11/`):** `BT11.1`–`BT11.5` & `HW11.1`–`HW11.3` (tạo `DataFrame`, khảo sát `measurements.csv` 578 bản ghi, phân biệt 4 nhóm lỗi dữ liệu, `dropna(subset=...)`, `groupby("Sensor_ID").agg()`, xuất báo cáo CSV và tạo bảng cầu nối `forecast_prep_s01.csv`).
+- **Buổi 12 (`Thuc_Hanh/Buoi_12/`):** `BT12.1`–`BT12.5` & `HW12.1`–`HW12.3` (`merge` phát hiện `S99`, phân tích thời gian theo khung giờ/phân khu, trung bình trượt `rolling`, dự báo `LinearRegression` chia theo thời gian + `MAE`/`RMSE`, tối ưu tuyến `Dijkstra` mở rộng và định hướng khái niệm `Deep Learning`).
 
 ---
 
@@ -246,4 +236,4 @@ Kết thúc Chương 8, sinh viên đã đi trọn chuỗi năng lực lập tr�
 
 1. Matplotlib Development Team, *Pyplot Tutorial & Quick Start Guide*, https://matplotlib.org/stable/tutorials/index.html.
 2. Pandas Development Team, *10 Minutes to Pandas — Official Documentation*, https://pandas.pydata.org/docs/user_guide/10min.html.
-3. Scikit-learn Developers, *Supervised Learning — Neural Network Models (`MLPClassifier`) & Model Evaluation*, https://scikit-learn.org/stable/modules/neural_networks_supervised.html.
+3. Scikit-learn Developers, *Linear Models (`LinearRegression`) & Regression Metrics (`MAE`, `RMSE`)*, https://scikit-learn.org/stable/modules/linear_model.html.
