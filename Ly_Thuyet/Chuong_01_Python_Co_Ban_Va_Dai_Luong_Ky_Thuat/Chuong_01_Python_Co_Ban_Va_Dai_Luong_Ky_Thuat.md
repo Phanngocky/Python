@@ -18,12 +18,13 @@ Chương 1 xây dựng nền tảng đầu tiên cho toàn bộ học phần: c�
 
 Sau khi hoàn thành Chương 1, sinh viên có khả năng:
 
-1. Trình bày được cấu trúc thực thi tuần tự của một chương trình Python cơ bản và vai trò của chú thích.
-2. Khai báo, đặt tên và sử dụng biến lưu trữ các đại lượng đo lường theo quy ước kỹ thuật.
-3. Phân biệt và lựa chọn đúng bốn kiểu dữ liệu cơ bản (`int`, `float`, `str`, `bool`) và kiểm tra kiểu bằng hàm `type()`.
-4. Tiếp nhận dữ liệu từ bàn phím bằng `input()` và chuyển đổi kiểu dữ liệu sang số nguyên (`int()`) hoặc số thực (`float()`) trước khi tính toán.
-5. Vận dụng các toán tử số học và thứ tự ưu tiên phép toán để tính toán điện áp từ giá trị ADC, dòng điện, công suất và giá trị trung bình của nhiều phép đo.
-6. Định dạng kết quả hiển thị kèm đơn vị đo bằng `print()` và `f-string`, đồng thời phân biệt rõ độ chính xác hiển thị với giá trị gốc lưu trong biến.
+1. Cài đặt được Python 3.10+, cấu hình công cụ lập trình (VS Code / Jupyter Notebook), tạo môi trường ảo (`.venv`) và chạy kiểm chứng chương trình đầu tiên.
+2. Trình bày được cấu trúc thực thi tuần tự của một chương trình Python cơ bản và vai trò của chú thích.
+3. Khai báo, đặt tên và sử dụng biến lưu trữ các đại lượng đo lường theo quy ước kỹ thuật.
+4. Phân biệt và lựa chọn đúng bốn kiểu dữ liệu cơ bản (`int`, `float`, `str`, `bool`) và kiểm tra kiểu bằng hàm `type()`.
+5. Tiếp nhận dữ liệu từ bàn phím bằng `input()` và chuyển đổi kiểu dữ liệu sang số nguyên (`int()`) hoặc số thực (`float()`) trước khi tính toán.
+6. Vận dụng các toán tử số học và thứ tự ưu tiên phép toán để tính toán điện áp từ giá trị ADC, dòng điện, công suất và giá trị trung bình của nhiều phép đo.
+7. Định dạng kết quả hiển thị kèm đơn vị đo bằng `print()` và `f-string`, đồng thời phân biệt rõ độ chính xác hiển thị với giá trị gốc lưu trong biến.
 
 ---
 
@@ -39,15 +40,50 @@ Sau khi hoàn thành Chương 1, sinh viên có khả năng:
 
 ---
 
-## 1.4. Tổng quan Python và luồng thực thi chương trình
+## 1.4. Tổng quan, cài đặt Python và luồng thực thi chương trình
 
 ### 1.4.1. Vai trò của Python trong kỹ thuật Điện – Điện tử
 
 Python là ngôn ngữ lập trình bậc cao chạy thông qua trình thông dịch (interpreter). Trong chuỗi công việc của kỹ sư Điện – Điện tử, Python thường đảm nhiệm phần xử lý ở tầng máy tính: đọc dữ liệu đo gửi lên từ vi điều khiển hoặc cảm biến, đổi giá trị đếm số sang đơn vị vật lý, lọc nhiễu, thống kê, vẽ đồ thị và xây dựng các mô hình phân loại trạng thái hoạt động của thiết bị.
 
-Môi trường phát triển tích hợp (**IDE** — *Integrated Development Environment*) khuyến nghị trong học phần là **VS Code** hoặc **Jupyter Notebook** chạy trên nền Python 3.10 trở lên.
+### 1.4.2. Cài đặt Python và thiết lập môi trường lập trình
 
-### 1.4.2. Thứ tự thực thi tuần tự và luồng xử lý bốn bước
+Trước khi viết chương trình đầu tiên, ta chuẩn bị môi trường làm việc thống nhất trên máy tính (khuyến nghị **Python 3.10 trở lên**):
+
+1. **Tải và cài đặt Python trên Windows:**
+   - Truy cập trang chính thức https://www.python.org/downloads/ và tải bộ cài Python 3.x (bản 64-bit).
+   - Khi chạy bộ cài, **bắt buộc đánh dấu chọn ô `Add python.exe to PATH`** ở phía dưới cửa sổ cài đặt, sau đó chọn **Install Now**. Nếu bỏ qua tùy chọn này, cửa sổ dòng lệnh (Terminal / PowerShell) sẽ không nhận diện được lệnh `python`.
+2. **Kiểm tra cài đặt thành công:**
+   Mở PowerShell hoặc Command Prompt và chạy hai lệnh kiểm tra phiên bản trình thông dịch và trình quản lý gói (`pip`):
+
+   ```powershell
+   python --version
+   pip --version
+   ```
+
+   Nếu màn hình trả về phiên bản (ví dụ `Python 3.11.9`) và đường dẫn `pip` không báo lỗi, việc cài đặt đã hoàn tất.
+3. **Cài đặt công cụ lập trình (IDE — *Integrated Development Environment*):**
+   - **Visual Studio Code (VS Code):** cài đặt tại https://code.visualstudio.com/, sau đó mở mục *Extensions* cài thêm hai tiện ích mở rộng chính thức của Microsoft là **Python** và **Jupyter**. VS Code dùng để soạn và chạy cả tệp mã nguồn `.py` lẫn tệp notebook `.ipynb`.
+   - **Jupyter Notebook:** cho phép chạy từng khối lệnh độc lập và hiển thị bảng dữ liệu, biểu đồ trực tiếp ngay dưới mã nguồn, đặc biệt thuận lợi từ các chương xử lý dữ liệu và trực quan hóa về sau.
+4. **Tạo và kích hoạt môi trường ảo (`.venv`):**
+   Để tránh xung đột phiên bản thư viện giữa các môn học hoặc dự án khác nhau, ta tạo một môi trường ảo riêng ngay trong thư mục dự án học phần:
+
+   ```powershell
+   # Tạo môi trường ảo tên .venv trong thư mục hiện tại
+   python -m venv .venv
+
+   # Kích hoạt môi trường ảo trên Windows PowerShell
+   .\.venv\Scripts\Activate.ps1
+
+   # Cài đặt thư viện khi cần ở các chương sau (ví dụ NumPy, Matplotlib, Pandas)
+   pip install numpy matplotlib pandas
+   ```
+
+   *(Trường hợp PowerShell chặn chạy kịch bản kích hoạt, thực hiện một lần lệnh `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` rồi chạy lại lệnh kích hoạt).*
+5. **Chạy kiểm chứng chương trình đầu tiên:**
+   Tạo tệp `hello.py` chứa dòng lệnh `print("Python ready for Electronics!")` và chạy bằng `python hello.py` trong Terminal (hoặc nhấn nút *Run* trong VS Code). Khi dòng chữ hiển thị sạch trên màn hình, môi trường đã sẵn sàng cho toàn bộ học phần.
+
+### 1.4.3. Thứ tự thực thi tuần tự và luồng xử lý bốn bước
 
 Một chương trình Python cơ bản gồm chuỗi các câu lệnh được thực hiện lần lượt từ trên xuống dưới. Khi viết chương trình xử lý phép đo ở Chương 1, ta tổ chức mã nguồn theo bốn bước chuẩn thể hiện ở Hình 1.1: **Nhập dữ liệu → Chuyển đổi kiểu → Tính toán biểu thức → Hiển thị kết quả kèm đơn vị**.
 
