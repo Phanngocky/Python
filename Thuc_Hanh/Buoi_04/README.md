@@ -1,6 +1,6 @@
 # BUỔI 04 – XÂY DỰNG VÀ SỬ DỤNG HÀM TRONG PYTHON
 
-- **Liên kết lý thuyết:** [Chương 5–6 – Chuỗi, List và Hàm trong Python](../../Ly_Thuyet/Chuong_06_Ham_Va_To_Chuc_Chuong_Trinh.md)
+- **Liên kết lý thuyết:** [Chương 4–5 – Chuỗi, List và Hàm trong Python](../../Ly_Thuyet/Chuong_05_Ham_Va_To_Chuc_Chuong_Trinh.md)
 - **Thời lượng:** 1 tiết lý thuyết định hướng + 3 tiết thực hành tại lớp (PBL + Lớp học đảo ngược)
 - **Trọng tâm:** `def`, tham số/đối số, `return` vs `print()`, `None` khi List rỗng, phạm vi biến cơ bản và phân rã chương trình bằng `main()`.
 - **Giới hạn kiến thức:** Không yêu cầu đệ quy, `lambda`, decorator, OOP/class, đóng gói module hay đọc/ghi tệp `open()` (học ở Buổi 05).

@@ -42,8 +42,8 @@ pip install numpy matplotlib pandas scikit-learn
 3. **Cảm biến nhiệt độ tuyến tính LM35 (giả thiết chuyên biệt):** $T = \frac{V_{\text{out}}}{0{,}010}$ (`°C`, ứng với độ nhạy $10\text{ mV/°C}$).
 4. **Độ lệch chuẩn tổng thể (`ddof=0`) và mẫu (`ddof=1`):**
    $$\sigma_{\text{pop}} = \sqrt{\frac{1}{N}\sum_{i=1}^{N}(x_i - \mu)^2}, \qquad s_{\text{sample}} = \sqrt{\frac{1}{N-1}\sum_{i=1}^{N}(x_i - \bar{x})^2}$$
-5. **Tuyến cáp ngang tối ưu (Chương 9 / Buổi 07 mở rộng):** $a^* \in \arg\min_a \sum_{i=1}^{n} |y_i - a|$ (nghiệm là **trung vị** của các tọa độ $y_i$; không tính chiều dài trục cáp ngang chính).
-6. **Trung bình trượt cửa sổ $M$ (Chương 14 / Buổi 12):** $MA[k] = \frac{1}{M}\sum_{i=0}^{M-1} x[k - i]$.
+5. **Tuyến cáp ngang tối ưu (Chương 8 / Buổi 07 mở rộng):** $a^* \in \arg\min_a \sum_{i=1}^{n} |y_i - a|$ (nghiệm là **trung vị** của các tọa độ $y_i$; không tính chiều dài trục cáp ngang chính).
+6. **Trung bình trượt cửa sổ $M$ (Chương 12 / Buổi 12):** $MA[k] = \frac{1}{M}\sum_{i=0}^{M-1} x[k - i]$.
 7. **Sai số tuyệt đối trung bình (`MAE`):** $\text{MAE} = \frac{1}{n}\sum_{i=1}^{n}|y_i - \hat{y}_i|$.
 
 ---

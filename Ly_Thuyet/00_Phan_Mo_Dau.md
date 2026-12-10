@@ -3,7 +3,7 @@
 ## 1. Lời nói đầu
 Trong kỹ thuật Điện – Điện tử hiện đại, dữ liệu đo lường từ cảm biến, bộ biến đổi tương tự – số (`ADC`), bo mạch vi điều khiển và hệ thống giám sát ngày càng đa dạng và có quy mô lớn. **Python** trở thành công cụ tiêu chuẩn nhờ cú pháp sáng rõ, hệ sinh thái thư viện khoa học mạnh mẽ (`NumPy`, `Matplotlib`, `Pandas`, `scikit-learn`) và khả năng chuyển đổi nhanh từ bài toán tính toán mạch cơ bản sang quy trình phân tích – trực quan hóa – dự báo dữ liệu hoàn chỉnh.
 
-Giáo trình này được biên soạn theo định hướng **học qua bài toán kỹ thuật (PBL)** kết hợp **lớp học đảo ngược**: mỗi buổi học trên lớp gồm **1 tiết chốt kiến thức trọng tâm + 3 tiết thực hành**, đi kèm hệ thống **14 Chương lý thuyết độc lập** đủ chiều sâu để sinh viên tự đọc trước, thực hành tại lớp và tra cứu lâu dài trong các đồ án, nghiên cứu khoa học chuyên ngành.
+Giáo trình này được biên soạn theo định hướng **học qua bài toán kỹ thuật (PBL)** kết hợp **lớp học đảo ngược**: mỗi buổi học trên lớp gồm **1 tiết chốt kiến thức trọng tâm + 3 tiết thực hành**, đi kèm hệ thống **12 Chương lý thuyết độc lập** đủ chiều sâu để sinh viên tự đọc trước, thực hành tại lớp và tra cứu lâu dài trong các đồ án, nghiên cứu khoa học chuyên ngành.
 
 ## 2. Đối tượng và phạm vi sử dụng
 - **Đối tượng:** Sinh viên năm thứ hai ngành Điện tử, Điện tử – Viễn thông, Kỹ thuật máy tính và các ngành kỹ thuật liên quan, mới làm quen với lập trình Python.
@@ -20,7 +20,7 @@ Sau khi hoàn thành giáo trình, sinh viên có khả năng:
 7. Tích hợp thành quy trình hoàn chỉnh từ đầu vào đa nguồn đến báo cáo, dự báo tuyến tính cơ bản và nhận thức rõ giới hạn khoa học của mô hình.
 
 ## 4. Hướng dẫn sử dụng giáo trình và nguyên tắc liên kết Lý thuyết – Thực hành
-- Giáo trình lý thuyết (**14 Chương**) và hệ thống thực hành (**12 Buổi**) liên kết chặt chẽ nhưng tổ chức độc lập tương đối: một kiến thức (ví dụ `Matplotlib` hoặc hàm cơ bản) có thể được sử dụng sớm trong bài thực hành theo mã mẫu có hướng dẫn, sau đó được giải thích đầy đủ bản chất, nguyên lý và lỗi thường gặp tại chương lý thuyết tương ứng.
+- Giáo trình lý thuyết (**12 Chương**) và hệ thống thực hành (**12 Buổi**) liên kết chặt chẽ nhưng tổ chức độc lập tương đối: một kiến thức (ví dụ `Matplotlib` hoặc hàm cơ bản) có thể được sử dụng sớm trong bài thực hành theo mã mẫu có hướng dẫn, sau đó được giải thích đầy đủ bản chất, nguyên lý và lỗi thường gặp tại chương lý thuyết tương ứng.
 - Sinh viên cần đọc trước mục tiêu, nguyên lý và ví dụ của chương liên quan trước giờ lên lớp, tự chạy lại toàn bộ mã nguồn ví dụ và kiểm tra câu hỏi ôn tập cuối chương.
 
 ## 5. Quy ước trình bày mã nguồn, đơn vị và dữ liệu xuyên suốt

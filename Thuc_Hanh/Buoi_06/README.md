@@ -1,6 +1,6 @@
 # BUỔI 06 – TỔ CHỨC VÀ TÁI CẤU TRÚC CHƯƠNG TRÌNH XỬ LÝ DỮ LIỆU ĐO BẰNG HÀM
 
-- **Liên kết lý thuyết:** [Chương 8 – Dictionary và tổ chức dữ liệu nhiều đối tượng](../../Ly_Thuyet/Chuong_08_Dictionary_Va_To_Chuc_Du_Lieu_Nhieu_Doi_Tuong.md)
+- **Liên kết lý thuyết:** [Chương 7 – Dictionary và tổ chức dữ liệu nhiều đối tượng](../../Ly_Thuyet/Chuong_07_Dictionary_Va_To_Chuc_Du_Lieu_Nhieu_Doi_Tuong.md)
 - **Thời lượng:** 1 tiết lý thuyết định hướng + 3 tiết thực hành tại lớp (PBL + Lớp học đảo ngược)
 - **Trọng tâm:** Hàm kiểm tra trả Boolean (`is_valid_adc`), hàm trả nhiều giá trị (`validate_record` → `(bool, str)`), hàm gọi hàm (`convert_adc_list`), tái cấu trúc chương trình đọc/ghi tệp từ Buổi 05 (`HW6.2`) và kiểm thử đơn vị 3 nhóm ca (`T01`–`T19`).
 - **Giới hạn kiến thức:** Chưa dùng `Dictionary`, `class`/OOP, đệ quy, `lambda` hay tách nhiều tệp module.

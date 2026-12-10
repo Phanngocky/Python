@@ -1,4 +1,4 @@
-# CHƯƠNG 9: LỌC, TÌM KIẾM, THỐNG KÊ VÀ SẮP XẾP DỮ LIỆU BẰNG PYTHON THUẦN
+# CHƯƠNG 8: LỌC, TÌM KIẾM, THỐNG KÊ VÀ SẮP XẾP DỮ LIỆU BẰNG PYTHON THUẦN
 
 > **Phần II:** Tổ chức và xử lý dữ liệu bằng Python  
 > **Liên kết thực hành:** Buổi 07 (`Thuc_Hanh/Buoi_07/`)  
@@ -6,15 +6,15 @@
 
 ---
 
-## 9.1. Giới thiệu chương
+## 8.1. Giới thiệu chương
 
 Trước khi sử dụng các thư viện chuyên dụng như `NumPy` và `Pandas`, người lập trình cần hiểu tường minh **bản chất bên trong** của các phép toán lọc, tìm kiếm, sắp xếp và tổng hợp theo nhóm. Khi tự cài đặt toàn bộ quy trình này bằng Python thuần (`list` các `dict` + hàm tự định nghĩa), sinh viên vừa củng cố toàn bộ kiến thức Chương 1–8, vừa trực tiếp cảm nhận giới hạn về độ dài mã nguồn và tốc độ thực thi của Python thuần — từ đó hiểu rõ lý do phải dùng `NumPy` và `Pandas` ở Phần III và Phần IV.
 
 ---
 
-## 9.2. Mục tiêu học tập
+## 8.2. Mục tiêu học tập
 
-Sau khi hoàn thành Chương 9, sinh viên có khả năng:
+Sau khi hoàn thành Chương 8, sinh viên có khả năng:
 1. Tổ chức dữ liệu đo đọc từ `CSV` thành `List of Dictionaries` để duy trì liên kết chặt giữa `Time`, `Station_ID`, `Temperature_C`, `Voltage_V`.
 2. Cài đặt quy trình lọc đơn điều kiện, đa điều kiện, tìm giá trị cực trị kèm vị trí/thời điểm xuất hiện bằng Python thuần.
 3. Sử dụng thành thạo `sorted(..., key=lambda r: r[...], reverse=...)` để sắp xếp bản ghi mà **không làm lệch quan hệ giữa các trường**.
@@ -23,14 +23,14 @@ Sau khi hoàn thành Chương 9, sinh viên có khả năng:
 
 ---
 
-## 9.3. Kiến thức tiên quyết và Phạm vi kiến thức
+## 8.3. Kiến thức tiên quyết và Phạm vi kiến thức
 
 - **Kiến thức tiên quyết:** Vòng lặp, `List`, hàm `def`, đọc/ghi `CSV`, `Dictionary` và `Nested Dictionary` (Chương 4–8).
 - **Trọng tâm:** Toàn bộ thao tác thực hiện bằng **Python chuẩn** (chưa dùng `NumPy` hay `Pandas`), làm mốc chuẩn để đối chiếu kết quả và đo tốc độ ở Chương 10.
 
 ---
 
-## 9.4. Quy trình xử lý dữ liệu bằng Python thuần
+## 8.4. Quy trình xử lý dữ liệu bằng Python thuần
 
 Một chương trình xử lý dữ liệu bằng Python thuần có cấu trúc 4 tầng rõ ràng:
 1. **Đọc & chuẩn hóa:** Đọc `CSV` bằng `csv.reader()` (hoặc `split(",")`), chuyển kiểu số và lưu mỗi bản ghi thành một `dict` trong danh sách `records`.
@@ -38,7 +38,7 @@ Một chương trình xử lý dữ liệu bằng Python thuần có cấu trúc
 3. **Sắp xếp có bảo toàn liên kết:** Dùng `sorted(records, key=...)` để mọi trường của cùng một bản ghi luôn đi cùng nhau.
 4. **Tổng hợp theo nhóm & xuất báo cáo:** Gom nhóm vào `Dictionary` theo `Station_ID` rồi tính trung bình, cực đại, cực tiểu.
 
-### Ví dụ 9.1: Đọc `CSV` thành `List of Dictionaries`, lọc đa điều kiện và tìm cực trị
+### Ví dụ 8.1: Đọc `CSV` thành `List of Dictionaries`, lọc đa điều kiện và tìm cực trị
 
 ```python
 import csv
@@ -65,7 +65,7 @@ if len(records) > 0:
     print("Bản ghi nóng nhất:", max_rec)
 ```
 
-### Ví dụ 9.2: Sắp xếp `sorted()` với `key=lambda` và thống kê theo từng trạm
+### Ví dụ 8.2: Sắp xếp `sorted()` với `key=lambda` và thống kê theo từng trạm
 
 ```python
 # Sắp xếp 5 bản ghi có nhiệt độ cao nhất (giữ nguyên liên kết Time, Station_ID, Voltage_V)
@@ -91,9 +91,9 @@ print("Top 3 trạm nóng nhất:", summary_sorted[:3])
 
 ---
 
-## 9.5. Bài toán kỹ thuật mở rộng: Xác định tuyến cáp ngang tối ưu cho 12 trạm
+## 8.5. Bài toán kỹ thuật mở rộng: Xác định tuyến cáp ngang tối ưu cho 12 trạm
 
-### 9.5.1. Mô hình toán học và điều kiện tối ưu
+### 8.5.1. Mô hình toán học và điều kiện tối ưu
 
 Xét $n = 12$ trạm cảm biến có tọa độ $(x_i, y_i)$ ($i = 1, \dots, n$) bố trí trong một khu vực hình chữ nhật. Ta cần kéo một **tuyến cáp chính nằm ngang** theo đường thẳng $y = a$, và từ mỗi trạm kéo một **nhánh cáp vuông góc** xuống tuyến cáp chính. Tổng chiều dài toàn bộ các nhánh cáp vuông góc là:
 
@@ -108,7 +108,7 @@ $$a^* \in \arg\min_{a} \sum_{i=1}^{n} |y_i - a|$$
 - Nếu $n$ là **số chẵn** (ví dụ $n = 12$) và sau khi sắp xếp tăng dần có hai phần tử giữa là $y_{(n/2)}$ và $y_{(n/2 + 1)}$, thì **mọi giá trị $a \in [y_{(n/2)}, y_{(n/2 + 1)}]$** đều cho cùng tổng chiều dài nhánh cáp nhỏ nhất $L(a^*)$.
 - **Phân biệt bắt buộc:** Hàm mục tiêu $L(a)$ **chưa tính chiều dài của tuyến cáp chính nằm ngang**, và đây là **bài toán tối thiểu hóa tổng sai lệch tuyệt đối**, hoàn toàn khác với bài toán tìm đường đi ngắn nhất giữa hai nút trên đồ thị (`Dijkstra` ở Chương 14) hay bài toán đi qua tất cả các trạm (`TSP`).
 
-### Ví dụ 9.3: Cài đặt bài toán tuyến cáp ngang tối ưu bằng Python thuần
+### Ví dụ 8.3: Cài đặt bài toán tuyến cáp ngang tối ưu bằng Python thuần
 
 ```python
 # Tọa độ Y (mét) của 12 trạm cảm biến (4 trạm ở Y=10, 4 trạm ở Y=20, 4 trạm ở Y=30)
@@ -138,9 +138,9 @@ Tổng chiều dài các nhánh cáp vuông góc : L(a*) = 80.0 m
 
 ---
 
-## 9.6. Giới hạn của Python thuần và cầu nối sang `NumPy` – `Pandas`
+## 8.6. Giới hạn của Python thuần và cầu nối sang `NumPy` – `Pandas`
 
-| Tiêu chí | Python thuần (Chương 9) | `NumPy` (Chương 10–11) & `Pandas` (Chương 13) |
+| Tiêu chí | Python thuần (Chương 8) | `NumPy` (Chương 10–11) & `Pandas` (Chương 13) |
 | :--- | :--- | :--- |
 | **Lọc & tính toán trên mảng lớn** | Phải tự viết vòng lặp `for` + `if` dài dòng | 1 dòng phép toán vectơ hóa / `Boolean Mask` |
 | **Tốc độ xử lý ($10^5$–$10^6$ mẫu)** | Chậm do vòng lặp thông dịch từng phần tử | Nhanh gấp hàng chục lần nhờ lõi C |
@@ -148,7 +148,7 @@ Tổng chiều dài các nhánh cáp vuông góc : L(a*) = 80.0 m
 
 ---
 
-## 9.7. Lỗi thường gặp, câu hỏi ôn tập và bài tập thực hành
+## 8.7. Lỗi thường gặp, câu hỏi ôn tập và bài tập thực hành
 
 - **Lỗi thường gặp:** (1) Sắp xếp riêng danh sách `temps` mà không sắp xếp kèm `station_ids` khiến lệch cặp dữ liệu; (2) Quên kiểm tra `len(records) > 0` trước khi gọi `max()` hoặc chia trung bình; (3) Nhầm trung bình cộng (*mean*) với trung vị (*median*) trong bài toán tuyến cáp ngang tối ưu.
 - **Câu hỏi ôn tập:** (1) Vì sao dùng `List of Dictionaries` an toàn hơn 3 danh sách song song khi sắp xếp? (2) Phân biệt `list.sort()` và `sorted()`? (3) Vì sao nghiệm tối ưu của $L(a) = \sum |y_i - a|$ là trung vị chứ không phải trung bình cộng?

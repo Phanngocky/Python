@@ -1,4 +1,4 @@
-# CHƯƠNG 6: HÀM VÀ TỔ CHỨC CHƯƠNG TRÌNH THÀNH CÁC MÔ-ĐUN
+# CHƯƠNG 5: HÀM VÀ TỔ CHỨC CHƯƠNG TRÌNH THÀNH CÁC MÔ-ĐUN
 
 > **Thời lượng dự kiến:** 1 giờ lên lớp (chốt cốt lõi & thảo luận) / 3 giờ tự học trước ở nhà (Lớp học đảo ngược)  
 > **Liên kết thực hành:** Buổi 04 (`Thuc_Hanh/Buoi_04/`) và tái cấu trúc nâng cao tại Buổi 06 (`Thuc_Hanh/Buoi_06/`)  
@@ -6,17 +6,17 @@
 
 ---
 
-## 6.1. Giới thiệu chương
+## 5.1. Giới thiệu chương
 
 Qua ba chương đầu, chương trình đã có thể kiểm tra miền giá trị, tách bản ghi chuỗi và duyệt danh sách để thống kê nhiều mẫu đo. Tuy nhiên, khi bài toán mở rộng sang nhiều cảm biến và nhiều bước xử lý liên tiếp, việc viết toàn bộ câu lệnh trong một khối tuần tự dài sẽ làm phát sinh ba hạn chế lớn: mã lệnh bị lặp lại ở nhiều nơi, khó sửa đổi khi ngưỡng kỹ thuật thay đổi và không thể kiểm thử riêng từng phần chức năng.
 
-Chương 6 giới thiệu **hàm (`def`)** như công cụ tổ chức chương trình theo hướng mô-đun hóa. Thay vì viết một chuỗi lệnh nối dài, bài toán xử lý dữ liệu đo được phân rã thành các hàm nhỏ có tên rõ ràng, tham số đầu vào xác định và kết quả trả về tường minh.
+Chương 5 giới thiệu **hàm (`def`)** như công cụ tổ chức chương trình theo hướng mô-đun hóa. Thay vì viết một chuỗi lệnh nối dài, bài toán xử lý dữ liệu đo được phân rã thành các hàm nhỏ có tên rõ ràng, tham số đầu vào xác định và kết quả trả về tường minh.
 
 ---
 
-## 6.2. Mục tiêu học tập
+## 5.2. Mục tiêu học tập
 
-Sau khi hoàn thành Chương 6, sinh viên có khả năng:
+Sau khi hoàn thành Chương 5, sinh viên có khả năng:
 
 1. Giải thích vai trò của hàm trong việc giảm lặp mã, tăng khả năng bảo trì và kiểm thử độc lập.
 2. Khai báo hàm bằng từ khóa `def`, phân biệt chính xác định nghĩa hàm với lời gọi hàm.
@@ -27,12 +27,12 @@ Sau khi hoàn thành Chương 6, sinh viên có khả năng:
 
 ---
 
-## 6.3. Kiến thức tiên quyết và Phạm vi kiến thức
+## 5.3. Kiến thức tiên quyết và Phạm vi kiến thức
 
 - **Kiến thức tiên quyết:** Biến, kiểu dữ liệu, toán tử số học, `if/elif/else`, `for/while`, `try-except ValueError`, chuỗi (`str`) và danh sách (`list`) (Chương 1, Chương 2 và Chương 3).
-- **Phạm vi và giới hạn kiến thức của Chương 6:**
+- **Phạm vi và giới hạn kiến thức của Chương 5:**
 
-| Nhóm kiến thức | Nội dung cụ thể | Yêu cầu tại Chương 6 |
+| Nhóm kiến thức | Nội dung cụ thể | Yêu cầu tại Chương 5 |
 | :--- | :--- | :--- |
 | **Ôn tập** | `if/elif/else`, `for`, `str.strip/split`, `list`, công thức ADC 12 bit | Đóng gói các khối lệnh đã học vào trong hàm |
 | **Kiến thức chính thức** | `def`, lời gọi hàm, tham số/đối số, `return` vs `print()`, kết thúc sớm với `return`, xử lý `None`, phạm vi biến cục bộ/toàn cục, tổ chức hàm `main()` | Tự thiết kế, viết, kiểm thử độc lập từng hàm và tích hợp chương trình |
@@ -40,7 +40,7 @@ Sau khi hoàn thành Chương 6, sinh viên có khả năng:
 
 ---
 
-## 6.4. Vì sao cần xây dựng hàm?
+## 5.4. Vì sao cần xây dựng hàm?
 
 Xét bài toán phân loại điện áp cho nhiều lần đo:
 
@@ -73,9 +73,9 @@ Hàm không thay thế cấu trúc điều kiện hay vòng lặp; hàm giúp **
 
 ---
 
-## 6.5. Khai báo hàm, lời gọi hàm, tham số và đối số
+## 5.5. Khai báo hàm, lời gọi hàm, tham số và đối số
 
-### 6.5.1. Cú pháp khai báo và lời gọi hàm
+### 5.5.1. Cú pháp khai báo và lời gọi hàm
 
 ```python
 def ten_ham(tham_so_1, tham_so_2):
@@ -87,7 +87,7 @@ Cần phân biệt rõ hai thời điểm:
 - **Khai báo hàm (`def`):** Định nghĩa hàm sẽ làm gì; tại thời điểm khai báo, các câu lệnh trong thân hàm **chưa được thực thi**.
 - **Gọi hàm (`ten_ham(...)`):** Yêu cầu trình thông dịch thực thi thân hàm với các giá trị truyền vào cụ thể.
 
-#### Ví dụ 6.1: Hàm không có tham số
+#### Ví dụ 5.1: Hàm không có tham số
 
 ```python
 def show_system_info():
@@ -98,12 +98,12 @@ def show_system_info():
 show_system_info()
 ```
 
-### 6.5.2. Tham số (*parameter*) và đối số (*argument*)
+### 5.5.2. Tham số (*parameter*) và đối số (*argument*)
 
 - **Tham số** là tên biến nằm trong ngoặc đơn của dòng `def`, đóng vai trò tiếp nhận dữ liệu đầu vào.
 - **Đối số** là giá trị thực tế được truyền vào tại vị trí gọi hàm. Khi truyền theo vị trí, số lượng và thứ tự đối số phải khớp với tham số.
 
-#### Ví dụ 6.2: Hàm tính điện áp từ ADC có tham số
+#### Ví dụ 5.2: Hàm tính điện áp từ ADC có tham số
 
 ```python
 def adc_to_voltage(adc_value, vref):
@@ -117,22 +117,22 @@ print(f"ADC = 2500 -> Điện áp = {v:.3f} V")
 
 ---
 
-## 6.6. Giá trị trả về `return`, phân biệt với `print()` và phạm vi biến
+## 5.6. Giá trị trả về `return`, phân biệt với `print()` và phạm vi biến
 
-### 6.6.1. So sánh bản chất `return` và `print()`
+### 5.6.1. So sánh bản chất `return` và `print()`
 
-Đây là nội dung trọng tâm của Chương 6, được minh họa trực quan trên Hình 6.1:
+Đây là nội dung trọng tâm của Chương 5, được minh họa trực quan trên Hình 5.1:
 - **`print()`** chỉ đẩy chuỗi ký tự ra màn hình hiển thị; hàm không có câu lệnh `return` sẽ mặc định trả về giá trị đặc biệt **`None`**.
 - **`return`** gửi giá trị tính toán trở lại cho nơi gọi hàm và **kết thúc ngay lập tức** việc thực thi hàm tại vị trí đó. Nhờ có `return`, kết quả có thể được lưu vào biến, đưa vào danh sách hoặc truyền tiếp làm đầu vào cho hàm khác.
 
 <p align="center"><img src="assets/ch05/fig05_01_co_che_goi_ham_va_return_vs_print.png" alt="Cơ chế truyền đối số, biến cục bộ và so sánh hàm dùng return với hàm chỉ dùng print()" width="780"/></p>
-<p align="center"><em>Hình 6.1: Luồng truyền đối số vào tham số, vòng đời biến cục bộ và sự khác biệt bản chất giữa <code>return</code> với <code>print()</code>.</em></p>
+<p align="center"><em>Hình 5.1: Luồng truyền đối số vào tham số, vòng đời biến cục bộ và sự khác biệt bản chất giữa <code>return</code> với <code>print()</code>.</em></p>
 
-### 6.6.2. Xử lý danh sách rỗng bằng `return None`
+### 5.6.2. Xử lý danh sách rỗng bằng `return None`
 
 Khi hàm nhận một danh sách (`list`) để tính trung bình, ta phải kiểm tra điều kiện rỗng trước khi chia cho `len(values)` để tránh lỗi `ZeroDivisionError`. Trong trường hợp không có dữ liệu, hàm trả về `None` để chương trình gọi chủ động kiểm tra bằng `if average is not None:`.
 
-#### Ví dụ 6.3: Hàm tính trung bình có kiểm tra danh sách rỗng
+#### Ví dụ 5.3: Hàm tính trung bình có kiểm tra danh sách rỗng
 
 ```python
 def calculate_average(values):
@@ -153,25 +153,25 @@ else:
 
 **Kết quả:** `total = 106.9`, `106.9 / 4 = 26.725`; theo quy tắc làm tròn chẵn IEEE 754 của định dạng `:.2f` trong Python, chương trình hiển thị `Nhiệt độ trung bình: 26.72 °C`. Khi gọi `calculate_average([])`, hàm trả về `None` và hiển thị thông báo không có dữ liệu.
 
-### 6.6.3. Phạm vi biến cục bộ và biến toàn cục
+### 5.6.3. Phạm vi biến cục bộ và biến toàn cục
 
 - **Biến cục bộ (*local variable*):** Khai báo bên trong hàm (như `total`, `value` trong `calculate_average`). Biến cục bộ chỉ tồn tại trong thời gian hàm thực thi; truy cập từ bên ngoài hàm sẽ gây `NameError`.
 - **Biến toàn cục (*global variable*):** Khai báo bên ngoài mọi hàm. Dù hàm có thể đọc biến toàn cục, trong thiết kế kỹ thuật ta **ưu tiên truyền dữ liệu qua tham số** để hàm độc lập, rõ ràng và kiểm thử được với nhiều bộ dữ liệu khác nhau mà không phụ thuộc trạng thái bên ngoài.
 
 ---
 
-## 6.7. Tổ chức chương trình bằng nhiều hàm phối hợp
+## 5.7. Tổ chức chương trình bằng nhiều hàm phối hợp
 
-Một chương trình phân tích dữ liệu cảm biến tiêu chuẩn được phân rã theo kiến trúc trên Hình 6.2: mỗi hàm phụ trách **đúng một nhiệm vụ đơn lẻ**, còn hàm `main()` chịu trách nhiệm điều phối luồng dữ liệu giữa các hàm và in báo cáo.
+Một chương trình phân tích dữ liệu cảm biến tiêu chuẩn được phân rã theo kiến trúc trên Hình 5.2: mỗi hàm phụ trách **đúng một nhiệm vụ đơn lẻ**, còn hàm `main()` chịu trách nhiệm điều phối luồng dữ liệu giữa các hàm và in báo cáo.
 
 <p align="center"><img src="assets/ch05/fig05_02_phan_ra_chuong_trinh_theo_ham.png" alt="Sơ đồ phân rã chương trình xử lý dữ liệu cảm biến thành 4 hàm chuyên biệt từ main()" width="780"/></p>
-<p align="center"><em>Hình 6.2: Phân rã chương trình xử lý dữ liệu đo thành hàm điều phối <code>main()</code> và bốn hàm chuyên biệt có thể kiểm thử độc lập và tái sử dụng ở Buổi 05.</em></p>
+<p align="center"><em>Hình 5.2: Phân rã chương trình xử lý dữ liệu đo thành hàm điều phối <code>main()</code> và bốn hàm chuyên biệt có thể kiểm thử độc lập và tái sử dụng ở Buổi 05.</em></p>
 
 ---
 
-## 6.8. Ví dụ tổng hợp ứng dụng trong kỹ thuật Điện – Điện tử
+## 5.8. Ví dụ tổng hợp ứng dụng trong kỹ thuật Điện – Điện tử
 
-### Ví dụ 6.4: Chương trình phân tích chuỗi mẫu ADC bằng bốn hàm phối hợp
+### Ví dụ 5.4: Chương trình phân tích chuỗi mẫu ADC bằng bốn hàm phối hợp
 
 ```python
 def adc_to_voltage(adc_value):
@@ -228,14 +228,14 @@ main()
 
 ---
 
-## 6.9. Phân tích kết quả và ý nghĩa kỹ thuật
+## 5.9. Phân tích kết quả và ý nghĩa kỹ thuật
 
 - **Kiểm thử độc lập từng hàm (*unit testing*):** Trước khi tích hợp vào `main()`, ta có thể kiểm tra riêng từng hàm tại các giá trị biên: `adc_to_voltage(0) == 0.0`, `adc_to_voltage(4095) == 3.3`, `classify_voltage(3.0) == "NORMAL"`, `classify_voltage(3.3) == "NORMAL"`, `count_alerts([2.0, 2.5, 3.0], 2.5) == 1` (lưu ý phép so sánh chặt `>`, giá trị bằng đúng ngưỡng không tính là vượt ngưỡng) và `calculate_average([]) is None`.
 - **Tính kế thừa sang xử lý tệp:** Khi chuyển sang đọc dữ liệu từ tệp TXT/CSV ở Buổi 05, toàn bộ bốn hàm xử lý (`adc_to_voltage`, `classify_voltage`, `calculate_average`, `count_alerts`) được giữ nguyên mà không cần viết lại; ta chỉ bổ sung phần đọc nguồn dữ liệu và ghi tệp báo cáo.
 
 ---
 
-## 6.10. Lỗi thường gặp và cách khắc phục
+## 5.10. Lỗi thường gặp và cách khắc phục
 
 | Lỗi thường gặp | Nguyên nhân | Cách khắc phục |
 | :--- | :--- | :--- |
@@ -248,19 +248,19 @@ main()
 
 ---
 
-## 6.11. Tổng kết kiến thức và Liên kết kế thừa
+## 5.11. Tổng kết kiến thức và Liên kết kế thừa
 
 - **Hàm (`def`)** đóng gói một nhiệm vụ xác định gồm đầu vào (tham số), khối xử lý và đầu ra (`return`).
 - **`return`** trả giá trị để tái sử dụng và kết thúc hàm ngay lập tức; **`print()`** chỉ hiển thị ra màn hình.
 - **Bảng kế thừa sang các buổi tiếp theo:**
 
-| Năng lực đã đạt ở Chương 6 | Hạn chế hiện tại | Giải pháp ở Chương/Buổi sau |
+| Năng lực đã đạt ở Chương 5 | Hạn chế hiện tại | Giải pháp ở Chương/Buổi sau |
 | :--- | :--- | :--- |
 | Tổ chức chương trình thành các hàm nhỏ độc lập, dễ kiểm thử trên `list` khai báo sẵn | Dữ liệu vẫn viết cứng trong mã nguồn, chưa đọc được từ tệp lưu trữ ngoài | Học đọc/ghi tệp TXT–CSV ở **Chương 4 / Buổi 05**, sau đó tái cấu trúc toàn bộ luồng đọc tệp – xử lý – xuất báo cáo thành mô-đun hàm ở **Buổi 06** |
 
 ---
 
-## 6.12. Câu hỏi ôn tập (Tự kiểm tra trước giờ lên lớp)
+## 5.12. Câu hỏi ôn tập (Tự kiểm tra trước giờ lên lớp)
 
 1. Từ khóa nào dùng để khai báo hàm trong Python? Khi nào phần thân hàm mới thực sự được thực thi?
 2. Phân biệt **tham số** và **đối số** qua ví dụ `adc_to_voltage(2500, 3.3)`.
@@ -271,15 +271,15 @@ main()
 
 ---
 
-## 6.13. Bài tập vận dụng và Thực hành tương ứng
+## 5.13. Bài tập vận dụng và Thực hành tương ứng
 
-Toàn bộ bộ bài tập thực hành trên lớp (`BT4.1` → `BT4.5`) và bài tập về nhà (`HW4.1` → `HW4.3`) gắn với Chương 6 được đóng gói đầy đủ tại thư mục **`Thuc_Hanh/Buoi_04/`**:
+Toàn bộ bộ bài tập thực hành trên lớp (`BT4.1` → `BT4.5`) và bài tập về nhà (`HW4.1` → `HW4.3`) gắn với Chương 5 được đóng gói đầy đủ tại thư mục **`Thuc_Hanh/Buoi_04/`**:
 - **Trên lớp (`03_Class_Exercises.docx`):** `BT4.1` (hàm `adc_to_voltage`), `BT4.2` (hoàn thiện mã khuyết hàm `classify_voltage`), `BT4.3` (hàm `count_alerts` với hai ngưỡng `30 °C` và `35 °C`), `BT4.4` (bộ 4 hàm thống kê `calculate_total`, `calculate_average`, `find_max`, `find_min`), `BT4.5` (tích hợp 4 hàm trong `main()` phân tích 6 mẫu ADC).
 - **Về nhà (`04_Homework.docx`):** `HW4.1` (mở rộng bộ hàm phân tích 8 mẫu ADC và kiểm thử danh sách rỗng), `HW4.2` (chuyển hóa quy trình kiểm định 7 bản ghi cảm biến từ Buổi 03 thành 4 hàm kiểm tra độc lập), `HW4.3` (cầu nối sang Buổi 05: thiết kế sơ đồ phân rã hàm và chỉ ra các hàm tái sử dụng khi đọc TXT/CSV).
 
 ---
 
-## 6.14. Tài liệu tham khảo
+## 5.14. Tài liệu tham khảo
 
 1. Python Software Foundation, *Defining Functions — Official Python 3 Tutorial*, https://docs.python.org/3/tutorial/controlflow.html#defining-functions.
 2. Allen B. Downey, *Think Python: How to Think Like a Computer Scientist* (3rd Edition), O'Reilly Media, 2024.

@@ -1,6 +1,6 @@
 # BUỔI 07 – DICTIONARY VÀ NESTED DICTIONARY: TỔ CHỨC DỮ LIỆU NHIỀU CẢM BIẾN
 
-- **Liên kết lý thuyết:** [Chương 9 – Xử lý dữ liệu bằng Python thuần](../../Ly_Thuyet/Chuong_09_Xu_Ly_Du_Lieu_Bang_Python_Thuan.md)
+- **Liên kết lý thuyết:** [Chương 8 – Xử lý dữ liệu bằng Python thuần](../../Ly_Thuyet/Chuong_08_Xu_Ly_Du_Lieu_Bang_Python_Thuan.md)
 - **Thời lượng:** 1 tiết lý thuyết định hướng + 3 tiết thực hành tại lớp (PBL + Lớp học đảo ngược)
 - **Trọng tâm:** `Dictionary` đơn, `in`, `get(key, None)`, `update()`, `pop()`, `keys()`/`values()`/`items()`, `List of Dictionaries`, `Nested Dictionary` và kết hợp hàm thống kê.
 - **Giới hạn kiến thức:** Chưa dùng `csv.DictReader()`, `dict comprehension`, `set`, `JSON`, `class`/OOP, `NumPy` hay `Pandas`.

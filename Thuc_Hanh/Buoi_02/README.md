@@ -1,7 +1,7 @@
 # THỰC HÀNH BUỔI 02: CẤU TRÚC ĐIỀU KHIỂN VÀ KIỂM TRA DỮ LIỆU
 
 - **Thời lượng:** 1 tiết lý thuyết (45 phút) + 3 tiết thực hành (150 phút)
-- **Liên kết lý thuyết:** [Chương 3 – Cấu trúc điều kiện và xử lý logic](../../Ly_Thuyet/Chuong_03_Cau_Truc_Dieu_Kien_Va_Xu_Ly_Logic.md)
+- **Liên kết lý thuyết:** [Chương 3 – Cấu trúc điều khiển: Điều kiện, vòng lặp và xử lý ngoại lệ](../../Ly_Thuyet/Chuong_03_Cau_Truc_Dieu_Khien_Dieu_Kien_Va_Vong_Lap.md)
 - **Quy ước nhật ký chạy mẫu:** Phần chương trình in ra viết chữ thường; phần dữ liệu người dùng nhập từ bàn phím được **in đậm**.
 - **Giới hạn kiến thức:** Không sử dụng `list`, `dict`, `split()`, hàm `def` hay đọc/ghi tệp trong các bài bắt buộc.
 
