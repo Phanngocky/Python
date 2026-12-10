@@ -10,6 +10,8 @@
 
 Trong lĩnh vực Điện – Điện tử và đo lường tự động, bên cạnh lập trình nhúng C/C++ trực tiếp trên vi điều khiển hay ngôn ngữ mô tả phần cứng (Verilog/VHDL), người kỹ sư cần một ngôn ngữ bậc cao gọn nhẹ để thu thập nhật ký đo, kiểm định dữ liệu cảm biến, tính toán thống kê và vẽ biểu đồ báo cáo. **Python** đáp ứng trọn vẹn vai trò này nhờ cú pháp gần với ngôn ngữ tự nhiên, chạy đa nền tảng và sở hữu hệ sinh thái thư viện khoa học chuẩn hóa (`NumPy`, `Matplotlib`, `Pandas`, `scikit-learn`).
 
+Vì sinh viên năm thứ hai ngành Điện tử **đã được học qua ngôn ngữ lập trình C** (đã nắm vững các khái niệm khai báo biến, kiểu dữ liệu, biến cục bộ, biến toàn cục, lưu đồ thuật toán, điều kiện và vòng lặp), Chương 1 tập trung vào quá trình **chuyển đổi tư duy từ ngôn ngữ biên dịch (C) sang ngôn ngữ thông dịch (Python)** và thiết lập môi trường thực hành nhanh chóng.
+
 ## 1.2. Mục tiêu học tập
 
 Sau khi hoàn thành Chương 1, sinh viên có khả năng:

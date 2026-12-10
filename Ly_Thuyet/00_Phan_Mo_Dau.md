@@ -6,7 +6,7 @@ Trong kỹ thuật Điện – Điện tử hiện đại, dữ liệu đo lư�
 Giáo trình này được biên soạn theo định hướng **học qua bài toán kỹ thuật (PBL)** kết hợp **lớp học đảo ngược**: mỗi buổi học trên lớp gồm **1 tiết chốt kiến thức trọng tâm + 3 tiết thực hành**, đi kèm hệ thống **12 Chương lý thuyết độc lập** đủ chiều sâu để sinh viên tự đọc trước, thực hành tại lớp và tra cứu lâu dài trong các đồ án, nghiên cứu khoa học chuyên ngành.
 
 ## 2. Đối tượng và phạm vi sử dụng
-- **Đối tượng:** Sinh viên năm thứ hai ngành Điện tử, Điện tử – Viễn thông, Kỹ thuật máy tính và các ngành kỹ thuật liên quan, mới làm quen với lập trình Python.
+- **Đối tượng:** Sinh viên năm thứ hai ngành Điện tử, Điện tử – Viễn thông, Kỹ thuật máy tính và các ngành kỹ thuật liên quan, mới làm quen với lập trình Python. Sinh viên **đã được học qua ngôn ngữ lập trình C** nên đã có nền tảng tư duy lập trình cơ bản và hiểu rõ các khái niệm như kiểu dữ liệu, khai báo biến, biến cục bộ, biến toàn cục, lưu đồ thuật toán, cấu trúc điều kiện và vòng lặp. Do đó, giáo trình không lặp lại các khái niệm nhập môn quá sơ khai mà tập trung làm rõ **điểm khác biệt giữa Python và C** (kiểu động, cú pháp thụt lề, quản lý cấu trúc dữ liệu bậc cao và hệ sinh thái thư viện khoa học).
 - **Phạm vi:** Tập trung vào lập trình Python nền tảng, xử lý tệp `TXT/CSV`, tổ chức dữ liệu, `NumPy`, `Matplotlib`, `Pandas`, phân tích chuỗi thời gian, hồi quy tuyến tính cơ bản, bài toán tối ưu hóa kỹ thuật (tuyến cáp ngang tối ưu và `Dijkstra` mở rộng) và định hướng khái niệm Học sâu (*Deep Learning*). Không đưa thị giác máy tính (`OpenCV`, `CNN`) hay huấn luyện mạng nơ-ron sâu vào phạm vi bắt buộc.
 
 ## 3. Mục tiêu học tập toàn học phần

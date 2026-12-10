@@ -1,6 +1,6 @@
 # GIÁO TRÌNH & BÀI TẬP THỰC HÀNH: LẬP TRÌNH PYTHON VÀ XỬ LÝ DỮ LIỆU KỸ THUẬT
 
-Kho học liệu học phần **Python và Ứng dụng** cho sinh viên khối ngành Kỹ thuật Điện – Điện tử (12 Chương lý thuyết cân đối chuẩn xuất bản + 12 Buổi thực hành).
+Kho học liệu học phần **Python và Ứng dụng** cho sinh viên năm thứ hai khối ngành Kỹ thuật Điện – Điện tử, Điện tử – Viễn thông và Kỹ thuật máy tính (mới làm quen với Python, **đã có nền tảng lập trình C** về kiểu biến, biến cục bộ/toàn cục, lưu đồ, điều kiện và vòng lặp) — gồm 12 Chương lý thuyết cân đối chuẩn xuất bản và 12 Buổi thực hành.
 
 ## 1. [`Ly_Thuyet/`](Ly_Thuyet/) — Giáo trình lý thuyết (12 Chương + Mở đầu & Phụ lục)
 - [Phần mở đầu](Ly_Thuyet/00_Phan_Mo_Dau.md)
