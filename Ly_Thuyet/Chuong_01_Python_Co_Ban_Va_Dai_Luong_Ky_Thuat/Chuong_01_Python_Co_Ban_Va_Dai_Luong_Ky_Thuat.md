@@ -18,7 +18,7 @@ Chương 1 xây dựng nền tảng đầu tiên cho toàn bộ học phần: c�
 
 Sau khi hoàn thành Chương 1, sinh viên có khả năng:
 
-1. Cài đặt được Python 3.10+, cấu hình công cụ lập trình (VS Code / Jupyter Notebook), tạo môi trường ảo (`.venv`) và chạy kiểm chứng chương trình đầu tiên.
+1. Cài đặt được Python 3.10+, cấu hình công cụ lập trình cục bộ (VS Code / Jupyter Notebook, `.venv`) hoặc sử dụng môi trường trực tuyến Google Colab để chạy kiểm chứng chương trình đầu tiên.
 2. Trình bày được cấu trúc thực thi tuần tự của một chương trình Python cơ bản và vai trò của chú thích.
 3. Khai báo, đặt tên và sử dụng biến lưu trữ các đại lượng đo lường theo quy ước kỹ thuật.
 4. Phân biệt và lựa chọn đúng bốn kiểu dữ liệu cơ bản (`int`, `float`, `str`, `bool`) và kiểm tra kiểu bằng hàm `type()`.
@@ -79,7 +79,46 @@ Trước khi viết chương trình đầu tiên, ta chuẩn bị môi trường
 5. **Chạy kiểm chứng chương trình đầu tiên:**
    Tạo tệp `hello.py` chứa dòng lệnh `print("Python ready for Electronics!")` và chạy bằng `python hello.py` trong Terminal (hoặc nhấn nút *Run* trong VS Code). Khi dòng chữ hiển thị sạch trên màn hình, môi trường đã sẵn sàng cho toàn bộ học phần.
 
-### 1.4.2. Giới thiệu Python và phân biệt ngôn ngữ biên dịch với ngôn ngữ thông dịch
+### 1.4.2. Sử dụng Python trực tuyến trên Google Colab
+
+Bên cạnh việc cài đặt cục bộ trên máy tính, sinh viên có thể lập trình và thực hành Python trực tiếp trên trình duyệt web bằng **Google Colaboratory (Google Colab)** tại https://colab.research.google.com/ mà không cần cài đặt trình thông dịch hay thư viện. Đây là môi trường Jupyter Notebook chạy trên máy chủ đám mây, đã cài sẵn toàn bộ thư viện trọng tâm của học phần (`NumPy`, `Matplotlib`, `Pandas`, `scikit-learn`).
+
+**Quy trình 5 bước làm việc trên Google Colab:**
+
+1. **Đăng nhập và tạo sổ tay mới:** Truy cập https://colab.research.google.com/, đăng nhập bằng tài khoản Google và chọn **File → New notebook in Drive** (tạo tệp sổ tay `.ipynb` tự động lưu trên Google Drive trong thư mục `Colab Notebooks`).
+2. **Phân biệt hai loại ô (*cell*):**
+   - **Code cell (`+ Code`):** Chứa mã nguồn Python thực thi được.
+   - **Text cell (`+ Text`):** Chứa văn bản mô tả, công thức và nhận xét kỹ thuật theo cú pháp Markdown.
+3. **Chạy mã nguồn và kiểm tra phiên bản:** Nhập hai dòng lệnh sau vào một *Code cell* rồi nhấn **`Shift + Enter`** (hoặc biểu tượng nút *Play* bên trái ô):
+
+   ```python
+   import sys
+   print("Python trên Colab:", sys.version.split()[0])
+   print("Môi trường sẵn sàng cho thực hành Điện - Điện tử!")
+   ```
+
+   *(Lưu ý quan trọng: các biến đã khai báo ở ô trên được giữ lại trong bộ nhớ cho các ô bên dưới; do đó luôn chạy các ô theo đúng thứ tự từ trên xuống dưới, hoặc chọn **Runtime → Run all** để kiểm chứng chương trình hoàn chỉnh).*
+4. **Đưa tệp dữ liệu (`.txt`, `.csv`) vào Colab (phục vụ từ Buổi 05 trở đi):**
+   - *Cách 1 (tải tạm trong phiên làm việc):* Nhấn biểu tượng thư mục **Files** ở thanh bên trái → nhấn biểu tượng **Upload to session storage** để tải tệp dữ liệu vào thư mục `/content/`.
+   - *Cách 2 (lưu lâu dài qua Google Drive):* Kết nối Google Drive để đọc/ghi tệp bền vững ngay cả khi phiên chạy tự ngắt:
+
+   ```python
+   from google.colab import drive
+   drive.mount("/content/drive")
+   ```
+
+5. **Lưu và tải tệp nộp bài:** Chọn **File → Download → Download .ipynb** (hoặc **Download .py** khi bài yêu cầu tệp mã nguồn thuần) để nộp bài thực hành đúng định dạng.
+
+**So sánh chọn môi trường thực hành (Cài đặt cục bộ vs Google Colab):**
+
+| Tiêu chí | Cài đặt cục bộ (VS Code + `.venv`) | Google Colab (Trình duyệt) |
+| :--- | :--- | :--- |
+| **Cài đặt ban đầu** | Cần cài Python, VS Code và tạo `.venv` | Không cần cài đặt, chỉ cần tài khoản Google và Internet |
+| **Thư viện khoa học** | Cài thủ công bằng `pip install` khi cần | Cài sẵn `NumPy`, `Matplotlib`, `Pandas`, `scikit-learn` |
+| **Lưu trữ tệp dữ liệu** | Lưu trực tiếp trên ổ cứng máy tính, không bị xóa khi tắt máy | Tệp tải lên `/content/` **tự động bị xóa** khi ngắt phiên (*runtime reset*); cần lưu trên Google Drive |
+| **Kết nối phần cứng / ngoại tuyến** | Làm việc được khi không có Internet; đọc trực tiếp cổng nối tiếp COM/UART từ vi điều khiển | Phụ thuộc Internet; không truy cập trực tiếp cổng COM cục bộ |
+
+### 1.4.3. Giới thiệu Python và phân biệt ngôn ngữ biên dịch với ngôn ngữ thông dịch
 
 **Python** là ngôn ngữ lập trình bậc cao, cú pháp ngắn gọn, dễ đọc và sở hữu hệ sinh thái thư viện phong phú (`NumPy`, `Pandas`, `Matplotlib`, `scikit-learn`...). Trong chuỗi công việc của kỹ sư Điện – Điện tử, Python thường đảm nhiệm tầng xử lý ở máy tính: thu thập dữ liệu đo gửi lên từ vi điều khiển hoặc cảm biến, đổi giá trị đếm số sang đơn vị vật lý, lọc nhiễu, thống kê, vẽ đồ thị và xây dựng mô hình phân loại trạng thái thiết bị.
 
@@ -100,7 +139,7 @@ Bảng 1.1 đối chiếu những khác biệt cốt lõi giữa hai nhóm ngôn
 
 Trong kỹ thuật hiện đại, hai nhóm ngôn ngữ này **bổ trợ lẫn nhau** chứ không thay thế nhau: C/C++ chạy trực tiếp trên vi điều khiển để đọc cảm biến theo thời gian thực, còn Python chạy trên máy tính để phân tích, trực quan hóa và đánh giá dữ liệu thu được.
 
-### 1.4.3. Thứ tự thực thi tuần tự và luồng xử lý bốn bước
+### 1.4.4. Thứ tự thực thi tuần tự và luồng xử lý bốn bước
 
 Một chương trình Python cơ bản gồm chuỗi các câu lệnh được thực hiện lần lượt từ trên xuống dưới. Khi viết chương trình xử lý phép đo ở Chương 1, ta tổ chức mã nguồn theo bốn bước chuẩn thể hiện ở Hình 1.1: **Nhập dữ liệu → Chuyển đổi kiểu → Tính toán biểu thức → Hiển thị kết quả kèm đơn vị**.
 
