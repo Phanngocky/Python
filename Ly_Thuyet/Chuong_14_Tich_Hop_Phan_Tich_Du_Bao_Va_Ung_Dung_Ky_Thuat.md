@@ -1,4 +1,4 @@
-# CHƯƠNG 10: PHÂN TÍCH CHUỖI THỜI GIAN, DỰ BÁO TUYẾN TÍNH, TỐI ƯU HÓA ĐỒ THỊ (`DIJKSTRA`) VÀ ĐỊNH HƯỚNG HỌC SÂU
+# CHƯƠNG 14: TÍCH HỢP QUY TRÌNH PHÂN TÍCH, DỰ BÁO VÀ ỨNG DỤNG KỸ THUẬT
 
 > **Thời lượng dự kiến:** 1 giờ lên lớp (chốt cốt lõi & thảo luận) / 3 giờ tự học trước ở nhà (Lớp học đảo ngược)  
 > **Liên kết thực hành:** Buổi 12 (`Thuc_Hanh/Buoi_12/`)  
@@ -6,17 +6,17 @@
 
 ---
 
-## 10.1. Giới thiệu chương
+## 14.1. Giới thiệu chương
 
 Sau Chương 7 (`NumPy`), Chương 8 (`Matplotlib`) và Chương 9 (`Pandas`), người lập trình đã có đủ công cụ nền tảng. Tuy nhiên, trong hệ thống đo lường thực tế, dữ liệu hiếm khi nằm gọn trong một bảng duy nhất: thông tin vị trí trạm (`stations.csv`) thường lưu tách biệt với nhật ký đo theo giờ (`measurements.csv`); chuỗi đo theo thời gian luôn chứa dao động nhiễu ngắn hạn cần làm trơn trước khi nhận diện xu hướng; và kỹ sư thường cần ước lượng giá trị ở các thời điểm kế tiếp hoặc tìm tuyến đường kiểm tra ngắn nhất giữa các trạm.
 
-Chương 10 tích hợp toàn bộ công cụ đã học thành **một quy trình phân tích kỹ thuật hoàn chỉnh gồm bốn bước cốt lõi** (`merge` → phân tích 3 góc nhìn → làm trơn trung bình trượt → dự báo tuyến tính & đánh giá `MAE`), kèm **một bài toán mở rộng riêng về đồ thị trọng số (`Dijkstra`)** và phần **định hướng khái niệm Học sâu (*Deep Learning*)**.
+Chương 14 tích hợp toàn bộ công cụ đã học thành **một quy trình phân tích kỹ thuật hoàn chỉnh gồm bốn bước cốt lõi** (`merge` → phân tích 3 góc nhìn → làm trơn trung bình trượt → dự báo tuyến tính & đánh giá `MAE`), kèm **một bài toán mở rộng riêng về đồ thị trọng số (`Dijkstra`)** và phần **định hướng khái niệm Học sâu (*Deep Learning*)**.
 
 ---
 
-## 10.2. Mục tiêu học tập
+## 14.2. Mục tiêu học tập
 
-Sau khi hoàn thành Chương 10, sinh viên có khả năng:
+Sau khi hoàn thành Chương 14, sinh viên có khả năng:
 
 1. Kết hợp hai bảng dữ liệu bằng `pd.merge()` theo khóa `Station_ID` và kiểm tra đủ **ba trường hợp khớp khóa** (`both`, `left_only`, `right_only`).
 2. Phân tích dữ liệu theo **ba góc nhìn độc lập**: theo từng trạm, theo từng thời điểm trong ngày và toàn hệ thống.
@@ -27,7 +27,7 @@ Sau khi hoàn thành Chương 10, sinh viên có khả năng:
 
 ---
 
-## 10.3. Kiến thức tiên quyết và Phạm vi kiến thức
+## 14.3. Kiến thức tiên quyết và Phạm vi kiến thức
 
 - **Kiến thức tiên quyết:** `Dictionary` (Chương 6), `NumPy` (Chương 7), `Matplotlib` (Chương 8) và `Pandas` (Chương 9).
 - **Phân cấp nội dung:**
@@ -41,25 +41,25 @@ Sau khi hoàn thành Chương 10, sinh viên có khả năng:
 
 ---
 
-## 10.4. Quy trình tích hợp bốn công đoạn
+## 14.4. Quy trình tích hợp bốn công đoạn
 
-Hình 10.1 tóm lược bốn công đoạn chính cùng nguyên tắc chống rò rỉ dữ liệu chuỗi thời gian:
+Hình 14.1 tóm lược bốn công đoạn chính cùng nguyên tắc chống rò rỉ dữ liệu chuỗi thời gian:
 
 <p align="center"><img src="assets/ch08/fig08_02_quy_trinh_ml_mlp_va_chong_ro_ri_du_lieu.png" alt="Quy trình tích hợp Buổi 12: merge, chuỗi thời gian, hồi quy tuyến tính 18/6 và Dijkstra mở rộng" width="780"/></p>
-<p align="center"><em>Hình 10.1: Quy trình phân tích tích hợp trên hệ thống 12 trạm cảm biến (288 bản ghi), hồi quy tuyến tính chia thời gian 18/6 và bài mở rộng Dijkstra.</em></p>
+<p align="center"><em>Hình 14.1: Quy trình phân tích tích hợp trên hệ thống 12 trạm cảm biến (288 bản ghi), hồi quy tuyến tính chia thời gian 18/6 và bài mở rộng Dijkstra.</em></p>
 
 ---
 
-## 10.5. Kết hợp bảng (`merge`) và phân tích dữ liệu theo ba góc nhìn
+## 14.5. Kết hợp bảng (`merge`) và phân tích dữ liệu theo ba góc nhìn
 
-### 10.5.1. Kiểm tra ba trường hợp khớp khóa khi dùng `pd.merge()`
+### 14.5.1. Kiểm tra ba trường hợp khớp khóa khi dùng `pd.merge()`
 
 Khi ghép bảng đo `measurements_missing.csv` (trái) với bảng trạm `stations.csv` (phải) bằng khóa `Station_ID` với `how="outer", indicator=True`, cột `_merge` phân loại chính xác mọi bản ghi vào ba trường hợp:
 1. **`both`:** Mã trạm có mặt ở cả hai bảng (ví dụ 288 bản ghi chuẩn của `S01`–`S12`).
 2. **`left_only`:** Mã trạm xuất hiện trong bảng đo nhưng **không tồn tại** trong danh mục trạm (ví dụ 2 bản ghi `S99` do lỗi cấu hình cảm biến).
 3. **`right_only`:** Mã trạm có trong danh mục trạm nhưng **chưa ghi nhận bản ghi đo nào** (ví dụ trạm mới lắp chưa gửi dữ liệu).
 
-### Ví dụ 10.1: Kết hợp `measurements_missing.csv` với `stations.csv` và kiểm soát tính nhất quán
+### Ví dụ 14.1: Kết hợp `measurements_missing.csv` với `stations.csv` và kiểm soát tính nhất quán
 
 ```python
 import pandas as pd
@@ -86,9 +86,9 @@ Các bản ghi không có trong stations.csv:
 289        290  23:00        S99           27.9
 ```
 
-### 10.5.2. Phân biệt ba góc nhìn phân tích dữ liệu
+### 14.5.2. Phân biệt ba góc nhìn phân tích dữ liệu
 
-### Ví dụ 10.2: Thống kê theo trạm, theo thời điểm và toàn hệ thống
+### Ví dụ 14.2: Thống kê theo trạm, theo thời điểm và toàn hệ thống
 
 ```python
 ms = pd.read_csv("data/measurements.csv")
@@ -108,14 +108,14 @@ print("Khung giờ nóng nhất:", by_time["mean"].idxmax(), f"({by_time['mean']
 
 ---
 
-## 10.6. Làm trơn chuỗi thời gian bằng trung bình trượt (*Moving Average*)
+## 14.6. Làm trơn chuỗi thời gian bằng trung bình trượt (*Moving Average*)
 
 Chuỗi đo thực tế thường có nhiễu ngẫu nhiên nhỏ giữa các thời điểm kế tiếp. **Trung bình trượt** (*Moving Average*) với kích thước cửa sổ $w$ thay mỗi giá trị tại thời điểm $t$ bằng trung bình cộng của $w$ mẫu gần nhất:
 $$\bar{x}_t = \frac{1}{w} \sum_{i=0}^{w-1} x_{t-i}$$
 
 **Ba lưu ý bắt buộc:** (1) Phải sắp xếp bảng tăng dần theo thời gian trước khi gọi `.rolling()`; (2) Với `window = 3`, **2 mẫu đầu tiên** không đủ 3 phần tử nên mang giá trị `NaN`; (3) Cửa sổ càng lớn đường càng mượt nhưng càng dễ làm trễ pha hoặc làm mờ các biến động nhanh.
 
-### Ví dụ 10.3: Tính trung bình trượt `window = 3` cho trạm `S01`
+### Ví dụ 14.3: Tính trung bình trượt `window = 3` cho trạm `S01`
 
 ```python
 s01 = df[df["Station_ID"] == "S01"].sort_values("Time").reset_index(drop=True).copy()
@@ -137,7 +137,7 @@ print(s01[["Time", "Temperature_C", "Moving_Average"]].head(6))
 
 ---
 
-## 10.7. Dự báo xu hướng bằng Hồi quy tuyến tính đơn giản và đánh giá `MAE`
+## 14.7. Dự báo xu hướng bằng Hồi quy tuyến tính đơn giản và đánh giá `MAE`
 
 Mô hình **Hồi quy tuyến tính đơn giản** (*Simple Linear Regression*) tìm đường thẳng $\hat{y} = a \cdot t + b$ khớp nhất với chuỗi dữ liệu huấn luyện (tối thiểu hóa tổng bình phương sai số). Độ chính xác trên tập kiểm tra được đánh giá bằng **sai số tuyệt đối trung bình (`MAE` – *Mean Absolute Error*)**, có **cùng đơn vị** với đại lượng đo (`°C`):
 
@@ -145,7 +145,7 @@ $$\text{MAE} = \frac{1}{n} \sum_{i=1}^{n} |y_i - \hat{y}_i|$$
 
 **Nguyên tắc bắt buộc cho chuỗi thời gian:** Phải chia tập huấn luyện (*Train*) và tập kiểm tra (*Test*) **theo đúng thứ tự thời gian** (ví dụ **18 mẫu đầu `00:00–17:00` để huấn luyện**, **6 mẫu cuối `18:00–23:00` để kiểm tra**). Tuyệt đối không xáo trộn ngẫu nhiên (`shuffle=True`) vì sẽ gây rò rỉ dữ liệu tương lai (*Data Leakage*).
 
-### Ví dụ 10.4: Hồi quy tuyến tính chia `18/6` trên 24 giờ trạm `S01` và phân tích giới hạn
+### Ví dụ 14.4: Hồi quy tuyến tính chia `18/6` trên 24 giờ trạm `S01` và phân tích giới hạn
 
 ```python
 import numpy as np
@@ -175,14 +175,14 @@ print(f"Sai số tuyệt đối trung bình (MAE trên 6 giờ cuối): {mae:.2f
 
 ---
 
-## 10.8. Nội dung mở rộng: Đồ thị có trọng số và thuật toán `Dijkstra`
+## 14.8. Nội dung mở rộng: Đồ thị có trọng số và thuật toán `Dijkstra`
 
 Mạng lưới 12 trạm (`stations.csv`) có tọa độ $(X, Y)$ và danh sách tuyến kết nối cho trước (`station_graph.csv`). Trọng số mỗi cạnh là khoảng cách Euclid không âm:
 $$w(u, v) = \sqrt{(x_u - x_v)^2 + (y_u - y_v)^2} \ge 0$$
 
 **Thuật toán Dijkstra** tìm **đường đi ngắn nhất giữa hai nút bất kỳ** (ví dụ từ `S01` đến `S12`) trong đồ thị có **trọng số không âm** bằng hàng đợi ưu tiên (`heapq`). Cần phân biệt rõ: Dijkstra **không phải** thuật toán tìm hành trình đi qua toàn bộ 12 trạm (bài toán người giao hàng – TSP) và cũng **không phải** thuật toán bố trí tối ưu vị trí trạm.
 
-### Ví dụ 10.5: Tính khoảng cách Euclid từ `stations.csv` và tìm tuyến ngắn nhất `S01 → S12`
+### Ví dụ 14.5: Tính khoảng cách Euclid từ `stations.csv` và tìm tuyến ngắn nhất `S01 → S12`
 
 ```python
 import heapq
@@ -230,7 +230,7 @@ Tuyến ngắn nhất S01 -> S12: S01 -> S06 -> S07 -> S12 | Tổng chiều dài
 
 ---
 
-## 10.9. Giới thiệu định hướng về Học sâu (*Deep Learning*)
+## 14.9. Giới thiệu định hướng về Học sâu (*Deep Learning*)
 
 Trong các bài toán kỹ thuật phức tạp hơn (như dự báo tải điện nhiều ngày theo chu kỳ phi tuyến, phát hiện hư hỏng sớm của động cơ hay phân loại trạng thái thiết bị từ đồng thời nhiệt độ, điện áp và dòng điện), mô hình tuyến tính đơn giản không còn đủ sức biểu diễn. **Học sâu (*Deep Learning*)** sử dụng mạng nơ-ron nhiều lớp gồm:
 - **Lớp đầu vào (*Input Layer*):** nhận các đặc trưng kỹ thuật (*Features*, ví dụ `Temperature_C`, `Humidity_pct`, `Voltage_V`).
@@ -241,7 +241,7 @@ Trong các bài toán kỹ thuật phức tạp hơn (như dự báo tải đi�
 
 ---
 
-## 10.10. Lỗi thường gặp và cách khắc phục
+## 14.10. Lỗi thường gặp và cách khắc phục
 
 | Lỗi thường gặp | Nguyên nhân | Cách khắc phục |
 | :--- | :--- | :--- |
@@ -252,13 +252,13 @@ Trong các bài toán kỹ thuật phức tạp hơn (như dự báo tải đi�
 
 ---
 
-## 10.11. Tổng kết toàn học phần
+## 14.11. Tổng kết toàn học phần
 
-Kết thúc Chương 10, sinh viên đã đi trọn lộ trình từ lập trình Python cơ bản (Chương 1–6) đến xử lý mảng số `NumPy` (Chương 7), trực quan hóa `Matplotlib` (Chương 8), quản lý bảng `Pandas` (Chương 9) và tích hợp chuỗi thời gian – dự báo – tối ưu hóa đồ thị (Chương 10) trên cùng một hệ thống kỹ thuật 12 trạm cảm biến.
+Kết thúc Chương 14, sinh viên đã đi trọn lộ trình từ lập trình Python cơ bản (Chương 1–6) đến xử lý mảng số `NumPy` (Chương 7), trực quan hóa `Matplotlib` (Chương 8), quản lý bảng `Pandas` (Chương 9) và tích hợp chuỗi thời gian – dự báo – tối ưu hóa đồ thị (Chương 14) trên cùng một hệ thống kỹ thuật 12 trạm cảm biến.
 
 ---
 
-## 10.12. Câu hỏi ôn tập
+## 14.12. Câu hỏi ôn tập
 
 1. Nêu ba trường hợp khớp khóa khi dùng `pd.merge(..., how="outer", indicator=True)`.
 2. Phân biệt ba góc nhìn phân tích dữ liệu: theo trạm, theo thời điểm và toàn hệ thống.
@@ -269,13 +269,13 @@ Kết thúc Chương 10, sinh viên đã đi trọn lộ trình từ lập trìn
 
 ---
 
-## 10.13. Bài tập thực hành tương ứng
+## 14.13. Bài tập thực hành tương ứng
 
 - **Buổi 12 (`Thuc_Hanh/Buoi_12/`):** `BT12.1` (`merge` kiểm tra 3 trường hợp khóa), `BT12.2` (phân tích 3 góc nhìn), `BT12.3` (trung bình trượt `window = 3`), `BT12.4` (tích hợp có hướng dẫn: Hồi quy tuyến tính chia `18/6` + `MAE`), `BT12.5` (mở rộng riêng: `Dijkstra` tính khoảng cách Euclid từ tọa độ `X, Y`) và `HW12.1`–`HW12.3`.
 
 ---
 
-## 10.14. Tài liệu tham khảo
+## 14.14. Tài liệu tham khảo
 
 1. Pandas Development Team, *Merge, join, concatenate and compare & Windowing operations*, https://pandas.pydata.org/docs/user_guide/merging.html.
 2. Scikit-learn Developers, *Linear Models (`LinearRegression`) & Mean Absolute Error*, https://scikit-learn.org/stable/modules/linear_model.html.

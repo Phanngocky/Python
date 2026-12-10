@@ -1,20 +1,22 @@
-# GIÁO TRÌNH LÝ THUYẾT: PYTHON VÀ ỨNG DỤNG (10 CHƯƠNG)
+# GIÁO TRÌNH LÝ THUYẾT: LẬP TRÌNH PYTHON VÀ XỬ LÝ DỮ LIỆU KỸ THUẬT (14 CHƯƠNG)
 
-## Danh mục 10 Chương độc lập
+- [Phần mở đầu – Lời nói đầu, đối tượng, mục tiêu & quy ước dữ liệu](00_Phan_Mo_Dau.md)
 
-| Chương | Tên chương | Liên kết thực hành |
-| :---: | :--- | :--- |
-| **1** | [Python cơ bản và các đại lượng kỹ thuật](Chuong_01_Python_Co_Ban_Va_Dai_Luong_Ky_Thuat.md) | Buổi 01 |
-| **2** | [Cấu trúc điều khiển và kiểm tra dữ liệu](Chuong_02_Cau_Truc_Dieu_Khien_Va_Kiem_Tra_Du_Lieu.md) | Buổi 02 |
-| **3** | [Xử lý chuỗi (`String`) và danh sách (`List`)](Chuong_03_Chuoi_Va_Danh_Sach.md) | Buổi 03 |
-| **4** | [Đọc, ghi và xử lý dữ liệu đo từ tệp (`TXT` và `CSV`)](Chuong_04_Xu_Ly_Tep_TXT_CSV.md) | Buổi 05 |
-| **5** | [Hàm trong Python và tổ chức chương trình](Chuong_05_Ham_Va_To_Chuc_Chuong_Trinh.md) | Buổi 04 & Buổi 06 |
-| **6** | [`Dictionary` và quản lý dữ liệu nhiều cảm biến](Chuong_06_Dictionary_Va_Du_Lieu_Nhieu_Cam_Bien.md) | Buổi 06 & Buổi 07 |
-| **7** | [`NumPy`: Mảng số (`ndarray`), vectơ hóa và kiểm tra chất lượng dữ liệu](Chuong_07_NumPy_Mang_So_Va_Loc_Du_Lieu.md) | Buổi 08 & Buổi 09 |
-| **8** | [Trực quan hóa và phân tích dữ liệu đo lường với `Matplotlib`](Chuong_08_Truc_Quan_Hoa_Du_Lieu_Voi_Matplotlib.md) | Buổi 10 |
-| **9** | [Quản lý, lọc và phân tích dữ liệu dạng bảng với `Pandas`](Chuong_09_Quan_Ly_Va_Phan_Tich_Du_Lieu_Bang_Voi_Pandas.md) | Buổi 11 |
-| **10** | [Phân tích chuỗi thời gian, Dự báo tuyến tính, Tối ưu hóa `Dijkstra` và Định hướng Học sâu](Chuong_10_Phan_Tich_Chuoi_Thoi_Gian_Du_Bao_Va_Toi_Uu_Hoa.md) | Buổi 12 |
+| Phần | Chương | Tên chương | Liên kết thực hành |
+| :---: | :---: | :--- | :--- |
+| **I** | **1** | [Tổng quan về Python và môi trường lập trình](Chuong_01_Tong_Quan_Python_Va_Moi_Truong_Lap_Trinh.md) | Buổi 01 |
+| **I** | **2** | [Biến, kiểu dữ liệu, biểu thức và nhập/xuất dữ liệu](Chuong_02_Bien_Kieu_Du_Lieu_Bieu_Thuc_Va_Nhap_Xuat.md) | Buổi 01 |
+| **I** | **3** | [Cấu trúc điều kiện và xử lý logic](Chuong_03_Cau_Truc_Dieu_Kien_Va_Xu_Ly_Logic.md) | Buổi 02 |
+| **I** | **4** | [Cấu trúc lặp và xử lý chuỗi dữ liệu](Chuong_04_Cau_Truc_Lap_Va_Xu_Ly_Chuoi_Du_Lieu.md) | Buổi 03 |
+| **I** | **5** | [Chuỗi (`String`), `List` và tổ chức dữ liệu](Chuong_05_Chuoi_List_Va_To_Chuc_Du_Lieu.md) | Buổi 04 |
+| **I** | **6** | [Hàm và tổ chức chương trình thành các mô-đun](Chuong_06_Ham_Va_To_Chuc_Chuong_Trinh.md) | Buổi 04 & Buổi 06 |
+| **II** | **7** | [Đọc, ghi và xử lý tệp `TXT`, `CSV`](Chuong_07_Doc_Ghi_Va_Xu_Ly_Tep_TXT_CSV.md) | Buổi 05 |
+| **II** | **8** | [`Dictionary` và tổ chức dữ liệu nhiều đối tượng](Chuong_08_Dictionary_Va_To_Chuc_Du_Lieu_Nhieu_Doi_Tuong.md) | Buổi 06 |
+| **II** | **9** | [Lọc, tìm kiếm, thống kê và sắp xếp dữ liệu bằng Python thuần](Chuong_09_Xu_Ly_Du_Lieu_Bang_Python_Thuan.md) | Buổi 07 |
+| **III** | **10** | [`NumPy`: Mảng số và tính toán vector hóa](Chuong_10_NumPy_Mang_So_Va_Tinh_Toan_Vector_Hoa.md) | Buổi 08 |
+| **III** | **11** | [`NumPy`: Lọc, thống kê và phát hiện dữ liệu bất thường](Chuong_11_NumPy_Loc_Thong_Ke_Va_Phat_Hien_Bat_Thuong.md) | Buổi 09 |
+| **III** | **12** | [`Matplotlib`: Trực quan hóa và phân tích dữ liệu kỹ thuật](Chuong_12_Matplotlib_Truc_Quan_Hoa_Va_Phan_Tich_Du_Lieu.md) | Buổi 10 |
+| **IV** | **13** | [`Pandas`: Quản lý và phân tích dữ liệu dạng bảng](Chuong_13_Pandas_Quan_Ly_Va_Phan_Tich_Du_Lieu_Bang.md) | Buổi 11 |
+| **IV** | **14** | [Tích hợp quy trình phân tích, dự báo và ứng dụng kỹ thuật](Chuong_14_Tich_Hop_Phan_Tich_Du_Bao_Va_Ung_Dung_Ky_Thuat.md) | Buổi 12 |
 
-## Chuẩn dữ liệu xuyên suốt
-- **ADC 12 bit:** Miền hợp lệ `[0, 4095]`, $V_{\text{ref}} = 3{,}3\text{ V}$, công thức $V = \frac{\text{ADC}}{4095} \times 3{,}3$.
-- **Hệ thống giám sát 12 trạm cảm biến (Buổi 8–12):** `S01`–`S12` trên lưới hình chữ nhật ($X \in \{10..40\}, Y \in \{10..30\}$), `24` thời điểm đo (`00:00` → `23:00`) = **`288` bản ghi**, 4 đại lượng (`Temperature_C`, `Humidity_pct`, `Light_lux`, `Voltage_V`).
+- [Phần phụ lục – Cài đặt, tra cứu lệnh, quy ước CSV, công thức & bảng thuật ngữ Việt – Anh](15_Phan_Phu_Luc.md)

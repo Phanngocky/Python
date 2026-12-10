@@ -1,7 +1,7 @@
 # THỰC HÀNH BUỔI 03: XỬ LÝ CHUỖI (STRING) VÀ DANH SÁCH (LIST)
 
 - **Thời lượng:** 1 tiết lý thuyết (45 phút) + 3 tiết thực hành (150 phút)
-- **Liên kết lý thuyết:** [Chương 3 – Xử lý chuỗi (String) và danh sách (List)](../../Ly_Thuyet/Chuong_03_Chuoi_Va_Danh_Sach.md)
+- **Liên kết lý thuyết:** [Chương 4 – Cấu trúc lặp và xử lý chuỗi dữ liệu](../../Ly_Thuyet/Chuong_04_Cau_Truc_Lap_Va_Xu_Ly_Chuoi_Du_Lieu.md)
 - **Quy ước nhật ký chạy mẫu:** Phần chương trình in ra viết chữ thường; phần dữ liệu người dùng nhập từ bàn phím được **in đậm**.
 - **Giới hạn kiến thức:** Chưa sử dụng hàm `def`, `dict`, đọc/ghi tệp `open()`, `csv`, `NumPy`, `Pandas` hay `Matplotlib`.
 

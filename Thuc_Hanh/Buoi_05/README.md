@@ -1,6 +1,6 @@
 # BUỔI 05 – ĐỌC, GHI VÀ XỬ LÝ DỮ LIỆU ĐO TỪ TỆP (TXT VÀ CSV)
 
-- **Liên kết lý thuyết:** [Chương 4 – Đọc, ghi và xử lý dữ liệu đo từ tệp (TXT và CSV)](../../Ly_Thuyet/Chuong_04_Xu_Ly_Tep_TXT_CSV.md)
+- **Liên kết lý thuyết:** [Chương 7 – Đọc, ghi và xử lý tệp TXT, CSV](../../Ly_Thuyet/Chuong_07_Doc_Ghi_Va_Xu_Ly_Tep_TXT_CSV.md)
 - **Thời lượng:** 1 tiết lý thuyết định hướng + 3 tiết thực hành tại lớp (PBL + Lớp học đảo ngược)
 - **Trọng tâm:** `with open()`, chế độ `"r"`/`"w"`/`"a"`, `encoding="utf-8"`, `read()`, `readline()`, `readlines()`, `for line in file`, `write()`, `writelines()`, `FileNotFoundError`.
 - **Giới hạn kiến thức:** Chưa dùng thư viện `csv`, `NumPy`, `Pandas`, đọc Excel hay `Dictionary` (học ở các buổi sau).

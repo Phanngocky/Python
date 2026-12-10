@@ -1,4 +1,4 @@
-# CHƯƠNG 4: ĐỌC, GHI VÀ XỬ LÝ DỮ LIỆU ĐO TỪ TỆP (TXT VÀ CSV)
+# CHƯƠNG 7: ĐỌC, GHI VÀ XỬ LÝ TỆP TXT, CSV
 
 > **Thời lượng dự kiến:** 1 giờ lên lớp (chốt cốt lõi & thảo luận) / 3 giờ tự học trước ở nhà (Lớp học đảo ngược)  
 > **Liên kết thực hành:** Buổi 05 (`Thuc_Hanh/Buoi_05/`)  
@@ -6,17 +6,17 @@
 
 ---
 
-## 4.1. Giới thiệu chương
+## 7.1. Giới thiệu chương
 
 Ở các chương trước, dữ liệu đo được nhập trực tiếp từ bàn phím hoặc khai báo cố định trong mã nguồn. Cách làm đó chỉ phù hợp với quy mô vài phép đo thử nghiệm; trong thực tế đo lường và thu thập dữ liệu cảm biến, kết quả đo cần được **lưu trữ bền vững trên tệp** để đọc lại, so sánh giữa nhiều đợt đo, lọc bản ghi lỗi và xuất báo cáo tự động.
 
-Chương 4 trình bày cơ chế mở, đọc, ghi và quản lý tệp văn bản cơ bản trong Python (`open()`, `with open()`, các chế độ `"r"`, `"w"`, `"a"`, các phương thức đọc/ghi và xử lý lỗi `FileNotFoundError`), đồng thời kết nối trực tiếp với thao tác chuỗi (`strip()`, `split()`), danh sách (`list`) và hàm đã học.
+Chương 7 trình bày cơ chế mở, đọc, ghi và quản lý tệp văn bản cơ bản trong Python (`open()`, `with open()`, các chế độ `"r"`, `"w"`, `"a"`, các phương thức đọc/ghi và xử lý lỗi `FileNotFoundError`), đồng thời kết nối trực tiếp với thao tác chuỗi (`strip()`, `split()`), danh sách (`list`) và hàm đã học.
 
 ---
 
-## 4.2. Mục tiêu học tập
+## 7.2. Mục tiêu học tập
 
-Sau khi hoàn thành Chương 4, sinh viên có khả năng:
+Sau khi hoàn thành Chương 7, sinh viên có khả năng:
 
 1. Giải thích vai trò của tệp trong lưu trữ dữ liệu đo lường; phân biệt tệp văn bản thuần (`TXT`) và tệp dữ liệu có cấu trúc (`CSV`).
 2. Sử dụng đúng `with open(..., mode, encoding="utf-8")`; phân biệt chính xác các chế độ mở tệp (`"r"`, `"w"`, `"a"`, `"x"`, `"r+"`, `"a+"`) và giải thích cơ chế **con trỏ tệp** (`tell()`, `seek()`).
@@ -27,12 +27,12 @@ Sau khi hoàn thành Chương 4, sinh viên có khả năng:
 
 ---
 
-## 4.3. Kiến thức tiên quyết và Phạm vi kiến thức
+## 7.3. Kiến thức tiên quyết và Phạm vi kiến thức
 
 - **Kiến thức tiên quyết:** Biến, kiểu dữ liệu, `if/elif/else`, vòng lặp `for`, `try-except ValueError`, chuỗi (`strip`, `split`), danh sách (`list`) và hàm (`def`) (Chương 1, 2, 3 và 5).
-- **Phạm vi và giới hạn kiến thức của Chương 4:**
+- **Phạm vi và giới hạn kiến thức của Chương 7:**
 
-| Nhóm kiến thức | Nội dung cụ thể | Yêu cầu tại Chương 4 |
+| Nhóm kiến thức | Nội dung cụ thể | Yêu cầu tại Chương 7 |
 | :--- | :--- | :--- |
 | **Ôn tập** | `strip()`, `split(",")`, `int()`, `float()`, `list`, vòng lặp `for`, `try-except ValueError` | Vận dụng trực tiếp trên từng dòng đọc từ tệp |
 | **Kiến thức chính thức** | `open()`, `with open()`, chế độ `"r"`/`"w"`/`"a"`/`"x"`/`"r+"`/`"a+"`, `encoding="utf-8"`, con trỏ tệp (`tell()`, `seek()`), `read()`, `readline()`, `readlines()`, `for line in file`, `write()`, `writelines()`, thao tác ghi thêm – chèn – cập nhật – xóa dòng, `FileNotFoundError`, `FileExistsError` | Hiểu bản chất dòng byte tuần tự, đọc/ghi/chỉnh sửa tệp chuẩn UTF-8 an toàn, lọc bản ghi lỗi và bảo toàn dữ liệu gốc |
@@ -40,7 +40,7 @@ Sau khi hoàn thành Chương 4, sinh viên có khả năng:
 
 ---
 
-## 4.4. Tệp văn bản (`TXT`) và tệp dữ liệu (`CSV`) trong kỹ thuật
+## 7.4. Tệp văn bản (`TXT`) và tệp dữ liệu (`CSV`) trong kỹ thuật
 
 Hai định dạng tệp văn bản phổ biến nhất trong thu thập dữ liệu đo lường cơ bản là:
 
@@ -58,9 +58,9 @@ ST03,29.1,1800
 
 ---
 
-## 4.5. Cơ chế mở tệp, quản lý `with open()` và ba chế độ `"r"`, `"w"`, `"a"`
+## 7.5. Cơ chế mở tệp, quản lý `with open()` và ba chế độ `"r"`, `"w"`, `"a"`
 
-### 4.5.1. Cú pháp `with open()` và bảng mã UTF-8
+### 7.5.1. Cú pháp `with open()` và bảng mã UTF-8
 
 Khi mở tệp bằng `open()`, hệ điều hành cấp phát một luồng tài nguyên tệp. Thay vì mở thủ công rồi tự gọi `file.close()` (dễ bị quên khi phát sinh lỗi giữa chừng), ta **luôn ưu tiên cấu trúc `with open()`** để Python tự động đóng tệp ngay khi thoát khỏi khối lệnh:
 
@@ -71,14 +71,14 @@ with open("sensor_log.csv", "r", encoding="utf-8") as file:
 
 Tham số `encoding="utf-8"` bảo đảm tệp chứa tiếng Việt có dấu hoặc ký hiệu đơn vị (`°C`) được đọc và ghi nhất quán trên mọi hệ điều hành.
 
-### 4.5.2. So sánh ba chế độ mở tệp và bốn phương thức đọc
+### 7.5.2. So sánh ba chế độ mở tệp và bốn phương thức đọc
 
-Hình 4.1 tổng hợp sự khác biệt giữa ba chế độ mở tệp (`"r"`, `"w"`, `"a"`) và bốn phương thức đọc tệp cơ bản. Đặc biệt cần phân biệt chế độ **`"w"`** (xóa sạch toàn bộ nội dung cũ nếu tệp đã tồn tại) với chế độ **`"a"`** (giữ nguyên dữ liệu cũ và ghi nối tiếp vào cuối tệp).
+Hình 7.1 tổng hợp sự khác biệt giữa ba chế độ mở tệp (`"r"`, `"w"`, `"a"`) và bốn phương thức đọc tệp cơ bản. Đặc biệt cần phân biệt chế độ **`"w"`** (xóa sạch toàn bộ nội dung cũ nếu tệp đã tồn tại) với chế độ **`"a"`** (giữ nguyên dữ liệu cũ và ghi nối tiếp vào cuối tệp).
 
 <p align="center"><img src="assets/ch04/fig04_02_so_sanh_che_do_mo_tep_va_phuong_thuc_doc.png" alt="So sánh 3 chế độ mở tệp r, w, a và 4 phương thức đọc tệp trong Python" width="780"/></p>
-<p align="center"><em>Hình 4.1: So sánh đặc tính ba chế độ mở tệp (<code>"r"</code>, <code>"w"</code>, <code>"a"</code>) và bốn phương thức đọc dữ liệu cơ bản trong Python.</em></p>
+<p align="center"><em>Hình 7.1: So sánh đặc tính ba chế độ mở tệp (<code>"r"</code>, <code>"w"</code>, <code>"a"</code>) và bốn phương thức đọc dữ liệu cơ bản trong Python.</em></p>
 
-#### Ví dụ 4.1: Đọc từng dòng và bỏ qua dòng trống
+#### Ví dụ 7.1: Đọc từng dòng và bỏ qua dòng trống
 
 ```python
 count = 0
@@ -91,13 +91,13 @@ with open("temperature.txt", "r", encoding="utf-8") as file:
 print("Số phép đo:", count)
 ```
 
-### 4.5.3. Con trỏ tệp (*File Pointer*) và bảng mở rộng các chế độ mở tệp
+### 7.5.3. Con trỏ tệp (*File Pointer*) và bảng mở rộng các chế độ mở tệp
 
 Mỗi khi mở tệp, hệ điều hành duy trì một **con trỏ tệp** (*file pointer / cursor*) đánh dấu vị trí byte hiện tại đang đọc hoặc ghi. Trong Python:
 - `file.tell()` trả về vị trí hiện tại của con trỏ (tính theo byte từ đầu tệp).
 - `file.seek(0)` đưa con trỏ quay về đầu tệp (thường dùng khi cần đọc lại từ đầu mà không đóng/mở lại tệp).
 
-Ngoài ba chế độ cơ bản `"r"`, `"w"`, `"a"`, người lập trình cần nắm rõ chế độ tạo mới an toàn `"x"` và nhóm chế độ đọc–ghi kết hợp (`"r+"`, `"w+"`, `"a+"`) trong Bảng 4.1:
+Ngoài ba chế độ cơ bản `"r"`, `"w"`, `"a"`, người lập trình cần nắm rõ chế độ tạo mới an toàn `"x"` và nhóm chế độ đọc–ghi kết hợp (`"r+"`, `"w+"`, `"a+"`) trong Bảng 7.1:
 
 | Chế độ | Chức năng chính | Nếu tệp chưa tồn tại | Nếu tệp đã tồn tại | Vị trí con trỏ ban đầu |
 | :--- | :--- | :--- | :--- | :--- |
@@ -113,9 +113,9 @@ Ngoài ba chế độ cơ bản `"r"`, `"w"`, `"a"`, người lập trình cần
 
 ---
 
-## 4.6. Ghi, ghi thêm, chèn, cập nhật, xóa dòng và xử lý lỗi tệp
+## 7.6. Ghi, ghi thêm, chèn, cập nhật, xóa dòng và xử lý lỗi tệp
 
-### 4.6.1. Ghi mới bằng `write()`, `writelines()` và ghi thêm (`"a"`) an toàn
+### 7.6.1. Ghi mới bằng `write()`, `writelines()` và ghi thêm (`"a"`) an toàn
 
 Cả hai phương thức `write(s)` và `writelines(list_of_strings)` đều **không tự động chèn ký tự xuống dòng**. Khi ghi từng dòng báo cáo hoặc dòng CSV, người lập trình phải chủ động thêm `\n` ở cuối chuỗi:
 
@@ -141,7 +141,7 @@ with open(log_path, "a", encoding="utf-8") as file:
     file.write("ST09,28.4,2640\n")
 ```
 
-### 4.6.2. Tại sao tệp văn bản không thể chèn hoặc xóa dòng trực tiếp tại chỗ?
+### 7.6.2. Tại sao tệp văn bản không thể chèn hoặc xóa dòng trực tiếp tại chỗ?
 
 Về mặt tổ chức dữ liệu ở mức hệ điều hành, một tệp văn bản (`TXT`/`CSV`) là một **dòng byte tuần tự liên tiếp** trên đĩa; mỗi dòng có độ dài ký tự khác nhau và được phân tách bởi ký tự xuống dòng (`\n` hoặc `\r\n`). Hệ thống tệp **không cung cấp phép toán "chèn thêm vài byte vào giữa tệp" hay "rút gọn vài byte ở giữa tệp"** — nếu muốn chèn hoặc xóa một dòng ở vị trí bất kỳ, toàn bộ phần dữ liệu nằm phía sau vị trí đó đều phải dịch chuyển.
 
@@ -150,7 +150,7 @@ Do đó, trong lập trình Python, mọi thao tác **chèn dòng**, **cập nh�
 2. **Biến đổi** danh sách `lines` trong bộ nhớ (dùng `insert()`, gán cập nhật phần tử, hoặc lọc bỏ các dòng cần xóa).
 3. **Ghi** danh sách `lines` đã xử lý ra tệp đích (ưu tiên ghi sang **tệp mới** để bảo toàn tệp gốc, hoặc ghi vào **tệp tạm rồi thay thế an toàn** bằng `os.replace()`).
 
-### 4.6.3. Kỹ thuật chèn dòng, cập nhật dòng và xóa dòng trong tệp văn bản
+### 7.6.3. Kỹ thuật chèn dòng, cập nhật dòng và xóa dòng trong tệp văn bản
 
 #### (a) Chèn dòng vào vị trí xác định (đầu tệp hoặc giữa tệp)
 
@@ -212,7 +212,7 @@ with open("sensor_log_cleaned.csv", "w", encoding="utf-8") as file:
 - **Khi bắt buộc phải cập nhật chính tệp hiện có:** thay vì mở trực tiếp tệp gốc bằng `"w"` (nếu mất điện hoặc lỗi giữa chừng sẽ mất sạch cả dữ liệu cũ lẫn mới), ta ghi hoàn chỉnh sang tệp tạm `sensor_log.tmp`, đóng tệp rồi gọi `os.replace("sensor_log.tmp", "sensor_log.csv")` để hệ điều hành tráo đổi nguyên tử (*atomic replace*).
 - **Nguyên tắc trong bài thực hành đo lường:** luôn ưu tiên xuất ra **tệp mới độc lập** (`valid_data.csv`, `sensor_report.txt`) và giữ nguyên tệp đo gốc (*Data Integrity*).
 
-### 4.6.4. Xử lý lỗi tệp (`FileNotFoundError`, `FileExistsError`)
+### 7.6.4. Xử lý lỗi tệp (`FileNotFoundError`, `FileExistsError`)
 
 Khi mở tệp ở chế độ `"r"` mà sai tên tệp hoặc sai thư mục làm việc, Python phát sinh ngoại lệ `FileNotFoundError`; khi tạo tệp bằng chế độ `"x"` mà tệp đã tồn tại, Python phát sinh `FileExistsError`. Ta bọc thao tác mở tệp bằng khối `try-except` để thông báo rõ nguyên nhân:
 
@@ -227,11 +227,11 @@ except FileNotFoundError:
 
 ---
 
-## 4.7. Quy trình đọc, kiểm định và xuất báo cáo cho tệp CSV cảm biến
+## 7.7. Quy trình đọc, kiểm định và xuất báo cáo cho tệp CSV cảm biến
 
-### 4.7.1. Bước chuyển từ dữ liệu đơn trường (`TXT`) sang dữ liệu nhiều trường có cấu trúc (`CSV`)
+### 7.7.1. Bước chuyển từ dữ liệu đơn trường (`TXT`) sang dữ liệu nhiều trường có cấu trúc (`CSV`)
 
-Trước khi đi vào quy trình đầy đủ cho tệp `CSV`, cần làm rõ mối liên hệ giữa việc đọc tệp `TXT` (đã thực hiện ở Ví dụ 4.1) và đọc tệp `CSV`: **về bản chất lưu trữ, `CSV` vẫn là tệp văn bản thuần** — Python mở, đọc từng dòng và đóng tệp bằng đúng cùng một cấu trúc `with open(..., "r", encoding="utf-8")`. Điểm khác biệt duy nhất nằm ở **cấu trúc bên trong mỗi dòng** (Bảng 4.2).
+Trước khi đi vào quy trình đầy đủ cho tệp `CSV`, cần làm rõ mối liên hệ giữa việc đọc tệp `TXT` (đã thực hiện ở Ví dụ 7.1) và đọc tệp `CSV`: **về bản chất lưu trữ, `CSV` vẫn là tệp văn bản thuần** — Python mở, đọc từng dòng và đóng tệp bằng đúng cùng một cấu trúc `with open(..., "r", encoding="utf-8")`. Điểm khác biệt duy nhất nằm ở **cấu trúc bên trong mỗi dòng** (Bảng 7.2).
 
 | Tiêu chí so sánh | Dữ liệu lưu ở tệp `TXT` (đơn trường / tự do) | Dữ liệu lưu ở tệp `CSV` (nhiều trường có cấu trúc) |
 | :--- | :--- | :--- |
@@ -263,18 +263,42 @@ with open("sensor_log.csv", "r", encoding="utf-8") as file:
 
 Nhìn theo mạch này, đọc `CSV` không phải kỹ thuật tách rời mà là **phần mở rộng tự nhiên** của đọc `TXT` kết hợp với thao tác tách chuỗi `split(",")` đã học ở Chương 3.
 
-### 4.7.2. Quy trình bốn bước đọc, kiểm định và xuất báo cáo cho tệp CSV
+### 7.7.2. Quy trình bốn bước đọc, kiểm định và xuất báo cáo cho tệp CSV
 
-Khi tệp `CSV` thực tế có thể chứa dòng thiếu trường, trường rỗng, sai kiểu hoặc vượt miền đo, chương trình chuẩn vận hành theo bốn công đoạn liên tiếp trên Hình 4.2: mở tệp và bỏ dòng tiêu đề bằng `file.readline()` → duyệt từng dòng và kiểm định bốn tầng (số trường, trường rỗng, chuyển kiểu `try-except ValueError`, miền kỹ thuật) → lưu các bản ghi hợp lệ vào danh sách và tính thống kê → xuất báo cáo ra tệp đầu ra độc lập.
+Khi tệp `CSV` thực tế có thể chứa dòng thiếu trường, trường rỗng, sai kiểu hoặc vượt miền đo, chương trình chuẩn vận hành theo bốn công đoạn liên tiếp trên Hình 7.2: mở tệp và bỏ dòng tiêu đề bằng `file.readline()` → duyệt từng dòng và kiểm định bốn tầng (số trường, trường rỗng, chuyển kiểu `try-except ValueError`, miền kỹ thuật) → lưu các bản ghi hợp lệ vào danh sách và tính thống kê → xuất báo cáo ra tệp đầu ra độc lập.
 
 <p align="center"><img src="assets/ch04/fig04_01_luong_xu_ly_tep_txt_csv.png" alt="Luồng 4 bước đọc tệp CSV, kiểm định 4 tầng, thống kê và ghi báo cáo" width="780"/></p>
-<p align="center"><em>Hình 4.2: Luồng xử lý khép kín từ tệp dữ liệu cảm biến <code>CSV</code> qua bốn tầng kiểm định đến tệp báo cáo <code>TXT</code>.</em></p>
+<p align="center"><em>Hình 7.2: Luồng xử lý khép kín từ tệp dữ liệu cảm biến <code>CSV</code> qua bốn tầng kiểm định đến tệp báo cáo <code>TXT</code>.</em></p>
 
 ---
 
-## 4.8. Ví dụ tổng hợp ứng dụng trong kỹ thuật Điện – Điện tử
 
-### Ví dụ 4.2: Đọc `sensor_log.csv`, lọc bản ghi lỗi và ghi `sensor_report.txt`
+### 7.7.3. Đọc và ghi tệp CSV chuẩn bằng thư viện `csv` (`csv.reader` và `csv.writer`)
+
+Bên cạnh việc tự tách dòng bằng `split(",")` để hiểu bản chất lưu trữ, thư viện chuẩn `csv` của Python hỗ trợ đọc và ghi tệp `CSV` an toàn hơn (tự xử lý dấu phẩy nằm trong dấu ngoặc kép và chuẩn hóa ký tự xuống dòng bằng `newline=""`):
+
+```python
+import csv
+
+# Đọc bằng csv.reader()
+with open("data/measurements.csv", "r", encoding="utf-8", newline="") as f:
+    reader = csv.reader(f)
+    header = next(reader)           # Bỏ qua dòng tiêu đề
+    first_row = next(reader)
+    print("Tiêu đề:", header[:4], "| Bản ghi 1:", first_row[:4])
+
+# Ghi bằng csv.writer()
+with open("output/sample_out.csv", "w", encoding="utf-8", newline="") as f:
+    writer = csv.writer(f)
+    writer.writerow(["Station_ID", "Temperature_C", "Voltage_V"])
+    writer.writerow(["S01", 25.2, 1.25])
+```
+
+---
+
+## 7.8. Ví dụ tổng hợp ứng dụng trong kỹ thuật Điện – Điện tử
+
+### Ví dụ 7.2: Đọc `sensor_log.csv`, lọc bản ghi lỗi và ghi `sensor_report.txt`
 
 Xét tệp `sensor_log.csv` gồm 8 bản ghi đo (`ST01` → `ST08`), trong đó quy ước miền kiểm định thực hành là nhiệt độ `0–60 °C` và `ADC` 12 bit `0–4095` ($V_{ref} = 3.3\text{ V}$):
 
@@ -333,7 +357,7 @@ if valid_count > 0:
 
 ---
 
-## 4.9. Phân tích kết quả và ý nghĩa kỹ thuật
+## 7.9. Phân tích kết quả và ý nghĩa kỹ thuật
 
 - Với bộ 8 bản ghi mẫu của `BT5.5` (`ST03` có nhiệt độ `"abc"` sai kiểu, `ST04` có `ADC = 4200` vượt `4095`), chương trình giữ lại đúng **6 bản ghi hợp lệ** (`ST01, ST02, ST05, ST06, ST07, ST08`) và loại **2 bản ghi lỗi**.
 - Thống kê trên 6 bản ghi hợp lệ cho: nhiệt độ trung bình `28.32 °C` (`28.3167 °C`), nhỏ nhất `24.80 °C`, lớn nhất `32.40 °C`, `2` phép đo lớn hơn `30 °C`; `ADC` trung bình `2419.17` (`14515 / 6`), tương ứng điện áp trung bình **`1.950 V`** (`1.949512 V`).
@@ -341,7 +365,7 @@ if valid_count > 0:
 
 ---
 
-## 4.10. Lỗi thường gặp và cách khắc phục
+## 7.10. Lỗi thường gặp và cách khắc phục
 
 | Lỗi thường gặp | Nguyên nhân | Cách khắc phục |
 | :--- | :--- | :--- |
@@ -356,19 +380,19 @@ if valid_count > 0:
 
 ---
 
-## 4.11. Tổng kết kiến thức và Liên kết kế thừa
+## 7.11. Tổng kết kiến thức và Liên kết kế thừa
 
 - **`with open(path, mode, encoding="utf-8")`** là chuẩn mở tệp an toàn; phân biệt chặt `"r"` (đọc), `"w"` (ghi đè), `"a"` (ghi nối tiếp).
 - Duyệt tệp bằng **`for line in file:`** kết hợp `strip()` và `split(",")` giúp xử lý mượt tệp có hàng nghìn bản ghi mà không tốn nhiều bộ nhớ.
 - **Bảng kế thừa sang các buổi tiếp theo:**
 
-| Năng lực đã đạt ở Chương 4 | Hạn chế hiện tại | Giải pháp ở Buổi/Chương sau |
+| Năng lực đã đạt ở Chương 7 | Hạn chế hiện tại | Giải pháp ở Buổi/Chương sau |
 | :--- | :--- | :--- |
 | Đọc/ghi TXT–CSV, kiểm định bốn tầng và xuất báo cáo độc lập | Toàn bộ luồng đọc tệp – kiểm tra – thống kê – ghi tệp còn viết gộp trong một khối lệnh dài | Tái cấu trúc chương trình xử lý tệp thành mô-đun hàm độc lập (**Buổi 06**), sau đó chuyển sang **Dictionary** (Chương 6), **NumPy** (Chương 7) và **Pandas** (Chương 8) |
 
 ---
 
-## 4.12. Câu hỏi ôn tập (Tự kiểm tra trước giờ lên lớp)
+## 7.12. Câu hỏi ôn tập (Tự kiểm tra trước giờ lên lớp)
 
 1. Phân biệt tệp văn bản thuần (`TXT`) và tệp dữ liệu (`CSV`). Khi đọc một dòng CSV bằng `for line in file:`, dữ liệu nhận được có kiểu gì?
 2. Giải thích sự khác nhau giữa ba chế độ mở tệp `"r"`, `"w"` và `"a"`.
@@ -382,15 +406,15 @@ if valid_count > 0:
 
 ---
 
-## 4.13. Bài tập vận dụng và Thực hành tương ứng
+## 7.13. Bài tập vận dụng và Thực hành tương ứng
 
-Toàn bộ bộ bài tập thực hành tại lớp (`BT5.1` → `BT5.5`), bài tập về nhà (`HW5.1` → `HW5.3`) và thư mục tệp dữ liệu mẫu (`data/`) gắn với Chương 4 được đóng gói đầy đủ tại **`Thuc_Hanh/Buoi_05/`**:
+Toàn bộ bộ bài tập thực hành tại lớp (`BT5.1` → `BT5.5`), bài tập về nhà (`HW5.1` → `HW5.3`) và thư mục tệp dữ liệu mẫu (`data/`) gắn với Chương 7 được đóng gói đầy đủ tại **`Thuc_Hanh/Buoi_05/`**:
 - **Trên lớp (`03_Class_Exercises.docx`):** `BT5.1` (đọc `voltage.txt` bằng `read()` vs `readline()`), `BT5.2` (đọc từng dòng `temperature.txt` và thống kê 10 mẫu), `BT5.3` (đọc `adc_measurements.csv` và tính điện áp 8 cảm biến), `BT5.4` (lọc 8 bản ghi trong `sensor_log_bt54.csv` thành 4 hợp lệ / 4 lỗi), `BT5.5` (tổng hợp đọc `sensor_log_bt55.csv` và xuất báo cáo `sensor_report.txt`).
 - **Về nhà (`04_Homework.docx`):** `HW5.1` (đọc `adc_data.txt` và ghi `adc_report.txt`), `HW5.2` (tách `sensor_data_hw52.csv` thành `valid_data.csv` và `invalid_data.txt`), `HW5.3` (cầu nối sang Buổi 06: thiết kế phân rã chương trình xử lý tệp thành các chức năng độc lập).
 
 ---
 
-## 4.14. Tài liệu tham khảo
+## 7.14. Tài liệu tham khảo
 
 1. Python Software Foundation, *Reading and Writing Files — Official Python 3 Tutorial*, https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files.
 2. Allen B. Downey, *Think Python: How to Think Like a Computer Scientist* (3rd Edition), O'Reilly Media, 2024.

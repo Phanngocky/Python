@@ -3,10 +3,12 @@
 !.gitignore
 !README.md
 
-# 1. Thư mục Lý thuyết (8 chương trực tiếp + hình ảnh)
+# 1. Thư mục Lý thuyết (Phần mở đầu + 14 Chương trực tiếp + Phụ lục + Hình ảnh)
 !Ly_Thuyet/
 !Ly_Thuyet/README.md
+!Ly_Thuyet/00_Phan_Mo_Dau.md
 !Ly_Thuyet/Chuong_*.md
+!Ly_Thuyet/15_Phan_Phu_Luc.md
 !Ly_Thuyet/assets/
 !Ly_Thuyet/assets/**
 

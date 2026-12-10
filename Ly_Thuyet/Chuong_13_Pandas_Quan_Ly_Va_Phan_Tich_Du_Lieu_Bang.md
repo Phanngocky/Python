@@ -1,4 +1,4 @@
-# CHƯƠNG 9: QUẢN LÝ, LỌC VÀ PHÂN TÍCH DỮ LIỆU DẠNG BẢNG VỚI `PANDAS`
+# CHƯƠNG 13: PANDAS – QUẢN LÝ VÀ PHÂN TÍCH DỮ LIỆU DẠNG BẢNG
 
 > **Thời lượng dự kiến:** 1 giờ lên lớp (chốt cốt lõi & thảo luận) / 3 giờ tự học trước ở nhà (Lớp học đảo ngược)  
 > **Liên kết thực hành:** Buổi 11 (`Thuc_Hanh/Buoi_11/`)  
@@ -6,7 +6,7 @@
 
 ---
 
-## 9.1. Giới thiệu chương
+## 13.1. Giới thiệu chương
 
 Ở Chương 6 và Chương 7, dữ liệu đo được lưu dưới dạng `Dictionary` hoặc các mảng `NumPy` rời nhau (`station_ids`, `temps`, `volts`, `humidities`). Khi bảng đo mở rộng lên **7 cột khác kiểu dữ liệu** (`Sample_ID`, `Time`, `Station_ID`, `Temperature_C`, `Humidity_pct`, `Light_lux`, `Voltage_V`) trên **288 bản ghi** kèm các ô bị thiếu (`NaN`), việc đồng bộ 7 mảng song song mỗi khi lọc hay sắp xếp trở nên rất dễ sai lệch chỉ số.
 
@@ -14,9 +14,9 @@
 
 ---
 
-## 9.2. Mục tiêu học tập
+## 13.2. Mục tiêu học tập
 
-Sau khi hoàn thành Chương 9, sinh viên có khả năng:
+Sau khi hoàn thành Chương 13, sinh viên có khả năng:
 
 1. Phân biệt rõ hai cấu trúc lõi của `Pandas`: **`Series`** (một cột dữ liệu kèm chỉ số) và **`DataFrame`** (bảng dữ liệu 2 chiều dạng dài *long format*), cũng như mối liên hệ trực tiếp giữa **`Dictionary`** và **`DataFrame`**.
 2. Đọc tệp `CSV` bằng `pd.read_csv()` và khảo sát toàn diện chất lượng dữ liệu bằng `head()`, `tail()`, `shape`, `columns`, `dtypes`, `info()`, `describe()`, `isna().sum()` và `nunique()`.
@@ -26,20 +26,20 @@ Sau khi hoàn thành Chương 9, sinh viên có khả năng:
 
 ---
 
-## 9.3. Kiến thức tiên quyết và Phạm vi kiến thức
+## 13.3. Kiến thức tiên quyết và Phạm vi kiến thức
 
 - **Kiến thức tiên quyết:** Tệp `CSV` (Chương 4), `Dictionary` (Chương 6), `NumPy` và `Boolean Mask` (Chương 7).
 - **Phạm vi và giới hạn kiến thức:**
 
-| Nhóm kiến thức | Nội dung cụ thể | Yêu cầu tại Chương 9 |
+| Nhóm kiến thức | Nội dung cụ thể | Yêu cầu tại Chương 13 |
 | :--- | :--- | :--- |
 | **Kiến thức chính thức** | `import pandas as pd`, `Series`, `DataFrame`, `read_csv()`, `to_csv(index=False)`, `head/tail/shape/columns/dtypes/info/describe/nunique`, `loc/iloc`, lọc `&`/`\|`/`~`, `sort_values()`, `idxmax()`, `isna/notna/dropna/fillna`, `groupby().agg()` | Hiểu bản chất quản lý bảng, tự viết quy trình kiểm định và xuất báo cáo |
 | **Kế thừa Lab 9 gốc** | Chuyển đổi `Dictionary` → `DataFrame`, tìm kiếm, lọc, sắp xếp, tổng hợp CSV | Bảo toàn trọn vẹn tư duy tổ chức dữ liệu |
-| **Chưa dạy sâu tại Chương 9** | Kết hợp nhiều bảng `merge()`, phân tích chuỗi thời gian `pd.to_datetime()`, trung bình trượt `rolling()`, hồi quy tuyến tính | Chuyển sang Chương 10 (Buổi 12) |
+| **Chưa dạy sâu tại Chương 13** | Kết hợp nhiều bảng `merge()`, phân tích chuỗi thời gian `pd.to_datetime()`, trung bình trượt `rolling()`, hồi quy tuyến tính | Chuyển sang Chương 10 (Buổi 12) |
 
 ---
 
-## 9.4. Cấu trúc `Series`, `DataFrame` và mối liên hệ với `Dictionary`
+## 13.4. Cấu trúc `Series`, `DataFrame` và mối liên hệ với `Dictionary`
 
 - **`Series`** là một mảng một chiều có nhãn chỉ số (*index*), tương ứng với **một cột** duy nhất (ví dụ `df["Temperature_C"]`).
 - **`DataFrame`** là bảng hai chiều gồm nhiều `Series` dùng chung chỉ số hàng. Cấu trúc chuẩn được áp dụng xuyên suốt là **dạng dài (*long format*)**: mỗi hàng biểu diễn một lần đo tại một trạm ở một thời điểm.
@@ -51,7 +51,7 @@ Sau khi hoàn thành Chương 9, sinh viên có khả năng:
 | **Lấy 1 cột (Series)** | `df["Temperature_C"]` | `pandas.Series` (1 chiều) |
 | **Lấy nhiều cột (DataFrame)** | `df[["Station_ID", "Temperature_C"]]` | `pandas.DataFrame` (2 chiều) |
 
-### Ví dụ 9.1: Chuyển `Dictionary` thành `DataFrame` và khảo sát cấu trúc bảng
+### Ví dụ 13.1: Chuyển `Dictionary` thành `DataFrame` và khảo sát cấu trúc bảng
 
 ```python
 import pandas as pd
@@ -86,11 +86,11 @@ Kiểu lấy 2 cột: <class 'pandas.core.frame.DataFrame'>
 
 ---
 
-## 9.5. Đọc `CSV` và khảo sát toàn diện chất lượng dữ liệu đầu vào
+## 13.5. Đọc `CSV` và khảo sát toàn diện chất lượng dữ liệu đầu vào
 
 Trước khi thực hiện bất kỳ phép lọc hay thống kê nào, người lập trình **bắt buộc phải khảo sát bảng dữ liệu** bằng năm lệnh cơ bản: `shape`, `info()`, `describe()`, `isna().sum()` và `nunique()`. Không bao giờ dùng riêng `describe()` làm công cụ duy nhất vì `describe()` mặc định bỏ qua cột chuỗi và không chỉ rõ vị trí các ô thiếu.
 
-### Ví dụ 9.2: Khảo sát tệp chuẩn `measurements.csv` (288 bản ghi)
+### Ví dụ 13.2: Khảo sát tệp chuẩn `measurements.csv` (288 bản ghi)
 
 ```python
 df = pd.read_csv("data/measurements.csv")
@@ -106,9 +106,9 @@ print("\nThống kê mô tả các cột số:\n", df[["Temperature_C", "Humidit
 
 ---
 
-## 9.6. Truy xuất (`loc`/`iloc`), tìm kiếm, lọc đa điều kiện và sắp xếp
+## 13.6. Truy xuất (`loc`/`iloc`), tìm kiếm, lọc đa điều kiện và sắp xếp
 
-### Ví dụ 9.3: Lọc theo trạm, lọc đa điều kiện, sắp xếp và tìm cực trị (`idxmax`)
+### Ví dụ 13.3: Lọc theo trạm, lọc đa điều kiện, sắp xếp và tìm cực trị (`idxmax`)
 
 ```python
 # 1. Lấy dữ liệu của riêng trạm S01
@@ -135,9 +135,9 @@ df_hot.to_csv("output/bt11_3_filtered_sorted.csv", index=False)
 
 ---
 
-## 9.7. Xử lý dữ liệu thiếu (`NaN`) có căn cứ và tổng hợp theo nhóm (`groupby`)
+## 13.7. Xử lý dữ liệu thiếu (`NaN`) có căn cứ và tổng hợp theo nhóm (`groupby`)
 
-### 9.7.1. Nguyên tắc xử lý dữ liệu thiếu trong đo lường kỹ thuật
+### 13.7.1. Nguyên tắc xử lý dữ liệu thiếu trong đo lường kỹ thuật
 
 Trong tệp `measurements_missing.csv` (có `6` ô thiếu `Temperature_C` và `4` ô thiếu `Voltage_V`), có hai sai lầm nghiêm trọng cần tránh:
 1. **Tự ý gọi `df.fillna(0)`:** Thay ô nhiệt độ bị thiếu bằng `0 °C` hoặc điện áp bị thiếu bằng `0 V` sẽ **làm sai lệch hoàn toàn** giá trị trung bình và biến lỗi mất tín hiệu thành một phép đo vật lý giả (`0 °C` có nghĩa là nước đóng băng!).
@@ -145,7 +145,7 @@ Trong tệp `measurements_missing.csv` (có `6` ô thiếu `Temperature_C` và `
 
 Cách làm chuẩn là **chỉ lọc theo đúng cột đang phân tích**: `df.dropna(subset=["Temperature_C"])`, đồng thời báo cáo rõ số lượng và tỷ lệ phần trăm dữ liệu thiếu theo từng trạm.
 
-### Ví dụ 9.4: Đếm dữ liệu thiếu, tính tỷ lệ thiếu theo trạm và thống kê `groupby`
+### Ví dụ 13.4: Đếm dữ liệu thiếu, tính tỷ lệ thiếu theo trạm và thống kê `groupby`
 
 ```python
 df_m = pd.read_csv("data/measurements_missing.csv")
@@ -169,9 +169,9 @@ print(miss_summary.head(6))
 
 ---
 
-## 9.8. Ví dụ tổng hợp: Quy trình quản lý dữ liệu 12 trạm và xuất báo cáo `CSV`
+## 13.8. Ví dụ tổng hợp: Quy trình quản lý dữ liệu 12 trạm và xuất báo cáo `CSV`
 
-### Ví dụ 9.5: Đọc `measurements.csv`, lọc cảnh báo và xuất `temperature_warning.csv` + `sensor_summary.csv`
+### Ví dụ 13.5: Đọc `measurements.csv`, lọc cảnh báo và xuất `temperature_warning.csv` + `sensor_summary.csv`
 
 ```python
 df = pd.read_csv("data/measurements.csv")
@@ -193,7 +193,7 @@ print("Đã xuất", len(df_warn), "mẫu cảnh báo và bảng tổng hợp", 
 print(summary.head(4))
 ```
 
-### Ví dụ 9.6: Tạo bảng đặc trưng và nhãn trạng thái (`sensor_dataset.csv`) làm cầu nối sang Chương 10
+### Ví dụ 13.6: Tạo bảng đặc trưng và nhãn trạng thái (`sensor_dataset.csv`) làm cầu nối sang Chương 10
 
 ```python
 import numpy as np
@@ -210,7 +210,7 @@ dataset.to_csv("output/sensor_dataset.csv", index=False)
 
 ---
 
-## 9.9. Lỗi thường gặp và cách khắc phục
+## 13.9. Lỗi thường gặp và cách khắc phục
 
 | Lỗi thường gặp | Nguyên nhân | Cách khắc phục |
 | :--- | :--- | :--- |
@@ -222,14 +222,14 @@ dataset.to_csv("output/sensor_dataset.csv", index=False)
 
 ---
 
-## 9.10. Tổng kết kiến thức và Liên kết kế thừa
+## 13.10. Tổng kết kiến thức và Liên kết kế thừa
 
 - **`Pandas`** hoàn thiện kỹ năng quản lý bảng dữ liệu đo có cấu trúc: đọc/khảo sát chất lượng CSV, lọc đa điều kiện, sắp xếp, xử lý thiếu có căn cứ và tổng hợp `groupby().agg()`.
 - **Cầu nối sang Chương 10 (Buổi 12):** Khi thông tin tọa độ trạm nằm ở tệp riêng (`stations.csv`) còn dữ liệu đo theo thời gian nằm ở `measurements.csv`, ta cần kết hợp bảng (`merge()`), phân tích chuỗi thời gian, làm trơn xu hướng (`rolling`), dự báo tuyến tính và giải bài toán đồ thị — đó là nội dung tích hợp của **Chương 10**.
 
 ---
 
-## 9.11. Câu hỏi ôn tập
+## 13.11. Câu hỏi ôn tập
 
 1. Phân biệt `Series` và `DataFrame`; cho ví dụ về mối liên hệ giữa `Dictionary` và `DataFrame`.
 2. Vì sao không nên chỉ dựa vào `df.describe()` để kết luận một tệp CSV không có lỗi chất lượng?
@@ -239,13 +239,13 @@ dataset.to_csv("output/sensor_dataset.csv", index=False)
 
 ---
 
-## 9.12. Bài tập thực hành tương ứng
+## 13.12. Bài tập thực hành tương ứng
 
 - **Buổi 11 (`Thuc_Hanh/Buoi_11/`):** `BT11.1` (tạo `DataFrame` từ `Dictionary`, kế thừa Lab 9), `BT11.2` (khảo sát `measurements.csv` 288 bản ghi), `BT11.3` (lọc đa điều kiện, sắp xếp, `idxmax()`, xuất CSV), `BT11.4` (tỷ lệ thiếu theo trạm trên `measurements_missing.csv` & `groupby`), `BT11.5` (xuất `temperature_warning.csv` & `sensor_summary.csv`) và `HW11.1`–`HW11.3`.
 
 ---
 
-## 9.13. Tài liệu tham khảo
+## 13.13. Tài liệu tham khảo
 
 1. Pandas Development Team, *10 Minutes to Pandas — Official User Guide*, https://pandas.pydata.org/docs/user_guide/10min.html.
 2. Wes McKinney, *Python for Data Analysis* (3rd Edition), O'Reilly Media, 2022.
