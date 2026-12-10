@@ -143,7 +143,10 @@ Trong tệp `measurements_missing.csv` (có `6` ô thiếu `Temperature_C` và `
 1. **Tự ý gọi `df.fillna(0)`:** Thay ô nhiệt độ bị thiếu bằng `0 °C` hoặc điện áp bị thiếu bằng `0 V` sẽ **làm sai lệch hoàn toàn** giá trị trung bình và biến lỗi mất tín hiệu thành một phép đo vật lý giả (`0 °C` có nghĩa là nước đóng băng!).
 2. **Gọi `df.dropna()` không chỉ định `subset`:** Nếu chỉ đang tính thống kê nhiệt độ mà gọi `df.dropna()`, cả 4 hàng chỉ bị thiếu điện áp (nhưng nhiệt độ vẫn hoàn toàn hợp lệ) cũng bị xóa oan.
 
-Cách làm chuẩn là **chỉ lọc theo đúng cột đang phân tích**: `df.dropna(subset=["Temperature_C"])`, đồng thời báo cáo rõ số lượng và tỷ lệ phần trăm dữ liệu thiếu theo từng trạm.
+Cách làm chuẩn là **chỉ lọc theo đúng cột đang phân tích**: `df.dropna(subset=["Temperature_C"])`, đồng thời báo cáo rõ số lượng và tỷ lệ phần trăm dữ liệu thiếu theo từng trạm. Hình 11.1 minh họa trực quan cấu trúc bảng `DataFrame` dạng dài và so sánh hai cách xử lý giá trị thiếu `NaN`:
+
+<p align="center"><img src="assets/ch11/fig11_01_cau_truc_dataframe_va_xu_ly_thieu.png" alt="Cấu trúc bảng DataFrame dạng dài và so sánh dropna(subset) với fillna(0)" width="780"/></p>
+<p align="center"><em>Hình 11.1: Cấu trúc bảng <code>DataFrame</code> dạng dài (<code>measurements.csv</code>) và đối chiếu quy tắc xử lý giá trị thiếu <code>dropna(subset=...)</code> với sai lầm <code>fillna(0)</code>.</em></p>
 
 ### Ví dụ 11.4: Đếm dữ liệu thiếu, tính tỷ lệ thiếu theo trạm và thống kê `groupby`
 
@@ -192,6 +195,11 @@ summary.to_csv("output/sensor_summary.csv", index=False)
 print("Đã xuất", len(df_warn), "mẫu cảnh báo và bảng tổng hợp", len(summary), "trạm.")
 print(summary.head(4))
 ```
+
+Hình 11.2 trực quan hóa trực tiếp kết quả tổng hợp `groupby("Station_ID").agg(...)` và bảng xếp hạng số lần cảnh báo theo từng trạm trong hệ thống 12 trạm:
+
+<p align="center"><img src="assets/ch11/fig11_02_groupby_tong_hop_12_tram.png" alt="Biểu đồ kết quả groupby 12 trạm: Nhiệt độ TB/Max và xếp hạng số mẫu cảnh báo" width="780"/></p>
+<p align="center"><em>Hình 11.2: Trực quan hóa kết quả <code>groupby("Station_ID").agg(...)</code> trên <code>288</code> bản ghi: nhiệt độ trung bình/cực đại (trái) và xếp hạng số lần vượt ngưỡng <code>&gt; 30 °C</code> (phải).</em></p>
 
 ### Ví dụ 11.6: Tạo bảng đặc trưng và nhãn trạng thái (`sensor_dataset.csv`) làm cầu nối sang Chương 12
 

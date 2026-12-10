@@ -173,6 +173,11 @@ print(f"Sai số tuyệt đối trung bình (MAE trên 6 giờ cuối): {mae:.2f
 - Trên chuỗi nhiệt độ 24 giờ có chu kỳ ngày–đêm rõ rệt, 18 giờ đầu (`00:00–17:00`) chủ yếu có xu hướng tăng từ sáng sang chiều nên đường hồi quy mang hệ số góc dương ($a > 0$), dự báo tiếp tục tăng trong khung `18:00–23:00` trong khi nhiệt độ thực tế bắt đầu hạ về đêm — dẫn tới `MAE` lớn (`~8.32 °C`).
 - Kết quả này minh chứng rất trực quan cho hai bài học học thuật quan trọng: (1) **24 mẫu chỉ đủ minh họa quy trình huấn luyện – dự báo – đánh giá**, không đủ để kết luận dự báo dài hạn; (2) **mô hình tuyến tính đơn giản không nắm bắt được tính chu kỳ phi tuyến** — cần các mô hình theo chu kỳ hoặc nhiều đặc trưng hơn ở các học phần chuyên sâu.
 
+Hình 12.2 trực quan hóa trực tiếp hai công đoạn làm trơn chuỗi thời gian (`window = 3`, có 2 mẫu đầu `NaN`) và dự báo hồi quy tuyến tính chia `18/6` trên dữ liệu 24 giờ của trạm `S01`:
+
+<p align="center"><img src="assets/ch12/fig12_01_lam_tron_va_hoi_quy_18_6.png" alt="Minh họa trung bình trượt window=3 và dự báo hồi quy tuyến tính chia 18/6 theo thời gian" width="780"/></p>
+<p align="center"><em>Hình 12.2: Làm trơn chuỗi nhiệt độ 24 giờ bằng trung bình trượt <code>window = 3</code> (trái) và dự báo Hồi quy tuyến tính chia <code>18/6</code> theo thời gian cho thấy giới hạn tuyến tính trên dữ liệu chu kỳ (phải).</em></p>
+
 ---
 
 ## 12.8. Nội dung mở rộng: Đồ thị có trọng số và thuật toán `Dijkstra`
@@ -227,6 +232,11 @@ print(f"Tuyến ngắn nhất S01 -> S12: {' -> '.join(route)} | Tổng chiều 
 ```text
 Tuyến ngắn nhất S01 -> S12: S01 -> S06 -> S07 -> S12 | Tổng chiều dài = 38.28 m
 ```
+
+Hình 12.3 biểu diễn trực quan sơ đồ lưới 12 trạm (`stations.csv`), toàn bộ 21 cạnh khoảng cách Euclid (`station_graph.csv`) và tuyến ngắn nhất do thuật toán `Dijkstra` tìm được:
+
+<p align="center"><img src="assets/ch12/fig12_02_do_thi_dijkstra_12_tram.png" alt="Sơ đồ mạng lưới 12 trạm và tuyến đường ngắn nhất Dijkstra S01 -> S06 -> S07 -> S12 (38.28 m)" width="760"/></p>
+<p align="center"><em>Hình 12.3: Sơ đồ mạng lưới 12 trạm cảm biến với trọng số khoảng cách Euclid và tuyến đường ngắn nhất <code>Dijkstra</code> (<code>S01 → S06 → S07 → S12 = 38.28 m</code>).</em></p>
 
 ---
 
