@@ -29,7 +29,7 @@ Sau khi hoàn thành Chương 6, sinh viên có khả năng:
 
 ## 6.3. Kiến thức tiên quyết và Phạm vi kiến thức
 
-- **Kiến thức tiên quyết:** Biến, kiểu dữ liệu, `if/elif/else`, vòng lặp `for`, `try-except ValueError`, chuỗi (`strip`, `split`), danh sách (`list`) và hàm (`def`) (Chương 1, 2, 3 và 5).
+- **Kiến thức tiên quyết:** Biến, kiểu dữ liệu, `if/elif/else`, vòng lặp `for`, `try-except ValueError`, chuỗi (`strip`, `split`), danh sách (`list`) và hàm (`def`) (Chương 2, 3, 4 và 5).
 - **Phạm vi và giới hạn kiến thức của Chương 6:**
 
 | Nhóm kiến thức | Nội dung cụ thể | Yêu cầu tại Chương 6 |
@@ -239,7 +239,7 @@ Trước khi đi vào quy trình đầy đủ cho tệp `CSV`, cần làm rõ m�
 | **Xử lý dòng đầu tiên** | Thường đọc xử lý ngay từ dòng 1 (nếu không có tiêu đề) | Gọi `file.readline()` một lần trước vòng lặp để bỏ qua dòng tiêu đề |
 | **Bước xử lý mỗi dòng** | `line.strip()` → chuyển kiểu trực tiếp `float(line)` | `line.strip()` → **thêm bước tách cột `split(",")`** → kiểm tra số trường rồi mới chuyển kiểu từng cột |
 | **Rủi ro lỗi thường gặp** | Dòng trống, ký tự không phải số (`ValueError`) | Thêm lỗi cấu trúc bảng: thiếu/thừa cột (`IndexError`), một trường bị bỏ trống giữa hai dấu phẩy (`ST06,,2200`) |
-| **Khi nào sử dụng** | Nhật ký đo một đại lượng duy nhất, tệp báo cáo cho người đọc (`sensor_report.txt`) | Dữ liệu bảng nhiều đại lượng của nhiều cảm biến, đầu vào chuẩn cho `Pandas` ở Chương 8 |
+| **Khi nào sử dụng** | Nhật ký đo một đại lượng duy nhất, tệp báo cáo cho người đọc (`sensor_report.txt`) | Dữ liệu bảng nhiều đại lượng của nhiều cảm biến, đầu vào chuẩn cho `Pandas` ở Chương 11 |
 
 Sự chuyển giao mềm giữa hai định dạng thể hiện trực tiếp qua hai đoạn mã song song sau:
 
@@ -261,7 +261,7 @@ with open("sensor_log.csv", "r", encoding="utf-8") as file:
             sid, temp, adc = fields[0], float(fields[1]), int(fields[2])
 ```
 
-Nhìn theo mạch này, đọc `CSV` không phải kỹ thuật tách rời mà là **phần mở rộng tự nhiên** của đọc `TXT` kết hợp với thao tác tách chuỗi `split(",")` đã học ở Chương 3.
+Nhìn theo mạch này, đọc `CSV` không phải kỹ thuật tách rời mà là **phần mở rộng tự nhiên** của đọc `TXT` kết hợp với thao tác tách chuỗi `split(",")` đã học ở Chương 4.
 
 ### 6.7.2. Quy trình bốn bước đọc, kiểm định và xuất báo cáo cho tệp CSV
 
@@ -388,7 +388,7 @@ if valid_count > 0:
 
 | Năng lực đã đạt ở Chương 6 | Hạn chế hiện tại | Giải pháp ở Buổi/Chương sau |
 | :--- | :--- | :--- |
-| Đọc/ghi TXT–CSV, kiểm định bốn tầng và xuất báo cáo độc lập | Toàn bộ luồng đọc tệp – kiểm tra – thống kê – ghi tệp còn viết gộp trong một khối lệnh dài | Tái cấu trúc chương trình xử lý tệp thành mô-đun hàm độc lập (**Buổi 06**), sau đó chuyển sang **Dictionary** (Chương 6), **NumPy** (Chương 6) và **Pandas** (Chương 8) |
+| Đọc/ghi TXT–CSV, kiểm định bốn tầng và xuất báo cáo độc lập | Toàn bộ luồng đọc tệp – kiểm tra – thống kê – ghi tệp còn viết gộp trong một khối lệnh dài | Tái cấu trúc chương trình xử lý tệp thành mô-đun hàm độc lập (**Buổi 06**), sau đó chuyển sang **Dictionary** (Chương 6), **NumPy** (Chương 6) và **Pandas** (Chương 11) |
 
 ---
 

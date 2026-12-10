@@ -20,7 +20,7 @@ Sau khi hoàn thành Chương 9, sinh viên có khả năng:
 
 ---
 
-## 9.3.So sánh `List` Python và `ndarray` của `NumPy`
+## 9.3. So sánh `List` Python và `ndarray` của `NumPy`
 
 | Tiêu chí so sánh | Danh sách Python (`list`) | Mảng `NumPy` (`ndarray`) |
 | :--- | :--- | :--- |
@@ -117,7 +117,7 @@ print(f"Python thuần (20 lần): {t_py:.4f} s | NumPy (20 lần): {t_np:.4f} s
 
 ---
 
-## 9.7.Cơ chế Mặt nạ logic (*Boolean Mask*) và toán tử `&`, `|`, `~`
+## 9.7. Cơ chế Mặt nạ logic (*Boolean Mask*) và toán tử `&`, `|`, `~`
 
 <p align="center"><img src="assets/ch07/fig07_02_boolean_mask_va_loc_du_lieu_numpy.png" alt="Cơ chế lọc dữ liệu bằng Boolean Mask, đa điều kiện và đánh dấu bất thường thống kê" width="780"/></p>
 <p align="center"><em>Hình 9.2: Cơ chế lọc dữ liệu bằng <code>Boolean Mask</code>, quy tắc kết hợp đa điều kiện bằng <code>&amp;</code>, <code>|</code>, <code>~</code> có ngoặc đơn và gắn cờ bất thường <code>2σ</code>.</em></p>

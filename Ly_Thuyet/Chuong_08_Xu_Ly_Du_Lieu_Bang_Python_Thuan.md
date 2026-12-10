@@ -2,13 +2,13 @@
 
 > **Phần II:** Tổ chức và xử lý dữ liệu bằng Python  
 > **Liên kết thực hành:** Buổi 07 (`Thuc_Hanh/Buoi_07/`)  
-> **Ngữ cảnh xuyên suốt:** Kết hợp `List`, `Dictionary`, hàm và tệp `CSV` bằng Python thuần để lọc, tìm cực trị, sắp xếp giữ nguyên quan hệ giữa các trường dữ liệu đo của 12 trạm, đồng thời giải bài toán **tuyến cáp ngang tối ưu** ($L(a) = \sum_{i=1}^{n} |y_i - a|$) làm mốc đối chiếu trước khi chuyển sang `NumPy` (Chương 10–11) và `Pandas` (Chương 13).
+> **Ngữ cảnh xuyên suốt:** Kết hợp `List`, `Dictionary`, hàm và tệp `CSV` bằng Python thuần để lọc, tìm cực trị, sắp xếp giữ nguyên quan hệ giữa các trường dữ liệu đo của 12 trạm, đồng thời giải bài toán **tuyến cáp ngang tối ưu** ($L(a) = \sum_{i=1}^{n} |y_i - a|$) làm mốc đối chiếu trước khi chuyển sang `NumPy` (Chương 9) và `Pandas` (Chương 11).
 
 ---
 
 ## 8.1. Giới thiệu chương
 
-Trước khi sử dụng các thư viện chuyên dụng như `NumPy` và `Pandas`, người lập trình cần hiểu tường minh **bản chất bên trong** của các phép toán lọc, tìm kiếm, sắp xếp và tổng hợp theo nhóm. Khi tự cài đặt toàn bộ quy trình này bằng Python thuần (`list` các `dict` + hàm tự định nghĩa), sinh viên vừa củng cố toàn bộ kiến thức Chương 1–8, vừa trực tiếp cảm nhận giới hạn về độ dài mã nguồn và tốc độ thực thi của Python thuần — từ đó hiểu rõ lý do phải dùng `NumPy` và `Pandas` ở Phần III và Phần IV.
+Trước khi sử dụng các thư viện chuyên dụng như `NumPy` và `Pandas`, người lập trình cần hiểu tường minh **bản chất bên trong** của các phép toán lọc, tìm kiếm, sắp xếp và tổng hợp theo nhóm. Khi tự cài đặt toàn bộ quy trình này bằng Python thuần (`list` các `dict` + hàm tự định nghĩa), sinh viên vừa củng cố toàn bộ kiến thức Chương 1–7, vừa trực tiếp cảm nhận giới hạn về độ dài mã nguồn và tốc độ thực thi của Python thuần — từ đó hiểu rõ lý do phải dùng `NumPy` và `Pandas` ở Phần III và Phần IV.
 
 ---
 
@@ -25,8 +25,8 @@ Sau khi hoàn thành Chương 8, sinh viên có khả năng:
 
 ## 8.3. Kiến thức tiên quyết và Phạm vi kiến thức
 
-- **Kiến thức tiên quyết:** Vòng lặp, `List`, hàm `def`, đọc/ghi `CSV`, `Dictionary` và `Nested Dictionary` (Chương 4–8).
-- **Trọng tâm:** Toàn bộ thao tác thực hiện bằng **Python chuẩn** (chưa dùng `NumPy` hay `Pandas`), làm mốc chuẩn để đối chiếu kết quả và đo tốc độ ở Chương 10.
+- **Kiến thức tiên quyết:** Vòng lặp, `List`, hàm `def`, đọc/ghi `CSV`, `Dictionary` và `Nested Dictionary` (Chương 3–7).
+- **Trọng tâm:** Toàn bộ thao tác thực hiện bằng **Python chuẩn** (chưa dùng `NumPy` hay `Pandas`), làm mốc chuẩn để đối chiếu kết quả và đo tốc độ ở Chương 9.
 
 ---
 
@@ -106,7 +106,7 @@ $$a^* \in \arg\min_{a} \sum_{i=1}^{n} |y_i - a|$$
 **Kết quả toán học quan trọng:**
 - Nghiệm $a^*$ làm cực tiểu tổng sai lệch tuyệt đối $L(a)$ chính là **trung vị (*median*)** của tập tọa độ $\{y_1, y_2, \dots, y_n\}$.
 - Nếu $n$ là **số chẵn** (ví dụ $n = 12$) và sau khi sắp xếp tăng dần có hai phần tử giữa là $y_{(n/2)}$ và $y_{(n/2 + 1)}$, thì **mọi giá trị $a \in [y_{(n/2)}, y_{(n/2 + 1)}]$** đều cho cùng tổng chiều dài nhánh cáp nhỏ nhất $L(a^*)$.
-- **Phân biệt bắt buộc:** Hàm mục tiêu $L(a)$ **chưa tính chiều dài của tuyến cáp chính nằm ngang**, và đây là **bài toán tối thiểu hóa tổng sai lệch tuyệt đối**, hoàn toàn khác với bài toán tìm đường đi ngắn nhất giữa hai nút trên đồ thị (`Dijkstra` ở Chương 14) hay bài toán đi qua tất cả các trạm (`TSP`).
+- **Phân biệt bắt buộc:** Hàm mục tiêu $L(a)$ **chưa tính chiều dài của tuyến cáp chính nằm ngang**, và đây là **bài toán tối thiểu hóa tổng sai lệch tuyệt đối**, hoàn toàn khác với bài toán tìm đường đi ngắn nhất giữa hai nút trên đồ thị (`Dijkstra` ở Chương 12) hay bài toán đi qua tất cả các trạm (`TSP`).
 
 ### Ví dụ 8.3: Cài đặt bài toán tuyến cáp ngang tối ưu bằng Python thuần
 
@@ -140,7 +140,7 @@ Tổng chiều dài các nhánh cáp vuông góc : L(a*) = 80.0 m
 
 ## 8.6. Giới hạn của Python thuần và cầu nối sang `NumPy` – `Pandas`
 
-| Tiêu chí | Python thuần (Chương 8) | `NumPy` (Chương 10–11) & `Pandas` (Chương 13) |
+| Tiêu chí | Python thuần (Chương 8) | `NumPy` (Chương 9) & `Pandas` (Chương 11) |
 | :--- | :--- | :--- |
 | **Lọc & tính toán trên mảng lớn** | Phải tự viết vòng lặp `for` + `if` dài dòng | 1 dòng phép toán vectơ hóa / `Boolean Mask` |
 | **Tốc độ xử lý ($10^5$–$10^6$ mẫu)** | Chậm do vòng lặp thông dịch từng phần tử | Nhanh gấp hàng chục lần nhờ lõi C |

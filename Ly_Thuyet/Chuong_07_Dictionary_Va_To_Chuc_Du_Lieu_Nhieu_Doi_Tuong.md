@@ -28,7 +28,7 @@ Sau khi hoàn thành Chương 7, sinh viên có khả năng:
 
 ## 7.3. Kiến thức tiên quyết và Phạm vi kiến thức
 
-- **Kiến thức tiên quyết:** Biến, điều kiện, vòng lặp `for`, chuỗi (`strip`, `split`), danh sách (`list`), đọc tệp TXT/CSV và hàm (`def`, `return`, `None`) (Chương 1 đến Chương 5).
+- **Kiến thức tiên quyết:** Biến, điều kiện, vòng lặp `for`, chuỗi (`strip`, `split`), danh sách (`list`), đọc tệp TXT/CSV và hàm (`def`, `return`, `None`) (Chương 1 đến Chương 6).
 - **Phạm vi và giới hạn kiến thức của Chương 7:**
 
 | Nhóm kiến thức | Nội dung cụ thể | Yêu cầu tại Chương 7 |
@@ -43,9 +43,9 @@ Sau khi hoàn thành Chương 7, sinh viên có khả năng:
 
 ### 7.4.1. Bước chuyển từ nhiều `List` song song sang `Dictionary` và `Nested Dictionary`
 
-Ở Chương 3 đến Chương 5, dữ liệu nhiều cảm biến được quản lý bằng các danh sách song song (`sensor_ids`, `temperatures`, `adc_values`). Cách làm này vẫn sử dụng cùng các kiểu dữ liệu cơ bản (`str`, `float`, `int`), nhưng buộc người lập trình phải đồng bộ chỉ số vị trí thủ công. Bảng 7.1 làm rõ bước chuyển sang cấu trúc khóa – giá trị của `Dictionary`.
+Ở Chương 3 đến Chương 6, dữ liệu nhiều cảm biến được quản lý bằng các danh sách song song (`sensor_ids`, `temperatures`, `adc_values`). Cách làm này vẫn sử dụng cùng các kiểu dữ liệu cơ bản (`str`, `float`, `int`), nhưng buộc người lập trình phải đồng bộ chỉ số vị trí thủ công. Bảng 7.1 làm rõ bước chuyển sang cấu trúc khóa – giá trị của `Dictionary`.
 
-| Tiêu chí so sánh | Nhiều `List` song song (Chương 3–5) | `Dictionary` / `Nested Dictionary` (Chương 7) |
+| Tiêu chí so sánh | Nhiều `List` song song (Chương 4–6) | `Dictionary` / `Nested Dictionary` (Chương 7) |
 | :--- | :--- | :--- |
 | **Cách tổ chức dữ liệu** | Tách mỗi đại lượng sang một `list` riêng theo cùng chỉ số `i` | Gom mọi đại lượng của cùng một cảm biến vào một khối gắn khóa định danh |
 | **Cách truy xuất** | Phải biết chỉ số vị trí (`temperatures[1]`) | Truy xuất trực tiếp theo mã và tên trường (`sensors["ST02"]["temperature_c"]`) |
@@ -134,7 +134,7 @@ Trong đo lường kỹ thuật, `light_lux = 0` hay `adc_value = 0` là một *
 
 ## 7.7. Duyệt hai tầng và kết hợp `Nested Dictionary` với hàm
 
-Khi kết hợp với hàm (`def`) đã học ở Chương 5, mỗi hàm nhận `sensors` qua tham số, kiểm tra `len(sensors) == 0` để tránh chia cho `0` và trả kết quả bằng `return`.
+Khi kết hợp với hàm (`def`) đã học ở Chương 6, mỗi hàm nhận `sensors` qua tham số, kiểm tra `len(sensors) == 0` để tránh chia cho `0` và trả kết quả bằng `return`.
 
 ---
 

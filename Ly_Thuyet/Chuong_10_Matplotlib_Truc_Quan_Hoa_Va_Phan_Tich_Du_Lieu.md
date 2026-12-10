@@ -2,13 +2,13 @@
 
 > **Thời lượng dự kiến:** 1 giờ lên lớp (chốt cốt lõi & thảo luận) / 3 giờ tự học trước ở nhà (Lớp học đảo ngược)  
 > **Liên kết thực hành:** Buổi 10 (`Thuc_Hanh/Buoi_10/`)  
-> **Ngữ cảnh xuyên suốt:** Biểu diễn và diễn giải dữ liệu đo của hệ thống 12 trạm cảm biến (`S01`–`S12`, 24 thời điểm/trạm = 288 bản ghi) gồm nhiệt độ (`°C`), độ ẩm (`%`), cường độ ánh sáng (`lux`) và điện áp (`V`), kết hợp trực tiếp mặt nạ lọc từ Chương 7.
+> **Ngữ cảnh xuyên suốt:** Biểu diễn và diễn giải dữ liệu đo của hệ thống 12 trạm cảm biến (`S01`–`S12`, 24 thời điểm/trạm = 288 bản ghi) gồm nhiệt độ (`°C`), độ ẩm (`%`), cường độ ánh sáng (`lux`) và điện áp (`V`), kết hợp trực tiếp mặt nạ lọc từ Chương 9.
 
 ---
 
 ## 10.1. Giới thiệu chương
 
-Sau Chương 7, người lập trình đã có thể tính trung bình, độ lệch chuẩn và đếm số mẫu vượt ngưỡng bằng `NumPy`. Tuy nhiên, **các con số thống kê đơn lẻ dễ che giấu đặc điểm vật lý quan trọng của tín hiệu đo**: hai chuỗi nhiệt độ có thể cùng trung bình `27.5 °C`, nhưng một chuỗi ổn định quanh `27.5 °C` suốt ngày còn chuỗi kia dao động mạnh từ `22 °C` ban đêm lên `36 °C` buổi trưa kèm một xung nhiễu `62 °C`.
+Sau Chương 9, người lập trình đã có thể tính trung bình, độ lệch chuẩn và đếm số mẫu vượt ngưỡng bằng `NumPy`. Tuy nhiên, **các con số thống kê đơn lẻ dễ che giấu đặc điểm vật lý quan trọng của tín hiệu đo**: hai chuỗi nhiệt độ có thể cùng trung bình `27.5 °C`, nhưng một chuỗi ổn định quanh `27.5 °C` suốt ngày còn chuỗi kia dao động mạnh từ `22 °C` ban đêm lên `36 °C` buổi trưa kèm một xung nhiễu `62 °C`.
 
 **Trực quan hóa dữ liệu** bằng thư viện **`Matplotlib`** không chỉ nhằm "vẽ ra một hình cho đẹp", mà là công cụ giúp kỹ sư trả lời nhanh các câu hỏi kỹ thuật: đại lượng thay đổi thế nào theo thời gian, ba đại lượng đo có liên hệ xu hướng ra sao, trạm nào nóng hơn mặt bằng chung, phân bố toàn mạng tập trung ở vùng nào và điểm nào vượt ngưỡng cảnh báo hay lỗi phần cứng.
 
@@ -21,14 +21,14 @@ Sau khi hoàn thành Chương 10, sinh viên có khả năng:
 1. Hiểu kiến trúc cơ bản của `Matplotlib` (`Figure`, `Axes`, `plt.subplots()`) và tiêu chuẩn bắt buộc của một biểu đồ kỹ thuật.
 2. Lựa chọn đúng loại biểu đồ theo mục đích phân tích: **Line** (biến thiên theo thời gian), **Scatter** (quan hệ hai đại lượng hoặc đánh dấu điểm), **Bar** (so sánh giữa các trạm/nhóm) và **Histogram** (phân bố tần suất trên dữ liệu số đủ lớn).
 3. Biểu diễn nhiều đại lượng khác đơn vị (nhiệt độ `°C`, độ ẩm `%`, ánh sáng `lux`) bằng nhiều hệ trục con (`plt.subplots(3, 1)`), tránh sai lầm gộp chung một trục tung.
-4. Kết hợp `Boolean Mask` (Chương 7) để vẽ đồ thị giám sát có đường ngưỡng (`plt.axhline()`), tô nổi điểm cảnh báo và **tách riêng điểm ngoài giới hạn kỹ thuật** (không nối liền vào đường đo hợp lệ).
+4. Kết hợp `Boolean Mask` (Chương 9) để vẽ đồ thị giám sát có đường ngưỡng (`plt.axhline()`), tô nổi điểm cảnh báo và **tách riêng điểm ngoài giới hạn kỹ thuật** (không nối liền vào đường đo hợp lệ).
 5. Lưu biểu đồ ra tệp ảnh (`plt.savefig()`), xuất báo cáo phân tích `TXT` và viết nhận xét kỹ thuật định lượng dựa trên biểu đồ.
 
 ---
 
 ## 10.3. Kiến thức tiên quyết và Phạm vi kiến thức
 
-- **Kiến thức tiên quyết:** Mảng `NumPy` 1D, `np.arange()`, `Boolean Mask`, thống kê mô tả (Chương 7) và ghi tệp `TXT` (Chương 4).
+- **Kiến thức tiên quyết:** Mảng `NumPy` 1D, `np.arange()`, `Boolean Mask`, thống kê mô tả (Chương 9) và ghi tệp `TXT` (Chương 6).
 - **Phạm vi và giới hạn kiến thức:**
 
 | Nhóm kiến thức | Nội dung cụ thể | Yêu cầu tại Chương 10 |
@@ -55,7 +55,7 @@ Cách viết chuẩn mực và dễ mở rộng nhất là dùng **`fig, ax = pl
 | Phân bố của 288 mẫu nhiệt độ tập trung ở khoảng nào? | **Biểu đồ tần suất (Histogram)** | `ax.hist(data, bins=k)` | Chỉ dùng khi đủ nhiều mẫu; phân biệt rõ với Bar Chart |
 | Điểm nào vượt ngưỡng cảnh báo hoặc lỗi cảm biến? | **Đồ thị giám sát tích hợp** | `plot` + `axhline` + `scatter` | Dùng mặt nạ tách mẫu lỗi, **không nối** vào đường hợp lệ |
 
-Hình 10.1 (phần trên) tổng hợp ba biểu đồ nền tảng của `Matplotlib` cùng quy trình bảng `Pandas` sẽ học nối tiếp ở Chương 9:
+Hình 10.1 (phần trên) tổng hợp ba biểu đồ nền tảng của `Matplotlib` cùng quy trình bảng `Pandas` sẽ học nối tiếp ở Chương 11:
 
 <p align="center"><img src="assets/ch08/fig08_01_truc_quan_hoa_matplotlib_va_bang_pandas.png" alt="Tổng hợp các biểu đồ chuẩn Matplotlib và quy trình xử lý bảng Pandas" width="780"/></p>
 <p align="center"><em>Hình 10.1: Các dạng biểu đồ chuẩn kỹ thuật trong <code>Matplotlib</code> (Buổi 10) và quy trình xử lý bảng <code>Pandas</code> (Buổi 11).</em></p>
@@ -203,7 +203,7 @@ print(f"288 mẫu -> TB = {temps_288.mean():.2f} °C | Độ lệch chuẩn = {t
 
 ### Ví dụ 10.5: Đồ thị giám sát nhiệt độ 24 giờ tách riêng mẫu ngoài giới hạn kỹ thuật
 
-Khi chuỗi đo có **mẫu ngoài giới hạn kỹ thuật** (ví dụ `62.0 °C` vượt giới hạn cảm biến `0–50 °C`), nếu vẽ liền một đường `plt.plot(hours, t_raw)` sẽ tạo ra một đường nối giả nối dữ liệu tin cậy với dữ liệu hỏng. Cách làm chuẩn kỹ thuật là dùng `Boolean Mask` (Chương 7) để vẽ đường nối chỉ trên các mẫu hợp lệ, còn mẫu cảnh báo và mẫu không hợp lệ được đánh dấu riêng bằng `scatter`:
+Khi chuỗi đo có **mẫu ngoài giới hạn kỹ thuật** (ví dụ `62.0 °C` vượt giới hạn cảm biến `0–50 °C`), nếu vẽ liền một đường `plt.plot(hours, t_raw)` sẽ tạo ra một đường nối giả nối dữ liệu tin cậy với dữ liệu hỏng. Cách làm chuẩn kỹ thuật là dùng `Boolean Mask` (Chương 9) để vẽ đường nối chỉ trên các mẫu hợp lệ, còn mẫu cảnh báo và mẫu không hợp lệ được đánh dấu riêng bằng `scatter`:
 
 ```python
 t_mon = temp.copy()
@@ -229,7 +229,7 @@ fig.tight_layout()
 fig.savefig("output/bt10_5_monitoring_alert.png")
 plt.close(fig)
 
-# Xuất kèm báo cáo phân tích TXT (kế thừa Lab 8 & Chương 4)
+# Xuất kèm báo cáo phân tích TXT (kế thừa Lab 8 & Chương 6)
 with open("output/bt10_5_monitoring_report.txt", "w", encoding="utf-8") as f:
     f.write("BÁO CÁO GIÁM SÁT NHIỆT ĐỘ 24 GIỜ\n")
     f.write(f"Hợp lệ: {int(valid_m.sum())}/24 | Ngoài giới hạn: {int(inv_m.sum())} | Cảnh báo: {int(warn_m.sum())}\n")
@@ -280,7 +280,7 @@ plt.close(fig)
 ## 10.9. Tổng kết kiến thức và Liên kết kế thừa
 
 - **`Matplotlib`** biến các mảng số `NumPy` thành công cụ chẩn đoán trực quan: `Line` cho xu hướng thời gian, `Subplots` cho nhiều đại lượng khác đơn vị, `Bar` cho so sánh trạm, `Histogram` cho phân bố 288 mẫu và đồ thị giám sát cho ngưỡng cảnh báo + điểm lỗi.
-- **Cầu nối sang Chương 9 (`Pandas`):** Khi phải đồng thời lọc theo mã trạm, xử lý giá trị thiếu `NaN`, sắp xếp và tổng hợp bảng 7 cột trên 288 bản ghi, thao tác từng mảng rời trở nên cồng kềnh — đó là lúc ta chuyển sang quản lý dữ liệu dạng bảng với **`Pandas`** ở Chương 9.
+- **Cầu nối sang Chương 11 (`Pandas`):** Khi phải đồng thời lọc theo mã trạm, xử lý giá trị thiếu `NaN`, sắp xếp và tổng hợp bảng 7 cột trên 288 bản ghi, thao tác từng mảng rời trở nên cồng kềnh — đó là lúc ta chuyển sang quản lý dữ liệu dạng bảng với **`Pandas`** ở Chương 11.
 
 ---
 

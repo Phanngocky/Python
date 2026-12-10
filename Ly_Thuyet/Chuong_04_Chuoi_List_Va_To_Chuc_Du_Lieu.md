@@ -45,7 +45,7 @@ Sau khi hoàn thành Chương 4, sinh viên có khả năng:
 
 Ở Chương 2, mỗi lần nhập chỉ tiếp nhận một đại lượng số rời rạc (`temp = float(input(...))`). Trong hệ thống đo lường thực tế, vi điều khiển hoặc bộ ghi dữ liệu thường truyền gộp nhiều thông số trên cùng một dòng chuỗi dạng `"ST01,25.6,2500"`. Về bản chất, quy trình xử lý không bỏ kiến thức Chương 2 mà chỉ bổ sung bước làm sạch và tách chuỗi trước bước chuyển kiểu đã học (Bảng 4.1).
 
-| Tiêu chí so sánh | Dữ liệu đơn lẻ (Chương 1–2) | Bản ghi chuỗi nhiều trường (Chương 4) |
+| Tiêu chí so sánh | Dữ liệu đơn lẻ (Chương 2–3) | Bản ghi chuỗi nhiều trường (Chương 4) |
 | :--- | :--- | :--- |
 | **Hình dạng đầu vào** | Một giá trị riêng (`"25.6"` hoặc `"2500"`) | Nhiều trường gộp trên 1 dòng ngăn cách bởi dấu phẩy (`"ST01,25.6,2500"`) |
 | **Bước xử lý trước khi tính** | Ép kiểu trực tiếp `float()` / `int()` | Gọi `strip()` → tách trường bằng `split(",")` → kiểm tra đủ trường → mới ép kiểu từng cột |
@@ -300,7 +300,7 @@ if len(valid_temps) > 0:
 
 | Năng lực đã đạt ở Chương 4 | Hạn chế hiện tại | Giải pháp ở Chương sau |
 | :--- | :--- | :--- |
-| Tách, kiểm tra và thống kê danh sách bản ghi khai báo sẵn trong mã | Dữ liệu còn nằm trong mã nguồn; khối lệnh kiểm tra lặp lại dài dòng; 3 danh sách song song dễ lệch chỉ số | Đọc/ghi tệp TXT–CSV (Chương 4), đóng gói thành **Hàm (`def`)** (Chương 4) và dùng **Dictionary** (Chương 6) |
+| Tách, kiểm tra và thống kê danh sách bản ghi khai báo sẵn trong mã | Dữ liệu còn nằm trong mã nguồn; khối lệnh kiểm tra lặp lại dài dòng; 3 danh sách song song dễ lệch chỉ số | Đọc/ghi tệp TXT–CSV (Chương 4), đóng gói thành **Hàm (`def`)** (Chương 4) và dùng **Dictionary** (Chương 7) |
 
 ---
 

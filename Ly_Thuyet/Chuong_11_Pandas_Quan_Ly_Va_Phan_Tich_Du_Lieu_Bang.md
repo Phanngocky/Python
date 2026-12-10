@@ -8,7 +8,7 @@
 
 ## 11.1. Giới thiệu chương
 
-Ở Chương 6 và Chương 7, dữ liệu đo được lưu dưới dạng `Dictionary` hoặc các mảng `NumPy` rời nhau (`station_ids`, `temps`, `volts`, `humidities`). Khi bảng đo mở rộng lên **7 cột khác kiểu dữ liệu** (`Sample_ID`, `Time`, `Station_ID`, `Temperature_C`, `Humidity_pct`, `Light_lux`, `Voltage_V`) trên **288 bản ghi** kèm các ô bị thiếu (`NaN`), việc đồng bộ 7 mảng song song mỗi khi lọc hay sắp xếp trở nên rất dễ sai lệch chỉ số.
+Ở Chương 7 và Chương 9, dữ liệu đo được lưu dưới dạng `Dictionary` hoặc các mảng `NumPy` rời nhau (`station_ids`, `temps`, `volts`, `humidities`). Khi bảng đo mở rộng lên **7 cột khác kiểu dữ liệu** (`Sample_ID`, `Time`, `Station_ID`, `Temperature_C`, `Humidity_pct`, `Light_lux`, `Voltage_V`) trên **288 bản ghi** kèm các ô bị thiếu (`NaN`), việc đồng bộ 7 mảng song song mỗi khi lọc hay sắp xếp trở nên rất dễ sai lệch chỉ số.
 
 **Pandas** (*Python Data Analysis Library*) đánh dấu bước chuyển tư duy quan trọng: chuyển từ quản lý các mảng rời rạc sang **quản lý dữ liệu có cấu trúc dạng bảng (`DataFrame`)** — nơi mỗi **hàng** là một bản ghi đo hoàn chỉnh và mỗi **cột** là một thuộc tính kỹ thuật có tên và kiểu dữ liệu riêng. Toàn bộ các thao tác đọc/ghi CSV, tìm kiếm, lọc, sắp xếp và liên kết từ điển (kế thừa từ Lab 9 gốc) nay được thực hiện gọn gàng, an toàn và nhất quán trên một cấu trúc thống nhất.
 
@@ -28,14 +28,14 @@ Sau khi hoàn thành Chương 11, sinh viên có khả năng:
 
 ## 11.3. Kiến thức tiên quyết và Phạm vi kiến thức
 
-- **Kiến thức tiên quyết:** Tệp `CSV` (Chương 4), `Dictionary` (Chương 6), `NumPy` và `Boolean Mask` (Chương 7).
+- **Kiến thức tiên quyết:** Tệp `CSV` (Chương 6), `Dictionary` (Chương 7), `NumPy` và `Boolean Mask` (Chương 9).
 - **Phạm vi và giới hạn kiến thức:**
 
 | Nhóm kiến thức | Nội dung cụ thể | Yêu cầu tại Chương 11 |
 | :--- | :--- | :--- |
 | **Kiến thức chính thức** | `import pandas as pd`, `Series`, `DataFrame`, `read_csv()`, `to_csv(index=False)`, `head/tail/shape/columns/dtypes/info/describe/nunique`, `loc/iloc`, lọc `&`/`\|`/`~`, `sort_values()`, `idxmax()`, `isna/notna/dropna/fillna`, `groupby().agg()` | Hiểu bản chất quản lý bảng, tự viết quy trình kiểm định và xuất báo cáo |
 | **Kế thừa Lab 9 gốc** | Chuyển đổi `Dictionary` → `DataFrame`, tìm kiếm, lọc, sắp xếp, tổng hợp CSV | Bảo toàn trọn vẹn tư duy tổ chức dữ liệu |
-| **Chưa dạy sâu tại Chương 11** | Kết hợp nhiều bảng `merge()`, phân tích chuỗi thời gian `pd.to_datetime()`, trung bình trượt `rolling()`, hồi quy tuyến tính | Chuyển sang Chương 10 (Buổi 12) |
+| **Chưa dạy sâu tại Chương 11** | Kết hợp nhiều bảng `merge()`, phân tích chuỗi thời gian `pd.to_datetime()`, trung bình trượt `rolling()`, hồi quy tuyến tính | Chuyển sang Chương 12 (Buổi 12) |
 
 ---
 
@@ -46,7 +46,7 @@ Sau khi hoàn thành Chương 11, sinh viên có khả năng:
 
 | Cấu trúc | Khai báo / Truy xuất | Kiểu trả về |
 | :--- | :--- | :--- |
-| **Dictionary** (Chương 6) | `{"Station_ID": ["S01", "S02"], "Temperature_C": [25.2, 26.1]}` | `dict` (mô tả cấu trúc thô) |
+| **Dictionary** (Chương 7) | `{"Station_ID": ["S01", "S02"], "Temperature_C": [25.2, 26.1]}` | `dict` (mô tả cấu trúc thô) |
 | **DataFrame** | `df = pd.DataFrame(data_dict)` | `pandas.DataFrame` (2 chiều) |
 | **Lấy 1 cột (Series)** | `df["Temperature_C"]` | `pandas.Series` (1 chiều) |
 | **Lấy nhiều cột (DataFrame)** | `df[["Station_ID", "Temperature_C"]]` | `pandas.DataFrame` (2 chiều) |
@@ -193,7 +193,7 @@ print("Đã xuất", len(df_warn), "mẫu cảnh báo và bảng tổng hợp", 
 print(summary.head(4))
 ```
 
-### Ví dụ 11.6: Tạo bảng đặc trưng và nhãn trạng thái (`sensor_dataset.csv`) làm cầu nối sang Chương 10
+### Ví dụ 11.6: Tạo bảng đặc trưng và nhãn trạng thái (`sensor_dataset.csv`) làm cầu nối sang Chương 12
 
 ```python
 import numpy as np
@@ -225,7 +225,7 @@ dataset.to_csv("output/sensor_dataset.csv", index=False)
 ## 11.10. Tổng kết kiến thức và Liên kết kế thừa
 
 - **`Pandas`** hoàn thiện kỹ năng quản lý bảng dữ liệu đo có cấu trúc: đọc/khảo sát chất lượng CSV, lọc đa điều kiện, sắp xếp, xử lý thiếu có căn cứ và tổng hợp `groupby().agg()`.
-- **Cầu nối sang Chương 10 (Buổi 12):** Khi thông tin tọa độ trạm nằm ở tệp riêng (`stations.csv`) còn dữ liệu đo theo thời gian nằm ở `measurements.csv`, ta cần kết hợp bảng (`merge()`), phân tích chuỗi thời gian, làm trơn xu hướng (`rolling`), dự báo tuyến tính và giải bài toán đồ thị — đó là nội dung tích hợp của **Chương 10**.
+- **Cầu nối sang Chương 12 (Buổi 12):** Khi thông tin tọa độ trạm nằm ở tệp riêng (`stations.csv`) còn dữ liệu đo theo thời gian nằm ở `measurements.csv`, ta cần kết hợp bảng (`merge()`), phân tích chuỗi thời gian, làm trơn xu hướng (`rolling`), dự báo tuyến tính và giải bài toán đồ thị — đó là nội dung tích hợp của **Chương 12**.
 
 ---
 

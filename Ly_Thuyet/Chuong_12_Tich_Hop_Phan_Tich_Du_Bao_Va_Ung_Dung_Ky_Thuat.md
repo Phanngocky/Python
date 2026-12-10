@@ -8,7 +8,7 @@
 
 ## 12.1. Giới thiệu chương
 
-Sau Chương 7 (`NumPy`), Chương 8 (`Matplotlib`) và Chương 9 (`Pandas`), người lập trình đã có đủ công cụ nền tảng. Tuy nhiên, trong hệ thống đo lường thực tế, dữ liệu hiếm khi nằm gọn trong một bảng duy nhất: thông tin vị trí trạm (`stations.csv`) thường lưu tách biệt với nhật ký đo theo giờ (`measurements.csv`); chuỗi đo theo thời gian luôn chứa dao động nhiễu ngắn hạn cần làm trơn trước khi nhận diện xu hướng; và kỹ sư thường cần ước lượng giá trị ở các thời điểm kế tiếp hoặc tìm tuyến đường kiểm tra ngắn nhất giữa các trạm.
+Sau Chương 9 (`NumPy`), Chương 10 (`Matplotlib`) và Chương 11 (`Pandas`), người lập trình đã có đủ công cụ nền tảng. Tuy nhiên, trong hệ thống đo lường thực tế, dữ liệu hiếm khi nằm gọn trong một bảng duy nhất: thông tin vị trí trạm (`stations.csv`) thường lưu tách biệt với nhật ký đo theo giờ (`measurements.csv`); chuỗi đo theo thời gian luôn chứa dao động nhiễu ngắn hạn cần làm trơn trước khi nhận diện xu hướng; và kỹ sư thường cần ước lượng giá trị ở các thời điểm kế tiếp hoặc tìm tuyến đường kiểm tra ngắn nhất giữa các trạm.
 
 Chương 12 tích hợp toàn bộ công cụ đã học thành **một quy trình phân tích kỹ thuật hoàn chỉnh gồm bốn bước cốt lõi** (`merge` → phân tích 3 góc nhìn → làm trơn trung bình trượt → dự báo tuyến tính & đánh giá `MAE`), kèm **một bài toán mở rộng riêng về đồ thị trọng số (`Dijkstra`)** và phần **định hướng khái niệm Học sâu (*Deep Learning*)**.
 
@@ -29,7 +29,7 @@ Sau khi hoàn thành Chương 12, sinh viên có khả năng:
 
 ## 12.3. Kiến thức tiên quyết và Phạm vi kiến thức
 
-- **Kiến thức tiên quyết:** `Dictionary` (Chương 6), `NumPy` (Chương 7), `Matplotlib` (Chương 8) và `Pandas` (Chương 9).
+- **Kiến thức tiên quyết:** `Dictionary` (Chương 7), `NumPy` (Chương 9), `Matplotlib` (Chương 10) và `Pandas` (Chương 11).
 - **Phân cấp nội dung:**
 
 | Nội dung | Phân cấp | Yêu cầu đối với sinh viên |
