@@ -1,224 +1,116 @@
 # BUỔI 04: CHUỖI, LIST VÀ HÀM TRONG PYTHON
 
 - **Thời lượng:** 1 tiết lý thuyết định hướng + 3 tiết thực hành tại lớp
-- **Liên kết lý thuyết:** [Chương 4–5 – Chuỗi, List và Hàm trong Python](../Ly_Thuyet/Chuong_05_Ham_Va_To_Chuc_Chuong_Trinh.md)
+- **Liên kết lý thuyết:** [Chương 4 – Chuỗi và List](../Ly_Thuyet/Chuong_04_Chuoi_List_Va_To_Chuc_Du_Lieu.md) và [Chương 5 – Hàm và tổ chức chương trình](../Ly_Thuyet/Chuong_05_Ham_Va_To_Chuc_Chuong_Trinh.md)
+- **Mục tiêu trọng tâm:** Thiết kế và tái sử dụng các hàm kỹ thuật độc lập (quy đổi ADC, tính công suất máy bơm, phân loại độ ẩm đất, tính thống kê danh sách) rồi ghép nối thành chương trình hoàn chỉnh xử lý dữ liệu của một trạm.
 - **Quy ước nhật ký chạy mẫu:** Phần chương trình in ra hiển thị chữ thường; phần dữ liệu người dùng nhập từ bàn phím được **in đậm**.
 
 ---
 
 ## PHẦN A. BÀI TẬP THỰC HÀNH TẠI LỚP
 
-Chủ đề: Xây dựng và sử dụng Hàm trong Python (100% tiếng Việt)
+### Bài 1 (BT4.1) – Hàm chuyển đổi ADC 12 bit sang điện áp cảm biến [20 phút]
 
-Quy ước trình bày nhật ký chạy mẫu: phần chương trình in ra viết thường; nếu bài tập có nhập liệu từ bàn phím, phần người dùng nhập được in đậm.
-
-
-### Bài 4.1 (Nền tảng – Mức M2/M3): Xây dựng hàm chuyển đổi ADC sang điện áp
-
-Mục tiêu: Khai báo hàm có tham số, tính theo công thức ADC 12 bit (V_ref = 3.3 V) và trả kết quả bằng return.
-
-Dữ liệu cho sẵn: adc_values = [1250, 2100, 3050, 4095, 0]
-
-- Viết hàm adc_to_voltage(adc_value) trả về điện áp V = adc_value / 4095 * 3.3.
-- Duyệt danh sách adc_values, gọi hàm cho từng giá trị và in kết quả với 3 chữ số thập phân.
-Nhật ký chạy mẫu:
-
+Viết hàm `adc_to_voltage(adc_value, v_ref=3.3, bits=12)` nhận giá trị `adc_value` (số nguyên) và trả về điện áp ngõ ra cảm biến `Sensor_Output_V` (làm tròn 4 chữ số thập phân). Nếu `adc_value` nằm ngoài `[0, 2**bits - 1]`, hàm trả về `None`. Viết đoạn mã kiểm thử hàm với danh sách `[0, 1024, 2048, 4095, 5000]`. Nhật ký chạy mẫu:
 
 <pre>
-ADC = 1250 -&gt; Điện áp = 1.007 V
-ADC = 2100 -&gt; Điện áp = 1.692 V
-ADC = 3050 -&gt; Điện áp = 2.458 V
-ADC = 4095 -&gt; Điện áp = 3.300 V
-ADC = 0 -&gt; Điện áp = 0.000 V
+ADC =    0 -> 0.0000 V
+ADC = 1024 -> 0.8252 V
+ADC = 2048 -> 1.6504 V
+ADC = 4095 -> 3.3000 V
+ADC = 5000 -> Giá trị ADC không hợp lệ (None)
 </pre>
 
+> **Hàm / cú pháp gợi ý:** `def`, tham số mặc định, `return`, `None`, `round`
 
-> **Hàm / cú pháp gợi ý:** `def`, `return`, `for`, `print`, `f-string (:.3f)`
+### Bài 2 (BT4.2) – Hàm tính công suất tức thời và tỷ số dòng máy bơm [25 phút]
 
-Tiêu chí chấm (10 điểm): khai báo hàm (2đ); tham số đúng (2đ); công thức (2đ); return đúng (2đ); gọi hàm và in đủ 5 mẫu (2đ).
-
-
-### Bài 4.2 (Vận dụng – Mức M3, mã khuyết): Xây dựng hàm phân loại trạng thái điện áp
-
-Quy ước ngưỡng: LOW (V < 3.0 V), NORMAL (3.0 <= V <= 3.3 V), HIGH (V > 3.3 V).
-
-Dữ liệu cho sẵn: voltages = [2.8, 3.0, 3.1, 3.3, 3.4, 2.9, 3.2]
-
-Hoàn thiện đoạn mã khuyết sau:
-
+Viết hàm `pump_power(voltage_v, current_a, rated_current=1.5)` trả về một `tuple` gồm 2 giá trị `(power_w, k_i)` với `power_w = round(voltage_v * current_a, 2)` và `k_i = round(current_a / rated_current, 3)`. Nếu `voltage_v < 0` hoặc `current_a < 0`, hàm trả về `(None, None)`. Kiểm thử hàm với 3 trường hợp: bơm tắt `(0.0, 0.0)`, bơm chạy chuẩn `(12.0, 1.50)` và bơm quá dòng `(11.9, 2.45)`. Nhật ký chạy mẫu:
 
 <pre>
-def classify_voltage(voltage):
-    if __________________:
-        return &quot;LOW&quot;
-    elif __________________:
-        return &quot;NORMAL&quot;
-    else:
-        return &quot;HIGH&quot;
-
-voltages = [2.8, 3.0, 3.1, 3.3, 3.4, 2.9, 3.2]
-for v in voltages:
-    print(f&quot;{v:.1f} V -&gt; {classify_voltage(v)}&quot;)
+(0.0 V, 0.00 A)   -> P = 0.00 W, K_I = 0.000
+(12.0 V, 1.50 A)  -> P = 18.00 W, K_I = 1.000
+(11.9 V, 2.45 A)  -> P = 29.16 W, K_I = 1.633
 </pre>
 
-Nhật ký chạy mẫu:
+> **Hàm / cú pháp gợi ý:** `def`, `return (p, k_i)`, gán giải nén `p, ki = pump_power(...)`
 
+### Bài 3 (BT4.3) – Hàm phân loại độ ẩm đất và cập nhật lệnh vùng trễ [30 phút]
+
+Viết hai hàm:
+1. `classify_soil_moisture(moisture_pct)`: trả về chuỗi `"DRY"` (`<= 30%`), `"HYSTERESIS"` (`30% < m < 40%`), `"WET"` (`>= 40%`), hoặc `"INVALID"` nếu ngoài `[0, 100]`.
+2. `next_pump_command(moisture_pct, prev_command)`: áp dụng quy tắc vùng trễ `30% / 40%` trả về `"ON"` hoặc `"OFF"`.
+
+Kiểm thử cả hai hàm trên chuỗi `[36.0, 29.5, 34.0, 40.5, 35.0]` với trạng thái ban đầu `prev_command = "OFF"`. Nhật ký chạy mẫu:
 
 <pre>
-2.8 V -&gt; LOW
-3.0 V -&gt; NORMAL
-3.1 V -&gt; NORMAL
-3.3 V -&gt; NORMAL
-3.4 V -&gt; HIGH
-2.9 V -&gt; LOW
-3.2 V -&gt; NORMAL
-Thống kê: LOW = 2, NORMAL = 4, HIGH = 1
+m = 36.0% | Mức: HYSTERESIS | Lệnh mới: OFF
+m = 29.5% | Mức: DRY        | Lệnh mới: ON
+m = 34.0% | Mức: HYSTERESIS | Lệnh mới: ON
+m = 40.5% | Mức: WET        | Lệnh mới: OFF
+m = 35.0% | Mức: HYSTERESIS | Lệnh mới: OFF
 </pre>
 
+> **Hàm / cú pháp gợi ý:** `def`, `if – elif – else`, `return`
 
-> **Hàm / cú pháp gợi ý:** `def`, `if/elif/else`, `return`, `for`, `print`
+### Bài 4 (BT4.4) – Hàm tính thống kê cơ bản cho danh sách số đo [30 phút]
 
-Tiêu chí chấm (10 điểm): điều kiện đúng kể cả giá trị biên 3.0 và 3.3 (3đ); return đúng (2đ); gọi hàm (2đ); duyệt List (1đ); kết quả đúng (2đ).
+Viết hàm `compute_stats(values)` nhận vào một danh sách số thực `values` và trả về `(count, mean_val, min_val, max_val)`. Nếu danh sách rỗng (`len(values) == 0`), hàm trả về `(0, None, None, None)` để tránh lỗi chia cho 0 (`ZeroDivisionError`). Kiểm thử hàm với danh sách nhiệt độ `[24.5, 27.1, 31.4, 32.8, 28.2]` và danh sách rỗng `[]`. Nhật ký chạy mẫu:
 
+<pre>
+Tập nhiệt độ: n = 5 | TB = 28.80 | Min = 24.50 | Max = 32.80
+Tập rỗng    : n = 0 | Không có dữ liệu thống kê
+</pre>
 
-### Bài 4.3 (Vận dụng – Mức M3/M4): Xây dựng hàm đếm số lần vượt ngưỡng
+> **Hàm / cú pháp gợi ý:** `def`, `len`, `sum`, `min`, `max`, `return`
 
-Dữ liệu cho sẵn: temperatures = [24.5, 25.0, 31.2, 28.5, 35.0, 29.0, 32.5, 26.0, 38.0, 27.5]
+### Bài 5 (BT4.5) – Tích hợp các hàm thành chương trình phân tích một trạm [45 phút]
 
-- Viết hàm count_alerts(values, threshold) đếm số phần tử lớn hơn chặt (>) ngưỡng threshold và trả về số lượng.
-- Gọi hàm với hai ngưỡng 30 °C và 35 °C rồi in kết quả so sánh.
-> **Lưu ý:** mẫu có giá trị bằng đúng ngưỡng (35.0 °C với ngưỡng 35 °C) KHÔNG tính là vượt ngưỡng.
+Tái sử dụng các hàm đã viết ở BT4.2, BT4.3 và BT4.4 để xây dựng chương trình xử lý dữ liệu 6 giờ đo của trạm `S01`:
+
+```python
+station_id = "S01"
+temps = [24.2, 26.5, 29.8, 32.1, 30.4, 27.0]
+moistures = [35.0, 29.2, 33.5, 38.8, 41.0, 36.4]
+voltages = [0.0, 12.05, 11.98, 12.10, 0.0, 0.0]
+currents = [0.0, 1.50, 1.54, 1.48, 0.0, 0.0]
+```
+
+Viết hàm điều phối `analyze_station(station_id, temps, moistures, voltages, currents)` thực hiện:
+1. Mô phỏng lại chuỗi lệnh `Pump_Command` theo quy tắc vùng trễ (bắt đầu từ `OFF`).
+2. Tính danh sách công suất `P` tại những giờ máy bơm `ON`.
+3. Gọi `compute_stats()` cho nhiệt độ, độ ẩm đất và công suất khi `ON`, rồi in báo cáo tổng hợp của trạm `S01`.
 
 Nhật ký chạy mẫu:
 
-
 <pre>
-Số mẫu vượt ngưỡng 30 °C: 4
-Số mẫu vượt ngưỡng 35 °C: 1
+=== BÁO CÁO PHÂN TÍCH TRẠM S01 (6 GIỜ) ===
+Chuỗi lệnh bơm : ['OFF', 'ON', 'ON', 'ON', 'OFF', 'OFF'] (3 giờ ON)
+Nhiệt độ (°C)  : TB = 28.33 | Min = 24.20 | Max = 32.10
+Độ ẩm đất (%)  : TB = 35.65 | Min = 29.20 | Max = 41.00
+Công suất ON(W): TB = 18.14 | Min = 17.91 | Max = 18.45
 </pre>
 
-
-> **Hàm / cú pháp gợi ý:** `def`, `tham số (values`, `threshold)`, `for`, `if (>)`, `biến đếm`, `return`
-
-Tiêu chí chấm (10 điểm): định nghĩa hàm (2đ); hai tham số (2đ); duyệt và đếm đúng điều kiện > (3đ); return (1đ); kiểm thử đủ hai ngưỡng (2đ).
-
-
-### Bài 4.4 (Nâng cao – Mức M4): Xây dựng bộ hàm thống kê nhiệt độ
-
-Dữ liệu cho sẵn: temperatures = [26.1, 28.4, 30.5, 29.8, 31.2, 27.6, 30.0, 32.4]
-
-- Viết 4 hàm độc lập bằng vòng lặp (không dùng hàm sum/min/max dựng sẵn): calculate_total(values), calculate_average(values), find_max(values), find_min(values).
-- Mở rộng khuyến nghị: kiểm tra List rỗng (trả về None) trong calculate_average, find_max, find_min.
-- Gọi các hàm từ chương trình chính và in báo cáo thống kê.
-Nhật ký chạy mẫu:
-
-
-<pre>
-Số mẫu: 8
-Tổng nhiệt độ: 236.0 °C
-Nhiệt độ trung bình: 29.50 °C
-Nhiệt độ nhỏ nhất: 26.1 °C
-Nhiệt độ lớn nhất: 32.4 °C
-</pre>
-
-
-> **Hàm / cú pháp gợi ý:** `def`, `for`, `len`, `return`, `None`, `if len(values) == 0`
-
-Tiêu chí chấm (10 điểm): phân tách đúng 4 hàm (2đ); thuật toán đúng (4đ); gọi hàm đúng (2đ); báo cáo chính xác (2đ).
-
-
-### Bài 4.5 (Tích hợp – Mức M4/M5): Tích hợp các hàm phân tích dữ liệu cảm biến
-
-Dữ liệu cho sẵn: adc_values = [2500, 3120, 1800, 3000, 0, 4095]
-
-- Xây dựng 4 hàm: adc_to_voltage(adc_value), classify_voltage(voltage), calculate_average(values), count_alerts(values, threshold).
-- Viết hàm main() chuyển đổi danh sách ADC sang danh sách voltages, phân loại từng giá trị, tính điện áp trung bình và đếm số mẫu lớn hơn 2.5 V.
-- In báo cáo tổng hợp rõ ràng.
-Nhật ký chạy mẫu:
-
-
-<pre>
-ADC = 2500 -&gt; 2.015 V | Trạng thái: LOW
-ADC = 3120 -&gt; 2.514 V | Trạng thái: LOW
-ADC = 1800 -&gt; 1.451 V | Trạng thái: LOW
-ADC = 3000 -&gt; 2.418 V | Trạng thái: LOW
-ADC =    0 -&gt; 0.000 V | Trạng thái: LOW
-ADC = 4095 -&gt; 3.300 V | Trạng thái: NORMAL
-Điện áp trung bình: 1.950 V
-Số mẫu vượt ngưỡng 2.5 V: 2
-</pre>
-
-
-> **Hàm / cú pháp gợi ý:** `def`, `main()`, `append`, `for`, `if/elif/else`, `return`, `None`, `f-string`
-
-Tiêu chí chấm (10 điểm): xây dựng đủ 4 hàm (4đ); phối hợp trong main() (2đ); xử lý List (1đ); thống kê đúng (1đ); trình bày báo cáo (2đ).
+> **Hàm / cú pháp gợi ý:** Tổ chức mô-đun bằng nhiều hàm `def`, hàm gọi hàm, `zip()`
 
 ---
 
-## PHẦN B. BÀI TẬP VỀ NHÀ
+## PHẦN B. BÀI TẬP VỀ NHÀ (TỰ NGHIÊN CỨU)
 
-Củng cố – Vận dụng mở rộng – Cầu nối sang Buổi 05 (Đọc/ghi tệp TXT/CSV)
+### Bài tập về nhà 1 (HW4.1 – Củng cố) – Hàm kiểm tra tính đồng bộ lệnh bơm và thông số điện
 
+Viết hàm `check_pump_consistency(cmd, voltage_v, current_a)` trả về `"OK"` nếu hợp lệ (khi `ON`: `11.4 <= U <= 12.6` và `1.20 <= I <= 1.80`; khi `OFF`: `U == 0` và `I == 0`), ngược lại trả về chuỗi mô tả lỗi cụ thể. Kiểm thử tối thiểu 5 trường hợp khác nhau.
 
-### HW4.1 (Củng cố & mở rộng): Bộ hàm phân tích 8 mẫu ADC
+> **Hàm / cú pháp gợi ý:** `def`, `if – elif – else`, `return`
 
-Dữ liệu cho sẵn: adc_values = [1250, 2100, 3050, 4095, 0, 2750, 3300, 1800]
+### Bài tập về nhà 2 (HW4.2 – Vận dụng) – Hàm phân tách và làm sạch một dòng dữ liệu CSV
 
-- Viết các hàm: adc_to_voltage(adc_value), calculate_average(values), find_max(values), find_min(values), count_alerts(values, threshold).
-- Trong chương trình chính: tính tổng ADC, trung bình ADC, min/max ADC, số mẫu ADC > 3000, số mẫu ADC == 0; đồng thời chuyển sang danh sách điện áp và in điện áp trung bình, min/max điện áp, số mẫu > 2.0 V và > 2.5 V.
-- Kiểm thử riêng trường hợp List rỗng [] cho calculate_average() để chứng minh hàm trả về None và không phát sinh lỗi.
-Kết quả tham chiếu:
+Viết hàm `parse_record(line)` nhận một dòng văn bản dạng `"1,2026-01-01 00:00:00,S01,25.50,36.00,OFF,0.00,0.00"` và trả về một danh sách hoặc `tuple` gồm 8 giá trị đã chuyển đúng kiểu (`int`, `str`, `float`). Nếu dòng bị thiếu cột hoặc không chuyển được sang số, hàm trả về `None`.
 
+> **Hàm / cú pháp gợi ý:** `.strip().split(",")`, `len`, `try – except ValueError`
 
-<pre>
-Tổng ADC: 18345 | Trung bình ADC: 2293.125 | Min: 0 | Max: 4095
-Số mẫu ADC &gt; 3000: 3 | Số mẫu ADC == 0: 1
-Điện áp trung bình: 1.848 V | Min: 0.000 V | Max: 3.300 V
-Kiểm thử List rỗng: None
-</pre>
+### Bài tập về nhà 3 (HW4.3 – Cầu nối sang Buổi 05) – Đóng gói báo cáo thành chuỗi nhiều dòng
 
+Viết hàm `format_station_report(station_id, temp_stats, moist_stats)` trả về một chuỗi văn bản nhiều dòng (dùng `\n`) sẵn sàng để ghi ra tệp `.txt` ở Buổi 05. In chuỗi trả về ra màn hình để kiểm tra hình thức căn lề.
 
-> **Hàm / cú pháp gợi ý:** `def`, `return`, `None`, `for`, `append`, `if`, `f-string`
-
-
-### HW4.2 (Vận dụng kế thừa Buổi 03): Đóng gói quy trình kiểm định bản ghi thành hàm
-
-Dữ liệu cho sẵn:
-
-
-<pre>
-records = [
-    &quot;ST01,25.6,2500&quot;,
-    &quot;ST02,27.4,3120&quot;,
-    &quot;ST03,abc,3100&quot;,
-    &quot;ST04,29.1,4200&quot;,
-    &quot;ST05,24.8,1800&quot;,
-    &quot;ST06,,2500&quot;,
-    &quot;ST07,31.2,0&quot;,
-]
-</pre>
-
-- Viết 4 hàm độc lập tương ứng 4 tầng kiểm tra đã học ở Buổi 03:
-- 1. has_three_fields(fields): trả về True nếu len(fields) == 3, ngược lại False.
-- 2. has_no_empty_field(fields): trả về True nếu không trường nào rỗng sau strip(), ngược lại False.
-- 3. parse_measurements(temp_str, adc_str): chuyển kiểu float và int trong try-except ValueError, trả về (temp, adc) hoặc None nếu lỗi.
-- 4. is_in_valid_range(temp, adc): kiểm tra -40 <= temp <= 125 và 0 <= adc <= 4095.
-- Viết hàm main() duyệt records bằng 4 hàm trên, liệt kê mã hợp lệ, nêu rõ lý do loại bản ghi lỗi và in tổng hợp.
-Kết quả tham chiếu:
-
-
-<pre>
-Bản ghi hợp lệ (4): [&#x27;ST01&#x27;, &#x27;ST02&#x27;, &#x27;ST05&#x27;, &#x27;ST07&#x27;]
-Bản ghi không hợp lệ (3): ST03 (sai kiểu), ST04 (ADC ngoài miền), ST06 (trường rỗng)
-</pre>
-
-
-> **Hàm / cú pháp gợi ý:** `def`, `return True/False/None`, `strip`, `split`, `try-except ValueError`, `for`
-
-
-### HW4.3 (Cầu nối sang Buổi 05 – Không viết mã đọc tệp): Thiết kế kiến trúc hàm
-
-- Lấy bài BT4.5 làm cơ sở, vẽ sơ đồ phân rã chương trình thành các hàm (tên hàm, nhiệm vụ, tham số đầu vào, kết quả trả về).
-- Chỉ ra rõ những hàm nào trong BT4.5 và HW4.2 có thể tái sử dụng nguyên vẹn khi chuyển sang đọc dữ liệu từ tệp TXT/CSV ở Buổi 05.
-- Giải thích bằng 4–6 câu vì sao phần đọc tệp (I/O) không nên gộp chung vào bên trong các hàm tính toán và thống kê.
-Lưu ý giới hạn: Không yêu cầu sử dụng open(), thư viện csv hay tự tạo module ở bài này.
+> **Hàm / cú pháp gợi ý:** `def`, `f-string`, ký tự xuống dòng `\n`

@@ -2,98 +2,107 @@
 
 - **Thời lượng:** 1 tiết lý thuyết định hướng + 3 tiết thực hành tại lớp
 - **Liên kết lý thuyết:** [Chương 7 – Dictionary và tổ chức dữ liệu nhiều đối tượng](../Ly_Thuyet/Chuong_07_Dictionary_Va_To_Chuc_Du_Lieu_Nhieu_Doi_Tuong.md)
-- **Dữ liệu đầu vào:** [`data/Buoi_06/`](data/Buoi_06/)
-- **Quy ước nhật ký chạy mẫu:** Phần chương trình in ra hiển thị chữ thường; phần dữ liệu người dùng nhập từ bàn phím được **in đậm**.
+- **Mục tiêu trọng tâm:** Làm chủ `Dictionary`, `List of Dictionaries` và `Nested Dictionary` để tổ chức, truy vấn, cập nhật và quản lý dữ liệu của 12 trạm giám sát độ ẩm đất và 12 máy bơm DC 12 V (chưa dùng NumPy/Pandas).
+- **Tệp dữ liệu chuẩn:** [`data/He_12_Tram/stations.csv`](data/He_12_Tram/stations.csv) và [`data/He_12_Tram/measurements.csv`](data/He_12_Tram/measurements.csv).
 
 ---
 
 ## PHẦN A. BÀI TẬP THỰC HÀNH TẠI LỚP
 
-Chủ đề: Thiết kế hàm chuẩn, trả nhiều giá trị, hàm gọi hàm và kiểm thử đơn vị (100% tiếng Việt)
+### Bài 1 (BT6.1) – Tạo và truy xuất Dictionary cho một trạm và máy bơm [20 phút]
 
+Khởi tạo một từ điển `station_s01` lưu đầy đủ thông tin của trạm `S01` gồm các khóa: `"Station_ID"`, `"X_m"`, `"Y_m"`, `"Pump_ID"`, `"Pump_RatedVoltage_V"`, `"Pump_RatedCurrent_A"`, `"SoilMoisture_pct"`, `"Pump_Command"`. Viết chương trình:
+1. In toàn bộ các cặp `key : value` bằng `.items()`.
+2. Truy xuất an toàn bằng `.get()` cho khóa có sẵn (`"Pump_ID"`) và khóa chưa có (`"Last_Maintenance"`, trả về mặc định `"Chưa ghi nhận"`).
+3. Tính và thêm khóa mới `"Rated_Power_W"` bằng tích điện áp định mức và dòng điện định mức.
 
-### Bài 6.1 (Bắt buộc A – Mức M2): Hàm chuyển đổi ADC sang điện áp
+Nhật ký chạy mẫu:
 
-Dữ liệu: adc_values = [0, 1250, 2500, 4095].
+<pre>
+Station_ID: S01 | Máy bơm: P01 | Tọa độ: (10, 10) m
+Bảo trì gần nhất: Chưa ghi nhận
+Công suất định mức bổ sung: 18.00 W
+</pre>
 
-- Viết hàm adc_to_voltage(adc_value) trả về điện áp V = adc_value / 4095 * 3.3 (không dùng print() thay return).
-- Chương trình chính duyệt danh sách và hiển thị 3 chữ số thập phân: 0 -> 0.000 V, 1250 -> 1.007 V, 2500 -> 2.015 V, 4095 -> 3.300 V.
+> **Hàm / cú pháp gợi ý:** `dict`, `.items()`, `.get(key, default)`, gán khóa mới `d[key] = value`
 
-> **Hàm / cú pháp gợi ý:** `def`, `return`, `for`, `print`, `f-string (:.3f)`
+### Bài 2 (BT6.2) – Truy vấn và cập nhật trạng thái trạm theo dữ liệu đo mới [25 phút]
 
+Viết chương trình nhận vào từ điển `station_s01` ở BT6.1 và cập nhật liên tiếp 2 bản ghi đo mới từ bàn phím (`Temperature_C`, `SoilMoisture_pct`, `Pump_Voltage_V`, `Pump_Current_A`). Sau mỗi lần cập nhật:
+- Tự động cập nhật khóa `"Pump_Command"` theo quy tắc vùng trễ `30% / 40%`.
+- Tính và cập nhật khóa `"Power_W" = U × I`.
+- In lại trạng thái mới nhất của trạm.
 
-### Bài 6.2 (Bắt buộc B – Mức M2/M3): Hàm kiểm tra miền ADC trả về Boolean
+Nhật ký chạy mẫu:
 
-Dữ liệu: adc_values = [0, 1200, 4095, -5, 4200, 2500].
+<pre>
+--- CẬP NHẬT LẦN 1 ---
+Độ ẩm đất (%): <b>28.5</b>
+Điện áp bơm (V): <b>12.0</b>
+Dòng điện bơm (A): <b>1.52</b>
+-> S01: SoilMoisture = 28.5% | Pump_Command = ON | Power = 18.24 W
+</pre>
 
-- Viết hàm is_valid_adc(adc_value) trả về True nếu 0 <= adc_value <= 4095, ngược lại False.
-- Chương trình chính duyệt danh sách, in trạng thái từng giá trị và tổng hợp: 4 hợp lệ, 2 không hợp lệ.
+> **Hàm / cú pháp gợi ý:** `dict` cập nhật khóa, hàm `next_pump_command`, `f-string`
 
-> **Hàm / cú pháp gợi ý:** `def`, `return True/False`, `for`, `if/else`, `biến đếm`
+### Bài 3 (BT6.3) – Quản lý thêm, sửa, xóa trạm trong từ điển nhiều trạm [30 phút]
 
+Tạo từ điển `network` gồm 3 trạm ban đầu (`S01`, `S02`, `S03`) ánh xạ `Station_ID -> dict thông tin trạm`. Viết các thao tác quản lý:
+1. **Thêm trạm mới** `S04` (kiểm tra trước để không ghi đè nếu đã tồn tại).
+2. **Sửa thông số** tọa độ hoặc dòng định mức của trạm `S02`.
+3. **Xóa trạm tạm** `S03` bằng `.pop("S03", None)` và kiểm tra an toàn khi xóa một mã không tồn tại (`S99`).
+4. In danh sách các mã trạm còn lại bằng `list(network.keys())`.
 
-### Bài 6.3 (Bắt buộc C – Mức M3): Bộ hàm thống kê nhiệt độ có kiểm tra List rỗng
+> **Hàm / cú pháp gợi ý:** `in`, `not in`, `.pop(key, None)`, `.keys()`
 
-Dữ liệu: temperatures = [26.1, 28.4, 30.5, 29.8, 31.2, 27.6, 30.0, 32.4].
+### Bài 4 (BT6.4) – Tổ chức dữ liệu nhiều trạm bằng List of Dictionaries [35 phút]
 
-- Viết 4 hàm bằng vòng lặp (không dùng sum/min/max dựng sẵn): calculate_average(values), find_minimum(values), find_maximum(values), count_warning(values, threshold).
-- Với List rỗng [], ba hàm đầu trả về None; không chia cho 0.
-- Kết quả chuẩn: Số mẫu = 8 | TB = 29.50 °C | Min = 26.1 °C | Max = 32.4 °C | Vượt 30 °C = 3.
+Viết chương trình đọc tệp `data/He_12_Tram/stations.csv` thành một **List of Dictionaries** `stations_list` (12 phần tử, mỗi phần tử là một `dict` mô tả 1 trạm với các giá trị số đã chuyển sang `int`/`float`). Thực hiện:
+1. Duyệt `stations_list` để in danh sách các trạm nằm ở hàng `Y_m == 20` (`S05`, `S06`, `S07`, `S08`).
+2. Viết hàm `find_station(stations_list, station_id)` tìm kiếm một trạm theo mã và in thông tin máy bơm tương ứng.
+3. So sánh ngắn gọn ưu điểm truy xuất theo khóa của `dict` so với duyệt tuần tự trên `list`.
 
-> **Hàm / cú pháp gợi ý:** `def`, `len`, `None`, `for`, `if (>)`, `return`
+> **Hàm / cú pháp gợi ý:** `csv.DictReader`, `list` của `dict`, `for`, `if`
 
+### Bài 5 (BT6.5) – Nested Dictionary quản lý trọn vẹn 12 trạm và chuỗi 24 giờ đo [40 phút]
 
-### Bài 6.4 (Vận dụng – Mức M3/M4): Hàm kiểm định bản ghi trả về 2 giá trị
+Viết chương trình đọc đồng thời `data/He_12_Tram/stations.csv` và `data/He_12_Tram/measurements.csv` để xây dựng một **Nested Dictionary** `stations_db` có cấu trúc:
 
-Dữ liệu: records = ['ST01,25.6,2500', 'ST02,27.4,3120', 'ST03,abc,3100', 'ST04,29.1,4200', 'ST05,24.8,1800', 'ST06,31.2', 'ST07,,2200'].
+```python
+stations_db["S01"] = {
+    "X_m": 10,
+    "Y_m": 10,
+    "Pump_ID": "P01",
+    "Pump_RatedVoltage_V": 12.0,
+    "Pump_RatedCurrent_A": 1.5,
+    "records": [
+        # danh sách 24 bản ghi đo (mỗi bản ghi là 1 dict) của trạm S01
+    ]
+}
+```
 
-- Viết hàm validate_record(record) kiểm tra đúng 1 bản ghi theo 4 tầng: số trường == 3 -> không rỗng -> ép kiểu (float, int) -> miền (nhiệt độ 0–60 °C, ADC 0–4095).
-- Hàm trả về cặp giá trị (True, 'Hợp lệ') hoặc (False, '<lý do cụ thể>').
-- Chương trình chính duyệt records, in kết quả từng dòng và tổng hợp: 3 hợp lệ (ST01, ST02, ST05), 4 không hợp lệ (ST03 sai kiểu, ST04 ADC ngoài miền, ST06 thiếu trường, ST07 nhiệt độ rỗng).
+Sau khi nạp xong, cho người dùng nhập một mã trạm bất kỳ (`S01`–`S12`) và in ra: tọa độ, mã máy bơm, số bản ghi đo (`24`), nhiệt độ trung bình, độ ẩm đất trung bình và số giờ máy bơm `ON` của trạm đó.
 
-> **Hàm / cú pháp gợi ý:** `def`, `strip`, `split`, `len`, `try-except ValueError`, `return bool`, `str`
-
-
-### Bài 6.5 (Vận dụng mở rộng – Mức M4): Tổ chức chương trình xử lý ADC nhiều hàm
-
-Dữ liệu: adc_values = [1250, 2100, 3050, 4095, 0, 2750, 3300, 1800].
-
-- Xây dựng 5 hàm: is_valid_adc(), adc_to_voltage(), classify_adc_list() (trả về đồng thời valid_adcs và invalid_adcs), convert_adc_list(), calculate_average() và show_report().
-- Đảm bảo không dùng biến toàn cục để truyền dữ liệu giữa các hàm.
-- Kết quả chuẩn: Tổng = 8 | Hợp lệ = 8 | Không hợp lệ = 0 | Điện áp TB = 1.848 V.
-
-> **Hàm / cú pháp gợi ý:** `def`, `hàm gọi hàm`, `return nhiều giá trị`, `append`, `None`
+> **Hàm / cú pháp gợi ý:** Nested Dictionary, `csv.DictReader`, `append`, kiểm tra `sid in stations_db`
 
 ---
 
-## PHẦN B. BÀI TẬP VỀ NHÀ
+## PHẦN B. BÀI TẬP VỀ NHÀ (TỰ NGHIÊN CỨU)
 
-Củng cố bộ hàm ADC – Tái cấu trúc chương trình đọc tệp Buổi 05 – Cầu nối sang Buổi 07 (Dictionary)
+### Bài tập về nhà 1 (HW6.1 – Củng cố) – Đếm tần suất trạng thái bơm theo từng trạm
 
+Từ `measurements.csv`, tạo từ điển `pump_on_counts` có dạng `{"S01": ..., "S02": ..., ..., "S12": ...}` lưu số giờ máy bơm có lệnh `ON` của từng trạm trong 24 giờ. Tìm trạm có số giờ bật bơm nhiều nhất và ít nhất.
 
-### HW6.1 (Củng cố): Bộ hàm phân tích 8 mẫu ADC
+> **Hàm / cú pháp gợi ý:** `dict.get(sid, 0) + 1`, `max(..., key=...)`, `min(..., key=...)`
 
-Dữ liệu: adc_values = [1250, 2100, 3050, 4095, 0, 2750, 3300, 1800].
+### Bài tập về nhà 2 (HW6.2 – Vận dụng) – Xây dựng từ điển tra cứu ngược theo mã máy bơm
 
-- Viết đủ 5 hàm: is_valid_adc, adc_to_voltage, calculate_average, count_above_threshold (ngưỡng 3000) và count_equal_value (giá trị 0).
-- Kết quả chuẩn: Số mẫu=8 | Hợp lệ=8 | >3000: 3 | ==0: 1 | ADC TB=2293.125 | Điện áp TB=1.848 V.
+Đọc `stations.csv` và tạo từ điển ánh xạ ngược `pump_to_station` từ `Pump_ID` (`P01`–`P12`) sang `(Station_ID, X_m, Y_m)` để khi có cảnh báo sự cố máy bơm (ví dụ `P07`), người vận hành tra cứu ngay được mã trạm và tọa độ cần kiểm tra.
 
-> **Hàm / cú pháp gợi ý:** `def`, `return`, `for`, `if`, `f-string`
+> **Hàm / cú pháp gợi ý:** Dictionary comprehension hoặc vòng lặp `for`, `tuple`
 
+### Bài tập về nhà 3 (HW6.3 – Cầu nối sang Buổi 07) – Xuất bảng tóm tắt 12 trạm từ `stations_db`
 
-### HW6.2 (Vận dụng trọng tâm): Tái cấu trúc chương trình đọc tệp data/sensor_data.csv
+Từ cấu trúc `stations_db` ở BT6.5, viết hàm `build_summary_dict(stations_db)` trả về một từ điển tóm tắt gồm `temp_avg`, `moist_avg`, `on_hours`, `max_power_w` cho cả 12 trạm. Cấu trúc này sẽ được dùng trực tiếp để lọc và sắp xếp ở Buổi 07.
 
-Tệp đầu vào: data/sensor_data.csv (7 bản ghi ST01..ST07). Đầu ra: output/sensor_report_b06.txt.
-
-- Tổ chức lại chương trình xử lý tệp của Buổi 05 thành 5 hàm rõ ràng: read_file(filename), validate_record(record), adc_to_voltage(adc_value), calculate_average(values), write_report(filename, report_lines).
-- Kiểm tra đủ 7 bản ghi: 4 hợp lệ (ST01, ST02, ST05, ST07) và 3 không hợp lệ (ST03 sai kiểu, ST04 ADC ngoài miền, ST06 nhiệt độ rỗng).
-- Nộp kèm bảng mô tả tên hàm, nhiệm vụ, tham số và giá trị trả về.
-
-> **Hàm / cú pháp gợi ý:** `def`, `with open`, `readline`, `try-except (FileNotFoundError`, `ValueError)`, `writelines`
-
-
-### HW6.3 (Cầu nối sang Buổi 07 – Chưa dùng Dictionary): Bài toán nhiều cảm biến
-
-- Một hệ thống có 3 cảm biến ST01, ST02, ST03; mỗi cảm biến gửi nhiều lần đo nhiệt độ và ADC.
-- Phân tích các công việc cần làm, đề xuất tên hàm, đầu vào/đầu ra và chỉ ra khó khăn khi tiếp tục dùng nhiều List rời rạc để nhóm dữ liệu theo từng mã cảm biến.
-- Không yêu cầu dùng Dictionary hay Class trong bài này.
+> **Hàm / cú pháp gợi ý:** Nested Dictionary, `def`, `return`

@@ -2,124 +2,82 @@
 
 - **Thời lượng:** 1 tiết lý thuyết định hướng + 3 tiết thực hành tại lớp
 - **Liên kết lý thuyết:** [Chương 6 – Đọc, ghi và xử lý tệp TXT, CSV](../Ly_Thuyet/Chuong_06_Doc_Ghi_Va_Xu_Ly_Tep_TXT_CSV.md)
-- **Dữ liệu đầu vào:** [`data/Buoi_05/`](data/Buoi_05/)
-- **Quy ước nhật ký chạy mẫu:** Phần chương trình in ra hiển thị chữ thường; phần dữ liệu người dùng nhập từ bàn phím được **in đậm**.
+- **Tệp dữ liệu chuẩn (từ LMS / thư mục [`data/He_12_Tram/`](data/He_12_Tram/)):** `stations.csv`, `measurements.csv`, `measurements_missing.csv`.
+- **Phân biệt nguồn tệp:** Các tệp đầu vào chuẩn của hệ thống 12 trạm lấy từ thư mục `data/He_12_Tram/`; tệp báo cáo đầu ra (`.txt`, `.csv`) do chương trình của sinh viên tự tạo trong thư mục làm việc.
 
 ---
 
 ## PHẦN A. BÀI TẬP THỰC HÀNH TẠI LỚP
 
-Chủ đề: Đọc, ghi và xử lý dữ liệu đo từ tệp TXT và CSV (100% tiếng Việt)
+### Bài 1 (BT5.1) – Đọc tệp cấu hình trạm dạng văn bản TXT [20 phút]
 
-
-### Bài 5.1 (Nền tảng – Mức M1/M2): Đọc và hiển thị dữ liệu từ tệp voltage.txt
-
-Tệp đầu vào: data/voltage.txt (gồm 5 dòng: 0.5, 1.2, 2.8, 3.0, 3.3).
-
-- Mở tệp bằng with open(..., 'r', encoding='utf-8'), đọc toàn bộ bằng read() và in ra màn hình.
-- Thử thay read() bằng readline() và nhận xét sự khác biệt.
-- Kiểm tra điều gì xảy ra nếu mở sai tên tệp (FileNotFoundError).
-
-> **Hàm / cú pháp gợi ý:** `with open`, `read`, `readline`, `print`, `try-except FileNotFoundError`
-
-Tiêu chí chấm (10 điểm): mở đúng chế độ (2đ); đọc đúng (3đ); hiển thị đúng (2đ); dùng with open (2đ); giải thích được kết quả (1đ).
-
-
-### Bài 5.2 (Cơ bản – Mức M2/M3): Đọc từng dòng và thống kê số phép đo
-
-Tệp đầu vào: data/temperature.txt (10 dòng: 24.5, 25.0, 31.2, 28.5, 35.0, 29.0, 32.5, 26.0, 38.0, 27.5).
-
-- Duyệt từng dòng bằng for line in file, loại bỏ khoảng trắng/\n bằng strip(), bỏ qua dòng trống.
-- Chuyển sang float, tính số phép đo, tổng nhiệt độ, nhiệt độ trung bình và số mẫu lớn hơn 30 °C.
-Kết quả tham chiếu: Số phép đo = 10 | Tổng = 297.2 °C | Trung bình = 29.72 °C | Trên 30 °C = 4.
-
-
-> **Hàm / cú pháp gợi ý:** `with open`, `for line in file`, `strip`, `float`, `if`, `print`, `f-string`
-
-
-### Bài 5.3 (Vận dụng – Mức M3): Đọc tệp CSV và tính điện áp từ ADC 12 bit
-
-Tệp đầu vào: data/adc_measurements.csv (tiêu đề sensor_id,adc_value và 8 dòng ST01..ST08).
-
-- Bỏ qua dòng tiêu đề bằng file.readline().
-- Đọc từng dòng, tách trường bằng split(','), chuyển adc_value sang int và tính V = ADC / 4095 * 3.3.
-- Hiển thị từng cảm biến (3 chữ số thập phân), lưu điện áp vào List và tính điện áp trung bình.
-Kết quả tham chiếu: ST01=1.007 V, ST02=1.692 V, ST03=2.458 V, ST04=3.300 V, ST05=0.000 V, ST06=2.216 V, ST07=2.659 V, ST08=1.451 V | Trung bình = 1.848 V.
-
-
-> **Hàm / cú pháp gợi ý:** `with open`, `readline`, `for line in file`, `strip`, `split`, `int`, `append`, `f-string (:.3f)`
-
-
-### Bài 5.4 (Nâng cao – Mức M3/M4): Đọc tệp và lọc các bản ghi không hợp lệ
-
-Tệp đầu vào: data/sensor_log_bt54.csv (8 dòng ST01..ST08). Quy ước miền: sensor_id không rỗng, nhiệt độ 0–60 °C, ADC 0–4095.
-
-- Bỏ qua dòng tiêu đề; kiểm tra đúng 4 tầng: số trường == 3 -> không rỗng -> ép kiểu try-except ValueError -> miền giá trị.
-- Lưu đồng bộ bản ghi hợp lệ vào 3 danh sách: sensor_ids, temperatures, adc_values.
-- In nguyên nhân của từng dòng không hợp lệ và tổng hợp số bản ghi hợp lệ / không hợp lệ.
-- Mở rộng: tính nhiệt độ trung bình của 4 bản ghi hợp lệ (27.525 °C).
-Kết quả tham chiếu: 4 hợp lệ (ST01, ST05, ST06, ST08 — lưu ý ADC=0 hợp lệ), 4 không hợp lệ (ST02 thiếu trường, ST03 sai kiểu, ST04 ADC=4200 ngoài miền, ST07 nhiệt độ rỗng).
-
-
-> **Hàm / cú pháp gợi ý:** `with open`, `readline`, `strip`, `split`, `len`, `try-except ValueError`, `append`
-
-
-### Bài 5.5 (Tích hợp – Mức M4/M5): Xây dựng chương trình đọc dữ liệu và tạo báo cáo
-
-Tệp đầu vào: data/sensor_log_bt55.csv (8 bản ghi ST01..ST08). Đầu ra: output/sensor_report.txt.
-
-- Đọc tệp (bọc FileNotFoundError), bỏ tiêu đề và dòng trống, kiểm định 4 tầng (nhiệt độ 0–60 °C, ADC 0–4095).
-- Trên các bản ghi hợp lệ, tính: số lượng, nhiệt độ TB/min/max, số mẫu > 30 °C, ADC TB và điện áp TB.
-- Ghi báo cáo có cấu trúc rõ ràng ra tệp output/sensor_report.txt bằng chế độ 'w' (UTF-8).
+Tự tạo một tệp văn bản `station_config.txt` chứa thông tin cấu hình của 3 trạm theo định dạng `key=value` hoặc mỗi dòng một trạm (`S01,10,10,P01,12.0,1.5`). Viết chương trình dùng `with open(..., "r", encoding="utf-8")` để đọc tệp, bỏ qua dòng trống hoặc dòng bắt đầu bằng `#`, rồi in ra màn hình danh sách cấu hình đã đọc. Nhật ký chạy mẫu:
 
 <pre>
-BÁO CÁO XỬ LÝ DỮ LIỆU CẢM BIẾN
---------------------------------
-Tổng số bản ghi dữ liệu: 8
-Bản ghi hợp lệ: 6
-Bản ghi không hợp lệ: 2
-Nhiệt độ trung bình: 28.32 °C | Nhỏ nhất: 24.80 °C | Lớn nhất: 32.40 °C | &gt; 30 °C: 2
-ADC trung bình: 2419.17 | Điện áp trung bình: 1.950 V
+Đọc tệp cấu hình: station_config.txt
+Trạm S01 | Tọa độ (10, 10) m | Máy bơm P01 (12.0 V - 1.5 A)
+Trạm S02 | Tọa độ (20, 10) m | Máy bơm P02 (12.0 V - 1.5 A)
+Trạm S03 | Tọa độ (30, 10) m | Máy bơm P03 (12.0 V - 1.5 A)
+Tổng số trạm hợp lệ đọc được: 3
 </pre>
 
+> **Hàm / cú pháp gợi ý:** `with open`, `.strip()`, `.startswith("#")`, `.split(",")`
 
-> **Hàm / cú pháp gợi ý:** `with open ('r' & 'w')`, `readline`, `strip`, `split`, `try-except (FileNotFoundError`, `ValueError)`, `write`, `\n`
+### Bài 2 (BT5.2) – Đọc từng dòng `measurements.csv` và thống kê cơ bản [25 phút]
 
-Rubric (10 điểm): đọc tệp (1.5đ); tách & chuyển kiểu (1.5đ); kiểm tra lỗi (2.0đ); thống kê hợp lệ (2.0đ); ghi báo cáo (1.5đ); tổ chức rõ ràng (1.0đ); kiểm thử & giải thích (0.5đ).
+Viết chương trình dùng thư viện chuẩn `csv` (`csv.DictReader`) đọc tệp `data/He_12_Tram/measurements.csv` (288 bản ghi chuẩn). Tính và in ra:
+1. Tổng số bản ghi đọc được (`288`).
+2. Nhiệt độ trung bình, lớn nhất, nhỏ nhất toàn hệ thống.
+3. Độ ẩm đất trung bình toàn hệ thống.
+4. Số bản ghi có `Pump_Command == "ON"` và số bản ghi `OFF`.
+
+> **Hàm / cú pháp gợi ý:** `import csv`, `csv.DictReader`, `float`, `sum`, `min`, `max`
+
+### Bài 3 (BT5.3) – Đọc `stations.csv` và đối chiếu danh sách 12 trạm [25 phút]
+
+Viết chương trình đọc tệp `data/He_12_Tram/stations.csv` để lấy tập mã trạm hợp lệ (`S01`–`S12`), sau đó đọc `data/He_12_Tram/measurements.csv` và đếm số bản ghi tương ứng của từng trạm (xác nhận mỗi trạm có đúng `24` bản ghi). In kết quả dạng bảng gọn gàng.
+
+> **Hàm / cú pháp gợi ý:** `csv.DictReader`, `list`, vòng lặp `for`, định dạng cột `f"{sid:<6} | {cnt:>4}"`
+
+### Bài 4 (BT5.4) – Kiểm tra dữ liệu thiếu, sai miền và sai mã trạm trên `measurements_missing.csv` [40 phút]
+
+Viết chương trình đọc tệp `data/He_12_Tram/measurements_missing.csv` (290 bản ghi) và `stations.csv` để rà soát chất lượng dữ liệu đầu vào. Chương trình phải phát hiện và thống kê chính xác số dòng vi phạm theo 4 nhóm:
+1. **Thiếu giá trị (`""`):** thiếu `Temperature_C`, `SoilMoisture_pct`, `Pump_Voltage_V` hoặc `Pump_Current_A`.
+2. **Mã trạm không hợp lệ:** `Station_ID` không có trong `stations.csv` (ví dụ `S99`).
+3. **Giá trị ngoài miền vật lý:** `Temperature_C` ngoài `[-10, 60] °C` hoặc `SoilMoisture_pct` ngoài `[0, 100]%`.
+4. **Bất đồng bộ lệnh bơm và điện áp/dòng điện:** `ON` nhưng `I == 0` hoặc `U < 11.4` hoặc `I > 1.80`; hoặc `OFF` nhưng `U > 0` / `I > 0`.
+
+In ra mã `Sample_ID` của các dòng vi phạm để kỹ sư kiểm tra, **không tự ý xóa dữ liệu gốc**.
+
+> **Hàm / cú pháp gợi ý:** `csv.DictReader`, `try – except ValueError`, `if – elif – else`, danh sách lưu `Sample_ID` lỗi
+
+### Bài 5 (BT5.5) – Xuất báo cáo kiểm định và lọc dữ liệu sạch ra tệp [40 phút]
+
+Từ kết quả kiểm tra ở BT5.4, viết chương trình:
+1. Ghi các bản ghi hoàn toàn hợp lệ sang tệp mới `clean_measurements.csv` (giữ nguyên dòng tiêu đề 8 cột).
+2. Ghi báo cáo tổng hợp sang tệp văn bản `audit_report.txt` nêu rõ: tổng số dòng đầu vào (`290`), số dòng hợp lệ, số dòng từng loại lỗi và danh sách `Sample_ID` cần kiểm tra.
+3. Đọc lại `audit_report.txt` và in nội dung ra màn hình để xác nhận tệp đã được ghi thành công.
+
+> **Hàm / cú pháp gợi ý:** `csv.DictWriter`, `writeheader()`, `writerows()`, `with open(..., "w", encoding="utf-8")`
 
 ---
 
-## PHẦN B. BÀI TẬP VỀ NHÀ
+## PHẦN B. BÀI TẬP VỀ NHÀ (TỰ NGHIÊN CỨU)
 
-Củng cố đọc/ghi tệp – Tách dữ liệu hợp lệ/lỗi – Cầu nối tái cấu trúc mô-đun Buổi 06
+### Bài tập về nhà 1 (HW5.1 – Củng cố) – Ghi bổ sung nhật ký (`append`) sự kiện cảnh báo
 
+Viết chương trình đọc `measurements_missing.csv`, lọc riêng các dòng có sự cố `ON` nhưng `Pump_Current_A == 0.0` (nghi đứt mạch / bơm không chạy) và ghi nối tiếp (`mode="a"`) vào tệp `pump_alerts.log` kèm thời điểm kiểm tra.
 
-### HW5.1 (Củng cố): Đọc data/adc_data.txt và xuất output/adc_report.txt
+> **Hàm / cú pháp gợi ý:** `open(..., "a", encoding="utf-8")`, `csv.DictReader`
 
-- Đọc 8 giá trị ADC từ data/adc_data.txt, chuyển sang int và lưu vào List.
-- Tính tổng, trung bình, min, max, số mẫu > 3000, số mẫu == 0 và ghi báo cáo vào output/adc_report.txt.
-- Trả lời câu hỏi: nếu số mẫu tăng từ 8 lên 10.000 dòng, cấu trúc vòng lặp for line in file có cần thay đổi không?
-Kết quả chuẩn: Số mẫu=8 | Tổng=18345 | TB=2293.125 | Min=0 | Max=4095 | >3000: 3 | ==0: 1.
+### Bài tập về nhà 2 (HW5.2 – Vận dụng) – Đối chiếu `adc_measurements.csv` bằng công thức quy đổi
 
+Viết chương trình đọc `data/He_12_Tram/adc_measurements.csv` (288 dòng), tự tính lại `v_calc = ADC_Value / 4095 * 3.3` cho từng dòng và kiểm tra xem sai lệch tuyệt đối `|v_calc - Sensor_Output_V|` có luôn nhỏ hơn `0.0002 V` hay không. In ra sai lệch lớn nhất và kết luận.
 
-> **Hàm / cú pháp gợi ý:** `with open ('r' & 'w')`, `for line in file`, `int`, `append`, `write`
+> **Hàm / cú pháp gợi ý:** `csv.DictReader`, `abs()`, `max()`
 
+### Bài tập về nhà 3 (HW5.3 – Cầu nối sang Buổi 06) – Nhận xét hạn chế khi lưu 12 trạm bằng nhiều `list` rời
 
-### HW5.2 (Vận dụng mở rộng): Tách tệp hợp lệ và không hợp lệ
+Ở BT5.3, nếu muốn lưu đồng thời tọa độ `(X_m, Y_m)`, mã máy bơm `Pump_ID`, nhiệt độ trung bình và số giờ bơm `ON` cho cả 12 trạm bằng các `list` riêng rẽ thì rất dễ lệch chỉ số. Hãy đề xuất cách lưu thông tin 1 trạm theo từng cặp `khóa : giá trị` (chuẩn bị cho `Dictionary` ở Buổi 06).
 
-Tệp đầu vào: data/sensor_data_hw52.csv (7 bản ghi ST01..ST07).
-
-- Đọc tệp và kiểm định 4 tầng (nhiệt độ 0–60 °C, ADC 0–4095).
-- Ghi các bản ghi hợp lệ (giữ nguyên dòng tiêu đề và định dạng CSV gốc) vào output/valid_data.csv bằng writelines().
-- Ghi các bản ghi không hợp lệ kèm nguyên nhân lỗi vào output/invalid_data.txt.
-Kết quả chuẩn: 4 hợp lệ (ST01, ST02, ST05, ST07); 3 không hợp lệ (ST03 sai kiểu, ST04 ADC=4200 ngoài miền, ST06 nhiệt độ rỗng).
-
-
-> **Hàm / cú pháp gợi ý:** `with open`, `readline`, `strip`, `split`, `try-except ValueError`, `writelines`
-
-
-### HW5.3 (Cầu nối sang Buổi 06): Thiết kế tái cấu trúc chương trình xử lý tệp thành các chức năng
-
-- Từ chương trình BT5.5, phân tách thành 6 nhóm chức năng độc lập: đọc tệp, kiểm tra cấu trúc/kiểu/miền, chuyển đổi ADC, tính thống kê, phân loại cảnh báo, ghi báo cáo.
-- Lập bảng mô tả cho từng chức năng: tên dự kiến, đầu vào, đầu ra và vẽ sơ đồ luồng dữ liệu.
-- Chỉ rõ chức năng nào đã viết ở Buổi 04 có thể đưa vào tái sử dụng ngay ở Buổi 06.
+> **Hàm / cú pháp gợi ý:** Khái niệm ánh xạ `Station_ID -> thông tin trạm`

@@ -2,90 +2,76 @@
 
 - **Thời lượng:** 1 tiết lý thuyết định hướng + 3 tiết thực hành tại lớp
 - **Liên kết lý thuyết:** [Chương 8 – Xử lý dữ liệu bằng Python thuần](../Ly_Thuyet/Chuong_08_Xu_Ly_Du_Lieu_Bang_Python_Thuan.md)
-- **Dữ liệu đầu vào:** [`data/Buoi_07/`](data/Buoi_07/)
-- **Quy ước nhật ký chạy mẫu:** Phần chương trình in ra hiển thị chữ thường; phần dữ liệu người dùng nhập từ bàn phím được **in đậm**.
+- **Mục tiêu trọng tâm:** Tổng hợp các kỹ năng Python thuần (`list`, `dict`, `def`, `csv`, vòng lặp, `sorted`) để duyệt, lọc, tìm kiếm, sắp xếp và thống kê toàn bộ 12 trạm trên `measurements.csv` (288 bản ghi), tạo nền tảng đối chiếu trực tiếp với `NumPy` và `Pandas` ở các buổi sau.
+- **Tệp dữ liệu chuẩn:** [`data/He_12_Tram/stations.csv`](data/He_12_Tram/stations.csv) và [`data/He_12_Tram/measurements.csv`](data/He_12_Tram/measurements.csv) (không sử dụng NumPy hay Pandas trong buổi này).
 
 ---
 
 ## PHẦN A. BÀI TẬP THỰC HÀNH TẠI LỚP
 
-Chủ đề: Dictionary, List of Dictionaries và Nested Dictionary (100% tiếng Việt)
+### Bài 1 (BT7.1) – Duyệt và truy xuất thông tin đồng bộ của 12 trạm [20 phút]
 
+Viết chương trình dùng `csv.DictReader` đọc `stations.csv` và `measurements.csv`, xây dựng cấu trúc dữ liệu `stations_db` (kế thừa từ BT6.5). In bảng tổng quan 12 trạm gồm: `Station_ID`, tọa độ `(X_m, Y_m)`, `Pump_ID`, số mẫu đo (`24`), giá trị độ ẩm đất ở giờ đầu (`00:00`) và giờ cuối (`23:00`).
 
-### Bài 7.1 (Bắt buộc A – Mức M2): Tạo và truy xuất Dictionary 1 cảm biến
+> **Hàm / cú pháp gợi ý:** `csv.DictReader`, Nested Dictionary, vòng lặp `for`, `f-string` căn cột
 
-- Khởi tạo Dictionary sensor cho ST01 (temperature_c=25.6, humidity_pct=65.2, adc_value=2500).
-- Tính trường dẫn xuất voltage_v = adc_value / 4095 * 3.3 và bổ sung vào sensor.
-- Truy xuất từng trường bằng khóa và in đủ thông tin (Điện áp = 2.015 V).
+### Bài 2 (BT7.2) – Lọc các bản ghi và trạm có độ ẩm đất `<= 30%` [25 phút]
 
-> **Hàm / cú pháp gợi ý:** `dict {}`, `truy xuất bằng khóa []`, `f-string (:.3f)`
+Từ `measurements.csv` (288 bản ghi), viết hàm `filter_dry_records(records, threshold=30.0)` dùng Python thuần lọc ra toàn bộ bản ghi có `SoilMoisture_pct <= 30.0`. Chương trình in ra:
+1. Tổng số bản ghi khô (`20` / `288` bản ghi).
+2. Danh sách các mã trạm từng xuất hiện tình trạng đất khô (`<= 30%`) trong ngày (không lặp mã).
+3. Kiểm tra xác nhận: tất cả các bản ghi có `SoilMoisture_pct <= 30.0` đều có `Pump_Command == "ON"`.
 
+> **Hàm / cú pháp gợi ý:** List comprehension hoặc `for + if`, `set` (hoặc kiểm tra `not in`), `all()`
 
-### Bài 7.2 (Bắt buộc B – Mức M2/M3): Cập nhật, thêm, xóa và duyệt Dictionary
+### Bài 3 (BT7.3) – Tìm kiếm và sắp xếp 12 trạm theo tiêu chí kỹ thuật [30 phút]
 
-- Khởi tạo sensor ST02 (27.4 °C, 68.5 %, ADC=3120). Cập nhật nhiệt độ -> 28.0 °C, độ ẩm -> 69.2 %.
-- Thêm trường light_lux = 520.0 và voltage_v tính từ ADC (2.514 V); kiểm tra 'light_lux' in sensor.
-- Duyệt bằng items(), sau đó xóa humidity_pct bằng pop('humidity_pct', None) và in lại Dictionary.
+Tính cho từng trạm trong 12 trạm: `Temp_Mean` (nhiệt độ trung bình), `Moist_Mean` (độ ẩm đất trung bình) và `ON_Hours` (số giờ bơm `ON`). Dùng hàm `sorted(..., key=lambda ..., reverse=...)` để:
+1. Sắp xếp 12 trạm theo **độ ẩm đất trung bình tăng dần** (tìm trạm khô nhất: `S11` với `34.23%`; ẩm nhất: `S07` với `38.02%`).
+2. Sắp xếp 12 trạm theo **số giờ bơm `ON` giảm dần** (trạm bật bơm nhiều nhất: `S06` với `7` giờ).
+3. In Top 3 trạm có nhu cầu tưới cao nhất.
 
-> **Hàm / cú pháp gợi ý:** `gán khóa`, `in`, `items()`, `pop(key`, `None)`
+> **Hàm / cú pháp gợi ý:** `sorted()`, `key=lambda`, `reverse=True`, cắt lát `[:3]`
 
+### Bài 4 (BT7.4) – Thống kê thông số điện máy bơm riêng từng trạm [35 phút]
 
-### Bài 7.3 (Bắt buộc C – Mức M3): Quản lý 6 bản ghi bằng List of Dictionaries
+Viết hàm `station_pump_stats(records)` tính riêng cho từng trạm (chỉ xét các bản ghi có `Pump_Command == "ON"`):
+- Số giờ `ON`.
+- Điện áp trung bình khi `ON` (`V`).
+- Dòng điện trung bình và lớn nhất khi `ON` (`A`).
+- Công suất tức thời trung bình khi `ON` (`W`, tính theo `P = U × I`).
 
-Dữ liệu: 6 cảm biến ST01..ST06 (25.6/2500, 27.4/3120, 29.1/1800, 31.2/4095, 24.8/0, 32.4/3300).
+Lưu ý xử lý trường hợp an toàn nếu một trạm có `0` giờ `ON` (tránh chia cho 0). In bảng kết quả cho cả 12 trạm.
 
-- Không tách thành các List song song; duyệt trực tiếp từng Dictionary trong List.
-- Lọc danh sách mã cảm biến có nhiệt độ > 30 °C (['ST04', 'ST06']) và ADC == 0 (['ST05']).
-- Tính nhiệt độ TB (28.42 °C), nhỏ nhất (24.8 °C) và lớn nhất (32.4 °C).
+> **Hàm / cú pháp gợi ý:** `def`, lọc theo `Pump_Command == "ON"`, `sum`, `max`, kiểm tra `len > 0`
 
-> **Hàm / cú pháp gợi ý:** `List of Dictionaries`, `for`, `truy xuất item[key]`, `append`
+### Bài 5 (BT7.5) – Chương trình tổng hợp báo cáo vận hành 12 trạm bằng Python thuần [40 phút]
 
+Kết hợp các hàm ở BT7.1–BT7.4 thành một chương trình hoàn chỉnh đọc `stations.csv` và `measurements.csv`, thực hiện:
+1. Tính tổng hợp toàn hệ thống: tổng số bản ghi (`288`), tổng số bản ghi `ON` (`61`) và `OFF` (`227`), nhiệt độ TB (`27.51 °C`), độ ẩm đất TB (`36.07%`).
+2. Xếp hạng 12 trạm theo độ ẩm đất trung bình tăng dần.
+3. Xuất toàn bộ bảng tổng hợp 12 trạm ra tệp `pure_python_summary.csv`.
 
-### Bài 7.4 (Vận dụng – Mức M3/M4): Quản lý hệ thống cảm biến bằng Nested Dictionary
-
-- Khởi tạo Nested Dictionary sensors gồm 5 cảm biến ST01..ST05.
-- Truy xuất nhiệt độ ST02 (27.4), độ ẩm ST04 (72.0), ADC ST05 (0) và kiểm tra 'ST06' in sensors (False).
-- Cập nhật nhiệt độ ST01 -> 26.0, ADC ST03 -> 2000; thêm ST06 (32.4 °C, 75.0 %, ADC=3300).
-- Lọc sau cập nhật: >30 °C (ST04, ST06); >70 % RH (ST03, ST04, ST06); ADC == 0 (ST05).
-
-> **Hàm / cú pháp gợi ý:** `Nested Dictionary`, `sensors[sid][field]`, `in`, `items()`
-
-
-### Bài 7.5 (Tổng hợp mở rộng – Mức M4): Chương trình thống kê nhiều cảm biến kết hợp hàm
-
-- Trên bộ 5 cảm biến ban đầu (ST01..ST05), viết 5 hàm: get_sensor_data(sensors, sid), calculate_average(sensors, field), find_warning_sensors(sensors, field, threshold), convert_adc_to_voltage(adc), calculate_average_voltage(sensors) và show_summary(sensors).
-- Xử lý an toàn trường hợp Dictionary rỗng (trả về None).
-- Kết quả chuẩn: Số cảm biến=5 | Nhiệt độ TB=27.62 °C | Độ ẩm TB=67.86 % | >30 °C: ['ST04'] | >70 % RH: ['ST03', 'ST04'] | Điện áp TB=1.856 V.
-
-> **Hàm / cú pháp gợi ý:** `def`, `return`, `None`, `get()`, `items()`, `values()`
+> **Hàm / cú pháp gợi ý:** Tổ chức chương trình nhiều hàm `def`, `csv.DictWriter`, `if __name__ == "__main__":`
 
 ---
 
-## PHẦN B. BÀI TẬP VỀ NHÀ
+## PHẦN B. BÀI TẬP VỀ NHÀ (TỰ NGHIÊN CỨU)
 
-Củng cố Nested Dictionary – Chuyển tệp TXT sang List of Dictionaries – Cầu nối sang Buổi 08 (NumPy)
+### Bài tập về nhà 1 (HW7.1 – Củng cố) – Tìm kiếm bản ghi theo khoảng thời gian và mã trạm
 
+Viết hàm `query_records(records, station_id, start_hour, end_hour)` lọc các bản ghi của một trạm cụ thể trong khoảng giờ `[start_hour, end_hour]` (ví dụ `S01` từ `08:00` đến `16:00`) và in bảng nhiệt độ, độ ẩm đất, lệnh bơm theo từng giờ.
 
-### HW7.1 (Bắt buộc): Quản lý và thống kê 7 → 8 cảm biến
+> **Hàm / cú pháp gợi ý:** Tách giờ từ chuỗi `Timestamp` (`int(ts[11:13])`), `for`, `if`
 
-- Khởi tạo Nested Dictionary gồm 7 cảm biến ST01..ST07 (TB ban đầu: 28.43 °C, độ ẩm TB: 68.76 %).
-- Cập nhật nhiệt độ ST02 -> 28.0 °C, bổ sung trường voltage_v cho mọi cảm biến và thêm ST08 (26.5 °C, 66.0 %, ADC=2200).
-- Tính lại báo cáo sau cập nhật (8 cảm biến: nhiệt độ TB = 28.26 °C, độ ẩm TB = 68.41 %).
+### Bài tập về nhà 2 (HW7.2 – Mở rộng tùy chọn) – Tính tổng chiều dài tuyến cáp kết nối theo thứ tự lưới
 
-> **Hàm / cú pháp gợi ý:** `Nested Dictionary`, `items()`, `values()`, `def`
+Đọc tọa độ `(X_m, Y_m)` từ `stations.csv`, tính tổng chiều dài đoạn thẳng nối lần lượt các trạm theo hàng ngang (`S01->S02->S03->S04`, `S05->...->S08`, `S09->...->S12`) cộng các đoạn nối dọc giữa 3 hàng. Bài tập này minh họa bài toán hình học lưới trạm trước khi tiếp cận đồ thị đường đi ngắn nhất ở Buổi 12.
 
+> **Hàm / cú pháp gợi ý:** `math.hypot(x2 - x1, y2 - y1)`, vòng lặp `for`
 
-### HW7.2 (Bắt buộc): Đọc data/sensor_log.txt và chuyển thành List of Dictionaries
+### Bài tập về nhà 3 (HW7.3 – Cầu nối sang Buổi 08) – So sánh số vòng lặp khi tính công suất 288 mẫu
 
-- Đọc data/sensor_log.txt (7 dòng ST01..ST07), kiểm định 4 tầng (nhiệt độ 0–60 °C, ADC 0–4095).
-- Chuyển mỗi bản ghi hợp lệ thành 1 Dictionary và lưu vào valid_records; lưu dòng lỗi vào invalid_records.
-- Kết quả chuẩn: 4 hợp lệ (ST01, ST02, ST05, ST06 — ADC=0 hợp lệ), 3 không hợp lệ (ST03 sai kiểu, ST04 ADC=4200, ST07 rỗng).
+Ở BT7.4, để tính mảng công suất `P = U * I` và tỷ số `K_I = I / 1.5` trên 288 bản ghi bằng Python thuần, người lập trình phải viết vòng lặp `for` duyệt từng phần tử. Hãy thử cài đặt nhanh phép nhân hai mảng `u * i` bằng thư viện `numpy` trên 5 mẫu đầu tiên và ghi nhận sự khác biệt về độ ngắn gọn của mã nguồn.
 
-> **Hàm / cú pháp gợi ý:** `with open`, `strip`, `split`, `try-except ValueError`, `List of Dictionaries`
-
-
-### HW7.3 (Cầu nối sang Buổi 08 – Chưa dùng NumPy): Phân tích 4 cảm biến × 10 lần đo
-
-- Cho cấu trúc Dictionary chứa List: measurements = {'ST01': [10 mẫu], 'ST02': [10 mẫu], 'ST03': [10 mẫu], 'ST04': [10 mẫu]}.
-- Tính nhiệt độ trung bình từng cảm biến (ST01=26.75, ST02=26.86, ST03=25.88, ST04=28.13 °C), tìm cảm biến lớn nhất (ST04) và nhỏ nhất (ST03).
-- Trả lời câu hỏi định hướng: khi mỗi cảm biến tăng lên 10.000 mẫu đo, vòng lặp Python thuần gặp hạn chế gì?
+> **Hàm / cú pháp gợi ý:** `import numpy as np`, `np.array(...)`

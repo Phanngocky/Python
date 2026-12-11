@@ -4,7 +4,10 @@
 > - Sinh viên **phải mang theo máy tính cá nhân** mỗi buổi học để làm bài tập tại lớp và **nộp bài lên hệ thống LMS theo đúng thời gian quy định**.
 > - Sinh viên **phải làm và nộp đầy đủ bài tập tự nghiên cứu sau mỗi buổi học**; đây là **điều kiện bắt buộc để được tham gia bài kiểm tra cuối kỳ bằng hình thức báo cáo đồ án (*Project*)**.
 
-Mỗi tệp `Buoi_XX_...md` chứa đầy đủ **Bài tập thực hành tại lớp** và **Bài tập về nhà** của buổi tương ứng. Tệp dữ liệu đầu vào dùng cho sinh viên nằm tại [`data/`](data/).
+> **Bối cảnh kỹ thuật xuyên suốt (Buổi 01 – Buổi 12):**
+> **Hệ thống 12 trạm giám sát độ ẩm đất và điều khiển máy bơm tưới DC 12 V** (`S01`–`S12` bố trí 4 cột × 3 hàng, mỗi trạm quản lý 1 máy bơm riêng `P01`–`P12`, giả định mô phỏng `12.0 V / 1.5 A`, điều khiển vùng trễ `30% / 40%`, chu kỳ lấy mẫu `1 giờ × 24 giờ = 288 bản ghi`). Xem đặc tả chi tiết tại [`data/He_12_Tram/Data_Dictionary_12_Stations.md`](data/He_12_Tram/Data_Dictionary_12_Stations.md).
+
+Mỗi tệp `Buoi_XX_...md` chứa đầy đủ **Bài tập thực hành tại lớp (5 bài)** và **Bài tập về nhà (3 bài)** của buổi tương ứng. Bộ dữ liệu chuẩn nằm tại [`data/He_12_Tram/`](data/He_12_Tram/).
 
 | Buổi | Nội dung thực hành | Chương lý thuyết liên kết |
 | :---: | :--- | :--- |

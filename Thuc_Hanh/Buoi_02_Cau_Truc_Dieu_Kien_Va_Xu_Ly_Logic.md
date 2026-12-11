@@ -2,207 +2,137 @@
 
 - **Thời lượng:** 1 tiết lý thuyết định hướng + 3 tiết thực hành tại lớp
 - **Liên kết lý thuyết:** [Chương 3 – Cấu trúc điều khiển: Điều kiện, vòng lặp & ngoại lệ](../Ly_Thuyet/Chuong_03_Cau_Truc_Dieu_Khien_Dieu_Kien_Va_Vong_Lap.md)
+- **Mục tiêu trọng tâm:** Vận dụng `if – elif – else`, toán tử logic `and / or / not` và xử lý trường hợp biên để phân loại độ ẩm đất, kiểm tra ADC, kiểm tra thông số điện máy bơm và mô phỏng lệnh điều khiển có vùng trễ `30% / 40%`.
 - **Quy ước nhật ký chạy mẫu:** Phần chương trình in ra hiển thị chữ thường; phần dữ liệu người dùng nhập từ bàn phím được **in đậm**.
 
 ---
 
 ## PHẦN A. BÀI TẬP THỰC HÀNH TẠI LỚP
 
-Cấu trúc điều khiển và kiểm tra dữ liệu | Thời lượng: 3 tiết (150 phút)
+### Bài 1 (BT2.1) – Phân loại độ ẩm đất theo hai ngưỡng điều khiển [25 phút]
 
-> **Lưu ý chung:** Không sử dụng danh sách (List), từ điển (Dictionary), split(), hàm def hay đọc/ghi tệp trong các bài bắt buộc. Trong nhật ký chạy mẫu bên dưới, phần chương trình in ra viết chữ thường còn (dữ liệu người dùng nhập được in đậm).
+Viết chương trình nhập giá trị độ ẩm đất `SoilMoisture_pct` (`%`) từ bàn phím. Trước hết kiểm tra giá trị có nằm trong miền hợp lệ `[0, 100]` hay không; nếu hợp lệ thì phân loại theo quy ước hệ thống tưới:
+- `SoilMoisture_pct <= 30.0%`: `Đất khô – Cần bật máy bơm`
+- `30.0% < SoilMoisture_pct < 40.0%`: `Vùng trễ – Giữ nguyên trạng thái bơm`
+- `SoilMoisture_pct >= 40.0%`: `Đủ ẩm – Cần tắt máy bơm`
 
-
-### Bài 1 (BT2.1) – Phân loại nhiệt độ cảm biến [15 phút]
-
-Viết chương trình đọc một giá trị nhiệt độ (số thực, °C) từ bàn phím và phân loại theo quy ước: T < 20 là LOW; 20 <= T <= 30 là NORMAL; 30 < T <= 40 là WARNING; T > 40 là HIGH. Hiển thị nhiệt độ đến 2 chữ số thập phân cùng trạng thái (chưa dùng vòng lặp hay try-except). Nhật ký chạy mẫu (dữ liệu người dùng nhập được in đậm):
-
-
-<pre>
-Nhập nhiệt độ (°C): <b>19.9</b>
-Nhiệt độ: 19.90 °C
-Trạng thái: LOW
-
-Nhập nhiệt độ (°C): <b>30</b>
-Nhiệt độ: 30.00 °C
-Trạng thái: NORMAL
-
-Nhập nhiệt độ (°C): <b>30.1</b>
-Nhiệt độ: 30.10 °C
-Trạng thái: WARNING
-
-Nhập nhiệt độ (°C): <b>40.1</b>
-Nhiệt độ: 40.10 °C
-Trạng thái: HIGH
-</pre>
-
-
-> **Hàm / cú pháp gợi ý:** `input`, `float`, `if`, `elif`, `else`, `toán tử so sánh (<`, `<=)`, `print`, `f-string (:.2f)`
-
-
-### Bài 2 (BT2.2) – Kiểm tra miền giá trị ADC 12 bit [25 phút]
-
-Viết chương trình đọc một giá trị ADC nguyên từ bàn phím và kiểm tra xem giá trị có nằm trong miền hợp lệ 0–4095 không. Nếu hợp lệ, tính điện áp V = ADC / 4095 × 3.3 (3 chữ số thập phân); nếu không hợp lệ, thông báo lỗi và không tính điện áp (chưa yêu cầu bắt lỗi nhập chữ). Nhật ký chạy mẫu (dữ liệu người dùng nhập được in đậm):
-
+Kiểm thử bắt buộc cả các **điểm biên** `30.0` và `40.0`, cũng như giá trị lỗi `-5.0` và `115.0`. Nhật ký chạy mẫu:
 
 <pre>
-Nhập giá trị ADC: <b>2500</b>
-Giá trị ADC hợp lệ
-ADC: 2500
-Điện áp: 2.015 V
+Nhập độ ẩm đất (%): <b>30.0</b>
+Phân loại: Đất khô – Cần bật máy bơm
 
-Nhập giá trị ADC: <b>4096</b>
-Giá trị ADC không hợp lệ
+Nhập độ ẩm đất (%): <b>35.5</b>
+Phân loại: Vùng trễ – Giữ nguyên trạng thái bơm
 
-Nhập giá trị ADC: <b>-1</b>
-Giá trị ADC không hợp lệ
+Nhập độ ẩm đất (%): <b>40.0</b>
+Phân loại: Đủ ẩm – Cần tắt máy bơm
+
+Nhập độ ẩm đất (%): <b>-5.0</b>
+Cảnh báo: Giá trị độ ẩm đất ngoài miền hợp lệ [0, 100]!
 </pre>
 
+> **Hàm / cú pháp gợi ý:** `if`, `elif`, `else`, toán tử `<=`, `>=`, `<`, `or`
 
-> **Hàm / cú pháp gợi ý:** `input`, `int`, `if`, `else`, `and`, `toán tử so sánh (>=`, `<=)`, `print`, `f-string (:.3f)`
+### Bài 2 (BT2.2) – Kiểm tra giá trị ADC 12 bit và quy đổi điện áp cảm biến [25 phút]
 
+Viết chương trình nhập số nguyên `ADC_Value`. Nếu `ADC_Value` nằm ngoài đoạn `[0, 4095]`, báo lỗi `Giá trị ADC không hợp lệ`. Nếu hợp lệ, tính `Sensor_Output_V = ADC_Value / 4095 * 3.3` và phân loại mức tín hiệu ngõ ra cảm biến:
+- `< 0.50 V`: `Cảnh báo đứt dây hoặc chập mass cảm biến`
+- `0.50 V <= V <= 3.00 V`: `Tín hiệu cảm biến trong dải đo bình thường`
+- `> 3.00 V`: `Cảnh báo bão hòa tín hiệu ngõ ra`
 
-### Bài 3 (BT2.3) – Thống kê N phép đo nhiệt độ [35 phút]
-
-Viết chương trình đọc số lượng phép đo N (nguyên dương), dùng vòng lặp for nhập lần lượt N giá trị nhiệt độ (°C), sau đó tính tổng, nhiệt độ trung bình và đếm số mẫu lớn hơn 30 °C (không dùng List). Nhật ký chạy mẫu (dữ liệu người dùng nhập được in đậm):
-
+Nhật ký chạy mẫu:
 
 <pre>
-Nhập số lượng phép đo: <b>5</b>
-Nhập nhiệt độ 1 (°C): <b>24.5</b>
-Nhập nhiệt độ 2 (°C): <b>25.0</b>
-Nhập nhiệt độ 3 (°C): <b>31.2</b>
-Nhập nhiệt độ 4 (°C): <b>28.5</b>
-Nhập nhiệt độ 5 (°C): <b>35.0</b>
-Tổng: 144.20 °C
-Trung bình: 28.84 °C
-Số mẫu lớn hơn 30 °C: 2
+Nhập ADC_Value: <b>4500</b>
+Lỗi: Giá trị ADC không hợp lệ (yêu cầu 0..4095).
+
+Nhập ADC_Value: <b>2048</b>
+Sensor_Output_V = 1.6504 V -> Tín hiệu cảm biến trong dải đo bình thường
 </pre>
 
+> **Hàm / cú pháp gợi ý:** `int`, `if`, `elif`, `else`, biểu thức so sánh kép `0 <= adc <= 4095`
 
-> **Hàm / cú pháp gợi ý:** `input`, `int`, `float`, `for`, `range`, `if`, `biến đếm`, `biến tích lũy`, `print`, `f-string (:.2f)`
+### Bài 3 (BT2.3) – Kiểm tra điện áp và dòng điện máy bơm so với định mức [30 phút]
 
-
-### Bài 4 (BT2.4) – Nhập chuỗi ADC đến khi gặp tín hiệu kết thúc [30 phút]
-
-Viết chương trình đọc liên tục các giá trị ADC nguyên cho đến khi người dùng nhập -1 (sentinel kết thúc). Giá trị nằm ngoài miền 0–4095 bị bỏ qua; chỉ cộng và đếm các mẫu hợp lệ. Sau vòng lặp, hiển thị số mẫu hợp lệ, tổng và giá trị trung bình (nếu không có mẫu nào thì thông báo 'Không có mẫu hợp lệ'). Nhật ký chạy mẫu (dữ liệu người dùng nhập được in đậm):
-
+Máy bơm DC 12 V có điện áp định mức `12.0 V` (dải bình thường khi đang chạy: `11.4 – 12.6 V`) và dòng định mức `1.5 A` (dải bình thường khi đang chạy: `1.20 – 1.80 A`). Viết chương trình nhập `Pump_Voltage_V` và `Pump_Current_A` trong trạng thái máy bơm đang được cấp lệnh `ON`, sau đó đánh giá riêng điện áp (`Sụt áp` / `Bình thường` / `Quá áp`) và dòng điện (`Không có dòng – nghi đứt mạch` nếu `I == 0`, `Dòng thấp` nếu `0 < I < 1.20`, `Bình thường` nếu `1.20 <= I <= 1.80`, `Quá dòng – nghi kẹt bơm` nếu `I > 1.80`). Nhật ký chạy mẫu:
 
 <pre>
-Nhập giá trị ADC (-1 để dừng): <b>1000</b>
-Nhập giá trị ADC (-1 để dừng): <b>2000</b>
-Nhập giá trị ADC (-1 để dừng): <b>5000</b>
-Giá trị ADC ngoài miền hợp lệ
-Nhập giá trị ADC (-1 để dừng): <b>3000</b>
-Nhập giá trị ADC (-1 để dừng): <b>-1</b>
-Số mẫu hợp lệ: 3
-Tổng ADC: 6000
-ADC trung bình: 2000.00
+Điện áp máy bơm (V): <b>8.4</b>
+Dòng điện máy bơm (A): <b>1.50</b>
+Đánh giá điện áp : Sụt áp (< 11.4 V)
+Đánh giá dòng điện: Bình thường (1.20 - 1.80 A)
+Kết luận chung   : CẦN KIỂM TRA NGUỒN CẤP
 
-Nhập giá trị ADC (-1 để dừng): <b>-1</b>
-Không có mẫu hợp lệ
+Điện áp máy bơm (V): <b>12.0</b>
+Dòng điện máy bơm (A): <b>0.0</b>
+Đánh giá điện áp : Bình thường (11.4 - 12.6 V)
+Đánh giá dòng điện: Không có dòng – nghi đứt mạch
+Kết luận chung   : CẦN KIỂM TRA MÁY BƠM / CẦU CHÌ
 </pre>
 
+> **Hàm / cú pháp gợi ý:** `if`, `elif`, `else`, `and`, `or`
 
-> **Hàm / cú pháp gợi ý:** `while True`, `input`, `int`, `if`, `else`, `break`, `biến đếm`, `biến tích lũy`, `print`, `f-string`
+### Bài 4 (BT2.4) – Mô phỏng lệnh điều khiển máy bơm có vùng trễ (Hysteresis) [35 phút]
 
+Viết chương trình nhập độ ẩm đất hiện tại `SoilMoisture_pct` (`%`) và trạng thái lệnh bơm ở giờ trước `Prev_Command` (`ON` hoặc `OFF`). Chương trình xác định lệnh điều khiển mới `Pump_Command` theo quy tắc vùng trễ:
+- Nếu `SoilMoisture_pct <= 30.0` → `Pump_Command = "ON"`
+- Nếu `SoilMoisture_pct >= 40.0` → `Pump_Command = "OFF"`
+- Nếu `30.0 < SoilMoisture_pct < 40.0` → `Pump_Command = Prev_Command`
 
-### Bài 5 (BT2.5) – Thống kê ADC hợp lệ và xử lý dữ liệu nhập sai [35 phút]
-
-Mở rộng Bài 4: sử dụng try-except ValueError để bắt lỗi khi người dùng nhập chuỗi không phải số nguyên (báo lỗi và yêu cầu nhập tiếp), loại bỏ giá trị ngoài miền 0–4095, dừng khi gặp -1, đồng thời đếm số mẫu hợp lệ lớn hơn nghiêm ngặt 3000. Nhật ký chạy mẫu (dữ liệu người dùng nhập được in đậm):
-
+Nhật ký chạy mẫu:
 
 <pre>
-Nhập giá trị ADC (-1 để dừng): <b>1000</b>
-Nhập giá trị ADC (-1 để dừng): <b>abc</b>
-Dữ liệu không hợp lệ. Vui lòng nhập số nguyên.
-Nhập giá trị ADC (-1 để dừng): <b>2000</b>
-Nhập giá trị ADC (-1 để dừng): <b>5000</b>
-Giá trị ADC nằm ngoài miền 0-4095.
-Nhập giá trị ADC (-1 để dừng): <b>3500</b>
-Nhập giá trị ADC (-1 để dừng): <b>3000</b>
-Nhập giá trị ADC (-1 để dừng): <b>-1</b>
-Số mẫu hợp lệ: 4
-Tổng ADC: 9500
-ADC trung bình: 2375.00
-Số mẫu lớn hơn 3000: 1
+Độ ẩm đất hiện tại (%): <b>35.0</b>
+Trạng thái bơm trước đó (ON/OFF): <b>ON</b>
+Lệnh điều khiển mới: ON (giữ trạng thái trong vùng trễ)
+
+Độ ẩm đất hiện tại (%): <b>35.0</b>
+Trạng thái bơm trước đó (ON/OFF): <b>OFF</b>
+Lệnh điều khiển mới: OFF (giữ trạng thái trong vùng trễ)
 </pre>
 
+> **Hàm / cú pháp gợi ý:** `.strip().upper()`, `if`, `elif`, `else`
 
-> **Hàm / cú pháp gợi ý:** `while True`, `try`, `except ValueError`, `if`, `or`, `break`, `continue`, `biến đếm/tích lũy`, `print`, `f-string`
+### Bài 5 (BT2.5) – Kiểm tra tính đồng bộ giữa lệnh điều khiển và số đo điện [35 phút]
+
+Viết chương trình nhập `Pump_Command` (`ON`/`OFF`), `Pump_Voltage_V` (`V`) và `Pump_Current_A` (`A`). Kiểm tra tính nhất quán giữa lệnh điều khiển và số đo thực tế tại đầu vào máy bơm:
+- Khi `Pump_Command == "ON"`: hợp lệ nếu `11.4 <= U <= 12.6` và `1.20 <= I <= 1.80`; ngược lại báo bất thường cụ thể (mất dòng `I == 0`, sụt áp, quá dòng...).
+- Khi `Pump_Command == "OFF"`: hợp lệ nếu `U == 0` và `I == 0`; nếu `U > 0` hoặc `I > 0` thì báo `Bất thường: Lệnh OFF nhưng vẫn có điện áp/dòng điện (nghi dính tiếp điểm rơ-le)`.
+
+Nhật ký chạy mẫu:
+
+<pre>
+Lệnh điều khiển (ON/OFF): <b>OFF</b>
+Điện áp máy bơm (V): <b>12.1</b>
+Dòng điện máy bơm (A): <b>1.48</b>
+Trạng thái kiểm tra: BẤT THƯỜNG – Lệnh OFF nhưng vẫn có điện (nghi dính rơ-le)!
+</pre>
+
+> **Hàm / cú pháp gợi ý:** `if`, `elif`, `else`, `and`, `or`, cấu trúc điều kiện lồng nhau
 
 ---
 
-## PHẦN B. BÀI TẬP VỀ NHÀ
+## PHẦN B. BÀI TẬP VỀ NHÀ (TỰ NGHIÊN CỨU)
 
-Củng cố (HW2.1) · Vận dụng (HW2.2) · Cầu nối sang Buổi 3 (HW2.3)
+### Bài tập về nhà 1 (HW2.1 – Củng cố) – Phân loại nhiệt độ môi trường tại trạm
 
+Viết chương trình nhập `Temperature_C` (`°C`). Kiểm tra miền vật lý `[-10, 60] °C` (nếu ngoài miền thì báo `Lỗi cảm biến nhiệt độ`). Nếu hợp lệ, phân loại: `< 20 °C` (`Lạnh`), `20 – 32 °C` (`Bình thường`), `> 32 °C` (`Nhiệt độ cao – tăng tốc độ bốc hơi đất`).
 
-### Bài 1 (HW2.1 – Củng cố) – Thống kê điện áp từ nhiều phép đo
+> **Hàm / cú pháp gợi ý:** `if`, `elif`, `else`
 
-Viết chương trình nhập liên tục các giá trị điện áp (số thực, miền hợp lệ 0–3.3 V) cho đến khi nhập -1 (sentinel). Bỏ qua giá trị ngoài miền; tính số mẫu hợp lệ, tổng, điện áp trung bình và số mẫu lớn hơn 2.5 V. Nhật ký chạy mẫu (dữ liệu người dùng nhập được in đậm):
+### Bài tập về nhà 2 (HW2.2 – Vận dụng) – Cảnh báo sớm tải máy bơm theo tỷ số dòng điện `K_I`
 
+Viết chương trình nhập dòng điện đo được `I` (`A`) khi `Pump_Command = ON`, tính tỷ số `K_I = I / 1.5` và phân loại:
+- `K_I == 0`: `Mất tải / hở mạch`
+- `0 < K_I < 0.80`: `Non tải`
+- `0.80 <= K_I <= 1.20`: `Định mức bình thường`
+- `K_I > 1.20`: `Quá tải – cần ngắt bảo vệ`
 
-<pre>
-Nhập điện áp (-1 để dừng): <b>0.5</b>
-Nhập điện áp (-1 để dừng): <b>1.2</b>
-Nhập điện áp (-1 để dừng): <b>2.8</b>
-Nhập điện áp (-1 để dừng): <b>3.0</b>
-Nhập điện áp (-1 để dừng): <b>3.5</b>
-Điện áp không hợp lệ
-Nhập điện áp (-1 để dừng): <b>-0.2</b>
-Điện áp không hợp lệ
-Nhập điện áp (-1 để dừng): <b>2.0</b>
-Nhập điện áp (-1 để dừng): <b>-1</b>
-Số mẫu hợp lệ: 5
-Tổng điện áp: 9.50 V
-Điện áp trung bình: 1.90 V
-Số mẫu lớn hơn 2.5 V: 2
-</pre>
+> **Hàm / cú pháp gợi ý:** `if`, `elif`, `else`, `f-string (:.2f)`
 
+### Bài tập về nhà 3 (HW2.3 – Cầu nối sang Buổi 03) – Dự đoán trạng thái bơm qua 3 giờ liên tiếp
 
-> **Hàm / cú pháp gợi ý:** `while True`, `input`, `float`, `if`, `or`, `break`, `continue`, `print`, `f-string (:.2f)`
+Từ bài BT2.4, giả sử trạng thái ban đầu là `OFF` và độ ẩm đất tại 3 giờ liên tiếp là `34.0%`, `29.0%`, `35.5%`. Không dùng vòng lặp, hãy viết chương trình cập nhật biến `cmd` tuần tự qua 3 bước và in ra lệnh bơm ở từng giờ (`OFF` → `ON` → `ON`), sau đó nhận xét lý do cần dùng vòng lặp khi xử lý chuỗi 24 giờ.
 
-
-### Bài 2 (HW2.2 – Vận dụng) – Phân loại và thống kê 10 phép đo nhiệt độ
-
-Viết chương trình dùng vòng lặp for đọc 10 giá trị nhiệt độ (°C, không dùng List), phân loại theo quy ước 3 mức riêng của bài (T < 20: LOW; 20 <= T <= 30: NORMAL; T > 30: HIGH), đếm số mẫu mỗi nhóm và tính nhiệt độ trung bình. Nhật ký chạy mẫu (dữ liệu người dùng nhập được in đậm):
-
-
-<pre>
-Nhập nhiệt độ 1 (°C): <b>24.5</b>
-Nhập nhiệt độ 2 (°C): <b>25.0</b>
-Nhập nhiệt độ 3 (°C): <b>31.2</b>
-Nhập nhiệt độ 4 (°C): <b>28.5</b>
-Nhập nhiệt độ 5 (°C): <b>35.0</b>
-Nhập nhiệt độ 6 (°C): <b>29.0</b>
-Nhập nhiệt độ 7 (°C): <b>32.5</b>
-Nhập nhiệt độ 8 (°C): <b>26.0</b>
-Nhập nhiệt độ 9 (°C): <b>38.0</b>
-Nhập nhiệt độ 10 (°C): <b>27.5</b>
-Trung bình: 29.72 °C
-LOW: 0
-NORMAL: 6
-HIGH: 4
-</pre>
-
-
-> **Hàm / cú pháp gợi ý:** `for`, `range(10)`, `input`, `float`, `if`, `elif`, `else`, `biến đếm`, `biến tích lũy`, `print`, `f-string`
-
-
-### Bài 3 (HW2.3 – Cầu nối sang Buổi 3) – Nhận diện lỗi trong bản ghi cảm biến
-
-Mỗi bản ghi cảm biến có cấu trúc chuẩn gồm 3 trường ngăn cách bởi dấu phẩy: sensor_id,temperature,adc (ví dụ ST01,25.6,2500). Hãy phân tích 6 bản ghi sau (chỉ lập bảng và mô tả bằng lời trình tự kiểm tra; chưa yêu cầu viết mã split() hay List):
-
-
-| Bản ghi | Số trường | Trạng thái (Hợp lệ / Thiếu trường / Rỗng / Sai kiểu / Sai miền) | Giải thích |
-| --- | --- | --- | --- |
-| ST01,25.6,2500 |  |  |  |
-| ST02,27.1 |  |  |  |
-| ST03,abc,2500 |  |  |  |
-| ST04,25.0,5000 |  |  |  |
-| ST05,,2500 |  |  |  |
-| ST06,24.5,2500 |  |  |  |
-
-
-> **Hàm / cú pháp gợi ý:** `Tư duy phân tách và kiểm định bản ghi (chuẩn bị cho String`, `split() và List ở Buổi 3)`
+> **Hàm / cú pháp gợi ý:** Biến trạng thái `cmd`, `if – elif – else`
