@@ -136,6 +136,8 @@ print(f"Python thuần (20 lần): {t_py:.4f} s | NumPy (20 lần): {t_np:.4f} s
 
 ## 9.7. Cơ chế Mặt nạ logic (*Boolean Mask*) và toán tử `&`, `|`, `~`
 
+Khi cần trích xuất các mẫu đo thỏa một hay nhiều điều kiện kỹ thuật từ mảng hàng trăm phần tử, việc viết vòng lặp `for` vừa dài dòng vừa làm chậm tính toán. `NumPy` cho phép tạo trực tiếp một mảng kiểu `bool` cùng kích thước gọi là **mặt nạ logic (*Boolean Mask*)**, kết hợp bằng toán tử `&`, `|`, `~` có ngoặc đơn rồi truyền vào ngoặc vuông `arr[mask]` để lọc đồng loạt (tổng quát hóa ở Hình 9.2).
+
 <p align="center"><img src="assets/ch07/fig07_02_boolean_mask_va_loc_du_lieu_numpy.png" alt="Cơ chế lọc dữ liệu bằng Boolean Mask, đa điều kiện và đánh dấu bất thường thống kê" width="780"/></p>
 <p align="center"><em>Hình 9.2: Cơ chế lọc dữ liệu bằng <code>Boolean Mask</code>, quy tắc kết hợp đa điều kiện bằng <code>&amp;</code>, <code>|</code>, <code>~</code> có ngoặc đơn và gắn cờ bất thường <code>2σ</code>.</em></p>
 
