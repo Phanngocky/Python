@@ -20,6 +20,10 @@
 !Thuc_Hanh/data/
 !Thuc_Hanh/data/**
 
+# 3. Thư mục Skill đóng gói (biên soạn giáo trình & vẽ sơ đồ kỹ thuật)
+!skills/
+!skills/**
+
 # Bỏ qua tệp tạm hệ thống / Office / Python
 **/__pycache__/
 **/*.pyc
