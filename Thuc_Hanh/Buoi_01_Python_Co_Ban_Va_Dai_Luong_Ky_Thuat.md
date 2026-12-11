@@ -221,3 +221,4 @@ print("Đạt ngưỡng tắt (>= 40%):", need_pump_off)
   - Kiểm thử đủ trường hợp bình thường và trường hợp biên: `1.5 đ`
   - Trình bày mã rõ ràng và trả lời câu hỏi nhận xét: `1.5 đ`
 - **Phân hóa mức độ:** *Cơ bản* (đúng BT_TL_1.1–BT_TL_1.4) | *Khá* (hoàn thành đủ BT_TL_1.5 và kiểm thử biên) | *Tốt* (trả lời chặt chẽ các câu hỏi nhận xét kỹ thuật) | *Mở rộng* (hoàn thành đầy đủ BT_VN_1.1–BT_VN_1.3).
+- **Định hướng Project cuối kỳ:** Xem trước [Rubric đánh giá Project cuối kỳ (công bố từ đầu học phần)](README.md#rubric-đánh-giá-project-cuối-kỳ) để chủ động lập kế hoạch học tập xuyên suốt 12 buổi.

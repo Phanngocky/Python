@@ -26,3 +26,87 @@ Mỗi tệp `Buoi_XX_...md` chứa đầy đủ **Bài tập thực hành tại 
 | **10** | [MATPLOTLIB – TRỰC QUAN HÓA VÀ PHÂN TÍCH DỮ LIỆU ĐO LƯỜNG](Buoi_10_Matplotlib_Truc_Quan_Hoa_Du_Lieu_Do.md) | [Chương 10 – Matplotlib: Trực quan hóa và phân tích dữ liệu](../Ly_Thuyet/Chuong_10_Matplotlib_Truc_Quan_Hoa_Va_Phan_Tich_Du_Lieu.md) |
 | **11** | [PANDAS – QUẢN LÝ, LỌC VÀ PHÂN TÍCH DỮ LIỆU DẠNG BẢNG](Buoi_11_Pandas_Quan_Ly_Va_Phan_Tich_Du_Lieu_Bang.md) | [Chương 11 – Pandas: Quản lý và phân tích dữ liệu dạng bảng](../Ly_Thuyet/Chuong_11_Pandas_Quan_Ly_Va_Phan_Tich_Du_Lieu_Bang.md) |
 | **12** | [ỨNG DỤNG PYTHON TRONG PHÂN TÍCH, DỰ BÁO VÀ GIẢI QUYẾT BÀI TOÁN KỸ THUẬT](Buoi_12_Tich_Hop_Phan_Tich_Du_Bao_Va_Toi_Uu_Hoa.md) | [Chương 12 – Tích hợp quy trình phân tích, dự báo và ứng dụng kỹ thuật](../Ly_Thuyet/Chuong_12_Tich_Hop_Phan_Tich_Du_Bao_Va_Ung_Dung_Ky_Thuat.md) |
+
+---
+
+## RUBRIC ĐÁNH GIÁ PROJECT CUỐI KỲ
+
+> **Công bố từ đầu học phần** để người học nắm rõ tiêu chí đánh giá và chủ động xây dựng kế hoạch học tập xuyên suốt 12 buổi.
+
+### 1. Cấu trúc đánh giá
+
+| Thành phần | Nội dung | Điểm tối đa |
+| :---: | :--- | :---: |
+| **P1** | Sản phẩm Project | **10,0** |
+| **P2.1** | Vấn đáp và bảo vệ sản phẩm | **8,0** |
+| **P2.2** | Sáng tạo, mở rộng và cải tiến | **2,0** |
+| | **Tổng P2** | **10,0** |
+
+Điểm cuối cùng:
+
+$$
+P = \frac{P1 + P2}{2}
+$$
+
+Trong đó:
+
+$$
+P2 = P_{\text{vấn đáp}} + P_{\text{sáng tạo}}
+$$
+
+### 2. Rubric đánh giá sản phẩm Project (P1 – 10,0 điểm)
+
+| Tiêu chí | Nội dung đánh giá | Điểm |
+| :--- | :--- | :---: |
+| **1. Tạo và quản lý dữ liệu** | Tạo dữ liệu, đọc/ghi tệp, tổ chức cấu trúc dữ liệu | 2,5 |
+| **2. Xây dựng chức năng** | Chương trình có các chức năng đúng yêu cầu, sử dụng hàm và cấu trúc điều khiển phù hợp | 2,0 |
+| **3. Xử lý và phân tích dữ liệu** | Lọc, tìm kiếm, thống kê, tổng hợp và đánh giá dữ liệu | 2,0 |
+| **4. Trực quan hóa dữ liệu** | Biểu đồ chính xác, phù hợp, có nhãn và đơn vị | 1,5 |
+| **5. Tích hợp và hoàn thiện** | Các chức năng liên kết, chương trình chạy ổn định, có kiểm tra lỗi | 2,0 |
+| **Tổng** | | **10,0** |
+
+### 3. Rubric đánh giá năng lực cá nhân qua vấn đáp (P2.1 – 8,0 điểm)
+
+| Tiêu chí | Nội dung đánh giá | Điểm |
+| :--- | :--- | :---: |
+| **Hiểu cấu trúc chương trình** | Giải thích được các thành phần và luồng xử lý | 1,5 |
+| **Hiểu cấu trúc dữ liệu** | Giải thích cách sử dụng List, Dictionary, CSV và các thư viện | 1,5 |
+| **Hiểu thuật toán** | Giải thích được phương pháp tính toán và xử lý dữ liệu | 2,0 |
+| **Phân tích và giải quyết vấn đề** | Phân tích kết quả, nhận diện lỗi và lựa chọn cách xử lý | 1,5 |
+| **Khả năng vận dụng** | Thực hiện thay đổi hoặc bổ sung một yêu cầu nhỏ theo đề nghị của giảng viên | 1,5 |
+| **Tổng** | | **8,0** |
+
+### 4. Rubric đánh giá sáng tạo, mở rộng và cải tiến (P2.2 – 2,0 điểm)
+
+| Tiêu chí | Nội dung đánh giá | Điểm |
+| :--- | :--- | :---: |
+| **Ý tưởng** | Có ý tưởng mở rộng phù hợp với bài toán | 0,50 |
+| **Triển khai** | Chức năng cải tiến thực hiện được | 0,75 |
+| **Hiệu quả** | Có giá trị bổ sung hoặc cải thiện chương trình | 0,50 |
+| **Giải thích, kiểm chứng** | Giải thích được nguyên lý và kết quả | 0,25 |
+| **Tổng** | | **2,00** |
+
+### 5. Ma trận liên hệ giữa nội dung học và năng lực Project
+
+| Nội dung học | Năng lực hình thành | Khả năng vận dụng |
+| :--- | :--- | :--- |
+| Python cơ bản | Viết chương trình | Tạo và kiểm tra dữ liệu |
+| Điều kiện, vòng lặp | Xây dựng logic xử lý | Xử lý nhiều bản ghi |
+| Hàm | Tổ chức chương trình | Xây dựng chức năng độc lập |
+| TXT, CSV | Quản lý dữ liệu | Đọc và lưu dữ liệu |
+| List, Dictionary | Tổ chức dữ liệu | Quản lý dữ liệu theo trạm |
+| Xử lý dữ liệu Python | Tìm kiếm, lọc, thống kê | Phân tích dữ liệu |
+| NumPy | Tính toán trên mảng | Phân tích chuỗi đo |
+| Matplotlib | Trực quan hóa | Biểu diễn dữ liệu |
+| Pandas | Xử lý dữ liệu dạng bảng | Tổng hợp dữ liệu toàn hệ thống |
+| Tích hợp | Giải quyết bài toán tổng thể | Xây dựng Project hoàn chỉnh |
+
+### 6. Các mức độ đánh giá
+
+| Mức độ | Biểu hiện năng lực |
+| :--- | :--- |
+| **Chưa đạt** | Chương trình chưa thực hiện được các chức năng cơ bản |
+| **Đạt** | Hoàn thành các chức năng chính, có thể giải thích một phần |
+| **Khá** | Chương trình hoạt động đúng, tổ chức hợp lý, giải thích được cách xử lý |
+| **Tốt** | Làm chủ chương trình, phân tích được kết quả và xử lý tình huống |
+| **Xuất sắc** | Có khả năng tích hợp, đánh giá và đề xuất cải tiến có giá trị |

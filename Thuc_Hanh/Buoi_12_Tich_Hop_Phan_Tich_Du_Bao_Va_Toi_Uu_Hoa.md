@@ -187,3 +187,4 @@ def export_reports(st_summary, audit_info):
   - Cấu trúc mã nguồn mô-đun (`final_pipeline.py`) chạy khép kín không lỗi: `1.5 đ`
   - Nhận xét kỹ thuật và giới hạn mô hình có căn cứ số liệu: `1.5 đ`
 - **Phân hóa mức độ:** *Cơ bản* (BT_TL_12.1–BT_TL_12.3) | *Khá* (BT_TL_12.4) | *Tốt* (BT_TL_12.5 chạy khép kín + báo cáo có căn cứ) | *Mở rộng* (BT_TL_12.6 Dijkstra + BT_VN_12.2).
+- **Đánh giá bảo vệ Project cuối kỳ:** Thực hiện chấm điểm theo [Rubric đánh giá Project cuối kỳ](README.md#rubric-đánh-giá-project-cuối-kỳ) (`P = (P1 + P2) / 2`, gồm Sản phẩm `P1 = 10`, Vấn đáp `P2.1 = 8` và Sáng tạo/mở rộng `P2.2 = 2`).
