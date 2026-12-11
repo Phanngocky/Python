@@ -91,8 +91,6 @@ Trong bài toán giám sát nhiệt độ cảm biến, ta áp dụng quy ước
 - $30.0 < T \le 40.0\text{ }^\circ\text{C}$ → `WARNING`
 - $T > 40.0\text{ }^\circ\text{C}$ → `HIGH`
 
-Hình 3.1 tóm tắt cơ chế rẽ nhánh bốn mức nhiệt độ, điều kiện kiểm tra miền ADC 12 bit và sự khác biệt giữa phép gán với phép so sánh.
-
 <p align="center"><img src="assets/ch02/fig02_01_phan_loai_nguong_nhiet_do_va_adc.png" alt="Phân loại ngưỡng nhiệt độ 4 mức và kiểm tra miền ADC 12 bit" width="780"/></p>
 <p align="center"><em>Hình 3.1: Phân loại ngưỡng nhiệt độ bốn mức bằng <code>if-elif-else</code>, kiểm tra miền ADC 12 bit và phân biệt <code>=</code> với <code>==</code>.</em></p>
 
