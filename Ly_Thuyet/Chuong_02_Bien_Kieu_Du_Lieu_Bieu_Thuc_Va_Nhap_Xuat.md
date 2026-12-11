@@ -159,11 +159,9 @@ print(f"Voltage: {voltage:.3f} V")
 
 ### 2.7.2. Định dạng chữ số thập phân và căn chỉnh cột
 
-Các bộ định dạng dùng thường xuyên trong báo cáo kỹ thuật:
-- `:.2f` — hiển thị số thực với đúng 2 chữ số sau dấu chấm thập phân (thường dùng cho nhiệt độ °C, dòng điện mA).
-- `:.3f` — hiển thị số thực với đúng 3 chữ số sau dấu chấm thập phân (thường dùng cho điện áp V, công suất W).
-- `:.4f` — hiển thị số thực với đúng 4 chữ số sau dấu chấm thập phân (thường dùng cho dòng điện nhỏ đơn vị A).
-- `:<8` — căn lề trái trong khung rộng 8 ký tự, giúp căn thẳng cột khi in bảng nhiều cảm biến.
+Trong `f-string`, đặc tả định dạng đặt sau dấu hai chấm `:` trong cặp ngoặc nhọn `{biểu_thức:đặc_tả}` gồm hai nhóm tổng quát thường dùng trong báo cáo kỹ thuật:
+- **Định dạng số thực (`:.nf`):** hiển thị số thực với đúng `n` chữ số sau dấu chấm thập phân (ví dụ `:.2f` cho nhiệt độ `°C`, `:.3f` cho điện áp `V`, `:.4f` cho dòng điện nhỏ `A`).
+- **Căn chỉnh độ rộng cột (`:<w`, `:>w`, `:^w`):** căn lề trái (`<`), phải (`>`) hoặc giữa (`^`) trong khung rộng `w` ký tự để căn thẳng hàng khi in bảng nhiều cảm biến (ví dụ `:<8` căn lề trái trong khung 8 ký tự; có thể kết hợp như `{voltage:>8.3f}`).
 
 **Phân biệt giá trị gốc và giá trị hiển thị:** Định dạng `:.2f` hay `:.3f` chỉ làm tròn chuỗi ký tự xuất ra màn hình, **không làm thay đổi giá trị dấu phẩy động gốc đang lưu trong biến**.
 
