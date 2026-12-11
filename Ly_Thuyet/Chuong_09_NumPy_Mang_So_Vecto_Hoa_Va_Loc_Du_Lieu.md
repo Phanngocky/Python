@@ -231,4 +231,4 @@ print(f"Hợp lệ: {int(ok.sum())} (TB={t95[ok].mean():.2f} °C) | Ngoài miề
 
 - **Lỗi thường gặp:** (1) Dùng `and`/`or`/`not` trên mảng; (2) Quên ngoặc đơn quanh từng điều kiện con; (3) Gọi `mean()` khi `mask.sum() == 0`; (4) Tự động xóa mẫu bất thường thống kê khỏi mảng gốc.
 - **Câu hỏi ôn tập:** (1) Vì sao `NumPy` dùng `&`, `|`, `~` thay cho `and`, `or`, `not`? (2) Phân biệt mẫu vượt cảnh báo, mẫu ngoài giới hạn kỹ thuật và mẫu bất thường thống kê? (3) Nêu hai giới hạn của tiêu chí phát hiện bất thường $\mu \pm 2\sigma$?
-- **Thực hành tương ứng:** Buổi 09 (`Thuc_Hanh/Buoi_09/` – `BT9.1`–`BT9.5` & `HW9.1`–`HW9.3`).
+- **Thực hành tương ứng:** [**Buổi 08 – NumPy cơ bản**](../Thuc_Hanh/Buoi_08_NumPy_Co_Ban_Va_Tinh_Toan_Vector_Hoa.md) (`BT_TL_8.1` → `BT_TL_8.5`, `BT_VN_8.1` → `BT_VN_8.3`) và [**Buổi 09 – NumPy: Lọc, phân loại và kiểm tra chất lượng dữ liệu**](../Thuc_Hanh/Buoi_09_NumPy_Loc_Thong_Ke_Va_Phat_Hien_Bat_Thuong.md) (`BT_TL_9.1` → `BT_TL_9.5`, `BT_VN_9.1` → `BT_VN_9.3`).

@@ -8,7 +8,7 @@
 
 ## 4.1. Giới thiệu chương
 
-Ở Chương 2, chương trình đã biết kiểm tra miền và thống kê từng giá trị số rời rạc nhập từ bàn phím. Tuy nhiên, trong hệ thống đo lường và vi điều khiển thực tế, dữ liệu thường được truyền theo từng **bản ghi chuỗi nhiều trường** (ví dụ `"ST01,25.6,2500"`) và cần lưu trữ đồng thời hàng chục hoặc hàng nghìn mẫu đo để tính toán, lọc ngưỡng và phát hiện mã lặp.
+Ở Chương 3, chương trình đã biết kiểm tra miền và thống kê từng giá trị số rời rạc nhập từ bàn phím. Tuy nhiên, trong hệ thống đo lường và vi điều khiển thực tế, dữ liệu thường được truyền theo từng **bản ghi chuỗi nhiều trường** (ví dụ `"ST01,25.6,2500"`) và cần lưu trữ đồng thời hàng chục hoặc hàng nghìn mẫu đo để tính toán, lọc ngưỡng và phát hiện mã lặp.
 
 Chương 4 giới thiệu hai cấu trúc dữ liệu nền tảng của Python: **chuỗi ký tự (`str`)** để chuẩn hóa và tách trường dữ liệu, cùng **danh sách (`list`)** để lưu trữ, cập nhật, duyệt thống kê và quản lý tập mẫu đo nhiều cảm biến.
 
@@ -28,7 +28,7 @@ Sau khi hoàn thành Chương 4, sinh viên có khả năng:
 
 ## 4.3. Kiến thức tiên quyết và Phạm vi kiến thức
 
-- **Kiến thức tiên quyết:** Biến, kiểu dữ liệu (`int`, `float`, `str`, `bool`), `if/elif/else`, `for`, `while`, biến đếm/tích lũy, `try-except ValueError` (Chương 1 và Chương 2).
+- **Kiến thức tiên quyết:** Biến, kiểu dữ liệu (`int`, `float`, `str`, `bool`), `if/elif/else`, `for`, `while`, biến đếm/tích lũy, `try-except ValueError` (Chương 2 và Chương 3).
 - **Phạm vi và giới hạn kiến thức của Chương 4:**
 
 | Nhóm kiến thức | Nội dung cụ thể | Yêu cầu tại Chương 4 |
@@ -43,14 +43,14 @@ Sau khi hoàn thành Chương 4, sinh viên có khả năng:
 
 ### 4.4.1. Bước chuyển từ dữ liệu đơn lẻ sang bản ghi chuỗi nhiều trường
 
-Ở Chương 2, mỗi lần nhập chỉ tiếp nhận một đại lượng số rời rạc (`temp = float(input(...))`). Trong hệ thống đo lường thực tế, vi điều khiển hoặc bộ ghi dữ liệu thường truyền gộp nhiều thông số trên cùng một dòng chuỗi dạng `"ST01,25.6,2500"`. Về bản chất, quy trình xử lý không bỏ kiến thức Chương 2 mà chỉ bổ sung bước làm sạch và tách chuỗi trước bước chuyển kiểu đã học (Bảng 4.1).
+Ở Chương 2 và Chương 3, mỗi lần nhập chỉ tiếp nhận một đại lượng số rời rạc (`temp = float(input(...))`). Trong hệ thống đo lường thực tế, vi điều khiển hoặc bộ ghi dữ liệu thường truyền gộp nhiều thông số trên cùng một dòng chuỗi dạng `"ST01,25.6,2500"`. Về bản chất, quy trình xử lý không bỏ kiến thức Chương 2–3 mà chỉ bổ sung bước làm sạch và tách chuỗi trước bước chuyển kiểu đã học (Bảng 4.1).
 
 | Tiêu chí so sánh | Dữ liệu đơn lẻ (Chương 2–3) | Bản ghi chuỗi nhiều trường (Chương 4) |
 | :--- | :--- | :--- |
 | **Hình dạng đầu vào** | Một giá trị riêng (`"25.6"` hoặc `"2500"`) | Nhiều trường gộp trên 1 dòng ngăn cách bởi dấu phẩy (`"ST01,25.6,2500"`) |
 | **Bước xử lý trước khi tính** | Ép kiểu trực tiếp `float()` / `int()` | Gọi `strip()` → tách trường bằng `split(",")` → kiểm tra đủ trường → mới ép kiểu từng cột |
 | **Rủi ro lỗi mới** | Sai kiểu số (`ValueError`), ngoài miền giá trị | Thêm lỗi thiếu/thừa trường (`IndexError`) và lỗi trường rỗng (`"ST06,,2200"`) |
-| **Vai trò kỹ thuật** | Luyện phép tính và điều kiện trên từng đại lượng | Nền tảng trực tiếp để đọc từng dòng tệp CSV ở Chương 4 |
+| **Vai trò kỹ thuật** | Luyện phép tính và điều kiện trên từng đại lượng | Nền tảng trực tiếp để đọc từng dòng tệp CSV ở Chương 6 |
 
 ```python
 # 1. Chương 2: xử lý một đại lượng đơn lẻ
@@ -317,10 +317,7 @@ if len(valid_temps) > 0:
 
 ## 4.13. Bài tập vận dụng và Thực hành tương ứng
 
-Toàn bộ bộ bài tập thực hành trên lớp (`BT3.1` → `BT3.5`) và bài tập về nhà (`HW3.1` → `HW3.3`) gắn với Chương 4 được đóng gói đầy đủ tại thư mục **`Thuc_Hanh/Buoi_03/`**:
-- **Trên lớp (`03_Class_Exercises.docx`):** `BT3.1` (chuẩn hóa mã cảm biến), `BT3.2` (tách và kiểm tra bản ghi đo), `BT3.3` (quản lý dãy mẫu ADC và tìm `min`/`max` bằng vòng lặp), `BT3.4` (cập nhật danh sách qua từng phương thức), `BT3.5` (tích hợp phân tích 8 bản ghi nhiều cảm biến bằng 3 danh sách song song).
-- **Về nhà (`04_Homework.docx`):** `HW3.1` (phân tích chuỗi có khoảng trắng thừa và kiểm thử 5 dạng lỗi), `HW3.2` (phân tích 10 mẫu nhiệt độ và tạo danh sách lọc `HIGH` giữ nguyên dữ liệu gốc), `HW3.3` (cầu nối sang Hàm: phân tích các nhóm thao tác lặp và viết giả mã quy trình kiểm tra bản ghi, chưa dùng `def`).
-
+Hệ thống bài thực hành gắn trực tiếp với Chương 4 gồm [**Buổi 03 – Cấu trúc lặp và xử lý chuỗi dữ liệu**](../Thuc_Hanh/Buoi_03_Cau_Truc_Lap_Va_Xu_Ly_Chuoi_Du_Lieu.md) (`BT_TL_3.1` → `BT_TL_3.5`, `BT_VN_3.1` → `BT_VN_3.3`) và phần tích hợp chuỗi/danh sách với hàm ở [**Buổi 04**](../Thuc_Hanh/Buoi_04_Chuoi_List_Va_Ham_Trong_Python.md).
 ---
 
 ## 4.14. Tài liệu tham khảo

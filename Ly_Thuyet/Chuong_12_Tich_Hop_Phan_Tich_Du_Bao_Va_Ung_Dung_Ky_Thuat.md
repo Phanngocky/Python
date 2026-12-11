@@ -326,7 +326,7 @@ Kết thúc Chương 12, sinh viên đã đi trọn lộ trình từ lập trìn
 
 ## 12.13. Bài tập thực hành tương ứng
 
-- **Buổi 12 (`Thuc_Hanh/Buoi_12/`):** `BT12.1` (`merge` kiểm tra 3 trường hợp khóa), `BT12.2` (phân tích 3 góc nhìn), `BT12.3` (trung bình trượt `window = 3`), `BT12.4` (tích hợp có hướng dẫn: Hồi quy tuyến tính chia `18/6` + `MAE`), `BT12.5` (mở rộng riêng: `Dijkstra` tính khoảng cách Euclid từ tọa độ `X, Y`) và `HW12.1`–`HW12.3`.
+- **Thực hành tương ứng:** [**Buổi 12 – Ứng dụng Python trong phân tích, dự báo và giải quyết bài toán kỹ thuật**](../Thuc_Hanh/Buoi_12_Tich_Hop_Phan_Tich_Du_Bao_Va_Toi_Uu_Hoa.md) (`BT_TL_12.1` → `BT_TL_12.6`, `BT_VN_12.1` → `BT_VN_12.3`) và [Rubric đánh giá Project cuối kỳ](../Thuc_Hanh/README.md#rubric-đánh-giá-project-cuối-kỳ).
 
 ---
 

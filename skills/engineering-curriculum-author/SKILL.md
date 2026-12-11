@@ -50,7 +50,7 @@ Không chỉ viết lại văn bản — phải chủ động phát hiện đi�
 
 1. **Chính xác khoa học:** Phân biệt rõ định nghĩa, nguyên lý, mô hình lý tưởng vs thực tế, giả thiết mô phỏng và giới hạn áp dụng. Không biến giả thiết ví dụ thành kết luận tổng quát; chỗ chưa đủ cơ sở xác minh phải đánh dấu cần kiểm chứng.
 2. **Sư phạm theo tiến trình:** Ưu tiên luồng **Trực quan → Khái niệm → Nguyên lý → Phân tích → Ví dụ → Vận dụng**. Không đưa công thức/cú pháp khi người học chưa hiểu bài toán. Áp dụng **3 trạng thái kỹ thuật** (*Làm quen trước* → *Học chính thức* → *Vận dụng kế thừa*) và **thang tự chủ M1–M5** (M1 Mã hoàn chỉnh → M2 Tham số → M3 Mã khuyết → M4 Mã khung → M5 Tự thiết kế & phân tích).
-3. **Tinh giản có chiều sâu:** Không lặp ý, không thừa mục, không đưa kiến thức ngoài phạm vi; đồng thời không rút gọn đến mức chỉ còn định nghĩa + cú pháp mà thiếu phân tích bản chất.
+3. **Tinh giản có chiều sâu:** Không lặp ý, không thừa mục, không đưa kiến thức ngoài phạm vi; đồng thời không rút gọn đến mức chỉ còn định nghĩa + cú pháp mà thiếu phân tích bản chất. **Quy tắc khái quát hóa cú pháp:** khi trình bày cú pháp/đặc tả có cùng quy luật (ví dụ `:.2f`, `:.3f`, `:.4f` hay căn lề `:<8`, `:>8`), phải nêu **dạng tổng quát** (`:.nf`, `:<w / :>w / :^w`) kèm ví dụ ngắn trong ngoặc, **không** liệt kê lặp lại thành nhiều gạch đầu dòng giống nhau. Khi sinh viên đã học ngôn ngữ C, có thể bổ sung bảng đối chiếu ngắn ở mức nhận biết sau khi đã giảng cú pháp chuẩn Python.
 4. **Nhất quán toàn học liệu:** Thống nhất thuật ngữ, ký hiệu, đơn vị, tên cột/biến, mã bài tập (`BT_TL_X.Y`, `BT_VN_X.Y`), cách đánh số và liên kết xuyên suốt giữa `Lý thuyết ↔ Thực hành ↔ Hình vẽ ↔ Mã nguồn ↔ Dữ liệu`.
 
 ---

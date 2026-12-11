@@ -266,7 +266,7 @@ Total: 125.00 C
 Average temperature: 25.00 C
 ```
 
-**Phân tích:** Ở Chương 1, việc dùng năm biến rời `t1..t5` giúp ta nắm chắc cơ chế lưu trữ từng đại lượng. Khi số lượng mẫu tăng lên hàng trăm hoặc hàng nghìn lần đo, cách khai báo từng biến sẽ không còn phù hợp — đó là động lực trực tiếp dẫn sang cấu trúc danh sách (`list`) và vòng lặp ở các chương tiếp theo.
+**Phân tích:** Ở Chương 2, việc dùng năm biến rời `t1..t5` giúp ta nắm chắc cơ chế lưu trữ từng đại lượng. Khi số lượng mẫu tăng lên hàng trăm hoặc hàng nghìn lần đo, cách khai báo từng biến sẽ không còn phù hợp — đó là động lực trực tiếp dẫn sang cấu trúc danh sách (`list`) và vòng lặp ở các chương tiếp theo.
 
 ### Ví dụ 2.5: Trình bày bảng kết quả đo của ba cảm biến
 
@@ -318,12 +318,12 @@ ST03     3000     2.418 V
 - Một chương trình Python cơ bản thực hiện tuần tự qua bốn bước: **Nhập (`input`) → Ép kiểu (`int`/`float`) → Tính toán biểu thức → Xuất định dạng (`print` + `f-string`)**.
 - Bốn kiểu dữ liệu nền tảng gồm `int`, `float`, `str`, `bool`; kiểm tra bằng `type()`.
 - Thông số chuẩn dùng xuyên suốt học phần: **ADC 12 bit (`0–4095`), $V_{\text{ref}} = 3.3\text{ V}$, công thức lý tưởng $V = (ADC / 4095) \times 3.3$**.
-- **Bảng kế thừa sang Chương 2 và Buổi thực hành tiếp theo:**
+- **Bảng kế thừa sang Chương 3 – Chương 4 và các buổi thực hành tiếp theo:**
 
-| Nội dung đã hình thành ở Chương 1 | Hạn chế hiện tại | Giải pháp ở Chương 2 – Chương 3 |
+| Nội dung đã hình thành ở Chương 2 | Hạn chế hiện tại | Giải pháp ở Chương 3 – Chương 4 |
 | :--- | :--- | :--- |
-| Chuyển đổi ADC 12 bit và tính công suất | Chưa chặn được `ADC < 0`, `ADC > 4095`, `R = 0` hay nhập chữ `"abc"` | Câu lệnh `if/elif/else` và xử lý ngoại lệ `try/except` (Chương 2) |
-| Tính trung bình 5 mẫu và bảng 3 cảm biến bằng biến rời | Không mở rộng được khi có 100 hoặc 1.000 mẫu đo | Vòng lặp `for/while` (Chương 2) và danh sách `list` (Chương 3) |
+| Chuyển đổi ADC 12 bit và tính công suất | Chưa chặn được `ADC < 0`, `ADC > 4095`, `R = 0` hay nhập chữ `"abc"` | Câu lệnh `if/elif/else` và xử lý ngoại lệ `try/except` (Chương 3) |
+| Tính trung bình 5 mẫu và bảng 3 cảm biến bằng biến rời | Không mở rộng được khi có 100 hoặc 1.000 mẫu đo | Vòng lặp `for/while` (Chương 3) và danh sách `list` (Chương 4) |
 
 ---
 
@@ -339,10 +339,10 @@ ST03     3000     2.418 V
 
 ## 2.12. Bài tập vận dụng và Thực hành tương ứng
 
-Toàn bộ hệ thống bài thực hành trên lớp (`BT1.1` → `BT1.5`) và bài tập về nhà (`HW1.1` → `HW1.3`) gắn trực tiếp với Chương 1 được tổ chức thành gói học liệu hoàn chỉnh tại thư mục **`Thuc_Hanh/Buoi_01/`**:
+Hệ thống bài thực hành gắn trực tiếp với Chương 2 được biên soạn tại [**Buổi 01 – Python cơ bản và các đại lượng kỹ thuật**](../Thuc_Hanh/Buoi_01_Python_Co_Ban_Va_Dai_Luong_Ky_Thuat.md):
 
-- **Thực hành tại lớp (`03_Class_Exercises.docx`):** `BT1.1` (nhập/hiển thị thông tin cảm biến) → `BT1.2` (chuyển đổi ADC 12 bit) → `BT1.3` (định luật Ohm và công suất) → `BT1.4` (trung bình 5 phép đo) → `BT1.5` (bảng kết quả 3 cảm biến).
-- **Bài tập về nhà (`04_Homework.docx`):** `HW1.1` (củng cố chuyển đổi 5 giá trị ADC: `500, 1200, 2000, 2800, 3500` → kết quả tham chiếu `0.403, 0.967, 1.612, 2.256, 2.821 V`), `HW1.2` (phân tích 5 phép đo nhiệt độ), `HW1.3` (cầu nối nhận diện lỗi kiểu dữ liệu và lỗi miền giá trị cho Chương 2).
+- **Thực hành tại lớp:** `BT_TL_1.1` → `BT_TL_1.5` (khai báo trạm & máy bơm, quy đổi ADC 12 bit sang `Sensor_Output_V`, tính công suất tức thời `P = U × I` & tỷ số dòng `K_I`, trung bình 5 mẫu nhiệt độ và phiếu báo cáo đo).
+- **Bài tập về nhà:** `BT_VN_1.1` (Củng cố – khoảng cách Euclide), `BT_VN_1.2` (Mở rộng – điện năng `Wh` khi biết thời gian chạy thực tế), `BT_VN_1.3` (Cầu nối – làm quen biểu thức so sánh ngưỡng `30% / 40%` cho Chương 3).
 
 ---
 

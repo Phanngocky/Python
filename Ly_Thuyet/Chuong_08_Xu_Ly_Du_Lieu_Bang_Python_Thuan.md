@@ -154,4 +154,4 @@ Tổng chiều dài các nhánh cáp vuông góc : L(a*) = 80.0 m
 
 - **Lỗi thường gặp:** (1) Sắp xếp riêng danh sách `temps` mà không sắp xếp kèm `station_ids` khiến lệch cặp dữ liệu; (2) Quên kiểm tra `len(records) > 0` trước khi gọi `max()` hoặc chia trung bình; (3) Nhầm trung bình cộng (*mean*) với trung vị (*median*) trong bài toán tuyến cáp ngang tối ưu.
 - **Câu hỏi ôn tập:** (1) Vì sao dùng `List of Dictionaries` an toàn hơn 3 danh sách song song khi sắp xếp? (2) Phân biệt `list.sort()` và `sorted()`? (3) Vì sao nghiệm tối ưu của $L(a) = \sum |y_i - a|$ là trung vị chứ không phải trung bình cộng?
-- **Thực hành tương ứng:** Buổi 07 (`Thuc_Hanh/Buoi_07/` – `BT7.1`–`BT7.5`, bài mở rộng tuyến cáp ngang tối ưu 12 trạm & `HW7.1`–`HW7.3`).
+- **Thực hành tương ứng:** [**Buổi 07 – Xử lý dữ liệu bằng Python thuần**](../Thuc_Hanh/Buoi_07_Xu_Ly_Du_Lieu_Bang_Python_Thuan.md) (`BT_TL_7.1` → `BT_TL_7.5` và `BT_VN_7.1` → `BT_VN_7.3`).

@@ -233,10 +233,7 @@ print(f"Điện áp trung bình: {calculate_average_voltage(sensors):.3f} V")
 
 ## 7.13. Bài tập vận dụng và Thực hành tương ứng
 
-Toàn bộ bộ bài tập thực hành tại lớp (`BT7.1` → `BT7.5`), bài tập về nhà (`HW7.1` → `HW7.3`) và tệp dữ liệu mẫu (`data/sensor_log.txt`) được đóng gói tại **`Thuc_Hanh/Buoi_07/`**:
-- **Trên lớp (`03_Class_Exercises.docx`):** `BT7.1` (tạo và truy xuất `dict` 1 cảm biến), `BT7.2` (cập nhật, thêm, xóa `pop()` và duyệt `items()`), `BT7.3` (`List of Dictionaries` 6 bản ghi), `BT7.4` (`Nested Dictionary` cập nhật `ST01`/`ST03`, thêm `ST06` và lọc), `BT7.5` (tích hợp bộ 5 hàm trên `Nested Dictionary`).
-- **Về nhà (`04_Homework.docx`):** `HW7.1` (quản lý 7 cảm biến, cập nhật `ST02`, thêm `ST08`, bổ sung `voltage_v`), `HW7.2` (đọc `data/sensor_log.txt`, kiểm định 4 tầng và tạo `List of Dictionaries`), `HW7.3` (cầu nối sang Buổi 08 `NumPy`: phân tích 4 cảm biến × 10 lần đo dạng `dict` chứa `list`).
-
+Hệ thống bài thực hành gắn trực tiếp với Chương 7 được biên soạn tại [**Buổi 06 – Dictionary và tổ chức dữ liệu nhiều cảm biến**](../Thuc_Hanh/Buoi_06_Dictionary_Va_To_Chuc_Du_Lieu_Cam_Bien.md) (`BT_TL_6.1` → `BT_TL_6.5` và `BT_VN_6.1` → `BT_VN_6.3`).
 ---
 
 ## 7.14. Tài liệu tham khảo

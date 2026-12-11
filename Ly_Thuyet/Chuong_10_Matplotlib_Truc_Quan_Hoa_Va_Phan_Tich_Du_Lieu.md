@@ -328,7 +328,7 @@ with open("output/bt10_5_monitoring_report.txt", "w", encoding="utf-8") as f:
 
 ## 10.11. Bài tập thực hành tương ứng
 
-- **Buổi 10 (`Thuc_Hanh/Buoi_10_Matplotlib_Truc_Quan_Hoa_Du_Lieu_Do.md`):** `BT10.1` (Line 24h), `BT10.2` (3 đại lượng trên `subplots(3, 1)`), `BT10.3` (so sánh 3 trạm Line + Bar), `BT10.4` (Histogram 288 mẫu so sánh `bins`), `BT10.5` (đồ thị giám sát tách mẫu lỗi + lưu ảnh PNG & báo cáo `TXT`) và `HW10.1`–`HW10.3`.
+- **Thực hành tương ứng:** [**Buổi 10 – Matplotlib: Trực quan hóa và phân tích dữ liệu đo lường**](../Thuc_Hanh/Buoi_10_Matplotlib_Truc_Quan_Hoa_Du_Lieu_Do.md) (`BT_TL_10.1` → `BT_TL_10.5` và `BT_VN_10.1` → `BT_VN_10.3`).
 
 ---
 

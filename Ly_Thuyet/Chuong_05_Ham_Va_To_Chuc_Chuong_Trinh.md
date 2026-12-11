@@ -273,10 +273,7 @@ main()
 
 ## 5.13. Bài tập vận dụng và Thực hành tương ứng
 
-Toàn bộ bộ bài tập thực hành trên lớp (`BT4.1` → `BT4.5`) và bài tập về nhà (`HW4.1` → `HW4.3`) gắn với Chương 5 được đóng gói đầy đủ tại thư mục **`Thuc_Hanh/Buoi_04/`**:
-- **Trên lớp (`03_Class_Exercises.docx`):** `BT4.1` (hàm `adc_to_voltage`), `BT4.2` (hoàn thiện mã khuyết hàm `classify_voltage`), `BT4.3` (hàm `count_alerts` với hai ngưỡng `30 °C` và `35 °C`), `BT4.4` (bộ 4 hàm thống kê `calculate_total`, `calculate_average`, `find_max`, `find_min`), `BT4.5` (tích hợp 4 hàm trong `main()` phân tích 6 mẫu ADC).
-- **Về nhà (`04_Homework.docx`):** `HW4.1` (mở rộng bộ hàm phân tích 8 mẫu ADC và kiểm thử danh sách rỗng), `HW4.2` (chuyển hóa quy trình kiểm định 7 bản ghi cảm biến từ Buổi 03 thành 4 hàm kiểm tra độc lập), `HW4.3` (cầu nối sang Buổi 05: thiết kế sơ đồ phân rã hàm và chỉ ra các hàm tái sử dụng khi đọc TXT/CSV).
-
+Hệ thống bài thực hành gắn trực tiếp với Chương 5 được biên soạn tại [**Buổi 04 – Chuỗi, List và Hàm trong Python**](../Thuc_Hanh/Buoi_04_Chuoi_List_Va_Ham_Trong_Python.md) (`BT_TL_4.1` → `BT_TL_4.5` và `BT_VN_4.1` → `BT_VN_4.3`).
 ---
 
 ## 5.14. Tài liệu tham khảo

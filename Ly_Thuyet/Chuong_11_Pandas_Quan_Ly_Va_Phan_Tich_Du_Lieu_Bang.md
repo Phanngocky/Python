@@ -258,7 +258,7 @@ dataset.to_csv("output/sensor_dataset.csv", index=False)
 
 ## 11.12. Bài tập thực hành tương ứng
 
-- **Buổi 11 (`Thuc_Hanh/Buoi_11/`):** `BT11.1` (tạo `DataFrame` từ `Dictionary`, kế thừa Lab 9), `BT11.2` (khảo sát `measurements.csv` 288 bản ghi), `BT11.3` (lọc đa điều kiện, sắp xếp, `idxmax()`, xuất CSV), `BT11.4` (tỷ lệ thiếu theo trạm trên `measurements_missing.csv` & `groupby`), `BT11.5` (xuất `temperature_warning.csv` & `sensor_summary.csv`) và `HW11.1`–`HW11.3`.
+- **Thực hành tương ứng:** [**Buổi 11 – Pandas: Quản lý, lọc và phân tích dữ liệu dạng bảng**](../Thuc_Hanh/Buoi_11_Pandas_Quan_Ly_Va_Phan_Tich_Du_Lieu_Bang.md) (`BT_TL_11.1` → `BT_TL_11.5` và `BT_VN_11.1` → `BT_VN_11.3`).
 
 ---
 

@@ -359,7 +359,7 @@ if valid_count > 0:
 
 ## 6.9. Phân tích kết quả và ý nghĩa kỹ thuật
 
-- Với bộ 8 bản ghi mẫu của `BT5.5` (`ST03` có nhiệt độ `"abc"` sai kiểu, `ST04` có `ADC = 4200` vượt `4095`), chương trình giữ lại đúng **6 bản ghi hợp lệ** (`ST01, ST02, ST05, ST06, ST07, ST08`) và loại **2 bản ghi lỗi**.
+- Với bộ 8 bản ghi mẫu của `BT_TL_5.5` (`ST03` có nhiệt độ `"abc"` sai kiểu, `ST04` có `ADC = 4200` vượt `4095`), chương trình giữ lại đúng **6 bản ghi hợp lệ** (`ST01, ST02, ST05, ST06, ST07, ST08`) và loại **2 bản ghi lỗi**.
 - Thống kê trên 6 bản ghi hợp lệ cho: nhiệt độ trung bình `28.32 °C` (`28.3167 °C`), nhỏ nhất `24.80 °C`, lớn nhất `32.40 °C`, `2` phép đo lớn hơn `30 °C`; `ADC` trung bình `2419.17` (`14515 / 6`), tương ứng điện áp trung bình **`1.950 V`** (`1.949512 V`).
 - Lưu ý: `ADC = 0` (tương ứng `0.000 V`) là **giá trị hợp lệ** thuộc biên dưới của bộ ADC 12 bit, không được xếp vào nhóm lỗi.
 
@@ -408,10 +408,7 @@ if valid_count > 0:
 
 ## 6.13. Bài tập vận dụng và Thực hành tương ứng
 
-Toàn bộ bộ bài tập thực hành tại lớp (`BT5.1` → `BT5.5`), bài tập về nhà (`HW5.1` → `HW5.3`) và thư mục tệp dữ liệu mẫu (`data/`) gắn với Chương 6 được đóng gói đầy đủ tại **`Thuc_Hanh/Buoi_05/`**:
-- **Trên lớp (`03_Class_Exercises.docx`):** `BT5.1` (đọc `voltage.txt` bằng `read()` vs `readline()`), `BT5.2` (đọc từng dòng `temperature.txt` và thống kê 10 mẫu), `BT5.3` (đọc `adc_measurements.csv` và tính điện áp 8 cảm biến), `BT5.4` (lọc 8 bản ghi trong `sensor_log_bt54.csv` thành 4 hợp lệ / 4 lỗi), `BT5.5` (tổng hợp đọc `sensor_log_bt55.csv` và xuất báo cáo `sensor_report.txt`).
-- **Về nhà (`04_Homework.docx`):** `HW5.1` (đọc `adc_data.txt` và ghi `adc_report.txt`), `HW5.2` (tách `sensor_data_hw52.csv` thành `valid_data.csv` và `invalid_data.txt`), `HW5.3` (cầu nối sang Buổi 06: thiết kế phân rã chương trình xử lý tệp thành các chức năng độc lập).
-
+Hệ thống bài thực hành gắn trực tiếp với Chương 6 được biên soạn tại [**Buổi 05 – Đọc, ghi và xử lý tệp TXT, CSV**](../Thuc_Hanh/Buoi_05_Doc_Ghi_Va_Xu_Ly_Tep_TXT_CSV.md) (`BT_TL_5.1` → `BT_TL_5.5` và `BT_VN_5.1` → `BT_VN_5.3`).
 ---
 
 ## 6.14. Tài liệu tham khảo

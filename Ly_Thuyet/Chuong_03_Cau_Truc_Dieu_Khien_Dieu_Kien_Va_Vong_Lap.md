@@ -332,10 +332,7 @@ else:
 
 ## 3.13. Bài tập vận dụng và Thực hành tương ứng
 
-Toàn bộ bộ bài tập thực hành trên lớp (`BT2.1` → `BT2.5`) và bài tập về nhà (`HW2.1` → `HW2.3`) gắn với Chương 3 được đóng gói đầy đủ tại thư mục **`Thuc_Hanh/Buoi_02/`**:
-- **Trên lớp (`03_Class_Exercises.docx`):** `BT2.1` (phân loại nhiệt độ 4 mức), `BT2.2` (kiểm tra miền ADC 12 bit), `BT2.3` (thống kê $N$ phép đo với `for`), `BT2.4` (nhập ADC với sentinel `-1`), `BT2.5` (tích hợp `while` + `try-except ValueError` + lọc miền + thống kê).
-- **Về nhà (`04_Homework.docx`):** `HW2.1` (thống kê chuỗi điện áp `0–3.3 V` với sentinel `-1`), `HW2.2` (phân loại 3 mức và thống kê 10 phép đo nhiệt độ), `HW2.3` (cầu nối sang Chương 3: phân tích 6 bản ghi chuỗi dạng `ST01,25.6,2500` mà chưa cần dùng `split()`).
-
+Hệ thống bài thực hành gắn trực tiếp với Chương 3 gồm [**Buổi 02 – Cấu trúc điều kiện và xử lý logic**](../Thuc_Hanh/Buoi_02_Cau_Truc_Dieu_Kien_Va_Xu_Ly_Logic.md) (`BT_TL_2.1` → `BT_TL_2.5`, `BT_VN_2.1` → `BT_VN_2.3`) và [**Buổi 03 – Cấu trúc lặp và xử lý chuỗi dữ liệu**](../Thuc_Hanh/Buoi_03_Cau_Truc_Lap_Va_Xu_Ly_Chuoi_Du_Lieu.md) (`BT_TL_3.1` → `BT_TL_3.5`, `BT_VN_3.1` → `BT_VN_3.3`).
 ---
 
 ## 3.14. Tài liệu tham khảo
