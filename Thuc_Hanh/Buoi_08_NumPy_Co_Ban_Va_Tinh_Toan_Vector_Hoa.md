@@ -119,7 +119,7 @@ Sau buổi học, sinh viên có khả năng:
 
 ### BT_VN_8.1 (Bài A – Củng cố (bắt buộc)) – Đổi đơn vị nhiệt độ `°C` sang `K` và `°F`
 - **Mục tiêu:** Củng cố tính toán vectơ hóa và cơ chế `Broadcasting` giữa mảng và số vô hướng.
-- **Yêu cầu & Kiểm thử:** Tính `temp_k = temp + 273.15` và `temp_f = temp * 9 / 5 + 32`, in 5 mẫu đầu và giá trị trung bình của mỗi mảng (kiểm chứng `temp_k.mean() == temp.mean() + 273.15`).
+- **Yêu cầu & Kiểm thử:** Tính `temp_k = temp + 273.15` và `temp_f = temp * 9 / 5 + 32`, in 5 mẫu đầu và giá trị trung bình của mỗi mảng (kiểm chứng `np.isclose(temp_k.mean(), temp.mean() + 273.15)` (không dùng `==` trực tiếp cho số thực dấu phẩy động`).
 - **Câu hỏi nhận xét:** Vì sao ta không cần tạo một mảng 288 phần tử chứa toàn số `273.15` trước khi cộng với `temp`?
 
 > **Hàm / cú pháp gợi ý:** Broadcasting, phép toán `+`, `*`, `/`, cắt lát `[:5]`

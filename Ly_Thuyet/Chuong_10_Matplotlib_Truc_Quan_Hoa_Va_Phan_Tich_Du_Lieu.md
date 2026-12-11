@@ -1,7 +1,7 @@
 # CHƯƠNG 10: MATPLOTLIB – TRỰC QUAN HÓA VÀ PHÂN TÍCH DỮ LIỆU KỸ THUẬT
 
 > **Phần III:** Xử lý dữ liệu số và trực quan hóa  
-> **Liên kết thực hành:** Buổi 10 (`Thuc_Hanh/Buoi_10/`)  
+> **Liên kết thực hành:** Buổi 10 ([`Buoi_10`](../Thuc_Hanh/Buoi_10_Matplotlib_Truc_Quan_Hoa_Du_Lieu_Do.md))  
 > **Ngữ cảnh xuyên suốt:** Biểu diễn, hiệu chỉnh và diễn giải dữ liệu đo của hệ thống 12 trạm cảm biến (`S01`–`S12`, 24 thời điểm/trạm = 288 bản ghi), tín hiệu điện áp hình sin và xung số `3.3 V`, kết hợp trực tiếp mặt nạ lọc `NumPy` từ Chương 9.
 
 ---
@@ -10,7 +10,7 @@
 
 Sau Chương 9, người lập trình đã có thể tính trung bình, độ lệch chuẩn và đếm số mẫu vượt ngưỡng bằng `NumPy`. Tuy nhiên, **các con số thống kê đơn lẻ dễ che giấu đặc điểm vật lý quan trọng của tín hiệu đo**: hai chuỗi nhiệt độ có thể cùng trung bình `27.5 °C`, nhưng một chuỗi ổn định suốt ngày còn chuỗi kia dao động mạnh từ `22 °C` ban đêm lên `36 °C` buổi trưa kèm một xung nhiễu `62 °C`.
 
-**Matplotlib** (phát triển từ năm 2003, mô phỏng phong cách tập lệnh đồ họa khoa học của MATLAB trong Python; cài đặt bằng `pip install matplotlib`) là thư viện chuẩn để trực quan hóa dữ liệu đo lường. Chương 10 hướng dẫn đầy đủ từ **phân cấp đối tượng (`Figure` → `Axes` → `Plot`)**, cú pháp chi tiết của `plot(x, y, format_string, **kwargs)`, bảng hiệu chỉnh màu/đường/điểm đánh dấu, tổ chức nhiều đồ thị (`figure()`, `subplot(m, n, p)` và `subplots(m, n)`), các hàm vẽ chuyên dụng (`bar`, `scatter`, `step`, `pie`, `hist`), chú thích mũi tên (`annotate`) cho đến đồ thị giám sát tách mẫu lỗi và xuất tệp ảnh `savefig()`.
+**Matplotlib** (phát triển từ năm 2003, mô phỏng phong cách tập lệnh đồ họa khoa học của MATLAB trong Python; cài đặt bằng `pip install matplotlib`) là thư viện chuẩn để trực quan hóa dữ liệu đo lường. Chương 10 hướng dẫn đầy đủ từ **phân cấp đối tượng (`Figure` → `Axes` → `Artists` (`Line2D`, `Patch`, `Collection`, `Text`, `Annotation`))**, cú pháp chi tiết của `plot(x, y, format_string, **kwargs)`, bảng hiệu chỉnh màu/đường/điểm đánh dấu, tổ chức nhiều đồ thị (`figure()`, `subplot(m, n, p)` và `subplots(m, n)`), các hàm vẽ chuyên dụng (`bar`, `scatter`, `step`, `pie`, `hist`), chú thích mũi tên (`annotate`) cho đến đồ thị giám sát tách mẫu lỗi và xuất tệp ảnh `savefig()`.
 
 ---
 
@@ -154,10 +154,10 @@ axes[0].plot(hours, s01["Temperature_C"], color="#DC2626", marker="o", ms=4.5, l
 axes[0].set_title("Trạm S01: Biến thiên Nhiệt độ, Độ ẩm đất và Dòng điện máy bơm (24 giờ)")
 axes[0].set_ylabel("Nhiệt độ (°C)"); axes[0].grid(True, linestyle="--", alpha=0.5)
 
-axes[1].plot(hours, s01["Humidity_pct"], color="#0284C7", marker="s", ms=4.5, lw=2.0)
+axes[1].plot(hours, s01["SoilMoisture_pct"], color="#0284C7", marker="s", ms=4.5, lw=2.0)
 axes[1].set_ylabel("Độ ẩm đất (%)"); axes[1].grid(True, linestyle="--", alpha=0.5)
 
-axes[2].plot(hours, s01["Current_A"], color="#D97706", marker="^", ms=5.0, lw=2.0)
+axes[2].plot(hours, s01["Pump_Current_A"], color="#D97706", marker="^", ms=5.0, lw=2.0)
 axes[2].set_ylabel("Dòng điện bơm (A)"); axes[2].set_xlabel("Thời điểm đo trong ngày (giờ)")
 axes[2].set_xticks(range(0, 24, 2)); axes[2].grid(True, linestyle="--", alpha=0.5)
 
@@ -166,7 +166,7 @@ fig.savefig("output/bt10_2_three_quantities_s01.png")
 plt.close(fig)
 ```
 
-**Phân tích kỹ thuật:** Khi nhiệt độ tăng cao vào khung giờ trưa, **độ ẩm đất** giảm xuống dưới ngưỡng tưới (`45%`), bộ điều khiển lập tức kích hoạt máy bơm (`Pump_Status = ON`) khiến **dòng điện tiêu thụ** nhảy từ mức chờ (`0.05 A`) lên `0.8–1.1 A` — mối liên hệ trực tiếp giữa cảm biến môi trường và tải công suất hiện rõ nhờ dùng chung trục hoành `sharex=True`.
+**Phân tích kỹ thuật:** Khi nhiệt độ tăng cao vào khung giờ trưa, **độ ẩm đất** giảm xuống dưới ngưỡng tưới (`45%`), bộ điều khiển lập tức kích hoạt máy bơm (`Pump_Command = ON`) khiến **dòng điện tiêu thụ** nhảy từ mức chờ (`0.00 A (khi `OFF`)`) lên `0.8–1.1 A` — mối liên hệ trực tiếp giữa cảm biến môi trường và tải công suất hiện rõ nhờ dùng chung trục hoành `sharex=True`.
 
 ---
 
@@ -199,12 +199,12 @@ axes[0, 0].axhline(df["Temperature_C"].mean(), color="#DC2626", ls="--", lw=1.6)
 axes[0, 0].set_title("1. Bar: Nhiệt độ TB 12 trạm")
 
 # 2. Scatter + Annotate: quan hệ Nhiệt độ - Điện áp (288 mẫu)
-axes[0, 1].scatter(df["Current_A"], df["Voltage_V"], color="#0D9488", alpha=0.72)
-idx_m = int(df["Current_A"].idxmax())
-im, vm = df.loc[idx_m, "Current_A"], df.loc[idx_m, "Voltage_V"]
+axes[0, 1].scatter(df["Pump_Current_A"], df["Pump_Voltage_V"], color="#0D9488", alpha=0.72)
+idx_m = int(df["Pump_Current_A"].idxmax())
+im, vm = df.loc[idx_m, "Pump_Current_A"], df.loc[idx_m, "Pump_Voltage_V"]
 axes[0, 1].annotate(f"Tải cực đại ({im:.2f}A, {vm:.2f}V)", xy=(im, vm), xytext=(0.45, 1.158),
                     arrowprops=dict(arrowstyle="->", color="#DC2626", lw=1.6))
-axes[0, 1].set_title("2. Scatter: Dòng điện – Điện áp (Đặc tuyến nguồn)")
+axes[0, 1].set_title("2. Scatter: Dòng điện – Điện áp (Biểu đồ quan hệ điện áp – dòng điện tại đầu vào máy bơm)")
 
 # 3. Step Plot: tín hiệu xung vuông số 0 / 3.3 V
 t_clk = np.arange(0, 12)
@@ -301,7 +301,7 @@ with open("output/bt10_5_monitoring_report.txt", "w", encoding="utf-8") as f:
 
 | Lỗi thường gặp | Nguyên nhân | Cách khắc phục |
 | :--- | :--- | :--- |
-| Vẽ chung `Temperature_C`, `Humidity_pct`, `Current_A` trên một trục tung | Chênh lệch thang đo quá lớn (`50 %` vs `1.0 A`) | Dùng `plt.subplots(3, 1, sharex=True)` tạo trục riêng cho từng đại lượng |
+| Vẽ chung `Temperature_C`, `SoilMoisture_pct`, `Pump_Current_A` trên một trục tung | Chênh lệch thang đo quá lớn (`50 %` vs `1.0 A`) | Dùng `plt.subplots(3, 1, sharex=True)` tạo trục riêng cho từng đại lượng |
 | Ảnh lưu bằng `savefig()` bị trắng tinh | Gọi `plt.show()` trước `plt.savefig()` làm xóa bộ đệm vẽ | Luôn gọi `fig.savefig(...)` **trước** `plt.show()` (hoặc `plt.close(fig)`) |
 | Nhãn chú thích `annotate()` đè lên dữ liệu hoặc `legend()` | Không chọn vùng trống cho `xytext` | Đặt `xytext` vào khoảng trống trên đồ thị và kiểm tra lại ảnh xuất |
 | Đường đồ thị nối thẳng qua điểm cảm biến hỏng (`62 °C`) | Vẽ trực tiếp mảng thô chưa tách mặt nạ hợp lệ | Vẽ `plot` trên `arr[valid_m]` và vẽ `scatter` riêng cho `arr[~valid_m]` |
@@ -309,9 +309,45 @@ with open("output/bt10_5_monitoring_report.txt", "w", encoding="utf-8") as f:
 
 ---
 
+
+### Tô vùng trễ với `axhspan()`, tách điểm lỗi bằng `np.nan` và tạo thư mục xuất ảnh
+
+1. **Tô vùng trễ `30% – 40%` trên biểu đồ độ ẩm đất:** Kết hợp `ax.axhline()` và `ax.axhspan()` giúp trực quan hóa ngay hai ngưỡng điều khiển:
+
+```python
+from pathlib import Path
+import numpy as np
+import matplotlib.pyplot as plt
+
+Path("output").mkdir(exist_ok=True)
+hours = np.arange(24)
+soil = np.array([36.0, 34.5, 33.0, 31.2, 29.4, 33.8, 38.5, 41.2, 39.0, 36.8, 34.5, 32.0,
+                 29.6, 34.0, 38.2, 41.5, 39.5, 37.0, 35.2, 33.6, 32.1, 30.8, 29.8, 34.2])
+
+fig, ax = plt.subplots(figsize=(8, 4))
+ax.plot(hours, soil, marker="o", label="SoilMoisture_pct (%)")
+ax.axhline(30, color="red", linestyle="--", label="Ngưỡng bật (30%)")
+ax.axhline(40, color="green", linestyle="--", label="Ngưỡng tắt (40%)")
+ax.axhspan(30, 40, color="orange", alpha=0.15, label="Vùng trễ 30%–40%")
+ax.set_xlabel("Thời gian (giờ)")
+ax.set_ylabel("Độ ẩm đất (%)")
+ax.legend()
+fig.savefig("output/soil_hysteresis.png", dpi=150, bbox_inches="tight")
+```
+
+2. **Tách mẫu lỗi bằng `np.nan` để không nối đường qua điểm lỗi:** Nếu dùng mặt nạ xóa trực tiếp phần tử lỗi khỏi mảng trước khi vẽ `plot()`, Matplotlib sẽ tự nối thẳng hai điểm hợp lệ hai bên qua vị trí lỗi. Cách chuẩn là gán `np.nan` tại vị trí lỗi để ngắt đường, sau đó đánh dấu điểm lỗi bằng `scatter()`:
+
+```python
+y_plot = soil.copy()
+y_plot[10] = np.nan  # Ngắt đường tại vị trí mẫu lỗi
+ax.plot(hours, y_plot)
+```
+
+> **Lưu ý về Histogram và phạm vi biểu đồ:** `ax.hist()` mặc định biểu diễn **tần số (số mẫu)** trong từng khoảng chia (*bins*); chỉ khi truyền `density=True` trục tung mới là mật độ xác suất. Trong phạm vi Buổi 10, sinh viên cần nắm chắc `Line`, `Bar`, `Scatter`, `Histogram`, `Subplots`, `axhline`, `axhspan`, `annotate`, `savefig`; các biểu đồ `Pie` và `Step` thuộc phần đọc thêm.
+
 ## 10.9. Tổng kết kiến thức và Liên kết kế thừa
 
-- **`Matplotlib`** tổ chức theo ba tầng `Figure` → `Axes` → `Plot`, hỗ trợ đầy đủ 6 dạng biểu đồ kỹ thuật (`plot`, `bar`, `scatter`, `step`, `pie`, `hist`), `subplots`, `annotate`, `axhline` và `savefig`.
+- **`Matplotlib`** tổ chức theo ba tầng `Figure` → `Axes` → `Artists` (`Line2D`, `Patch`, `Collection`, `Text`, `Annotation`), hỗ trợ đầy đủ 6 dạng biểu đồ kỹ thuật (`plot`, `bar`, `scatter`, `step`, `pie`, `hist`), `subplots`, `annotate`, `axhline` và `savefig`.
 - **Cầu nối sang Chương 11 (`Pandas`):** Khi phải đồng thời lọc theo mã trạm, xử lý giá trị thiếu `NaN`, sắp xếp và tổng hợp bảng 7 cột trên 288 bản ghi trước khi vẽ, ta chuyển sang quản lý dữ liệu dạng bảng bằng **`Pandas`** ở Chương 11.
 
 ---

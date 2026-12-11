@@ -1,7 +1,7 @@
 # CHƯƠNG 5: HÀM VÀ TỔ CHỨC CHƯƠNG TRÌNH THÀNH CÁC MÔ-ĐUN
 
 > **Thời lượng dự kiến:** 1 giờ lên lớp (chốt cốt lõi & thảo luận) / 3 giờ tự học trước ở nhà (Lớp học đảo ngược)  
-> **Liên kết thực hành:** Buổi 04 (`Thuc_Hanh/Buoi_04/`) và tái cấu trúc nâng cao tại Buổi 06 (`Thuc_Hanh/Buoi_06/`)  
+> **Liên kết thực hành:** Buổi 04 ([`Buoi_04`](../Thuc_Hanh/Buoi_04_Chuoi_List_Va_Ham_Trong_Python.md)) và tổ chức dữ liệu nhiều trạm tại Buổi 06 (`Thuc_Hanh/Buoi_06/`)  
 > **Ngữ cảnh xuyên suốt:** Đóng gói các tác vụ kỹ thuật (chuyển đổi ADC 12 bit sang điện áp, phân loại trạng thái điện áp, đếm cảnh báo vượt ngưỡng, tính thống kê và kiểm định bản ghi cảm biến) thành các hàm độc lập có thể kiểm thử và tái sử dụng.
 
 ---
@@ -151,7 +151,7 @@ else:
     print("Không có dữ liệu để tính trung bình")
 ```
 
-**Kết quả:** `total = 106.9`, `106.9 / 4 = 26.725`; theo quy tắc làm tròn chẵn IEEE 754 của định dạng `:.2f` trong Python, chương trình hiển thị `Nhiệt độ trung bình: 26.72 °C`. Khi gọi `calculate_average([])`, hàm trả về `None` và hiển thị thông báo không có dữ liệu.
+**Kết quả:** `total = 106.9`, `106.9 / 4 = 26.735`; theo quy tắc làm tròn chẵn IEEE 754 của định dạng `:.2f` trong Python, chương trình hiển thị `Nhiệt độ trung bình: 26.73 °C`. Khi gọi `calculate_average([])`, hàm trả về `None` và hiển thị thông báo không có dữ liệu.
 
 ### 5.6.3. Phạm vi biến cục bộ và biến toàn cục
 
@@ -168,6 +168,41 @@ Một chương trình phân tích dữ liệu cảm biến tiêu chuẩn đượ
 <p align="center"><em>Hình 5.2: Phân rã chương trình xử lý dữ liệu đo thành hàm điều phối <code>main()</code> và bốn hàm chuyên biệt có thể kiểm thử độc lập và tái sử dụng ở Buổi 05.</em></p>
 
 ---
+
+
+### Tham số mặc định, trả về nhiều giá trị (`tuple` / *unpacking*) và `zip()`
+
+Để hàm kỹ thuật linh hoạt và gọn gàng hơn khi gọi lại nhiều lần, Python hỗ trợ ba cơ chế quan trọng:
+
+1. **Tham số mặc định:** Gán giá trị mặc định ngay trong định nghĩa hàm (các tham số có giá trị mặc định luôn đặt sau tham số bắt buộc). Khi gọi hàm có thể bỏ qua nếu dùng giá trị mặc định:
+
+```python
+def calculate_power(voltage_v, current_a, digits=2):
+    return round(voltage_v * current_a, digits)
+
+print(calculate_power(12.0, 1.52))     # 18.24 (dùng digits=2)
+print(calculate_power(12.0, 1.52, 3))  # 18.240
+```
+
+2. **Trả về nhiều giá trị (`tuple`) và giải nén (*unpacking*):** Khi viết `return a, b, c`, Python đóng gói kết quả thành một bộ cố định (`tuple`), và nơi gọi có thể giải nén trực tiếp ra nhiều biến độc lập:
+
+```python
+def calculate_stats(values):
+    return min(values), max(values), sum(values) / len(values)
+
+v_min, v_max, v_avg = calculate_stats([24.5, 25.0, 26.0])
+```
+
+3. **Ghép duyệt song song hai danh sách bằng `zip()`:** Khi cần tính công suất `P = U × I` từ hai danh sách `voltages` và `currents` cùng độ dài, `zip()` ghép từng cặp phần tử tương ứng gọn hơn dùng chỉ số `range(len(...))`:
+
+```python
+voltages = [12.0, 11.9, 12.1]
+currents = [1.50, 1.54, 1.48]
+for u, i in zip(voltages, currents):
+    print(f"P = {u * i:.2f} W")
+```
+
+> **Lưu ý làm tròn số thực nhị phân:** Trong Python, `106.9 / 4` biểu diễn nhị phân IEEE-754 hơi lớn hơn `26.725` một lượng rất nhỏ nên `f"{106.9 / 4:.2f}"` cho kết quả **`26.73`** (không phải `26.72`). Không dựa vào giá trị thập phân trên giấy để suy đoán kết quả làm tròn mà chưa kiểm chứng thực thi.
 
 ## 5.8. Ví dụ tổng hợp ứng dụng trong kỹ thuật Điện – Điện tử
 

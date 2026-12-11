@@ -1,8 +1,8 @@
 # CHƯƠNG 1: TỔNG QUAN VỀ PYTHON VÀ MÔI TRƯỜNG LẬP TRÌNH
 
 > **Phần I:** Nền tảng lập trình Python  
-> **Liên kết thực hành:** Buổi 01 (`Thuc_Hanh/Buoi_01/`)  
-> **Ngữ cảnh xuyên suốt:** Thiết lập môi trường thực thi Python cục bộ (`VS Code`) và trực tuyến (`Google Colab`), phân biệt cơ chế thông dịch với biên dịch và chạy chương trình hiển thị thông số trạm cảm biến đầu tiên.
+> **Liên kết thực hành:** Buổi 01 ([`Buoi_01`](../Thuc_Hanh/Buoi_01_Python_Co_Ban_Va_Dai_Luong_Ky_Thuat.md))  
+> **Ngữ cảnh xuyên suốt:** Thiết lập môi trường thực thi Python cục bộ (`VS Code`) và trực tuyến (`Google Colab (lưu ý phiên bản thư viện cài sẵn trên Colab có thể thay đổi theo thời điểm; người lập trình có thể kiểm tra bằng `import numpy; print(numpy.__version__)` và cài bổ sung bằng `!pip install ...` khi cần)`), phân biệt cơ chế thông dịch với biên dịch và chạy chương trình hiển thị thông số trạm cảm biến đầu tiên.
 
 ---
 
@@ -13,6 +13,8 @@ Trong lĩnh vực Điện – Điện tử và đo lường tự động, bên c
 Vì sinh viên năm thứ hai ngành Điện tử **đã được học qua ngôn ngữ lập trình C** (đã nắm vững các khái niệm khai báo biến, kiểu dữ liệu, biến cục bộ, biến toàn cục, lưu đồ thuật toán, điều kiện và vòng lặp), Chương 1 tập trung vào quá trình **chuyển đổi tư duy từ ngôn ngữ biên dịch (C) sang ngôn ngữ thông dịch (Python)** và thiết lập môi trường thực hành nhanh chóng.
 
 ## 1.2. Mục tiêu học tập
+
+> **Cơ chế thực thi chính xác trên CPython:** Mã nguồn Python trước hết được phân tích cú pháp, sau đó **CPython biên dịch thành mã trung gian (*bytecode*)**, cuối cùng **máy ảo Python (*PVM – Python Virtual Machine*)** thực thi *bytecode* đó — không phải trình thông dịch đọc và chạy thô từng dòng văn bản theo nghĩa đen.
 
 Sau khi hoàn thành Chương 1, sinh viên có khả năng:
 1. Giải thích vai trò của Python trong chuỗi xử lý dữ liệu kỹ thuật Điện – Điện tử.

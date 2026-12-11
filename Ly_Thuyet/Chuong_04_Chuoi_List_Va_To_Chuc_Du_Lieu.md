@@ -1,14 +1,14 @@
 # CHƯƠNG 4: CHUỖI (STRING), LIST VÀ TỔ CHỨC DỮ LIỆU
 
 > **Thời lượng dự kiến:** 1 giờ lên lớp (chốt cốt lõi & thảo luận) / 3 giờ tự học trước ở nhà (Lớp học đảo ngược)  
-> **Liên kết thực hành:** Buổi 03 (`Thuc_Hanh/Buoi_03/`)  
-> **Ngữ cảnh xuyên suốt:** Chuẩn hóa mã cảm biến, tách và kiểm định bản ghi cảm biến dạng `"ST01,25.6,2500"`, quản lý chuỗi mẫu đo bằng danh sách (`list`), đồng bộ ba danh sách song song và phát hiện mã cảm biến trùng.
+> **Liên kết thực hành:** Buổi 03 ([`Buoi_03`](../Thuc_Hanh/Buoi_03_Cau_Truc_Lap_Va_Xu_Ly_Chuoi_Du_Lieu.md))  
+> **Ngữ cảnh xuyên suốt:** Chuẩn hóa mã cảm biến, tách và kiểm định bản ghi cảm biến dạng `"S01,25.6,2500"`, quản lý chuỗi mẫu đo bằng danh sách (`list`), đồng bộ ba danh sách song song và phát hiện mã cảm biến trùng.
 
 ---
 
 ## 4.1. Giới thiệu chương
 
-Ở Chương 3, chương trình đã biết kiểm tra miền và thống kê từng giá trị số rời rạc nhập từ bàn phím. Tuy nhiên, trong hệ thống đo lường và vi điều khiển thực tế, dữ liệu thường được truyền theo từng **bản ghi chuỗi nhiều trường** (ví dụ `"ST01,25.6,2500"`) và cần lưu trữ đồng thời hàng chục hoặc hàng nghìn mẫu đo để tính toán, lọc ngưỡng và phát hiện mã lặp.
+Ở Chương 3, chương trình đã biết kiểm tra miền và thống kê từng giá trị số rời rạc nhập từ bàn phím. Tuy nhiên, trong hệ thống đo lường và vi điều khiển thực tế, dữ liệu thường được truyền theo từng **bản ghi chuỗi nhiều trường** (ví dụ `"S01,25.6,2500"`) và cần lưu trữ đồng thời hàng chục hoặc hàng nghìn mẫu đo để tính toán, lọc ngưỡng và phát hiện mã lặp.
 
 Chương 4 giới thiệu hai cấu trúc dữ liệu nền tảng của Python: **chuỗi ký tự (`str`)** để chuẩn hóa và tách trường dữ liệu, cùng **danh sách (`list`)** để lưu trữ, cập nhật, duyệt thống kê và quản lý tập mẫu đo nhiều cảm biến.
 
@@ -19,7 +19,7 @@ Chương 4 giới thiệu hai cấu trúc dữ liệu nền tảng của Python:
 Sau khi hoàn thành Chương 4, sinh viên có khả năng:
 
 1. Thực hiện các thao tác cơ bản trên chuỗi ký tự (`len`, chỉ số, cắt lát, `strip`, `split`, `upper`, `lower`, `replace`) và hiểu tính bất biến (*immutable*) của chuỗi.
-2. Xây dựng quy trình tám bước tách và kiểm định một bản ghi cảm biến (`số trường → trường rỗng → chuyển kiểu → miền giá trị`).
+2. Xây dựng quy trình kiểm định bốn tầng tách và kiểm định một bản ghi cảm biến (`số trường → trường rỗng → chuyển kiểu → miền giá trị`).
 3. Khởi tạo, truy cập, cắt lát, cập nhật, thêm (`append`, `insert`) và xóa (`remove`, `pop`) phần tử trong `list`.
 4. Duyệt `list` bằng vòng lặp để tính tổng, trung bình, đếm mẫu vượt ngưỡng và tìm giá trị nhỏ nhất/lớn nhất bằng thuật toán duyệt (không phụ thuộc hàm dựng sẵn).
 5. Quản lý đồng bộ nhiều danh sách song song (`valid_ids`, `valid_temperatures`, `valid_adc`) và phát hiện mã cảm biến trùng mà không tự ý xóa bản ghi đo hợp lệ.
@@ -43,13 +43,13 @@ Sau khi hoàn thành Chương 4, sinh viên có khả năng:
 
 ### 4.4.1. Bước chuyển từ dữ liệu đơn lẻ sang bản ghi chuỗi nhiều trường
 
-Ở Chương 2 và Chương 3, mỗi lần nhập chỉ tiếp nhận một đại lượng số rời rạc (`temp = float(input(...))`). Trong hệ thống đo lường thực tế, vi điều khiển hoặc bộ ghi dữ liệu thường truyền gộp nhiều thông số trên cùng một dòng chuỗi dạng `"ST01,25.6,2500"`. Về bản chất, quy trình xử lý không bỏ kiến thức Chương 2–3 mà chỉ bổ sung bước làm sạch và tách chuỗi trước bước chuyển kiểu đã học (Bảng 4.1).
+Ở Chương 2 và Chương 3, mỗi lần nhập chỉ tiếp nhận một đại lượng số rời rạc (`temp = float(input(...))`). Trong hệ thống đo lường thực tế, vi điều khiển hoặc bộ ghi dữ liệu thường truyền gộp nhiều thông số trên cùng một dòng chuỗi dạng `"S01,25.6,2500"`. Về bản chất, quy trình xử lý không bỏ kiến thức Chương 2–3 mà chỉ bổ sung bước làm sạch và tách chuỗi trước bước chuyển kiểu đã học (Bảng 4.1).
 
 | Tiêu chí so sánh | Dữ liệu đơn lẻ (Chương 2–3) | Bản ghi chuỗi nhiều trường (Chương 4) |
 | :--- | :--- | :--- |
-| **Hình dạng đầu vào** | Một giá trị riêng (`"25.6"` hoặc `"2500"`) | Nhiều trường gộp trên 1 dòng ngăn cách bởi dấu phẩy (`"ST01,25.6,2500"`) |
+| **Hình dạng đầu vào** | Một giá trị riêng (`"25.6"` hoặc `"2500"`) | Nhiều trường gộp trên 1 dòng ngăn cách bởi dấu phẩy (`"S01,25.6,2500"`) |
 | **Bước xử lý trước khi tính** | Ép kiểu trực tiếp `float()` / `int()` | Gọi `strip()` → tách trường bằng `split(",")` → kiểm tra đủ trường → mới ép kiểu từng cột |
-| **Rủi ro lỗi mới** | Sai kiểu số (`ValueError`), ngoài miền giá trị | Thêm lỗi thiếu/thừa trường (`IndexError`) và lỗi trường rỗng (`"ST06,,2200"`) |
+| **Rủi ro lỗi mới** | Sai kiểu số (`ValueError`), ngoài miền giá trị | Thêm lỗi thiếu/thừa trường (`IndexError`) và lỗi trường rỗng (`"S06,,2200"`) |
 | **Vai trò kỹ thuật** | Luyện phép tính và điều kiện trên từng đại lượng | Nền tảng trực tiếp để đọc từng dòng tệp CSV ở Chương 6 |
 
 ```python
@@ -57,7 +57,7 @@ Sau khi hoàn thành Chương 4, sinh viên có khả năng:
 temp = float("25.6")
 
 # 2. Chương 4: bản ghi nhiều trường -> chỉ thêm bước strip() và split(",") trước ép kiểu
-fields = "ST01,25.6,2500".strip().split(",")
+fields = "S01,25.6,2500".strip().split(",")
 sensor_id, temp, adc = fields[0], float(fields[1]), int(fields[2])
 ```
 
@@ -75,13 +75,13 @@ Bảng 4.2 tổng hợp các thao tác chuỗi sử dụng thường xuyên khi 
 
 | Cú pháp | Ý nghĩa | Ví dụ kỹ thuật | Kết quả |
 | :--- | :--- | :--- | :--- |
-| `len(s)` | Độ dài chuỗi | `len("ST01")` | `4` |
-| `s[i]` | Truy cập ký tự tại vị trí `i` (bắt đầu từ `0`) | `"ST01"[0]` | `"S"` |
-| `s[-1]` | Truy cập ký tự cuối cùng | `"ST01"[-1]` | `"1"` |
-| `s[a:b]` | Cắt chuỗi con từ `a` đến `b - 1` | `"ST01,25.6"[0:4]` | `"ST01"` |
-| `s.strip()` | Loại khoảng trắng hai đầu (không xóa khoảng trắng giữa) | `"  ST01  ".strip()` | `"ST01"` |
-| `s.split(",")` | Tách chuỗi theo dấu phân cách, trả về một `list` các chuỗi | `"ST01,25.6".split(",")` | `['ST01', '25.6']` |
-| `s.upper()` / `s.lower()` | Chuyển toàn bộ sang chữ hoa / chữ thường | `"st01".upper()` | `"ST01"` |
+| `len(s)` | Độ dài chuỗi | `len("S01")` | `4` |
+| `s[i]` | Truy cập ký tự tại vị trí `i` (bắt đầu từ `0`) | `"S01"[0]` | `"S"` |
+| `s[-1]` | Truy cập ký tự cuối cùng | `"S01"[-1]` | `"1"` |
+| `s[a:b]` | Cắt chuỗi con từ `a` đến `b - 1` | `"S01,25.6"[0:4]` | `"S01"` |
+| `s.strip()` | Loại khoảng trắng hai đầu (không xóa khoảng trắng giữa) | `"  S01  ".strip()` | `"S01"` |
+| `s.split(",")` | Tách chuỗi theo dấu phân cách, trả về một `list` các chuỗi | `"S01,25.6".split(",")` | `['S01', '25.6']` |
+| `s.upper()` / `s.lower()` | Chuyển toàn bộ sang chữ hoa / chữ thường | `"st01".upper()` | `"S01"` |
 | `s.replace(a, b)` | Thay thế chuỗi con `a` bằng `b` | `"25,6".replace(",", ".")` | `"25.6"` |
 
 #### Ví dụ 4.1: Chuẩn hóa mã cảm biến
@@ -98,18 +98,18 @@ if len(clean_id) > 0:
     print("Ký tự cuối:", clean_id[-1])
 ```
 
-**Kết quả:** `clean_id` là `"ST01"`, độ dài `4`, ký tự đầu `"S"`, ký tự cuối `"1"`; biến `sensor_id` ban đầu vẫn giữ nguyên `'  st01  '`.
+**Kết quả:** `clean_id` là `"S01"`, độ dài `4`, ký tự đầu `"S"`, ký tự cuối `"1"`; biến `sensor_id` ban đầu vẫn giữ nguyên `'  st01  '`.
 
 ---
 
 ## 4.5. Quy trình tách và kiểm tra một bản ghi cảm biến
 
-Một bản ghi đo chuẩn có dạng `sensor_id,temperature_c,adc_value` (ví dụ `"ST01,25.6,2500"`). Khi xử lý dữ liệu từ chuỗi thô, ta bắt buộc tuân thủ trình tự bốn tầng thể hiện trên Hình 4.1:
+Một bản ghi đo chuẩn có dạng `sensor_id,temperature_c,adc_value` (ví dụ `"S01,25.6,2500"`). Khi xử lý dữ liệu từ chuỗi thô, ta bắt buộc tuân thủ trình tự bốn tầng thể hiện trên Hình 4.1:
 
 1. Nhận bản ghi chuỗi và gọi `strip()` loại khoảng trắng thừa hai đầu.
 2. Gọi `split(",")` để tách thành danh sách các chuỗi trường.
 3. Kiểm tra **đúng 3 trường** (`len(fields) == 3`) và **không có trường rỗng** trước khi ép kiểu.
-4. Chuyển kiểu (`float()`, `int()`) trong khối `try-except ValueError`, sau đó kiểm tra miền kỹ thuật (nhiệt độ `[-40, 125] °C`, ADC `[0, 4095]`) rồi mới tính điện áp hoặc lưu trữ.
+4. Chuyển kiểu (`float()`, `int()`) trong khối `try-except ValueError`, sau đó kiểm tra miền kỹ thuật (nhiệt độ `[-40, 125] °C (miền làm việc giả định của cảm biến đang xét trong ví dụ, không phải miền chung của mọi cảm biến)`, ADC `[0, 4095]`) rồi mới tính điện áp hoặc lưu trữ.
 
 <p align="center"><img src="assets/ch03/fig03_01_quy_trinh_tach_va_kiem_tra_ban_ghi.png" alt="Quy trình 4 tầng tách và kiểm tra bản ghi cảm biến bằng String và List" width="780"/></p>
 <p align="center"><em>Hình 4.1: Quy trình bốn tầng chuẩn hóa, kiểm tra cấu trúc, chuyển kiểu và kiểm tra miền cho một bản ghi cảm biến.</em></p>
@@ -117,7 +117,7 @@ Một bản ghi đo chuẩn có dạng `sensor_id,temperature_c,adc_value` (ví 
 #### Ví dụ 4.2: Tách một bản ghi và tính điện áp từ ADC
 
 ```python
-record = "ST01,25.6,2500"
+record = "S01,25.6,2500"
 fields = record.strip().split(",")
 
 if len(fields) != 3:
@@ -130,7 +130,7 @@ else:
     print(f"Cảm biến: {sensor_id} | Nhiệt độ: {temperature:.1f} °C | ADC: {adc_value} | Điện áp: {voltage:.3f} V")
 ```
 
-**Kết quả:** `Cảm biến: ST01 | Nhiệt độ: 25.6 °C | ADC: 2500 | Điện áp: 2.015 V`.
+**Kết quả:** `Cảm biến: S01 | Nhiệt độ: 25.6 °C | ADC: 2500 | Điện áp: 2.015 V`.
 
 ---
 
@@ -142,7 +142,7 @@ Danh sách (`list`) lưu trữ nhiều phần tử theo thứ tự xác định 
 
 ```python
 temperatures = [23.8, 24.2, 24.5, 25.1, 24.9]
-sensor_ids = ["ST01", "ST02", "ST03"]
+sensor_ids = ["S01", "S02", "S03"]
 ```
 
 ### 4.6.2. Các thao tác truy cập, cập nhật, thêm và xóa
@@ -207,14 +207,14 @@ Khi chưa học `dict`, dữ liệu nhiều trường của các bản ghi hợp
 
 ```python
 records = [
-    "ST01,25.6,2500",
-    "ST02,31.2,3200",
-    "ST03,28.5,2100",
-    "ST02,30.5,3000",
-    "ST04,abc,1800",
-    "ST05,26.0,5000",
-    "ST06,,2200",
-    "ST01,24.8,2400",
+    "S01,25.6,2500",
+    "S02,31.2,3200",
+    "S03,28.5,2100",
+    "S02,30.5,3000",
+    "S04,abc,1800",
+    "S05,26.0,5000",
+    "S06,,2200",
+    "S01,24.8,2400",
 ]
 
 valid_ids = []
@@ -268,7 +268,7 @@ if len(valid_temps) > 0:
     print(f"Nhiệt độ trung bình: {total_temp / len(valid_temps):.2f} °C | Trên 30 °C: {count_above_30}")
 ```
 
-**Phân tích kết quả:** Trong 8 bản ghi, có **3 bản ghi không hợp lệ** (`ST04,abc,1800` sai kiểu; `ST05,26.0,5000` ADC vượt 4095; `ST06,,2200` trường nhiệt độ rỗng) và **5 bản ghi hợp lệ** với nhiệt độ `[25.6, 31.2, 28.5, 30.5, 24.8]` (trung bình `28.12 °C`, `2` mẫu lớn hơn `30 °C`, hai mã xuất hiện nhiều lần là `['ST02', 'ST01']`).
+**Phân tích kết quả:** Trong 8 bản ghi, có **3 bản ghi không hợp lệ** (`S04,abc,1800` sai kiểu; `S05,26.0,5000` ADC vượt 4095; `S06,,2200` trường nhiệt độ rỗng) và **5 bản ghi hợp lệ** với nhiệt độ `[25.6, 31.2, 28.5, 30.5, 24.8]` (trung bình `28.12 °C`, `2` mẫu lớn hơn `30 °C`, hai mã xuất hiện nhiều lần là `['S02', 'S01']`).
 
 ---
 
@@ -307,7 +307,7 @@ if len(valid_temps) > 0:
 ## 4.12. Câu hỏi ôn tập (Tự kiểm tra trước giờ lên lớp)
 
 1. Vì sao chuỗi `"2500"` khác số nguyên `2500`? Hàm `split(",")` trả về kiểu dữ liệu gì?
-2. Với `s = "ST01"`, giá trị của `s[0]`, `s[-1]` và `s[0:2]` là gì?
+2. Với `s = "S01"`, giá trị của `s[0]`, `s[-1]` và `s[0:2]` là gì?
 3. Điểm khác biệt cơ bản giữa `str` và `list` khi muốn thay đổi một phần tử ở vị trí chỉ số `0` là gì?
 4. Phân biệt chức năng của `append()`, `insert()`, `remove()` và `pop()`.
 5. Giải thích vì sao khi tìm `minimum` của dãy nhiệt độ dương, không nên khởi tạo `minimum = 0`.

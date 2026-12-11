@@ -1,8 +1,8 @@
 # CHƯƠNG 7: DICTIONARY VÀ TỔ CHỨC DỮ LIỆU NHIỀU ĐỐI TƯỢNG
 
 > **Thời lượng dự kiến:** 1 giờ lên lớp (chốt cốt lõi & thảo luận) / 3 giờ tự học trước ở nhà (Lớp học đảo ngược)  
-> **Liên kết thực hành:** Buổi 07 (`Thuc_Hanh/Buoi_07/`)  
-> **Ngữ cảnh xuyên suốt:** Thay thế các danh sách song song rời rạc bằng `Dictionary`, `List of Dictionaries` và `Nested Dictionary` để lưu trữ, truy xuất theo mã định danh, cập nhật, lọc và thống kê hệ thống nhiều cảm biến (`ST01`–`ST08`).
+> **Liên kết thực hành:** [`Buổi 06`](../Thuc_Hanh/Buoi_06_Dictionary_Va_To_Chuc_Du_Lieu_Cam_Bien.md)  
+> **Ngữ cảnh xuyên suốt:** Thay thế các danh sách song song rời rạc bằng `Dictionary`, `List of Dictionaries` và `Nested Dictionary` để lưu trữ, truy xuất theo mã định danh, cập nhật, lọc và thống kê hệ thống nhiều cảm biến (`S01`–`S08`).
 
 ---
 
@@ -48,25 +48,25 @@ Sau khi hoàn thành Chương 7, sinh viên có khả năng:
 | Tiêu chí so sánh | Nhiều `List` song song (Chương 4–6) | `Dictionary` / `Nested Dictionary` (Chương 7) |
 | :--- | :--- | :--- |
 | **Cách tổ chức dữ liệu** | Tách mỗi đại lượng sang một `list` riêng theo cùng chỉ số `i` | Gom mọi đại lượng của cùng một cảm biến vào một khối gắn khóa định danh |
-| **Cách truy xuất** | Phải biết chỉ số vị trí (`temperatures[1]`) | Truy xuất trực tiếp theo mã và tên trường (`sensors["ST02"]["temperature_c"]`) |
+| **Cách truy xuất** | Phải biết chỉ số vị trí (`temperatures[1]`) | Truy xuất trực tiếp theo mã và tên trường (`sensors["S02"]["temperature_c"]`) |
 | **Rủi ro khi cập nhật / xóa** | Xóa hoặc sắp xếp nhầm một `list` sẽ làm lệch toàn bộ quan hệ dữ liệu | Thêm, sửa hoặc xóa trường của một cảm biến không ảnh hưởng cảm biến khác |
 | **Rủi ro lỗi mới** | Lỗi vượt biên chỉ số (`IndexError`) | Lỗi khóa không tồn tại (`KeyError`) → khắc phục bằng `in` và `get(key, None)` |
 | **Khi nào sử dụng** | Chuỗi mẫu số cùng loại của một đại lượng đơn | Đối tượng nhiều thuộc tính hoặc hệ thống nhiều cảm biến cần tra cứu theo mã |
 
 ```python
-# 1. Cách cũ (3 List song song): phải nhớ đúng chỉ số vị trí i = 1 của ST02
-sensor_ids   = ["ST01", "ST02", "ST03"]
+# 1. Cách cũ (3 List song song): phải nhớ đúng chỉ số vị trí i = 1 của S02
+sensor_ids   = ["S01", "S02", "S03"]
 temperatures = [25.6,   27.4,   29.1]
 adc_values   = [2500,   3120,   1800]
 temp_st02 = temperatures[1]
 
 # 2. Cách mới (Nested Dictionary): tra cứu trực tiếp bằng mã định danh và tên trường
 sensors = {
-    "ST01": {"temperature_c": 25.6, "adc_value": 2500},
-    "ST02": {"temperature_c": 27.4, "adc_value": 3120},
-    "ST03": {"temperature_c": 29.1, "adc_value": 1800},
+    "S01": {"temperature_c": 25.6, "adc_value": 2500},
+    "S02": {"temperature_c": 27.4, "adc_value": 3120},
+    "S03": {"temperature_c": 29.1, "adc_value": 1800},
 }
-temp_st02 = sensors["ST02"]["temperature_c"]
+temp_st02 = sensors["S02"]["temperature_c"]
 ```
 
 Như vậy, `Dictionary` không thay thế hoàn toàn `List` mà giải quyết đúng bài toán tổ chức nhiều thuộc tính gắn với từng cảm biến.
@@ -76,7 +76,7 @@ Như vậy, `Dictionary` không thay thế hoàn toàn `List` mà giải quyết
 Hình 7.1 đối chiếu ba cấu trúc dữ liệu nền tảng cùng tiêu chí lựa chọn cho bài toán đo lường:
 1. **`Dictionary` đơn:** Lưu nhiều thuộc tính của **một cảm biến** hoặc một bản ghi đo.
 2. **`List of Dictionaries`:** Lớp ngoài là `list` lưu tuần tự nhiều bản ghi (phù hợp dữ liệu đọc từng dòng từ tệp CSV), mỗi phần tử là một `dict` có cùng bộ khóa.
-3. **`Nested Dictionary`:** Khóa tầng ngoài là **mã định danh cảm biến** (`"ST01"`, `"ST02"`...), giá trị tương ứng là một `dict` chứa các thông số đo của cảm biến đó.
+3. **`Nested Dictionary`:** Khóa tầng ngoài là **mã định danh cảm biến** (`"S01"`, `"S02"`...), giá trị tương ứng là một `dict` chứa các thông số đo của cảm biến đó.
 
 <p align="center"><img src="assets/ch06/fig06_01_so_sanh_ba_cau_truc_dictionary.png" alt="So sánh Dictionary đơn, List of Dictionaries và Nested Dictionary trong dữ liệu cảm biến" width="780"/></p>
 <p align="center"><em>Hình 7.1: Ba cấp độ tổ chức dữ liệu đo bằng <code>dict</code> và tiêu chí lựa chọn cấu trúc phù hợp với bài toán kỹ thuật.</em></p>
@@ -87,7 +87,7 @@ Hình 7.1 đối chiếu ba cấu trúc dữ liệu nền tảng cùng tiêu ch�
 
 | Thao tác | Cú pháp | Lưu ý kỹ thuật |
 | :--- | :--- | :--- |
-| Khởi tạo | `sensor = {"sensor_id": "ST01", "temperature_c": 25.6}` | Mỗi khóa trong cùng một `dict` phải là duy nhất |
+| Khởi tạo | `sensor = {"sensor_id": "S01", "temperature_c": 25.6}` | Mỗi khóa trong cùng một `dict` phải là duy nhất |
 | Truy xuất trực tiếp | `sensor["temperature_c"]` | Phát sinh `KeyError` nếu khóa không tồn tại |
 | Kiểm tra khóa | `"light_lux" in sensor` | Toán tử `in` kiểm tra **khóa**; muốn kiểm tra giá trị dùng `in sensor.values()` |
 | Truy xuất an toàn | `sensor.get("light_lux", None)` | Không gây `KeyError`; ưu tiên mặc định `None` thay vì `0` cho dữ liệu đo thiếu |
@@ -99,7 +99,7 @@ Hình 7.1 đối chiếu ba cấu trúc dữ liệu nền tảng cùng tiêu ch�
 
 ```python
 sensor = {
-    "sensor_id": "ST02",
+    "sensor_id": "S02",
     "temperature_c": 27.4,
     "humidity_pct": 68.5,
     "adc_value": 3120,
@@ -121,7 +121,7 @@ Lưu ý kỹ thuật: trường `voltage_v` là **dữ liệu dẫn xuất** tí
 
 ## 7.6. `Nested Dictionary` và truy xuất an toàn hai cấp khóa
 
-Trong `Nested Dictionary`, thao tác `sensors["ST02"]["temperature_c"]` thực hiện hai bước liên tiếp: lấy `dict` của cảm biến `"ST02"` ở tầng ngoài, sau đó truy xuất khóa `"temperature_c"` ở tầng trong. Hình 7.2 minh họa cây cấu trúc hai tầng và hai lỗi phổ biến cần tránh khi truy xuất.
+Trong `Nested Dictionary`, thao tác `sensors["S02"]["temperature_c"]` thực hiện hai bước liên tiếp: lấy `dict` của cảm biến `"S02"` ở tầng ngoài, sau đó truy xuất khóa `"temperature_c"` ở tầng trong. Hình 7.2 minh họa cây cấu trúc hai tầng và hai lỗi phổ biến cần tránh khi truy xuất.
 
 <p align="center"><img src="assets/ch06/fig06_02_cau_truc_nested_dict_va_truy_xuat_an_toan.png" alt="Cấu trúc cây 2 tầng của Nested Dictionary và quy tắc truy xuất an toàn tránh KeyError" width="780"/></p>
 <p align="center"><em>Hình 7.2: Sơ đồ phân tầng <code>Nested Dictionary</code> cho hệ thống nhiều cảm biến và nguyên tắc phân biệt <code>None</code> với giá trị đo bằng <code>0</code>.</em></p>
@@ -138,17 +138,30 @@ Khi kết hợp với hàm (`def`) đã học ở Chương 6, mỗi hàm nhận 
 
 ---
 
+
+### Đặc tính khóa của `Dictionary` và phương thức `setdefault()`
+
+- **Tính duy nhất và khả năng băm (*hashable*):** Mỗi khóa trong `dict` phải là duy nhất và thuộc kiểu bất biến (*hashable*) như `str`, `int`, `tuple` (không thể dùng `list` làm khóa). Vì vậy, mã trạm kiểu chuỗi (`"S01"`–`"S12"`) là lựa chọn rất phù hợp. Từ Python 3.7+, `dict` bảo toàn thứ tự chèn các khóa.
+- **Khởi tạo nhóm gọn bằng `setdefault()`:** Khi gom các bản ghi đo theo từng mã trạm, `groups.setdefault(sid, []).append(val)` tự động tạo danh sách rỗng nếu `sid` chưa tồn tại rồi thêm phần tử vào ngay trong một dòng lệnh:
+
+```python
+groups = {}
+for sid, temp in [("S01", 25.4), ("S02", 26.1), ("S01", 27.0)]:
+    groups.setdefault(sid, []).append(temp)
+# Kết quả: {'S01': [25.4, 27.0], 'S02': [26.1]}
+```
+
 ## 7.8. Ví dụ tổng hợp ứng dụng trong kỹ thuật Điện – Điện tử
 
 ### Ví dụ 7.2: Thống kê hệ thống 5 cảm biến bằng `Nested Dictionary` và bộ hàm độc lập
 
 ```python
 sensors = {
-    "ST01": {"temperature_c": 25.6, "humidity_pct": 65.2, "adc_value": 2500},
-    "ST02": {"temperature_c": 27.4, "humidity_pct": 68.5, "adc_value": 3120},
-    "ST03": {"temperature_c": 29.1, "humidity_pct": 70.1, "adc_value": 1800},
-    "ST04": {"temperature_c": 31.2, "humidity_pct": 72.0, "adc_value": 4095},
-    "ST05": {"temperature_c": 24.8, "humidity_pct": 63.5, "adc_value": 0},
+    "S01": {"temperature_c": 25.6, "humidity_pct": 65.2, "adc_value": 2500},
+    "S02": {"temperature_c": 27.4, "humidity_pct": 68.5, "adc_value": 3120},
+    "S03": {"temperature_c": 29.1, "humidity_pct": 70.1, "adc_value": 1800},
+    "S04": {"temperature_c": 31.2, "humidity_pct": 72.0, "adc_value": 4095},
+    "S05": {"temperature_c": 24.8, "humidity_pct": 63.5, "adc_value": 0},
 }
 
 
@@ -190,8 +203,8 @@ print(f"Điện áp trung bình: {calculate_average_voltage(sensors):.3f} V")
 
 ## 7.9. Phân tích kết quả và ý nghĩa kỹ thuật
 
-- Với 5 cảm biến `ST01` → `ST05`: nhiệt độ trung bình là **`27.62 °C`** (`138.1 / 5`), độ ẩm trung bình là **`67.86 %`** (`339.3 / 5`), cảm biến vượt `30 °C` là `['ST04']`, cảm biến vượt `70 % RH` là `['ST03', 'ST04']`.
-- Tổng giá trị ADC của 5 cảm biến là `2500 + 3120 + 1800 + 4095 + 0 = 11515` (bao gồm `ST05` có `ADC = 0` hợp lệ); điện áp trung bình là `11515 / 5 / 4095 * 3.3 = 1.855897 V`, làm tròn 3 chữ số thập phân là **`1.856 V`**.
+- Với 5 cảm biến `S01` → `S05`: nhiệt độ trung bình là **`27.62 °C`** (`138.1 / 5`), độ ẩm trung bình là **`67.86 %`** (`339.3 / 5`), cảm biến vượt `30 °C` là `['S04']`, cảm biến vượt `70 % RH` là `['S03', 'S04']`.
+- Tổng giá trị ADC của 5 cảm biến là `2500 + 3120 + 1800 + 4095 + 0 = 11515` (bao gồm `S05` có `ADC = 0` hợp lệ); điện áp trung bình là `11515 / 5 / 4095 * 3.3 = 1.855897 V`, làm tròn 3 chữ số thập phân là **`1.856 V`**.
 - Thiết kế hàm `calculate_average(sensors_dict, field)` tham số hóa tên trường giúp tái sử dụng cùng một hàm cho cả `temperature_c` và `humidity_pct` mà không cần viết lặp mã.
 
 ---
@@ -201,7 +214,7 @@ print(f"Điện áp trung bình: {calculate_average_voltage(sensors):.3f} V")
 | Lỗi thường gặp | Nguyên nhân | Cách khắc phục |
 | :--- | :--- | :--- |
 | Phát sinh `KeyError` | Truy xuất `sensor["light_lux"]` khi khóa chưa tồn tại | Kiểm tra bằng `if key in sensor:` hoặc dùng `sensor.get(key, None)` |
-| Đảo ngược cấp khóa trong `Nested Dictionary` | Viết `sensors["temperature_c"]["ST04"]` | Luôn viết đúng thứ tự `sensors[ma_cam_bien][ten_truong]` |
+| Đảo ngược cấp khóa trong `Nested Dictionary` | Viết `sensors["temperature_c"]["S04"]` | Luôn viết đúng thứ tự `sensors[ma_cam_bien][ten_truong]` |
 | Truy xuất `dict` bằng chỉ số số nguyên `sensor[0]` | Nhầm lẫn cú pháp `list` với `dict` | Truy xuất theo khóa chuỗi (`sensor["sensor_id"]`) |
 | Nhầm kiểm tra giá trị bằng toán tử `in` | Viết `25.6 in sensor` (chỉ kiểm tra khóa, trả về `False`) | Dùng `25.6 in sensor.values()` |
 | Thay dữ liệu thiếu bằng `0` khi dùng `get()` | Làm sai lệch trung bình và giá trị nhỏ nhất của cảm biến | Dùng `get(key, None)` và kiểm tra `is not None` trước khi tính |
@@ -226,7 +239,7 @@ print(f"Điện áp trung bình: {calculate_average_voltage(sensors):.3f} V")
 2. Phân biệt `sensor["light_lux"]` và `sensor.get("light_lux", None)` khi khóa `"light_lux"` không tồn tại.
 3. Vì sao không nên viết `sensor.get("light_lux", 0)` nếu muốn phân biệt cảm biến không có dữ liệu với cảm biến đo được `0 lux`?
 4. Khi nào nên chọn `List of Dictionaries` và khi nào nên chọn `Nested Dictionary`?
-5. Trong `measurements = {"ST01": [25.2, 25.5, 26.1]}`, kiểu dữ liệu của `measurements` và `measurements["ST01"]` lần lượt là gì?
+5. Trong `measurements = {"S01": [25.2, 25.5, 26.1]}`, kiểu dữ liệu của `measurements` và `measurements["S01"]` lần lượt là gì?
 6. Làm thế nào để hàm `calculate_average(sensors, field)` không bị lỗi khi `sensors` rỗng hoặc một cảm biến bị thiếu trường `field`?
 
 ---

@@ -69,7 +69,7 @@ Sau buổi học, sinh viên có khả năng:
 - **Dữ liệu đầu vào:** Chuỗi 24 giờ `SoilMoisture_pct` của `S01` từ `measurements.csv`.
 - **Yêu cầu thực hiện:**
   1. Lọc `S01` và sắp xếp tăng dần theo `Timestamp` (xác nhận đủ 24 điểm).
-  2. Tính cột `Moist_MA3 = s01["SoilMoisture_pct"].rolling(window=3, min_periods=1).mean()` (lưu ý: đây là **trung bình trượt lùi** tính từ thời điểm hiện tại trở về 2 mốc trước đó, không phải trung bình trượt đối xứng).
+  2. Tính cột cốt lõi `Moist_MA3 = s01["SoilMoisture_pct"].rolling(window=3).mean()` (**trung bình trượt lùi** trên cửa sổ đủ 3 mẫu, nên 2 mốc đầu là `NaN`); sau đó thử thêm tùy chọn mở rộng `min_periods=1` nếu chấp nhận cửa sổ chưa đủ 3 mẫu ở đầu chuỗi.
   3. Vẽ trên cùng một biểu đồ: đường gốc (nét mảnh, đánh dấu điểm) và đường `Moist_MA3` (nét đậm), kèm 2 vạch ngưỡng `30%` và `40%`.
 - **Kết quả đầu ra & Kiểm thử:**
   - *Trường hợp biên:* Kiểm tra 2 điểm đầu tiên (`00:00`, `01:00`) không bị `NaN` nhờ `min_periods=1`.
@@ -107,7 +107,7 @@ Sau buổi học, sinh viên có khả năng:
   4. `run_forecast_demo(df, station_id="S01")`: chạy hồi quy tuyến tính `18/6` và trả về `MAE`.
   5. `export_dashboard(df, st_summary, out_png="dashboard_12_stations.png")`: vẽ bảng điều khiển `2 × 2` (`figsize=(12, 8)`, `dpi=150`) với 4 biểu đồ độc lập, **không trộn đại lượng khác đơn vị trên cùng một trục tung**: (a) nhiệt độ TB toàn hệ thống theo 24 giờ (`°C`), (b) cột độ ẩm đất TB 12 trạm (`%`) kèm ngưỡng `30%`, (c) chuỗi `SoilMoisture_pct` + trung bình trượt lùi `MA3` của trạm khô nhất `S11`, (d) đối chiếu thực tế và dự báo tuyến tính 6 giờ cuối của `S01` kèm `MAE`.
   6. `export_reports(st_summary, audit_info)`: xuất `final_station_report.csv` và `final_summary.txt`.
-  - *Mã khung `final_pipeline.py` (sinh viên hoàn thiện phần `# TODO` trong 40 phút):*
+  - *Mã khung `final_pipeline.py` (tại lớp sinh viên hoàn thiện 2–3 hàm trọng tâm trong 40 phút; các hàm còn lại hoàn thiện ở nhà làm cầu nối sang Project cuối kỳ):*
 
 ```python
 import numpy as np

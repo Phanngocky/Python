@@ -1,7 +1,7 @@
 # CHƯƠNG 6: ĐỌC, GHI VÀ XỬ LÝ TỆP TXT, CSV
 
 > **Thời lượng dự kiến:** 1 giờ lên lớp (chốt cốt lõi & thảo luận) / 3 giờ tự học trước ở nhà (Lớp học đảo ngược)  
-> **Liên kết thực hành:** Buổi 05 (`Thuc_Hanh/Buoi_05/`)  
+> **Liên kết thực hành:** Buổi 05 ([`Buoi_05`](../Thuc_Hanh/Buoi_05_Doc_Ghi_Va_Xu_Ly_Tep_TXT_CSV.md))  
 > **Ngữ cảnh xuyên suốt:** Đọc nhật ký cảm biến từ tệp văn bản (`TXT`) và tệp phân tách dấu phẩy (`CSV`), bỏ qua dòng tiêu đề và dòng trống, kiểm định dữ liệu theo quy trình bốn tầng, tính thống kê và xuất báo cáo độc lập ra tệp.
 
 ---
@@ -49,9 +49,9 @@ Hai định dạng tệp văn bản phổ biến nhất trong thu thập dữ li
 
 ```text
 sensor_id,temperature_c,adc_value
-ST01,25.6,2500
-ST02,27.4,3120
-ST03,29.1,1800
+S01,25.6,2500
+S02,27.4,3120
+S03,29.1,1800
 ```
 
 Điểm cốt lõi cần lưu ý: khi đọc bằng các phương thức tệp chuẩn của Python, **mọi dòng dữ liệu đều được trả về dưới dạng chuỗi (`str`)** kèm ký tự xuống dòng `\n` ở cuối. Do đó, dữ liệu số trong tệp bắt buộc phải được làm sạch bằng `strip()` và chuyển kiểu (`float()`, `int()`) trước khi tính toán.
@@ -93,7 +93,7 @@ print("Số phép đo:", count)
 
 ### 6.5.3. Con trỏ tệp (*File Pointer*) và bảng mở rộng các chế độ mở tệp
 
-Mỗi khi mở tệp, hệ điều hành duy trì một **con trỏ tệp** (*file pointer / cursor*) đánh dấu vị trí byte hiện tại đang đọc hoặc ghi. Trong Python:
+Mỗi khi mở tệp, hệ điều hành duy trì một **con trỏ tệp** (*file pointer / cursor*) đánh dấu vị trí con trỏ (*opaque cookie* trong chế độ văn bản — dùng để truyền lại cho `seek()`, không mặc định là số byte tuyệt đối với chuỗi UTF-8) hiện tại đang đọc hoặc ghi. Trong Python:
 - `file.tell()` trả về vị trí hiện tại của con trỏ (tính theo byte từ đầu tệp).
 - `file.seek(0)` đưa con trỏ quay về đầu tệp (thường dùng khi cần đọc lại từ đầu mà không đóng/mở lại tệp).
 
@@ -127,7 +127,7 @@ with open("sensor_report.txt", "w", encoding="utf-8") as file:
 
 Khi **ghi thêm (append)** một bản ghi đo mới vào cuối tệp nhật ký (`"a"`), có hai chi tiết kỹ thuật quan trọng thường bị bỏ sót:
 1. **Nếu tệp chưa tồn tại (hoặc rỗng):** cần ghi dòng tiêu đề cột trước rồi mới ghi dòng dữ liệu.
-2. **Nếu tệp đã tồn tại nhưng dòng cuối chưa kết thúc bằng `\n`:** ghi nối tiếp ngay sẽ khiến dòng mới bị dính liền vào cuối dòng cũ (`ST03,29.1,1800ST04,30.2,2100`). Do đó, nên kiểm tra ký tự cuối hoặc luôn kết thúc mọi dòng ghi bằng `\n`.
+2. **Nếu tệp đã tồn tại nhưng dòng cuối chưa kết thúc bằng `\n`:** ghi nối tiếp ngay sẽ khiến dòng mới bị dính liền vào cuối dòng cũ (`S03,29.1,1800S04,30.2,2100`). Do đó, nên kiểm tra ký tự cuối hoặc luôn kết thúc mọi dòng ghi bằng `\n`.
 
 ```python
 import os
@@ -138,7 +138,7 @@ is_new_or_empty = (not os.path.exists(log_path)) or (os.path.getsize(log_path) =
 with open(log_path, "a", encoding="utf-8") as file:
     if is_new_or_empty:
         file.write("sensor_id,temperature_c,adc_value\n")
-    file.write("ST09,28.4,2640\n")
+    file.write("S09,28.4,2640\n")
 ```
 
 ### 6.6.2. Tại sao tệp văn bản không thể chèn hoặc xóa dòng trực tiếp tại chỗ?
@@ -170,7 +170,7 @@ with open("sensor_log_inserted.csv", "w", encoding="utf-8") as file:
 
 #### (b) Cập nhật (sửa) nội dung một dòng theo điều kiện
 
-Ví dụ: cảm biến `ST02` được đo lại với giá trị chính xác `26.8 °C`, `ADC = 2510`; chương trình duyệt qua từng dòng và chỉ thay thế dòng bắt đầu bằng `"ST02,"`:
+Ví dụ: cảm biến `S02` được đo lại với giá trị chính xác `26.8 °C`, `ADC = 2510`; chương trình duyệt qua từng dòng và chỉ thay thế dòng bắt đầu bằng `"S02,"`:
 
 ```python
 with open("sensor_log.csv", "r", encoding="utf-8") as file:
@@ -178,8 +178,8 @@ with open("sensor_log.csv", "r", encoding="utf-8") as file:
 
 updated_lines = []
 for line in lines:
-    if line.startswith("ST02,"):
-        updated_lines.append("ST02,26.8,2510\n")
+    if line.startswith("S02,"):
+        updated_lines.append("S02,26.8,2510\n")
     else:
         updated_lines.append(line)
 
@@ -189,7 +189,7 @@ with open("sensor_log_updated.csv", "w", encoding="utf-8") as file:
 
 #### (c) Xóa dòng theo điều kiện (giữ nguyên dòng tiêu đề)
 
-Ví dụ: loại bỏ toàn bộ bản ghi của cảm biến hỏng `ST04` hoặc các dòng trống khỏi tệp nhật ký:
+Ví dụ: loại bỏ toàn bộ bản ghi của cảm biến hỏng `S04` hoặc các dòng trống khỏi tệp nhật ký:
 
 ```python
 with open("sensor_log.csv", "r", encoding="utf-8") as file:
@@ -199,7 +199,7 @@ kept_lines = []
 for idx, line in enumerate(lines):
     if idx == 0:
         kept_lines.append(line)  # Luôn giữ dòng tiêu đề
-    elif line.strip() != "" and not line.startswith("ST04,"):
+    elif line.strip() != "" and not line.startswith("S04,"):
         kept_lines.append(line)
 
 with open("sensor_log_cleaned.csv", "w", encoding="utf-8") as file:
@@ -235,10 +235,10 @@ Trước khi đi vào quy trình đầy đủ cho tệp `CSV`, cần làm rõ m�
 
 | Tiêu chí so sánh | Dữ liệu lưu ở tệp `TXT` (đơn trường / tự do) | Dữ liệu lưu ở tệp `CSV` (nhiều trường có cấu trúc) |
 | :--- | :--- | :--- |
-| **Hình dạng nội dung** | Mỗi dòng thường chứa 1 giá trị đo (`25.6`) hoặc dòng nhật ký tự do (`ST01: 25.6`) | Dòng đầu là tiêu đề cột (`sensor_id,temperature_c,adc_value`); mỗi dòng sau là 1 bản ghi nhiều trường ngăn cách bằng dấu phẩy (`ST01,25.6,2500`) |
+| **Hình dạng nội dung** | Mỗi dòng thường chứa 1 giá trị đo (`25.6`) hoặc dòng nhật ký tự do (`S01: 25.6`) | Dòng đầu là tiêu đề cột (`sensor_id,temperature_c,adc_value`); mỗi dòng sau là 1 bản ghi nhiều trường ngăn cách bằng dấu phẩy (`S01,25.6,2500`) |
 | **Xử lý dòng đầu tiên** | Thường đọc xử lý ngay từ dòng 1 (nếu không có tiêu đề) | Gọi `file.readline()` một lần trước vòng lặp để bỏ qua dòng tiêu đề |
 | **Bước xử lý mỗi dòng** | `line.strip()` → chuyển kiểu trực tiếp `float(line)` | `line.strip()` → **thêm bước tách cột `split(",")`** → kiểm tra số trường rồi mới chuyển kiểu từng cột |
-| **Rủi ro lỗi thường gặp** | Dòng trống, ký tự không phải số (`ValueError`) | Thêm lỗi cấu trúc bảng: thiếu/thừa cột (`IndexError`), một trường bị bỏ trống giữa hai dấu phẩy (`ST06,,2200`) |
+| **Rủi ro lỗi thường gặp** | Dòng trống, ký tự không phải số (`ValueError`) | Thêm lỗi cấu trúc bảng: thiếu/thừa cột (`IndexError`), một trường bị bỏ trống giữa hai dấu phẩy (`S06,,2200`) |
 | **Khi nào sử dụng** | Nhật ký đo một đại lượng duy nhất, tệp báo cáo cho người đọc (`sensor_report.txt`) | Dữ liệu bảng nhiều đại lượng của nhiều cảm biến, đầu vào chuẩn cho `Pandas` ở Chương 11 |
 
 Sự chuyển giao mềm giữa hai định dạng thể hiện trực tiếp qua hai đoạn mã song song sau:
@@ -290,17 +290,47 @@ with open("data/measurements.csv", "r", encoding="utf-8", newline="") as f:
 # Ghi bằng csv.writer()
 with open("output/sample_out.csv", "w", encoding="utf-8", newline="") as f:
     writer = csv.writer(f)
-    writer.writerow(["Station_ID", "Temperature_C", "Voltage_V"])
+    writer.writerow(["Station_ID", "Temperature_C", "Pump_Voltage_V"])
     writer.writerow(["S01", 25.2, 1.25])
 ```
 
 ---
 
+
+### Đọc và ghi tệp CSV theo tên cột với `csv.DictReader()` và `csv.DictWriter()`
+
+Thay vì truy cập từng cột theo chỉ số `row[0]`, `row[3]` (rất dễ lệch cột khi tệp CSV bổ sung trường mới), `csv.DictReader` tự động ánh xạ mỗi dòng dữ liệu thành một từ điển theo đúng dòng tiêu đề:
+
+```python
+import csv
+
+with open("data/He_12_Tram/measurements.csv", "r", encoding="utf-8-sig", newline="") as f:
+    reader = csv.DictReader(f)
+    for row in reader:
+        station_id = row["Station_ID"]
+        temp_c = float(row["Temperature_C"])
+        soil_pct = float(row["SoilMoisture_pct"])
+```
+
+Tương tự, `csv.DictWriter` giúp ghi dữ liệu từ điển ra tệp CSV chuẩn kèm dòng tiêu đề tự động bằng `writeheader()`:
+
+```python
+import csv
+
+fields = ["Station_ID", "Temp_Mean", "Moist_Mean"]
+with open("summary.csv", "w", encoding="utf-8-sig", newline="") as f:
+    writer = csv.DictWriter(f, fieldnames=fields)
+    writer.writeheader()
+    writer.writerow({"Station_ID": "S01", "Temp_Mean": 27.51, "Moist_Mean": 36.07})
+```
+
+> **Ghi chú phạm vi đọc thêm (nâng cao):** Các kỹ thuật con trỏ tệp (`seek()`, `tell()`), chế độ hỗn hợp (`r+`, `w+`, `a+`), ghi tệp tạm với `os.replace()` và xử lý song song hai luồng tệp lớn là nội dung **đọc thêm nâng cao**, không bắt buộc cho bài thực hành Buổi 05.
+
 ## 6.8. Ví dụ tổng hợp ứng dụng trong kỹ thuật Điện – Điện tử
 
 ### Ví dụ 6.2: Đọc `sensor_log.csv`, lọc bản ghi lỗi và ghi `sensor_report.txt`
 
-Xét tệp `sensor_log.csv` gồm 8 bản ghi đo (`ST01` → `ST08`), trong đó quy ước miền kiểm định thực hành là nhiệt độ `0–60 °C` và `ADC` 12 bit `0–4095` ($V_{ref} = 3.3\text{ V}$):
+Xét tệp `sensor_log.csv` gồm 8 bản ghi đo (`S01` → `S08`), trong đó quy ước miền kiểm định thực hành là nhiệt độ `0–60 °C` và `ADC` 12 bit `0–4095` ($V_{ref} = 3.3\text{ V}$):
 
 ```python
 valid_temps = []
@@ -359,7 +389,7 @@ if valid_count > 0:
 
 ## 6.9. Phân tích kết quả và ý nghĩa kỹ thuật
 
-- Với bộ 8 bản ghi mẫu của `BT_TL_5.5` (`ST03` có nhiệt độ `"abc"` sai kiểu, `ST04` có `ADC = 4200` vượt `4095`), chương trình giữ lại đúng **6 bản ghi hợp lệ** (`ST01, ST02, ST05, ST06, ST07, ST08`) và loại **2 bản ghi lỗi**.
+- Với bộ 8 bản ghi mẫu của `BT_TL_5.5` (`S03` có nhiệt độ `"abc"` sai kiểu, `S04` có `ADC = 4200` vượt `4095`), chương trình giữ lại đúng **6 bản ghi hợp lệ** (`S01, S02, S05, S06, S07, S08`) và loại **2 bản ghi lỗi**.
 - Thống kê trên 6 bản ghi hợp lệ cho: nhiệt độ trung bình `28.32 °C` (`28.3167 °C`), nhỏ nhất `24.80 °C`, lớn nhất `32.40 °C`, `2` phép đo lớn hơn `30 °C`; `ADC` trung bình `2419.17` (`14515 / 6`), tương ứng điện áp trung bình **`1.950 V`** (`1.949512 V`).
 - Lưu ý: `ADC = 0` (tương ứng `0.000 V`) là **giá trị hợp lệ** thuộc biên dưới của bộ ADC 12 bit, không được xếp vào nhóm lỗi.
 

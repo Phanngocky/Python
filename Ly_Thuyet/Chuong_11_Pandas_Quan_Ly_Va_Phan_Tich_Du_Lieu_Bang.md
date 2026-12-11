@@ -1,14 +1,14 @@
 # CHƯƠNG 11: PANDAS – QUẢN LÝ VÀ PHÂN TÍCH DỮ LIỆU DẠNG BẢNG
 
 > **Thời lượng dự kiến:** 1 giờ lên lớp (chốt cốt lõi & thảo luận) / 3 giờ tự học trước ở nhà (Lớp học đảo ngược)  
-> **Liên kết thực hành:** Buổi 11 (`Thuc_Hanh/Buoi_11/`)  
+> **Liên kết thực hành:** Buổi 11 ([`Buoi_11`](../Thuc_Hanh/Buoi_11_Pandas_Quan_Ly_Va_Phan_Tich_Du_Lieu_Bang.md))  
 > **Ngữ cảnh xuyên suốt:** Quản lý, khảo sát chất lượng, tìm kiếm, lọc, sắp xếp, xử lý dữ liệu thiếu (`NaN`) và tổng hợp báo cáo trên bảng dữ liệu chuẩn 12 trạm cảm biến × 24 giờ (`measurements.csv` – 288 bản ghi và `measurements_missing.csv`).
 
 ---
 
 ## 11.1. Giới thiệu chương
 
-Ở Chương 7 và Chương 9, dữ liệu đo được lưu dưới dạng `Dictionary` hoặc các mảng `NumPy` rời nhau (`station_ids`, `temps`, `volts`, `humidities`). Khi bảng đo mở rộng lên **7 cột khác kiểu dữ liệu** (`Timestamp`, `Station_ID`, `Temperature_C`, `Humidity_pct`, `Voltage_V`, `Current_A`, `Pump_Status`) trên **288 bản ghi** kèm các ô bị thiếu (`NaN`), việc đồng bộ 7 mảng song song mỗi khi lọc hay sắp xếp trở nên rất dễ sai lệch chỉ số.
+Ở Chương 7 và Chương 9, dữ liệu đo được lưu dưới dạng `Dictionary` hoặc các mảng `NumPy` rời nhau (`station_ids`, `temps`, `volts`, `humidities`). Khi bảng đo mở rộng lên **7 cột khác kiểu dữ liệu** (`Timestamp`, `Station_ID`, `Temperature_C`, `SoilMoisture_pct`, `Pump_Voltage_V`, `Pump_Current_A`, `Pump_Command`) trên **288 bản ghi** kèm các ô bị thiếu (`NaN`), việc đồng bộ 7 mảng song song mỗi khi lọc hay sắp xếp trở nên rất dễ sai lệch chỉ số.
 
 **Pandas** (*Python Data Analysis Library*) đánh dấu bước chuyển tư duy quan trọng: chuyển từ quản lý các mảng rời rạc sang **quản lý dữ liệu có cấu trúc dạng bảng (`DataFrame`)** — nơi mỗi **hàng** là một bản ghi đo hoàn chỉnh và mỗi **cột** là một thuộc tính kỹ thuật có tên và kiểu dữ liệu riêng. Toàn bộ các thao tác đọc/ghi CSV, tìm kiếm, lọc, sắp xếp và liên kết từ điển (kế thừa từ Lab 9 gốc) nay được thực hiện gọn gàng, an toàn và nhất quán trên một cấu trúc thống nhất.
 
@@ -66,9 +66,9 @@ print("Nhiệt độ TB (Series):", s_temp.mean(), "°C | Max:", s_temp.max(), "
 df_mini = pd.DataFrame({
     "Station_ID": ["S01", "S02", "S03"],
     "Temperature_C": [28.1, 28.5, 31.2],
-    "Voltage_V": [12.04, 12.02, 11.78],
-    "Current_A": [0.05, 0.05, 0.92],
-    "Pump_Status": ["OFF", "OFF", "ON"],
+    "Pump_Voltage_V": [12.04, 12.02, 11.78],
+    "Pump_Current_A": [0.05, 0.05, 0.92],
+    "Pump_Command": ["OFF", "OFF", "ON"],
 })
 print(df_mini)
 print("Các trạm > 30 °C:\n", df_mini[df_mini["Temperature_C"] > 30.0])
@@ -77,13 +77,13 @@ print("Các trạm > 30 °C:\n", df_mini[df_mini["Temperature_C"] > 30.0])
 **Kết quả thực thi:**
 ```text
 Nhiệt độ TB (Series): 26.675 °C | Max: 28.4 °C
-  Station_ID  Temperature_C  Voltage_V
-0        S01           28.1       1.29
-1        S02           28.5       1.30
-2        S03           31.2       1.35
+  Station_ID  Temperature_C  Pump_Voltage_V
+0        S01           28.1       12.04
+1        S02           28.5       12.02
+2        S03           31.2       11.78
 Các trạm > 30 °C:
-   Station_ID  Temperature_C  Voltage_V
-2        S03           31.2       1.35
+   Station_ID  Temperature_C  Pump_Voltage_V
+2        S03           31.2       11.78
 ```
 
 ---
@@ -101,10 +101,10 @@ print("Kích thước bảng:", df.shape)
 print("Số mã trạm duy nhất:", df["Station_ID"].nunique())
 print("Số ô thiếu từng cột:\n", df.isna().sum())
 print("\n5 bản ghi đầu:\n", df.head())
-print("\nThống kê mô tả các cột số:\n", df[["Temperature_C", "Humidity_pct", "Voltage_V", "Current_A"]].describe().round(2))
+print("\nThống kê mô tả các cột số:\n", df[["Temperature_C", "SoilMoisture_pct", "Pump_Voltage_V", "Pump_Current_A"]].describe().round(2))
 ```
 
-**Phân tích kỹ thuật:** `shape = (288, 7)` và `nunique() = 12` xác nhận đủ 12 trạm (`S01`–`S12`) × 24 giờ; `isna().sum()` bằng `0` trên cả 7 cột xác nhận đây là bộ dữ liệu sạch chuẩn.
+**Phân tích kỹ thuật:** `shape = (288, 8)` và `nunique() = 12` xác nhận đủ 12 trạm (`S01`–`S12`) × 24 giờ; `isna().sum()` bằng `0` trên cả 7 cột xác nhận đây là bộ dữ liệu sạch chuẩn.
 
 ---
 
@@ -127,17 +127,17 @@ Khi xuất bảng kết quả lọc ra tệp `CSV` bằng `to_csv("output/...", 
 # 1. Lấy dữ liệu của riêng trạm S01
 df_s01 = df[df["Station_ID"] == "S01"]
 
-# 2. Lọc đa điều kiện: nhiệt độ > 30 °C VÀ máy bơm đang bật (`Pump_Status == 'ON'`), sắp xếp giảm dần theo nhiệt độ
-df_hot = df[(df["Temperature_C"] > 30.0) & (df["Pump_Status"] == "ON")].sort_values(
+# 2. Lọc đa điều kiện: nhiệt độ > 30 °C VÀ máy bơm đang bật (`Pump_Command == 'ON'`), sắp xếp giảm dần theo nhiệt độ
+df_hot = df[(df["Temperature_C"] > 30.0) & (df["Pump_Command"] == "ON")].sort_values(
     by="Temperature_C", ascending=False
 )
 
 # 3. Tìm bản ghi có nhiệt độ lớn nhất toàn hệ thống bằng idxmax()
 max_idx = df["Temperature_C"].idxmax()
-max_record = df.loc[max_idx, ["Timestamp", "Station_ID", "Temperature_C", "Voltage_V", "Current_A", "Pump_Status"]]
+max_record = df.loc[max_idx, ["Timestamp", "Station_ID", "Temperature_C", "Pump_Voltage_V", "Pump_Current_A", "Pump_Command"]]
 
 print("Số bản ghi S01:", len(df_s01))
-print("Số bản ghi T > 30 °C & Pump_Status == ON:", len(df_hot))
+print("Số bản ghi T > 30 °C & Pump_Command == ON:", len(df_hot))
 print("Bản ghi nóng nhất:", max_record.to_dict())
 
 # Xuất kết quả lọc ra CSV (bắt buộc index=False để không sinh cột chỉ số thừa)
@@ -152,7 +152,7 @@ df_hot.to_csv("output/bt11_3_filtered_sorted.csv", index=False)
 
 ### 11.7.1. Nguyên tắc xử lý dữ liệu thiếu trong đo lường kỹ thuật
 
-Trong tệp `measurements_missing.csv` (có `6` ô thiếu `Temperature_C` và `4` ô thiếu `Voltage_V`), có hai sai lầm nghiêm trọng cần tránh:
+Trong tệp `measurements_missing.csv` (có `6` ô thiếu `Temperature_C` và `4` ô thiếu `Pump_Voltage_V`), có hai sai lầm nghiêm trọng cần tránh:
 1. **Tự ý gọi `df.fillna(0)`:** Thay ô nhiệt độ bị thiếu bằng `0 °C` hoặc điện áp bị thiếu bằng `0 V` sẽ **làm sai lệch hoàn toàn** giá trị trung bình và biến lỗi mất tín hiệu thành một phép đo vật lý giả (`0 °C` có nghĩa là nước đóng băng!).
 2. **Gọi `df.dropna()` không chỉ định `subset`:** Nếu chỉ đang tính thống kê nhiệt độ mà gọi `df.dropna()`, cả 4 hàng chỉ bị thiếu điện áp (nhưng nhiệt độ vẫn hoàn toàn hợp lệ) cũng bị xóa oan.
 
@@ -168,7 +168,7 @@ df_m = pd.read_csv("data/measurements_missing.csv")
 df_m12 = df_m[df_m["Station_ID"] != "S99"].copy()
 
 print("Số ô thiếu nhiệt độ:", int(df_m12["Temperature_C"].isna().sum()))
-print("Số ô thiếu điện áp :", int(df_m12["Voltage_V"].isna().sum()))
+print("Số ô thiếu điện áp :", int(df_m12["Pump_Voltage_V"].isna().sum()))
 
 # Tổng hợp theo từng trạm: phân biệt count() (chỉ đếm non-null) với tổng số hàng
 miss_summary = df_m12.groupby("Station_ID").agg(
@@ -219,13 +219,32 @@ Hình 11.2 trực quan hóa trực tiếp kết quả tổng hợp `groupby("Sta
 ```python
 import numpy as np
 
-dataset = df[["Temperature_C", "Humidity_pct", "Voltage_V", "Current_A", "Pump_Status"]].dropna().copy()
-dataset["Power_W"] = (dataset["Voltage_V"] * dataset["Current_A"]).round(2)
-print("Phân bố nhãn trạng thái:\n", dataset["Pump_Status"].value_counts())
+dataset = df[["Temperature_C", "SoilMoisture_pct", "Pump_Voltage_V", "Pump_Current_A", "Pump_Command"]].dropna().copy()
+dataset["Power_W"] = (dataset["Pump_Voltage_V"] * dataset["Pump_Current_A"]).round(2)
+print("Phân bố nhãn trạng thái:\n", dataset["Pump_Command"].value_counts())
 dataset.to_csv("output/sensor_dataset.csv", index=False)
 ```
 
 ---
+
+
+### Chuyển kiểu an toàn `pd.to_numeric()`, phân biệt `agg()` với `transform()` và nguyên tắc chống rò rỉ dữ liệu
+
+1. **Chuyển kiểu an toàn với `pd.to_numeric(..., errors="coerce")`:** Khi tệp CSV chứa chuỗi lỗi kiểu (`"ERR"`, `"N/A"`) xen lẫn số thực, Pandas đọc cả cột thành kiểu chuỗi. Dùng `errors="coerce"` để chuyển mọi giá trị không hợp lệ sang `NaN`, rồi kiểm kê bằng `.isna().sum()` (trên `measurements_missing.csv`, tổng số ô `NaN` trên 4 cột số là **10 ô**):
+
+```python
+import pandas as pd
+
+df_miss = pd.read_csv("data/He_12_Tram/measurements_missing.csv")
+for col in ["Temperature_C", "SoilMoisture_pct", "Pump_Voltage_V", "Pump_Current_A"]:
+    df_miss[col] = pd.to_numeric(df_miss[col], errors="coerce")
+print(df_miss[["Temperature_C", "SoilMoisture_pct", "Pump_Voltage_V", "Pump_Current_A"]].isna().sum())
+```
+
+2. **Phân biệt `groupby().agg()` và `groupby().transform()`:**
+   - `agg()`: gom nhóm thành bảng tổng hợp ngắn hơn (ví dụ 288 dòng → 12 dòng theo `Station_ID`).
+   - `transform("mean")`: trả về một `Series` có **cùng độ dài 288 dòng** với bảng gốc, thuận tiện để điền thử giá trị đại diện theo đúng từng trạm (chỉ áp dụng cho biến môi trường liên tục sau khi đã tách lỗi ngoài miền; **không** điền trung bình máy móc cho `Pump_Voltage_V` và `Pump_Current_A` vì phụ thuộc lệnh `ON/OFF`, và luôn lưu cờ ghi nhận ô đã thay thế).
+3. **Chống rò rỉ dữ liệu (*Data Leakage*) khi tạo `Features` / `Label`:** Nếu mục tiêu là dự báo lệnh điều khiển `Pump_Command` **trước khi** cấp điện máy bơm, **không** được đưa `Pump_Voltage_V`, `Pump_Current_A` hay `Power_W` vào tập đặc trưng đầu vào (vì các đại lượng này chỉ xuất hiện sau khi lệnh đã thực thi); chỉ dùng các đặc trưng đo trước khâu điều khiển như `SoilMoisture_pct`, `Temperature_C` và thời gian.
 
 ## 11.9. Lỗi thường gặp và cách khắc phục
 

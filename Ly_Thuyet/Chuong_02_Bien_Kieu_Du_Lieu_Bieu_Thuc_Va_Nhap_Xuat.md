@@ -1,7 +1,7 @@
 # CHƯƠNG 2: BIẾN, KIỂU DỮ LIỆU, BIỂU THỨC VÀ NHẬP/XUẤT DỮ LIỆU
 
 > **Phần I:** Nền tảng lập trình Python  
-> **Liên kết thực hành:** Buổi 01 (`Thuc_Hanh/Buoi_01/`)  
+> **Liên kết thực hành:** Buổi 01 ([`Buoi_01`](../Thuc_Hanh/Buoi_01_Python_Co_Ban_Va_Dai_Luong_Ky_Thuat.md))  
 > **Ngữ cảnh xuyên suốt:** Nhập dữ liệu đo từ bàn phím, tính toán điện áp – dòng điện – công suất theo định luật Ohm, quy đổi cảm biến `LM35` (`10 mV/°C`) và chuyển đổi `ADC` 12 bit ($V = \frac{\text{ADC}}{2^N - 1} V_{\text{ref}}$).
 
 ---
@@ -48,23 +48,23 @@ Quy tắc đặt tên biến hợp lệ trong Python:
 
 ### 2.4.2. Bốn kiểu dữ liệu cơ bản và hàm `type()`
 
-Mỗi giá trị trong Python đều thuộc một kiểu dữ liệu xác định. Kiểu dữ liệu quyết định những phép toán nào có thể thực hiện trên giá trị đó. Bảng 1.2 tổng hợp bốn kiểu dữ liệu cơ bản dùng trong Chương 1.
+Mỗi giá trị trong Python đều thuộc một kiểu dữ liệu xác định. Kiểu dữ liệu quyết định những phép toán nào có thể thực hiện trên giá trị đó. Bảng 2.2 tổng hợp bốn kiểu dữ liệu cơ bản dùng trong Chương 1.
 
 | Kiểu dữ liệu | Tên đầy đủ | Bản chất lưu trữ | Ví dụ trong kỹ thuật Điện – Điện tử |
 | :--- | :--- | :--- | :--- |
 | `int` | Integer (Số nguyên) | Số nguyên không có phần thập phân | Giá trị đếm ADC (`0` đến `4095`), số lần lấy mẫu (`5`) |
 | `float` | Floating-point (Số thực) | Số thực có dấu chấm thập phân | Điện áp (`3.3`), nhiệt độ (`25.6`), điện trở (`1000.0`) |
-| `str` | String (Chuỗi ký tự) | Dãy ký tự đặt trong dấu nháy đơn `'...'` hoặc nháy kép `"..."` | Mã cảm biến (`"ST01"`), tên đại lượng (`"Temperature"`) |
+| `str` | String (Chuỗi ký tự) | Dãy ký tự đặt trong dấu nháy đơn `'...'` hoặc nháy kép `"..."` | Mã cảm biến (`"S01"`), tên đại lượng (`"Temperature"`) |
 | `bool` | Boolean (Luận lý) | Chỉ nhận một trong hai giá trị `True` hoặc `False` | Cờ trạng thái cảm biến (`is_active = True`) |
 
 Để kiểm tra kiểu dữ liệu hiện tại của một biến hoặc giá trị, ta dùng hàm dựng sẵn `type()`.
 
 #### Ví dụ 2.1: Khai báo biến lưu thông tin cảm biến và kiểm tra kiểu dữ liệu
 
-**Yêu cầu:** Lưu mã cảm biến `"ST01"`, tên đại lượng `"Temperature"`, giá trị nhiệt độ `25.6 °C` và hiển thị thông tin cùng kiểu dữ liệu của từng biến.
+**Yêu cầu:** Lưu mã cảm biến `"S01"`, tên đại lượng `"Temperature"`, giá trị nhiệt độ `25.6 °C` và hiển thị thông tin cùng kiểu dữ liệu của từng biến.
 
 ```python
-sensor_id = "ST01"
+sensor_id = "S01"
 measurement_name = "Temperature"
 temperature_c = 25.6
 
@@ -77,13 +77,13 @@ print(type(sensor_id), type(temperature_c))
 **Kết quả thực thi:**
 
 ```text
-Sensor ID: ST01
+Sensor ID: S01
 Measurement: Temperature
 Temperature: 25.6 C
 <class 'str'> <class 'float'>
 ```
 
-**Phân tích:** Mã cảm biến `"ST01"` chứa chữ cái nên phải lưu bằng kiểu `str`; kể cả khi mã chỉ gồm chữ số có số `0` đứng đầu (như `"01"`), ta vẫn dùng `str` để bảo toàn ký tự định danh thay vì lưu bằng số nguyên.
+**Phân tích:** Mã cảm biến `"S01"` chứa chữ cái nên phải lưu bằng kiểu `str`; kể cả khi mã chỉ gồm chữ số có số `0` đứng đầu (như `"01"`), ta vẫn dùng `str` để bảo toàn ký tự định danh thay vì lưu bằng số nguyên.
 
 ---
 
@@ -111,7 +111,7 @@ temperature_c = float(input("Enter temperature (C): "))
 
 Ngược lại, hàm `str()` chuyển một giá trị số thành chuỗi khi cần ghép nối văn bản.
 
-**Giới hạn tại Chương 1:** Nếu người dùng nhập một chuỗi không biểu diễn đúng định dạng số (ví dụ nhập `"abc"` cho `int()` hoặc nhập `"2500.5"` cho `int()`), trình thông dịch sẽ dừng chương trình và báo lỗi `ValueError`. Việc chủ động kiểm tra và xử lý lỗi nhập liệu sẽ được học chính thức ở Chương 2.
+**Giới hạn tại Chương 2:** Nếu người dùng nhập một chuỗi không biểu diễn đúng định dạng số (ví dụ nhập `"abc"` cho `int()` hoặc nhập `"2500.5"` cho `int()`), trình thông dịch sẽ dừng chương trình và báo lỗi `ValueError`. Việc chủ động kiểm tra và xử lý lỗi nhập liệu sẽ được học chính thức ở Chương 2.
 
 ---
 
@@ -119,7 +119,7 @@ Ngược lại, hàm `str()` chuyển một giá trị số thành chuỗi khi c
 
 ### 2.6.1. Hệ thống toán tử số học
 
-Bảng 1.3 trình bày bảy toán tử số học cơ bản trong Python và ngữ cảnh ứng dụng kỹ thuật.
+Bảng 2.3 trình bày bảy toán tử số học cơ bản trong Python và ngữ cảnh ứng dụng kỹ thuật.
 
 | Phép toán | Toán tử | Ví dụ biểu thức | Kết quả | Ứng dụng kỹ thuật |
 | :--- | :-: | :--- | :-: | :--- |
@@ -174,7 +174,7 @@ Bên cạnh `f-string`, trong mã nguồn Python thực tế còn xuất hiện 
 
 | Tiêu chí | `f-string` (Python 3.6+) | `.format()` (Python 3) | Toán tử `%` (kiểu C cũ) |
 | :--- | :--- | :--- | :--- |
-| **Cú pháp minh họa** | `print(f"ST01 {adc1:<8} {voltage1:.3f} V")` | `print("ST01 {:<8} {:.3f} V".format(adc1, voltage1))` | `print("ST01 %-8d %.3f V" % (adc1, voltage1))` |
+| **Cú pháp minh họa** | `print(f"S01 {adc1:<8} {voltage1:.3f} V")` | `print("S01 {:<8} {:.3f} V".format(adc1, voltage1))` | `print("S01 %-8d %.3f V" % (adc1, voltage1))` |
 | **Tính dễ đọc** | Cao, tên biến nằm trực tiếp tại vị trí hiển thị. | Trung bình, phải đối chiếu thứ tự biến ở cuối lệnh. | Thấp, dễ nhầm kiểu (`%d`, `%f`) khi có nhiều biến. |
 | **Nhúng biểu thức** | Cho phép tính trực tiếp trong `{}` (ví dụ `{voltage1 * 1000:.1f}`). | Không tính trực tiếp trong `{}`, phải tính ở đối số truyền vào. | Không tính trực tiếp trong chuỗi định dạng. |
 | **Khuyến nghị sử dụng** | **Chuẩn ưu tiên** cho mọi chương trình Python hiện đại. | Dùng khi cần tái sử dụng một mẫu chuỗi (*template*) nhiều lần. | Không dùng cho mã mới; chỉ nhận biết để đọc mã cũ. |
@@ -187,7 +187,7 @@ Bên cạnh `f-string`, trong mã nguồn Python thực tế còn xuất hiện 
 
 ### Ví dụ 2.2: Chuyển đổi giá trị ADC 12 bit sang điện áp
 
-**Bối cảnh kỹ thuật:** Bộ chuyển đổi tương tự – số (**ADC** — *Analog-to-Digital Converter*) 12 bit trên vi điều khiển có giá trị đếm từ `0` đến $2^{12} - 1 = 4095$ với điện áp tham chiếu $V_{\text{ref}} = 3.3\text{ V}$. Mô hình chuyển đổi lý tưởng:
+**Bối cảnh kỹ thuật:** Bộ chuyển đổi tương tự – số (**ADC** — *Analog-to-Digital Converter*) 12 bit trên vi điều khiển có giá trị đếm từ `0` đến $2^{12} - 1 = 4095$ với điện áp tham chiếu $V_{\text{ref}} = 3.3\text{ V}$. Mô hình quy đổi xấp xỉ tuyến tính theo quy ước hai điểm cuối (`0 → 0 V`, `4095 → 3.3 V`, chưa xét sai số lượng tử, sai số điện áp tham chiếu và phi tuyến của bộ ADC thực tế):
 
 $$V = \frac{ADC}{4095} \times 3.3$$
 
@@ -270,7 +270,7 @@ Average temperature: 25.00 C
 
 ### Ví dụ 2.5: Trình bày bảng kết quả đo của ba cảm biến
 
-**Yêu cầu:** Tính điện áp cho ba cảm biến `ST01` (`ADC = 1000`), `ST02` (`ADC = 2000`), `ST03` (`ADC = 3000`) dùng ADC 12 bit ($V_{\text{ref}} = 3.3\text{ V}$) và in thành bảng căn thẳng cột.
+**Yêu cầu:** Tính điện áp cho ba cảm biến `S01` (`ADC = 1000`), `S02` (`ADC = 2000`), `S03` (`ADC = 3000`) dùng ADC 12 bit ($V_{\text{ref}} = 3.3\text{ V}$) và in thành bảng căn thẳng cột.
 
 ```python
 adc1 = 1000
@@ -284,18 +284,18 @@ voltage2 = adc2 / adc_max * v_ref
 voltage3 = adc3 / adc_max * v_ref
 
 print("Sensor   ADC      Voltage")
-print(f"ST01     {adc1:<8} {voltage1:.3f} V")
-print(f"ST02     {adc2:<8} {voltage2:.3f} V")
-print(f"ST03     {adc3:<8} {voltage3:.3f} V")
+print(f"S01     {adc1:<8} {voltage1:.3f} V")
+print(f"S02     {adc2:<8} {voltage2:.3f} V")
+print(f"S03     {adc3:<8} {voltage3:.3f} V")
 ```
 
 **Kết quả thực thi:**
 
 ```text
 Sensor   ADC      Voltage
-ST01     1000     0.806 V
-ST02     2000     1.612 V
-ST03     3000     2.418 V
+S01     1000     0.806 V
+S02     2000     1.612 V
+S03     3000     2.418 V
 ```
 
 ---
@@ -331,7 +331,7 @@ ST03     3000     2.418 V
 
 1. Trình bày sự khác nhau giữa dấu `=` trong toán học và dấu `=` trong câu lệnh gán của Python.
 2. Giải thích vì sao câu lệnh `adc = input("ADC: ")` sau đó tính `adc / 4095` sẽ phát sinh lỗi.
-3. Trong bốn kiểu `int`, `float`, `str`, `bool`, ta nên chọn kiểu nào để lưu: (a) mã cảm biến `"ST04"`, (b) giá trị đếm ADC `2500`, (c) nhiệt độ `24.8 °C`, (d) trạng thái kích hoạt cảm biến?
+3. Trong bốn kiểu `int`, `float`, `str`, `bool`, ta nên chọn kiểu nào để lưu: (a) mã cảm biến `"S04"`, (b) giá trị đếm ADC `2500`, (c) nhiệt độ `24.8 °C`, (d) trạng thái kích hoạt cảm biến?
 4. Cho biến `voltage = 2.014652`. Sau khi chạy `print(f"{voltage:.2f} V")`, giá trị lưu trong biến `voltage` là `2.01` hay vẫn là `2.014652`? Giải thích.
 5. Xét năm giá trị người dùng nhập cho đầu vào ADC 12 bit: `2500`, `abc`, `-10`, `5000`, `2500.5`. Phân loại từng trường hợp vào ba nhóm: *hợp lệ*, *lỗi kiểu dữ liệu*, *lỗi miền giá trị*.
 

@@ -1,7 +1,7 @@
 # CHƯƠNG 8: LỌC, TÌM KIẾM, THỐNG KÊ VÀ SẮP XẾP DỮ LIỆU BẰNG PYTHON THUẦN
 
 > **Phần II:** Tổ chức và xử lý dữ liệu bằng Python  
-> **Liên kết thực hành:** Buổi 07 (`Thuc_Hanh/Buoi_07/`)  
+> **Liên kết thực hành:** Buổi 07 ([`Buoi_07`](../Thuc_Hanh/Buoi_07_Xu_Ly_Du_Lieu_Bang_Python_Thuan.md))  
 > **Ngữ cảnh xuyên suốt:** Kết hợp `List`, `Dictionary`, hàm và tệp `CSV` bằng Python thuần để lọc, tìm cực trị, sắp xếp giữ nguyên quan hệ giữa các trường dữ liệu đo của 12 trạm, đồng thời giải bài toán **tuyến cáp ngang tối ưu** ($L(a) = \sum_{i=1}^{n} |y_i - a|$) làm mốc đối chiếu trước khi chuyển sang `NumPy` (Chương 9) và `Pandas` (Chương 11).
 
 ---
@@ -15,7 +15,7 @@ Trước khi sử dụng các thư viện chuyên dụng như `NumPy` và `Panda
 ## 8.2. Mục tiêu học tập
 
 Sau khi hoàn thành Chương 8, sinh viên có khả năng:
-1. Tổ chức dữ liệu đo đọc từ `CSV` thành `List of Dictionaries` để duy trì liên kết chặt giữa `Timestamp`, `Station_ID`, `Temperature_C`, `Voltage_V`, `Current_A`, `Pump_Status`.
+1. Tổ chức dữ liệu đo đọc từ `CSV` thành `List of Dictionaries` để duy trì liên kết chặt giữa `Timestamp`, `Station_ID`, `Temperature_C`, `Pump_Voltage_V`, `Pump_Current_A`, `Pump_Command`.
 2. Cài đặt quy trình lọc đơn điều kiện, đa điều kiện, tìm giá trị cực trị kèm vị trí/thời điểm xuất hiện bằng Python thuần.
 3. Sử dụng thành thạo `sorted(..., key=lambda r: r[...], reverse=...)` để sắp xếp bản ghi mà **không làm lệch quan hệ giữa các trường**.
 4. Tính thống kê theo nhóm (`Station_ID`) bằng `Dictionary` tích lũy và kiểm thử các trường hợp biên (danh sách rỗng, dữ liệu thiếu).
@@ -38,42 +38,43 @@ Một chương trình xử lý dữ liệu bằng Python thuần có cấu trúc
 3. **Sắp xếp có bảo toàn liên kết:** Dùng `sorted(records, key=...)` để mọi trường của cùng một bản ghi luôn đi cùng nhau.
 4. **Tổng hợp theo nhóm & xuất báo cáo:** Gom nhóm vào `Dictionary` theo `Station_ID` rồi tính trung bình, cực đại, cực tiểu.
 
-### Ví dụ 8.1: Đọc `CSV` thành `List of Dictionaries`, lọc đa điều kiện và tìm cực trị
+### Ví dụ 8.1: Đọc `CSV` bằng `csv.DictReader`, lọc đa điều kiện và tìm cực trị
 
 ```python
 import csv
 
 records = []
-with open("data/measurements.csv", "r", encoding="utf-8", newline="") as f:
-    reader = csv.reader(f)
-    header = next(reader)
+with open("data/He_12_Tram/measurements.csv", "r", encoding="utf-8", newline="") as f:
+    reader = csv.DictReader(f)
     for row in reader:
         records.append({
-            "Timestamp": row[0],
-            "Station_ID": row[1],
-            "Temperature_C": float(row[2]),
-            "Voltage_V": float(row[4]),
-            "Current_A": float(row[5]),
-            "Pump_Status": row[6],
+            "Sample_ID": int(row["Sample_ID"]),
+            "Timestamp": row["Timestamp"],
+            "Station_ID": row["Station_ID"],
+            "Temperature_C": float(row["Temperature_C"]),
+            "SoilMoisture_pct": float(row["SoilMoisture_pct"]),
+            "Pump_Command": row["Pump_Command"],
+            "Pump_Voltage_V": float(row["Pump_Voltage_V"]),
+            "Pump_Current_A": float(row["Pump_Current_A"]),
         })
 
-# 1. Lọc đa điều kiện: T > 30.0 °C và máy bơm đang bật (Pump_Status == 'ON')
-hot_records = [r for r in records if r["Temperature_C"] > 30.0 and r["Pump_Status"] == "ON"]
+# 1. Lọc đa điều kiện: T > 30.0 °C và có lệnh điều khiển ON
+hot_on_records = [r for r in records if r["Temperature_C"] > 30.0 and r["Pump_Command"] == "ON"]
 
 # 2. Tìm bản ghi có nhiệt độ cao nhất (bảo toàn đầy đủ Timestamp & Station_ID)
 if len(records) > 0:
     max_rec = max(records, key=lambda r: r["Temperature_C"])
-    print(f"Tổng bản ghi: {len(records)} | Thỏa lọc: {len(hot_records)}")
-    print("Bản ghi nóng nhất:", max_rec)
+    print(f"Tổng bản ghi: {len(records)} | Thỏa lọc: {len(hot_on_records)}")
+    print("Bản ghi nóng nhất:", max_rec["Station_ID"], max_rec["Timestamp"], f"{max_rec['Temperature_C']:.2f} °C")
 ```
 
 ### Ví dụ 8.2: Sắp xếp `sorted()` với `key=lambda` và thống kê theo từng trạm
 
 ```python
-# Sắp xếp 5 bản ghi có nhiệt độ cao nhất (giữ nguyên liên kết Timestamp, Station_ID, Voltage_V, Current_A)
+# Sắp xếp 5 bản ghi có nhiệt độ cao nhất (giữ nguyên liên kết Timestamp, Station_ID, Pump_Voltage_V, Pump_Current_A)
 top5 = sorted(records, key=lambda r: r["Temperature_C"], reverse=True)[:5]
 for r in top5:
-    print(f"{r['Station_ID']} | {r['Timestamp']} | {r['Temperature_C']:.1f} °C | {r['Voltage_V']:.2f} V")
+    print(f"{r['Station_ID']} | {r['Timestamp']} | {r['Temperature_C']:.1f} °C | {r['Pump_Voltage_V']:.2f} V")
 
 # Thống kê nhiệt độ trung bình theo từng trạm bằng Dictionary
 groups = {}
@@ -89,9 +90,18 @@ summary_sorted = sorted(summary, key=lambda item: item[1], reverse=True)
 print("Top 3 trạm nóng nhất:", summary_sorted[:3])
 ```
 
-**Phân tích kỹ thuật:** Khác với `list.sort()` (sửa trực tiếp danh sách gốc), `sorted()` trả về danh sách mới đã sắp xếp và **giữ nguyên danh sách `records` ban đầu**. Tham số `key=lambda r: r["Temperature_C"]` quy định tiêu chí so sánh theo trường nhiệt độ mà vẫn giữ trọn bộ khóa `Time`, `Station_ID`, `Voltage_V` của từng bản ghi.
+**Phân tích kỹ thuật:** Khác với `list.sort()` (sửa trực tiếp danh sách gốc), `sorted()` trả về danh sách mới đã sắp xếp và **giữ nguyên danh sách `records` ban đầu**. Tham số `key=lambda r: r["Temperature_C"]` quy định tiêu chí so sánh theo trường nhiệt độ mà vẫn giữ trọn bộ khóa `Time`, `Station_ID`, `Pump_Voltage_V` của từng bản ghi.
 
 ---
+
+
+### Biểu thức `lambda`, tập hợp `set()` và hàm kiểm chứng `all()`
+
+- **Biểu thức `lambda`:** Định nghĩa nhanh một hàm ẩn danh một dòng để truyền vào tham số `key` của `sorted()`, `min()`, `max()`. Ví dụ `key=lambda r: r["SoilMoisture_pct"]` chỉ định so sánh các bản ghi theo độ ẩm đất.
+- **Tập hợp `set()`:** Trích nhanh các mã trạm duy nhất không trùng lặp, ví dụ `dry_stations = sorted({r["Station_ID"] for r in dry_records})`.
+- **Hàm `all()`:** Trả về `True` nếu **mọi** phần tử đều thỏa điều kiện (ví dụ `all(r["Pump_Command"] == "ON" for r in dry_records)`). Lưu ý đặc biệt: `all([])` trả về `True` theo quy ước logic rỗng, nên cần kiểm tra `len(dry_records) > 0` trước khi kết luận.
+
+> **Phân biệt bài toán tuyến cáp (Phương án B):** Bài toán tìm trục cáp ngang tối ưu theo trung vị $L(a) = \sum |y_i - a|$ trong chương này là **nội dung mở rộng độc lập** về tối ưu hóa hình học; khác với bài tập `BT_VN_7.2` (tính chiều dài tuyến dây `110.00 m` theo một cấu hình kết nối lưới xác định).
 
 ## 8.5. Bài toán kỹ thuật mở rộng: Xác định tuyến cáp ngang tối ưu cho 12 trạm
 

@@ -1,7 +1,7 @@
 # CHƯƠNG 12: TÍCH HỢP QUY TRÌNH PHÂN TÍCH, DỰ BÁO VÀ ỨNG DỤNG KỸ THUẬT
 
 > **Thời lượng dự kiến:** 1 giờ lên lớp (chốt cốt lõi & thảo luận) / 3 giờ tự học trước ở nhà (Lớp học đảo ngược)  
-> **Liên kết thực hành:** Buổi 12 (`Thuc_Hanh/Buoi_12/`)  
+> **Liên kết thực hành:** Buổi 12 ([`Buoi_12`](../Thuc_Hanh/Buoi_12_Tich_Hop_Phan_Tich_Du_Bao_Va_Toi_Uu_Hoa.md))  
 > **Ngữ cảnh xuyên suốt:** Xây dựng quy trình phân tích tích hợp khép kín cho hệ thống 12 trạm cảm biến (`stations.csv` + `measurements.csv` = 288 bản ghi): kết hợp bảng, phân tích ba góc nhìn, làm trơn trung bình trượt, dự báo hồi quy tuyến tính (chia 18/6 theo thời gian), bài mở rộng tìm đường đi ngắn nhất bằng `Dijkstra` và định hướng khái niệm Học sâu (*Deep Learning*).
 
 ---
@@ -84,9 +84,9 @@ print(mg_mini)
 2        S99           28.4   NaN   NaN  left_only
 ```
 
-Từ ví dụ 3 dòng này, ta thấy ngay dòng `S99` có `X, Y = NaN` và cột `_merge = left_only`. Áp dụng đúng cơ chế đó lên tệp đầy đủ 290 bản ghi ở Ví dụ 12.2:
+Từ ví dụ 3 dòng này, ta thấy ngay dòng `S99` có `X, Y = NaN` và cột `_merge = left_only`. Áp dụng đúng cơ chế đó lên tệp đầy đủ 288 bản ghi ở Ví dụ 12.2:
 
-### Ví dụ 12.2: Kết hợp `measurements_missing.csv` với `stations.csv` (290 bản ghi) và kiểm soát tính nhất quán
+### Ví dụ 12.2: Kết hợp `measurements_missing.csv` với `stations.csv` (288 bản ghi) và kiểm soát tính nhất quán
 
 ```python
 import pandas as pd
@@ -98,7 +98,7 @@ mg = pd.merge(ms_m, st, on="Station_ID", how="outer", indicator=True)
 print("Thống kê 3 trường hợp khớp khóa:\n", mg["_merge"].value_counts())
 
 unmatched = mg[mg["_merge"] == "left_only"].drop(columns=["_merge"])
-print("Các bản ghi không có trong stations.csv:\n", unmatched[["Timestamp", "Station_ID", "Temperature_C", "Pump_Status"]])
+print("Các bản ghi không có trong stations.csv:\n", unmatched[["Timestamp", "Station_ID", "Temperature_C", "Pump_Command"]])
 ```
 
 **Kết quả thực thi:**
@@ -238,7 +238,7 @@ $$w(u, v) = \sqrt{(x_u - x_v)^2 + (y_u - y_v)^2} \ge 0$$
 import heapq
 
 g_df = pd.read_csv("data/station_graph.csv")
-pos = {r["Station_ID"]: (r["X"], r["Y"]) for _, r in st.iterrows()}
+pos = {r["Station_ID"]: (r["X_m"], r["Y_m"]) for _, r in st.iterrows()}
 
 graph = {}
 for _, r in g_df.iterrows():
@@ -288,7 +288,7 @@ Hình 12.3 biểu diễn trực quan sơ đồ lưới 12 trạm (`stations.csv`
 ## 12.9. Giới thiệu định hướng về Học sâu (*Deep Learning*)
 
 Trong các bài toán kỹ thuật phức tạp hơn (như dự báo tải điện nhiều ngày theo chu kỳ phi tuyến, phát hiện hư hỏng sớm của động cơ hay phân loại trạng thái thiết bị từ đồng thời nhiệt độ, điện áp và dòng điện), mô hình tuyến tính đơn giản không còn đủ sức biểu diễn. **Học sâu (*Deep Learning*)** sử dụng mạng nơ-ron nhiều lớp gồm:
-- **Lớp đầu vào (*Input Layer*):** nhận các đặc trưng kỹ thuật (*Features*, ví dụ `Temperature_C`, `Humidity_pct`, `Voltage_V`, `Current_A`).
+- **Lớp đầu vào (*Input Layer*):** nhận các đặc trưng kỹ thuật (*Features*, ví dụ `Temperature_C`, `SoilMoisture_pct`, `Pump_Voltage_V`, `Pump_Current_A`).
 - **Các lớp ẩn (*Hidden Layers*):** kết hợp trọng số và hàm kích hoạt phi tuyến để học các quy luật phức tạp giữa nhiều đại lượng đo.
 - **Lớp đầu ra (*Output Layer*):** trả về giá trị dự báo (*Target*) hoặc nhãn trạng thái (*Label*, ví dụ `Normal`/`Warning`).
 
@@ -306,6 +306,14 @@ Trong các bài toán kỹ thuật phức tạp hơn (như dự báo tải đi�
 | Áp dụng `Dijkstra` cho đồ thị có trọng số âm hoặc nhầm với bài toán qua mọi trạm | Chưa nắm điều kiện áp dụng thuật toán | Kiểm tra mọi $w \ge 0$; phân biệt đường ngắn nhất 2 nút (`Dijkstra`) với `TSP` |
 
 ---
+
+
+### Thống nhất quy chuẩn thực thi Chương 12 (Ghép bảng, Trung bình trượt, Hồi quy `np.polyfit` và Dijkstra)
+
+- **Ghép bảng `pd.merge(..., how="outer", indicator=True)` trên `measurements_missing.csv` (288 dòng) và `stations.csv` (12 dòng):** Kết quả kiểm chứng chuẩn gồm **`both = 286`**, **`left_only = 2`** (mã `S99` tại `Sample_ID = 145, 277`, làm trạm `S01` còn **`22`** bản ghi) và **`right_only = 0`**.
+- **Trung bình trượt cửa sổ 3:** Dạng cốt lõi là `rolling(window=3).mean()` (tính đúng trên cửa sổ đủ 3 mẫu, 2 mẫu đầu là `NaN`); tham số `min_periods=1` là tùy chọn mở rộng khi chấp nhận cửa sổ chưa đủ 3 mẫu ở đầu chuỗi.
+- **Hồi quy tuyến tính minh họa (chia `18/6` theo thời gian):** Nội dung bắt buộc dùng `np.polyfit(t_train, y_train, 1)` và tính `MAE = np.mean(np.abs(y_test - y_pred))` (không cần thêm thư viện ngoài; `sklearn.LinearRegression` giới thiệu ở mức mở rộng). Kết quả kiểm chứng trên trạm `S01`: `Temperature_C` cho **`MAE = 9.70 °C`**, `SoilMoisture_pct` cho **`MAE = 4.55%`**.
+- **Thuật toán Dijkstra (mở rộng, không bắt buộc):** Đọc trực tiếp trọng số `Distance_m` từ `data/He_12_Tram/station_graph.csv` (21 cạnh vô hướng, thêm cả 2 chiều vào danh sách kề, không làm tròn trọng số trước khi chạy), kiểm tra `start` và `end` có trong đồ thị và xử lý trường hợp không có đường đi (`S01 → S06 → S07 → S12 = 38.28 m`).
 
 ## 12.11. Tổng kết toàn học phần
 

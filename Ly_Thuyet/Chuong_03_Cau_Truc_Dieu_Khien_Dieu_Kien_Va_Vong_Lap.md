@@ -1,7 +1,7 @@
 # CHƯƠNG 3: CẤU TRÚC ĐIỀU KHIỂN – ĐIỀU KIỆN, VÒNG LẶP VÀ XỬ LÝ NGOẠI LỆ
 
 > **Thời lượng dự kiến:** 1 giờ lên lớp (chốt cốt lõi & thảo luận) / 3 giờ tự học trước ở nhà (Lớp học đảo ngược)  
-> **Liên kết thực hành:** Buổi 02 (`Thuc_Hanh/Buoi_02/`) và Buổi 03 (`Thuc_Hanh/Buoi_03/`)  
+> **Liên kết thực hành:** Buổi 02 ([`Buoi_02`](../Thuc_Hanh/Buoi_02_Cau_Truc_Dieu_Kien_Va_Xu_Ly_Logic.md) & [`Buoi_03`](../Thuc_Hanh/Buoi_03_Cau_Truc_Lap_Va_Xu_Ly_Chuoi_Du_Lieu.md)) và Buổi 03 (`Thuc_Hanh/Buoi_03/`)  
 > **Ngữ cảnh xuyên suốt:** Phân loại ngưỡng nhiệt độ cảm biến, kiểm tra miền giá trị ADC 12 bit (`0–4095`), thống kê chuỗi phép đo với giá trị kết thúc (*sentinel* `-1`) và bắt lỗi chuyển kiểu `ValueError`.
 
 ---
@@ -179,6 +179,17 @@ print(f"Số mẫu lớn hơn 30 °C: {count_high}")
 
 ---
 
+
+### Sử dụng `enumerate()` để lấy đồng thời chỉ số và giá trị
+
+Khi duyệt qua một chuỗi mẫu đo bằng vòng lặp `for`, nhiều bài toán kỹ thuật cần biết cả **thứ tự mẫu** (ví dụ mốc giờ `0..23`) lẫn **giá trị đo**. Hàm `enumerate(iterable, start=0)` trả về từng cặp `(chỉ_số, giá_trị)` với chỉ số mặc định bắt đầu từ `0` (có thể đặt `start=1` khi cần đánh số từ 1):
+
+```python
+moistures = [36.0, 29.4, 33.8]
+for hour, value in enumerate(moistures):
+    print(f"Giờ {hour:02d}: Độ ẩm đất = {value:.1f}%")
+```
+
 ## 3.7. Vòng lặp `while`, giá trị kết thúc (*sentinel*), `break` và `continue`
 
 ### 3.7.1. So sánh `for` và `while`
@@ -314,7 +325,7 @@ else:
 
 | Năng lực đã đạt ở Chương 3 | Hạn chế khi mở rộng dữ liệu | Giải pháp ở Chương 3 |
 | :--- | :--- | :--- |
-| Kiểm tra và thống kê từng số đơn lẻ nhập từ bàn phím | Dữ liệu thực tế thường đến theo bản ghi nhiều trường như `"ST01,25.6,2500"` và cần lưu lại toàn bộ mẫu để lọc/sắp xếp | Xử lý chuỗi (`strip`, `split`) và danh sách (`list`) |
+| Kiểm tra và thống kê từng số đơn lẻ nhập từ bàn phím | Dữ liệu thực tế thường đến theo bản ghi nhiều trường như `"S01,25.6,2500"` và cần lưu lại toàn bộ mẫu để lọc/sắp xếp | Xử lý chuỗi (`strip`, `split`) và danh sách (`list`) |
 
 ---
 

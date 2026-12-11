@@ -1,7 +1,7 @@
 # CHƯƠNG 9: NUMPY – MẢNG SỐ, VECTƠ HÓA, LỌC VÀ PHÁT HIỆN DỮ LIỆU BẤT THƯỜNG
 
 > **Phần III:** Xử lý dữ liệu số và trực quan hóa  
-> **Liên kết thực hành:** Buổi 08 (`Thuc_Hanh/Buoi_08/`) và Buổi 09 (`Thuc_Hanh/Buoi_09/`)  
+> **Liên kết thực hành:** Buổi 08 ([`Buoi_08`](../Thuc_Hanh/Buoi_08_NumPy_Co_Ban_Va_Tinh_Toan_Vector_Hoa.md)) và Buổi 09 ([`Buoi_09`](../Thuc_Hanh/Buoi_09_NumPy_Loc_Thong_Ke_Va_Phat_Hien_Bat_Thuong.md))  
 > **Ngữ cảnh xuyên suốt:** Tổ chức dữ liệu đo 24 thời điểm/trạm thành mảng `ndarray`, tính toán vectơ hóa, chuyển đổi `ADC` 12 bit, phân biệt `ddof=0`/`ddof=1`, đo hiệu năng bằng `timeit`, lọc đa điều kiện bằng `Boolean Mask` (`&`, `|`, `~`) và phân biệt ba khái niệm chất lượng dữ liệu.
 
 ---
@@ -226,6 +226,35 @@ print(f"Hợp lệ: {int(ok.sum())} (TB={t95[ok].mean():.2f} °C) | Ngoài miề
 **Kết quả thực thi:** `10` mẫu hợp lệ (`TB = 28.56 °C`), `2` mẫu ngoài miền (`-5.0`, `52.0`), `2` mẫu cảnh báo (`39.8`, `40.5`).
 
 ---
+
+
+### Cấu trúc mảng 2 chiều, `reshape(24, 12)` và thống kê theo trục `axis=0` / `axis=1`
+
+Khi tệp `measurements.csv` gồm **288 bản ghi** đã được kiểm chứng sắp xếp đúng theo `(Timestamp, Station_ID)` (mỗi thời điểm đủ 12 trạm `S01`–`S12` và thời gian tăng dần), ta có thể chuyển mảng 1 chiều thành ma trận 2 chiều `(24, 12)` (24 hàng = 24 mốc giờ, 12 cột = 12 trạm; điều kiện bắt buộc là tích số phần tử `24 × 12 == 288`):
+
+```python
+import numpy as np
+
+# Giả sử temp là mảng 1D gồm 288 mẫu nhiệt độ đã kiểm chứng thứ tự (Timestamp, Station_ID)
+temp_2d = temp.reshape(24, 12)
+print("Bộ nhớ mảng (bytes):", temp.nbytes, "| Biên độ nhiệt độ:", np.ptp(temp))
+
+station_mean = temp_2d.mean(axis=0)  # Gom dọc 24 hàng -> shape = (12,) theo từng trạm
+hour_mean = temp_2d.mean(axis=1)     # Gom ngang 12 cột -> shape = (24,) theo từng mốc giờ
+print("Trạm nóng nhất (chỉ số):", np.argmax(station_mean), "| Giờ nóng nhất:", np.argmax(hour_mean))
+```
+
+- `axis=0`: tính dọc theo các hàng, thu được mảng hình dạng `(12,)` ứng với 12 trạm.
+- `axis=1`: tính ngang theo các cột, thu được mảng hình dạng `(24,)` ứng với 24 mốc thời gian.
+- Các hàm tra cứu bổ trợ hay dùng: `.nbytes` (dung lượng bộ nhớ), `np.ptp()` (biên độ `max - min`), `np.argmin()` / `np.argmax()` (vị trí cực trị).
+
+### Xử lý `NaN`, kiểm tra mặt nạ rỗng và các hàm lọc nâng cao
+
+- **Bản chất `NaN`:** `np.nan` biểu thị dữ liệu thiếu hoặc lỗi chuyển kiểu, **khác hoàn toàn** số `0`. Mọi phép so sánh thông thường với `np.nan` (kể cả `x == np.nan`) đều trả về `False`; do đó bắt buộc dùng `np.isnan(arr)` hoặc `np.isfinite(arr)`.
+- **Kiểm tra mặt nạ rỗng trước khi thống kê:** Luôn kiểm tra `if np.any(mask):` (hoặc `np.count_nonzero(mask) > 0`) trước khi gọi `arr[mask].mean()` để tránh cảnh báo `RuntimeWarning` và kết quả `nan`.
+- **Phân loại và đếm nhãn:** Dùng `np.where(cond, val_true, val_false)` để gắn nhãn vectơ hóa và `np.unique(labels, return_counts=True)` để thống kê số lượng từng nhãn.
+
+> **Lưu ý phạm vi:** Phần đo hiệu năng bằng `timeit` chỉ nhằm minh họa lợi thế tốc độ của `NumPy` (đọc thêm, không bắt buộc trong Buổi 08–09). Mọi ngưỡng nhiệt độ minh họa (như `> 32 °C`) là giả định bài tập, không phải giới hạn phổ quát của mọi cảm biến.
 
 ## 9.9. Lỗi thường gặp, câu hỏi ôn tập và thực hành
 
