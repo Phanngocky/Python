@@ -1,101 +1,138 @@
 # BUỔI 12: ỨNG DỤNG PYTHON TRONG PHÂN TÍCH, DỰ BÁO VÀ GIẢI QUYẾT BÀI TOÁN KỸ THUẬT
 
-- **Thời lượng:** 1 tiết lý thuyết định hướng + 3 tiết thực hành tại lớp
+> **Trạng thái kiểm định:** Buổi kiểm định mẫu (chuẩn hóa theo Chỉ thị kỹ thuật và Phụ lục kiểm soát chất lượng).
+
+## 1. Thông tin buổi học
+- **Thời lượng:** 1 tiết lý thuyết định hướng + 3 tiết thực hành tại lớp (150 phút)
 - **Liên kết lý thuyết:** [Chương 12 – Tích hợp quy trình phân tích, dự báo và ứng dụng kỹ thuật](../Ly_Thuyet/Chuong_12_Tich_Hop_Phan_Tich_Du_Bao_Va_Ung_Dung_Ky_Thuat.md)
-- **Mục tiêu trọng tâm:** Xây dựng quy trình phân tích tích hợp hoàn chỉnh cho hệ thống 12 trạm: kết hợp bảng `stations.csv` với dữ liệu đo (`merge` có kiểm tra khóa), phân tích 3 góc nhìn (theo trạm, theo thời gian, toàn hệ thống), làm mượt bằng trung bình trượt (`rolling`), dự báo minh họa bằng hồi quy tuyến tính đơn giản (chia `18/6` theo trình tự thời gian, đánh giá `MAE`) và bài toán mở rộng **Dijkstra** tìm đường đi ngắn nhất giữa 2 trạm.
-- **Lưu ý phạm vi:** Không yêu cầu tối ưu siêu tham số hay huấn luyện mạng học sâu (*Deep Learning*).
-- **Tệp dữ liệu chuẩn:** `stations.csv`, `measurements.csv`, `measurements_missing.csv`, `station_graph.csv` trong [`data/He_12_Tram/`](data/He_12_Tram/).
+- **Vị trí trong tiến trình 12 buổi:** Buổi tổng hợp cuối học phần – kết nối trọn vẹn `Python thuần + NumPy + Matplotlib + Pandas` thành một **chương trình phân tích hệ thống 12 trạm hoàn chỉnh**.
+
+## 2. Mục tiêu thực hành
+Sau buổi học, sinh viên có khả năng:
+1. Kết hợp bảng cấu hình (`stations.csv`) và dữ liệu đo (`measurements_missing.csv` / `measurements.csv`) bằng `pd.merge(..., how="outer", indicator=True)` để phát hiện mã trạm không khớp (`S99`).
+2. Phân tích dữ liệu đồng thời theo **3 góc nhìn** (theo trạm, theo thời gian 24 giờ, toàn hệ thống) và tính các đại lượng dẫn xuất `Power_W`, `K_I`.
+3. Làm mượt chuỗi thời gian bằng trung bình trượt (`rolling(3)`) và thực hiện dự báo minh họa bằng hồi quy tuyến tính đơn giản (chia `18/6` theo đúng trình tự thời gian, đánh giá bằng `MAE`).
+4. Xây dựng được **sản phẩm tích hợp cuối buổi (`final_pipeline.py`)** tự động chạy từ đầu đến cuối: đọc → kiểm định → ghép bảng → thống kê → trực quan hóa → xuất báo cáo kỹ thuật có căn cứ.
+
+## 3. Kiến thức cần chuẩn bị
+| Đã học ở lý thuyết | Đã thực hành ở buổi trước | Mới dùng trong buổi này |
+| :--- | :--- | :--- |
+| `pd.merge()`, trung bình trượt `rolling()`, hồi quy tuyến tính chia theo thời gian, `MAE`, thuật toán Dijkstra (Chương 12) | `DataFrame`, lọc, xử lý thiếu, `groupby().agg()` (Buổi 11); vẽ `Subplots` (Buổi 10); kiểm tra bất thường (Buổi 09) | Ghép nối toàn quy trình phân tích tích hợp thành một chương trình hoàn chỉnh |
+
+> **Giới hạn phạm vi bắt buộc:** Không yêu cầu tối ưu siêu tham số, chọn mô hình học máy phức tạp hay huấn luyện mạng học sâu (*Deep Learning*). Thuật toán **Dijkstra** là **bài mở rộng không bắt buộc**.
+
+## 4. Công cụ và dữ liệu sử dụng
+- **Thư viện:** `pandas`, `numpy`, `matplotlib` (và `heapq` cho bài mở rộng Dijkstra).
+- **Dữ liệu chuẩn:** `stations.csv`, `measurements.csv` (288 dòng), `measurements_missing.csv` (288 dòng), `station_graph.csv` (21 cạnh) tại [`data/He_12_Tram/`](data/He_12_Tram/).
 
 ---
 
-## PHẦN A. BÀI TẬP THỰC HÀNH TẠI LỚP
+## 5. Nội dung bài tập thực hành tại lớp
 
-### Bài 1 (BT12.1) – Kết hợp dữ liệu nhiều nguồn (`merge`) và kiểm tra khóa không khớp [25 phút]
+### Bài 1 (BT12.1) – Kết hợp dữ liệu nhiều nguồn (`merge`) và kiểm tra mã trạm không khớp `[M2 – Thực hiện | 25 phút]`
+- **Bối cảnh kỹ thuật:** Dữ liệu đo từ thực địa (`measurements_missing.csv`) cần được đối chiếu với danh mục trạm chuẩn (`stations.csv`) để bổ sung tọa độ `(X_m, Y_m)` và thông số máy bơm định mức, đồng thời phát hiện ngay mã trạm lạ (`S99`).
+- **Mục tiêu:** Dùng `pd.merge(..., how="outer", indicator=True)` để kiểm định khóa ghép `Station_ID` trước khi phân tích.
+- **Kiến thức và cú pháp sử dụng:** `pd.merge()`, `how="outer"`, `indicator=True`, `.value_counts()`.
+- **Dữ liệu đầu vào:** `measurements_missing.csv` (288 dòng) và `stations.csv` (12 dòng).
+- **Yêu cầu thực hiện:**
+  1. Đọc hai tệp CSV bằng `pd.read_csv()`.
+  2. Thực hiện `merged = pd.merge(df_miss, df_st, on="Station_ID", how="outer", indicator=True)`.
+  3. In bảng đếm trạng thái `_merge` (`both`, `left_only`, `right_only`).
+  4. Lọc và in danh sách các dòng `left_only` (`Station_ID == "S99"`, `Sample_ID = [145, 277]`), đồng thời kiểm tra số bản ghi còn lại của trạm `S01` (`22` dòng do 2 dòng bị thay thành `S99`).
+- **Kết quả đầu ra & Kiểm thử:**
+  - `_merge == "both"`: `286` dòng; `_merge == "left_only"`: `2` dòng (`Sample_ID = 145, 277`); `_merge == "right_only"`: `0` dòng.
+- **Câu hỏi nhận xét:** Nếu dùng `how="inner"` ngay từ đầu thay vì `how="outer", indicator=True`, rủi ro kỹ thuật gì có thể xảy ra?
+- **Tiêu chí đánh giá (10 điểm):** Dùng đúng `outer + indicator=True` (3đ), phát hiện chính xác 2 dòng `S99` và tình trạng thiếu 2 dòng của `S01` (4đ), tách đúng tập hợp lệ (2đ), nhận xét (1đ).
 
-Đọc `measurements_missing.csv` (`290` dòng) và `stations.csv` (`12` dòng). Thực hiện phép ghép bảng có kiểm định:
-```python
-merged = pd.merge(df_miss, df_st, on="Station_ID", how="outer", indicator=True)
-```
-1. Thống kê số dòng theo từng trạng thái `_merge` (`both`, `left_only`, `right_only`).
-2. Phát hiện và in ra các bản ghi `left_only` có mã trạm không tồn tại trong danh mục (`2` dòng có `Station_ID == "S99"`, `Sample_ID = [289, 290]`).
-3. Tách tập hợp lệ (`_merge == "both"`) để sử dụng cho các bước phân tích tiếp theo.
+### Bài 2 (BT12.2) – Phân tích tổng hợp 3 góc nhìn và kiểm tra tỷ số dòng `K_I` `[M3 – Kết hợp | 30 phút]`
+- **Bối cảnh kỹ thuật:** Một báo cáo vận hành hệ thống cần đồng thời trả lời: trạm nào khô nhất, khung giờ nào nóng nhất và tổng thể hệ thống tiêu thụ công suất tức thời ra sao.
+- **Mục tiêu:** Ghép `measurements.csv` với `stations.csv`, tính `Power_W` và `K_I` rồi tổng hợp đủ 3 góc nhìn.
+- **Kiến thức và cú pháp sử dụng:** `pd.merge()`, `pd.to_datetime()`, `.dt.hour`, `.groupby().agg()`.
+- **Dữ liệu đầu vào:** `measurements.csv` (288 dòng) và `stations.csv` (12 dòng).
+- **Yêu cầu thực hiện:**
+  1. Ghép bảng (`288 × 13` cột) và tạo `Power_W = Pump_Voltage_V * Pump_Current_A`, `K_I = Pump_Current_A / Pump_RatedCurrent_A`.
+  2. *Góc nhìn 1 – Theo trạm (12 dòng):* `X_m`, `Y_m`, `Pump_ID`, `Moist_Mean`, `ON_Hours`, `Power_ON_Mean`, `K_I_Max`.
+  3. *Góc nhìn 2 – Theo thời gian (24 dòng):* nhiệt độ TB, độ ẩm đất TB và tổng công suất tức thời cả 12 máy bơm theo từng giờ `00–23`.
+  4. *Góc nhìn 3 – Toàn hệ thống:* tổng mẫu `ON` (`61/288`), nhiệt độ TB (`27.51 °C`), độ ẩm đất TB (`36.07%`), công suất TB khi có bơm chạy (`17.95 W`).
+- **Kết quả đầu ra & Kiểm thử:** Khớp trạm khô nhất `S11` (`34.23%`), trạm bật bơm nhiều nhất `S06` (`7` giờ), toàn hệ thống `61` mẫu `ON`.
+- **Câu hỏi nhận xét:** Vì sao khi tính `Power_ON_Mean` theo từng trạm ta phải lọc riêng các mẫu `Pump_Command == "ON"` thay vì lấy trung bình cả 24 giờ?
+- **Tiêu chí đánh giá (10 điểm):** Ghép bảng và tính đúng `Power_W`, `K_I` (3đ), đủ 3 góc nhìn khớp số liệu đối chiếu (5đ), trình bày bảng rõ đơn vị và nhận xét (2đ).
 
-> **Hàm / cú pháp gợi ý:** `pd.merge(..., on="Station_ID", how="outer", indicator=True)`, `.value_counts()`
+### Bài 3 (BT12.3) – Làm mượt chuỗi thời gian bằng trung bình trượt (`Moving Average`) `[M3 – Kết hợp | 25 phút]`
+- **Bối cảnh kỹ thuật:** Dữ liệu cảm biến theo giờ có dao động nhỏ; trung bình trượt giúp quan sát xu hướng biến thiên mượt hơn.
+- **Mục tiêu:** Áp dụng `.rolling(window=3, min_periods=1).mean()` trên chuỗi 24 giờ của trạm `S01` và đối chiếu trực quan với dữ liệu gốc.
+- **Kiến thức và cú pháp sử dụng:** `.sort_values("Timestamp")`, `.rolling(window=3, min_periods=1).mean()`, `plt.plot()`.
+- **Dữ liệu đầu vào:** Chuỗi 24 giờ `SoilMoisture_pct` của `S01` từ `measurements.csv`.
+- **Yêu cầu thực hiện:**
+  1. Lọc `S01` và sắp xếp tăng dần theo `Timestamp` (xác nhận đủ 24 điểm).
+  2. Tính cột `Moist_MA3 = s01["SoilMoisture_pct"].rolling(window=3, min_periods=1).mean()`.
+  3. Vẽ trên cùng một biểu đồ: đường gốc (nét mảnh, đánh dấu điểm) và đường `Moist_MA3` (nét đậm), kèm 2 vạch ngưỡng `30%` và `40%`.
+- **Kết quả đầu ra & Kiểm thử:**
+  - *Trường hợp biên:* Kiểm tra 2 điểm đầu tiên (`00:00`, `01:00`) không bị `NaN` nhờ `min_periods=1`.
+- **Câu hỏi nhận xét:** Nếu tăng cửa sổ trượt từ `3` giờ lên `8` giờ thì đường mượt hơn nhưng xảy ra hạn chế gì về độ trễ phản ứng?
+- **Tiêu chí đánh giá (10 điểm):** Lọc và sắp xếp đúng thứ tự thời gian (2đ), tính đúng `rolling(3)` không `NaN` đầu chuỗi (3đ), biểu đồ đủ nhãn/đơn vị/chú giải (3đ), nhận xét (2đ).
 
-### Bài 2 (BT12.2) – Phân tích tổng hợp 3 góc nhìn và kiểm tra tỷ số dòng `K_I` [30 phút]
+### Bài 4 (BT12.4) – Dự báo xu hướng bằng hồi quy tuyến tính đơn giản và đánh giá `MAE` `[M4 – Phân tích | 35 phút]`
+- **Bối cảnh kỹ thuật:** Minh họa cách thiết lập một bài toán dự báo cơ bản trên chuỗi thời gian đo lường và đánh giá sai số bằng chỉ số định lượng `MAE`.
+- **Mục tiêu:** Chia tập huấn luyện/kiểm tra `18/6` theo đúng trình tự thời gian (không trộn ngẫu nhiên), khớp đường thẳng hồi quy `y_hat = a * t + b` và tính `MAE`.
+- **Kiến thức và cú pháp sử dụng:** `np.polyfit(t_train, y_train, 1)`, `np.mean(np.abs(y_test - y_pred))`, `plt.axvline(17.5)`.
+- **Dữ liệu đầu vào:** Chuỗi 24 giờ `Temperature_C` và `SoilMoisture_pct` của `S01` (`t = 0..23`).
+- **Yêu cầu thực hiện:**
+  1. Chia `t_train = t[:18]` (`00:00–17:00`) và `t_test = t[18:]` (`18:00–23:00`).
+  2. Ước lượng `a, b` bằng `np.polyfit(..., 1)` trên 18 giờ đầu và dự báo cho 6 giờ cuối.
+  3. Tính `MAE` cho cả hai chuỗi và vẽ biểu đồ đối chiếu thực tế – dự báo.
+- **Kết quả đầu ra & Kiểm thử (đối chiếu chính xác trên `S01`):**
+  - `Temperature_C`: `a = 0.7331`, `b = 21.18`, `MAE = 9.70 °C`.
+  - `SoilMoisture_pct`: `a = 0.1260`, `b = 34.22`, `MAE = 4.55 %`.
+- **Câu hỏi nhận xét:** Vì sao mô hình đường thẳng lại cho sai số `MAE` đáng kể khi dự báo nhiệt độ buổi tối (`18:00–23:00`) từ xu hướng tăng của ban ngày (`00:00–17:00`)?
+- **Tiêu chí đánh giá (10 điểm):** Chia đúng `18/6` theo thời gian (3đ), tính đúng hệ số và `MAE` khớp đối chiếu (3đ), vẽ đồ thị phân tách rõ vùng train/test (2đ), phân tích đúng giới hạn mô hình tuyến tính (2đ).
 
-Ghép `measurements.csv` với `stations.csv` theo `Station_ID` (`288` dòng × `13` cột). Tính cột `Power_W = Pump_Voltage_V * Pump_Current_A` và `K_I = Pump_Current_A / Pump_RatedCurrent_A`. Thực hiện phân tích theo **3 góc nhìn**:
-1. **Theo trạm:** Bảng 12 trạm gồm tọa độ `(X_m, Y_m)`, `Pump_ID`, độ ẩm đất TB, số giờ `ON`, công suất TB khi `ON` và `K_I` lớn nhất.
-2. **Theo thời gian (24 giờ):** Chuỗi nhiệt độ TB, độ ẩm đất TB và tổng công suất tức thời của cả 12 máy bơm theo từng giờ.
-3. **Toàn hệ thống:** Tổng số bản ghi `ON` (`61/288`), nhiệt độ TB (`27.51 °C`), độ ẩm đất TB (`36.07%`), công suất TB khi có bơm chạy (`17.95 W`).
-
-> **Hàm / cú pháp gợi ý:** `pd.merge()`, `pd.to_datetime()`, `.groupby("Station_ID")`, `.groupby("Hour")`
-
-### Bài 3 (BT12.3) – Làm mượt chuỗi thời gian bằng trung bình trượt (`Moving Average`) [25 phút]
-
-Trích xuất chuỗi 24 giờ `SoilMoisture_pct` (và `Temperature_C`) của trạm `S01` từ `measurements.csv`:
-1. Tính đường trung bình trượt cửa sổ 3 giờ bằng `.rolling(window=3, min_periods=1).mean()`.
-2. Vẽ trên cùng một biểu đồ: chuỗi dữ liệu gốc (nét mảnh, có đánh dấu điểm) và đường trung bình trượt 3 giờ (nét đậm).
-3. Nhận xét vai trò của trung bình trượt trong việc làm rõ xu hướng biến thiên khi tín hiệu cảm biến có dao động nhỏ.
-
-> **Hàm / cú pháp gợi ý:** `.rolling(window=3, min_periods=1).mean()`, `plt.plot()`, `plt.legend()`
-
-### Bài 4 (BT12.4) – Dự báo xu hướng bằng hồi quy tuyến tính đơn giản và đánh giá `MAE` [35 phút]
-
-> **Nguyên tắc chuỗi thời gian:** Phải chia tập huấn luyện và tập kiểm tra **theo trình tự thời gian** (không trộn ngẫu nhiên `shuffle`).
-
-Trên chuỗi 24 giờ của trạm `S01` (`t = 0, 1, ..., 23`):
-1. Chia dữ liệu thành **18 giờ đầu (`00:00 – 17:00`)** để ước lượng đường thẳng hồi quy `y_hat = a * t + b` (dùng `np.polyfit(t_train, y_train, 1)` hoặc `LinearRegression` của `scikit-learn`) và **6 giờ cuối (`18:00 – 23:00`)** để kiểm thử.
-2. Tính sai số tuyệt đối trung bình `MAE = mean(|y_test - y_pred|)` trên 6 giờ cuối cho hai chuỗi:
-   - Chuỗi `Temperature_C`: `a = 0.7331`, `b = 21.18`, `MAE = 9.70 °C`.
-   - Chuỗi `SoilMoisture_pct`: `a = 0.1260`, `b = 34.22`, `MAE = 4.55 %`.
-3. Vẽ đồ thị đối chiếu giá trị thực tế và đường dự báo trên đoạn `18:00 – 23:00`, đồng thời giải thích **giới hạn của mô hình tuyến tính** khi dữ liệu biến thiên theo chu kỳ ngày đêm hoặc chịu tác động đóng/ngắt máy bơm.
-
-> **Hàm / cú pháp gợi ý:** `np.polyfit(x, y, 1)`, `np.mean(np.abs(y_true - y_pred))`, `plt.axvline(17.5)`
-
-### Bài 5 (BT12.5) – Tổng hợp báo cáo kỹ thuật tích hợp và biểu đồ đa góc nhìn [35 phút]
-
-Viết chương trình chính `final_pipeline.py` (tổ chức rõ thành các hàm: đọc & kiểm định → ghép bảng & phân tích → vẽ bảng điều khiển `dashboard_12_stations.png` gồm 2 × 2 biểu đồ con → xuất báo cáo tổng hợp `final_report.csv` và `final_summary.txt`):
-- Biểu đồ `(1,1)`: Nhiệt độ và độ ẩm đất trung bình toàn hệ thống theo 24 giờ (dùng `twinx()` hoặc tách rõ đơn vị).
-- Biểu đồ `(1,2)`: So sánh độ ẩm đất trung bình 12 trạm (`Bar`) kèm ngưỡng `30%`.
-- Biểu đồ `(2,1)`: Chuỗi `SoilMoisture_pct` + trung bình trượt 3 giờ của trạm khô nhất (`S11`).
-- Biểu đồ `(2,2)`: Đối chiếu thực tế và dự báo hồi quy tuyến tính 6 giờ cuối của `S01` kèm giá trị `MAE`.
-
-> **Hàm / cú pháp gợi ý:** `plt.subplots(2, 2, figsize=(12, 8))`, `plt.tight_layout()`, `plt.savefig()`
+### Bài 5 (BT12.5 – Sản phẩm tích hợp cuối học phần) – Chương trình phân tích hoàn chỉnh hệ thống 12 trạm `[M5 – Tích hợp | 40 phút]`
+- **Bối cảnh kỹ thuật:** Đây là sản phẩm chứng minh sinh viên kết nối được toàn bộ kiến thức 12 buổi thành một công cụ phân tích dữ liệu kỹ thuật hoàn chỉnh.
+- **Mục tiêu:** Xây dựng tệp chương trình `final_pipeline.py` tổ chức thành các hàm rõ ràng, thực thi khép kín 6 bước từ tệp thô đến báo cáo và bảng điều khiển trực quan.
+- **Kiến thức và cú pháp sử dụng:** Tích hợp `def`, `pandas`, `numpy`, `matplotlib`, `with open`.
+- **Dữ liệu đầu vào:** `stations.csv`, `measurements.csv` và `measurements_missing.csv`.
+- **Yêu cầu thực hiện (6 bước bắt buộc trong `final_pipeline.py`):**
+  1. `audit_raw_data(miss_path, st_path)`: kiểm định `measurements_missing.csv` (đếm đủ 5 nhóm lỗi + mã `S99`).
+  2. `load_and_merge(meas_path, st_path)`: nạp và ghép dữ liệu chuẩn, tạo cột `Power_W`, `K_I`.
+  3. `compute_summaries(df)`: tạo bảng tổng hợp 12 trạm và chuỗi tổng hợp 24 giờ.
+  4. `run_forecast_demo(df, station_id="S01")`: chạy hồi quy tuyến tính `18/6` và trả về `MAE`.
+  5. `export_dashboard(df, st_summary, out_png="dashboard_12_stations.png")`: vẽ bảng điều khiển `2 × 2` (`figsize=(12, 8)`, `dpi=150`) gồm: (a) nhiệt độ & độ ẩm TB 24 giờ tách trục đơn vị, (b) cột độ ẩm TB 12 trạm kèm ngưỡng `30%`, (c) chuỗi `SoilMoisture_pct` + `MA3` của trạm khô nhất `S11`, (d) đối chiếu dự báo 6 giờ cuối của `S01` kèm `MAE`.
+  6. `export_reports(st_summary, audit_info)`: xuất `final_station_report.csv` và `final_summary.txt`.
+- **Kết quả đầu ra & Kiểm thử:** Chạy một lệnh `python final_pipeline.py` không lỗi, sinh đủ 3 tệp sản phẩm (`dashboard_12_stations.png`, `final_station_report.csv`, `final_summary.txt`).
+- **Câu hỏi nhận xét:** Dựa trên kết quả chạy `final_pipeline.py`, hãy nêu 2 khuyến nghị kỹ thuật cụ thể (trạm nào cần ưu tiên kiểm tra tưới/bảo trì, và dấu hiệu bất thường nào trong `measurements_missing.csv` cần kiểm tra thực địa trước tiên).
+- **Tiêu chí đánh giá (10 điểm):** Tổ chức chương trình mô-đun rõ 6 bước (2đ), kiểm định & thống kê chính xác (3đ), biểu đồ `2 × 2` đúng kỹ thuật không trộn đơn vị (2.5đ), xuất đủ tệp báo cáo chạy không lỗi (1.5đ), nhận xét kỹ thuật có căn cứ số liệu (1đ).
 
 ---
 
-### Bài mở rộng (BT12.6 – Không bắt buộc, điểm cộng) – Thuật toán Dijkstra tìm đường đi ngắn nhất giữa hai trạm
-
-> **Làm rõ bản chất thuật toán:** Thuật toán **Dijkstra** tìm **đường đi ngắn nhất giữa hai nút xác định** trên đồ thị có trọng số không âm (ví dụ tìm tuyến cáp ngắn nhất từ tủ nguồn tại `S01` đến trạm `S12`); đây **không phải** thuật toán bố trí vị trí trạm tối ưu hay bài toán đi qua tất cả các trạm.
-
-Đọc tệp `data/He_12_Tram/station_graph.csv` (21 cạnh vô hướng, trọng số `Distance_m > 0`) và cài đặt hàm `dijkstra(graph, start, end)` bằng hàng đợi ưu tiên `heapq`. Kiểm thử tìm đường đi ngắn nhất từ `S01` đến `S12`:
-
-<pre>
-Đường đi ngắn nhất từ S01 đến S12: S01 -> S06 -> S07 -> S12
-Tổng chiều dài tuyến cáp ngắn nhất: 38.28 m
-</pre>
-
-> **Hàm / cú pháp gợi ý:** `import heapq`, `heapq.heappush`, `heapq.heappop`, từ điển danh sách kề
+### Bài mở rộng (BT12.6 – Không bắt buộc, điểm cộng) – Thuật toán Dijkstra tìm đường đi ngắn nhất giữa hai trạm `[M5 – Mở rộng]`
+- **Bản chất kỹ thuật:** Thuật toán **Dijkstra** tìm **đường đi ngắn nhất giữa hai nút xác định** trên đồ thị có trọng số không âm (`Distance_m > 0`); đây **không phải** thuật toán bố trí vị trí trạm tối ưu hay bài toán đi qua tất cả 12 trạm.
+- **Yêu cầu & Kiểm thử:** Đọc `data/He_12_Tram/station_graph.csv` (21 cạnh), cài đặt `dijkstra(graph, start, end)` bằng `heapq`. Kiểm thử `S01 -> S12` → `S01 -> S06 -> S07 -> S12`, tổng chiều dài `38.28 m`; kiểm thử biên `S01 -> S01` → `0.00 m`.
 
 ---
 
-## PHẦN B. BÀI TẬP VỀ NHÀ (TỰ NGHIÊN CỨU & CHUẨN BỊ ĐỒ ÁN CUỐI KỲ)
+## 6. Bài tập về nhà (Chuẩn bị đồ án cuối kỳ)
 
-### Bài tập về nhà 1 (HW12.1 – Phần bắt buộc của sản phẩm cuối kỳ) – Hoàn thiện quy trình xử lý và nhận xét kỹ thuật
+### Bài tập về nhà 1 (HW12.1 – Nhóm A: Củng cố / Phần bắt buộc cuối kỳ) – Hoàn thiện báo cáo kỹ thuật 1 trang
+- **Mục tiêu:** Rèn kỹ năng trình bày kết quả phân tích dữ liệu thành kết luận kỹ thuật ngắn gọn, có dẫn chứng số liệu.
+- **Yêu cầu:** Từ kết quả của `final_pipeline.py`, viết báo cáo nhận xét tối đa 1 trang gồm: tổng quan chất lượng dữ liệu, xếp hạng 3 trạm khô nhất, đánh giá tình trạng hoạt động máy bơm và danh sách `Sample_ID` bất thường cần kiểm tra.
 
-Chạy toàn bộ quy trình từ `measurements_missing.csv` + `stations.csv`: kiểm định đầy đủ (thiếu, `S99`, ngoài miền, bất đồng bộ `ON/OFF`), thống kê 12 trạm, xuất tối thiểu 2 biểu đồ trực quan và viết báo cáo nhận xét kỹ thuật (tối đa 1 trang) nêu rõ các trạm cần ưu tiên bảo trì hoặc kiểm tra nguồn/máy bơm.
+### Bài tập về nhà 2 (HW12.2 – Nhóm B: Mở rộng) – So sánh sai số dự báo `MAE` trên 3 trạm `S01`, `S06`, `S12`
+- **Mục tiêu:** Thấy rõ độ nhạy của hồi quy tuyến tính trước đặc trưng dao động của từng trạm.
+- **Yêu cầu & Kiểm thử:** Gọi lại hàm `run_forecast_demo()` cho 3 trạm `S01`, `S06`, `S12`, lập bảng so sánh `MAE` và giải thích nguyên nhân chênh lệch.
 
-> **Hàm / cú pháp gợi ý:** Tích hợp `Pandas`, `NumPy`, `Matplotlib`
+### Bài tập về nhà 3 (HW12.3 – Nhóm C: Hoàn thiện sản phẩm nộp LMS) – Đóng gói và kiểm thử toàn bộ mã nguồn đồ án
+- **Mục tiêu:** Bảo đảm sản phẩm cuối kỳ chạy lặp lại ổn định trên máy chấm của giảng viên.
+- **Yêu cầu:** Kiểm tra đường dẫn tương đối (`data/He_12_Tram/...`), chạy lại từ đầu (`Run All`), xác nhận không có lỗi cú pháp hay tệp tạm dư thừa trước khi nộp lên LMS.
 
-### Bài tập về nhà 2 (HW12.2 – Phần vận dụng mở rộng) – Đánh giá sai số dự báo trên 3 trạm khác nhau
+---
 
-Áp dụng hàm hồi quy tuyến tính (chia `18/6` theo thời gian) ở BT12.4 cho 3 trạm `S01`, `S06`, `S12`. Lập bảng so sánh `MAE` của 3 trạm và giải thích vì sao trạm có chu kỳ bật/tắt bơm mạnh hơn lại có sai số dự báo tuyến tính lớn hơn.
-
-> **Hàm / cú pháp gợi ý:** Vòng lặp qua `["S01", "S06", "S12"]`, `np.polyfit`, bảng so sánh `MAE`
-
-### Bài tập về nhà 3 (HW12.3 – Chuẩn bị báo cáo đồ án) – Hoàn thiện mã nguồn và tài liệu nộp LMS
-
-Kiểm tra lại toàn bộ thư mục dự án cá nhân trước khi nộp lên LMS để đủ điều kiện dự thi cuối kỳ: mã nguồn chạy không lỗi trên dữ liệu chuẩn, các biểu đồ xuất ảnh rõ nét, có chú thích đầy đủ và không chứa mã thử nghiệm thừa.
-
-> **Hàm / cú pháp gợi ý:** Kiểm thử lại toàn bộ kịch bản từ đầu (`Run All`)
+## 7. Tổng kết kiến thức, năng lực đạt được và Rubric đánh giá
+- **Năng lực kỹ thuật đạt được (SK01–SK11):** Nhận một tập dữ liệu đo thực tế, tự lựa chọn công cụ Python phù hợp, kiểm định chất lượng dữ liệu, phân tích đa góc nhìn, trực quan hóa chuẩn kỹ thuật và trình bày kết luận có căn cứ.
+- **Rubric chấm điểm tham khảo Buổi 12 / Sản phẩm tích hợp (thang 10 điểm):**
+  - Đọc, kiểm định đầy đủ lỗi và ghép bảng có kiểm tra khóa (`S99`): `2.0 đ`
+  - Tính toán, thống kê 3 góc nhìn và dự báo `18/6 + MAE` chính xác: `3.0 đ`
+  - Biểu đồ `dashboard` tách trục đơn vị, rõ ràng, đúng mục đích: `2.0 đ`
+  - Cấu trúc mã nguồn mô-đun (`final_pipeline.py`) chạy khép kín không lỗi: `1.5 đ`
+  - Nhận xét kỹ thuật và giới hạn mô hình có căn cứ số liệu: `1.5 đ`
+- **Phân hóa mức độ:** *Cơ bản* (BT12.1–BT12.3) | *Khá* (BT12.4) | *Tốt* (BT12.5 chạy khép kín + báo cáo có căn cứ) | *Mở rộng* (BT12.6 Dijkstra + HW12.2).

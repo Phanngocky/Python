@@ -1,19 +1,50 @@
 # BUỔI 01: PYTHON CƠ BẢN VÀ CÁC ĐẠI LƯỢNG KỸ THUẬT
 
-- **Thời lượng:** 1 tiết lý thuyết định hướng + 3 tiết thực hành tại lớp
+> **Trạng thái kiểm định:** Buổi kiểm định mẫu (chuẩn hóa theo Chỉ thị kỹ thuật và Phụ lục kiểm soát chất lượng).
+
+## 1. Thông tin buổi học
+- **Thời lượng:** 1 tiết lý thuyết định hướng + 3 tiết thực hành tại lớp (150 phút)
 - **Liên kết lý thuyết:** [Chương 1–2 – Tổng quan Python, Biến, Kiểu dữ liệu & Nhập/xuất](../Ly_Thuyet/Chuong_02_Bien_Kieu_Du_Lieu_Bieu_Thuc_Va_Nhap_Xuat.md)
-- **Bối cảnh xuyên suốt:** Hệ thống 12 trạm giám sát độ ẩm đất và điều khiển máy bơm tưới DC 12 V (giả định mô phỏng: mỗi trạm quản lý 1 máy bơm riêng `12.0 V`, dòng định mức `1.5 A`).
+- **Vị trí trong tiến trình 12 buổi:** Buổi mở đầu – hình thành năng lực biểu diễn, chuyển đổi và tính toán các đại lượng kỹ thuật cơ bản bằng chương trình Python tuần tự.
 - **Quy ước nhật ký chạy mẫu:** Phần chương trình in ra hiển thị chữ thường; phần dữ liệu người dùng nhập từ bàn phím được **in đậm**.
+
+## 2. Mục tiêu thực hành
+Sau buổi học, sinh viên có khả năng:
+1. Khai báo biến, phân biệt kiểu dữ liệu (`int`, `float`, `str`, `bool`) và đặt tên biến rõ nghĩa cho các đại lượng đo lường.
+2. Nhập dữ liệu từ bàn phím bằng `input()`, chuyển đổi kiểu dữ liệu bằng `int()`, `float()` và xuất kết quả định dạng chuẩn đơn vị bằng `f-string`.
+3. Chuyển đổi giá trị `ADC` 12 bit sang điện áp ngõ ra cảm biến (`0 – 3.3 V`) và phân biệt rõ với điện áp nguồn cấp máy bơm (`12 V`).
+4. Tính công suất điện tức thời `P = U × I` (`W`) và tỷ số dòng điện `K_I = I / I_rated` với dòng định mức giả định mô phỏng `1.5 A`.
+
+## 3. Kiến thức cần chuẩn bị
+| Đã học ở lý thuyết | Đã thực hành ở buổi trước | Mới dùng trong buổi này |
+| :--- | :--- | :--- |
+| Biến, kiểu dữ liệu, biểu thức số học, nhập/xuất cơ bản (Chương 1–2) | Kiến thức nền lập trình C đã học trước đó (khái niệm biến, biểu thức tuần tự) | Cú pháp Python: `input()`, `int()`, `float()`, `print()`, `f-string`, phép toán `/`, `//`, `%`, `**` |
+
+> **Giới hạn bắt buộc của Buổi 01:** Toàn bộ 5 bài tại lớp viết theo cấu trúc **tuần tự**; **không** yêu cầu dùng `if`, vòng lặp `for/while`, `list`, `dict`, `def` hay `try-except`.
+
+## 4. Công cụ và dữ liệu sử dụng
+- **Công cụ:** Python 3.x (VS Code hoặc Google Colab).
+- **Dữ liệu:** Nhập trực tiếp từ bàn phím theo mô hình hệ thống 12 trạm giám sát độ ẩm đất và 12 máy bơm DC 12 V riêng.
+- **Lưu ý kỹ thuật khóa chặt:**
+  - Giá trị dòng định mức `1.5 A` chỉ là **thông số cấu hình giả định mô phỏng** phục vụ học tập, không phải thông số của một mẫu máy bơm thực tế cụ thể.
+  - Không tính điện năng tiêu thụ (`Wh`) từ một mẫu đo tức thời nếu không biết thời gian máy bơm chạy thực tế.
 
 ---
 
-## PHẦN A. BÀI TẬP THỰC HÀNH TẠI LỚP
+## 5. Nội dung bài tập thực hành tại lớp
 
-> **Lưu ý chung:** Toàn bộ các bài dưới đây viết theo cấu trúc chương trình tuần tự (chưa yêu cầu sử dụng `if`, vòng lặp, danh sách, từ điển, hàm `def` hay `try-except`). Không yêu cầu đấu nối phần cứng thực tế.
-
-### Bài 1 (BT1.1) – Khai báo và hiển thị thông tin một trạm và máy bơm [20 phút]
-
-Viết chương trình Python đọc mã trạm (`Station_ID`), tọa độ `X_m`, `Y_m` (đơn vị `m`), mã máy bơm (`Pump_ID`), điện áp định mức (`V`) và dòng điện định mức (`A`) từ bàn phím, sau đó in ra bảng tóm tắt thông tin của trạm với các số thực làm tròn đến 2 chữ số thập phân. Nhật ký chạy mẫu:
+### Bài 1 (BT1.1) – Khai báo và hiển thị thông tin một trạm và máy bơm `[M1 – Nhận biết | 20 phút]`
+- **Bối cảnh kỹ thuật:** Mỗi trạm trong mạng lưới gồm mã trạm, tọa độ đặt trạm và 1 máy bơm DC 12 V riêng có thông số cấu hình cố định.
+- **Mục tiêu:** Nhập, lưu trữ đúng kiểu dữ liệu và xuất bảng thông tin cấu hình của 1 trạm kèm công suất định mức lý thuyết.
+- **Kiến thức và cú pháp sử dụng:** `input()`, `float()`, `print()`, `f-string (:.2f)`, phép nhân `*`.
+- **Dữ liệu đầu vào:** Nhập từ bàn phím gồm `Station_ID` (`str`), `X_m` (`float`, `m`), `Y_m` (`float`, `m`), `Pump_ID` (`str`), `Pump_RatedVoltage_V` (`float`, `V`), `Pump_RatedCurrent_A` (`float`, `A`).
+- **Yêu cầu thực hiện:**
+  1. Đọc 6 thông số đầu vào và chuyển đổi đúng kiểu dữ liệu.
+  2. Tính công suất định mức lý thuyết `P_rated = Pump_RatedVoltage_V * Pump_RatedCurrent_A` (`W`).
+  3. Hiển thị phiếu thông tin trạm đầy đủ đơn vị, làm tròn 2 chữ số thập phân.
+- **Kết quả đầu ra & Kiểm thử:**
+  - *Trường hợp bình thường:* `S01`, `(10, 10)`, `P01`, `12.0 V`, `1.5 A` → `18.00 W`.
+  - *Trường hợp biên:* tọa độ biên `(40, 30)` (`S12`) hoặc dòng `0.0 A` → `0.00 W`.
 
 <pre>
 Nhập mã trạm: <b>S01</b>
@@ -28,50 +59,68 @@ Máy bơm: P01 | Định mức: 12.00 V - 1.50 A
 Công suất định mức lý thuyết: 18.00 W
 </pre>
 
-> **Hàm / cú pháp gợi ý:** `input`, `float`, `print`, `f-string (:.2f)`
+- **Câu hỏi nhận xét:** Vì sao `Station_ID` và `Pump_ID` phải lưu ở kiểu `str` thay vì `int`, còn `Pump_RatedCurrent_A` phải chuyển sang `float`?
+- **Tiêu chí đánh giá (10 điểm):** Đọc đúng 6 biến (2đ), chuyển kiểu chính xác (2đ), tính đúng `P_rated` (3đ), trình bày đúng đơn vị và định dạng `:.2f` (2đ), trả lời câu hỏi nhận xét (1đ).
 
-### Bài 2 (BT1.2) – Chuyển đổi giá trị ADC 12 bit sang điện áp ngõ ra cảm biến [25 phút]
-
-Khối cảm biến độ ẩm đất kết nối với bộ ADC 12 bit (giá trị nguyên từ `0` đến `4095`) có điện áp tham chiếu `V_ref = 3.3 V`. Viết chương trình đọc giá trị `ADC_Value` từ bàn phím, tính điện áp ngõ ra cảm biến `Sensor_Output_V = ADC_Value / 4095 × 3.3` và hiển thị kết quả với 4 chữ số thập phân. Lưu ý phân biệt điện áp ngõ ra cảm biến (`0 – 3.3 V`) với điện áp nguồn cấp máy bơm (`12 V`). Nhật ký chạy mẫu:
+### Bài 2 (BT1.2) – Chuyển đổi giá trị ADC 12 bit sang điện áp ngõ ra cảm biến `[M2 – Thực hiện | 25 phút]`
+- **Bối cảnh kỹ thuật:** Khối cảm biến độ ẩm đất xuất tín hiệu tương tự vào bộ ADC 12 bit (`0–4095`, `V_ref = 3.3 V`). Đại lượng `Sensor_Output_V` này tách biệt hoàn toàn với nguồn cấp máy bơm `12 V`.
+- **Mục tiêu:** Áp dụng công thức quy đổi ADC 12 bit sang điện áp ngõ ra cảm biến bằng biểu thức số học Python.
+- **Kiến thức và cú pháp sử dụng:** `input()`, `int()`, phép toán `/`, `*`, `f-string (:.4f)`.
+- **Dữ liệu đầu vào:** `ADC_Value` (`int`, không đơn vị, khoảng hợp lệ `0 – 4095`).
+- **Yêu cầu thực hiện:**
+  1. Khai báo hằng số `V_REF = 3.3` và `ADC_MAX = 4095`.
+  2. Đọc `ADC_Value` từ bàn phím bằng `int(input(...))`.
+  3. Tính `Sensor_Output_V = ADC_Value / ADC_MAX * V_REF` (đơn vị `V`) và in kết quả với 4 chữ số thập phân.
+- **Kết quả đầu ra & Kiểm thử:**
+  - *Trường hợp biên dưới:* `ADC_Value = 0` → `0.0000 V`.
+  - *Trường hợp bình thường:* `ADC_Value = 2048` → `1.6504 V`.
+  - *Trường hợp biên trên:* `ADC_Value = 4095` → `3.3000 V`.
 
 <pre>
-Nhập giá trị ADC (0-4095): <b>0</b>
-ADC_Value = 0 -> Sensor_Output_V = 0.0000 V
-
 Nhập giá trị ADC (0-4095): <b>2048</b>
 ADC_Value = 2048 -> Sensor_Output_V = 1.6504 V
-
-Nhập giá trị ADC (0-4095): <b>4095</b>
-ADC_Value = 4095 -> Sensor_Output_V = 3.3000 V
 </pre>
 
-> **Hàm / cú pháp gợi ý:** `input`, `int`, `print`, `f-string (:.4f)`, toán tử `/`, `*`
+- **Câu hỏi nhận xét:** Nếu dùng phép chia nguyên `//` thay cho phép chia thực `/` trong công thức `ADC_Value / 4095 * 3.3`, kết quả với `ADC_Value = 2048` sẽ sai như thế nào?
+- **Tiêu chí đánh giá (10 điểm):** Khai báo hằng số rõ ràng (2đ), công thức đúng thứ tự ưu tiên (3đ), kiểm thử đủ 3 giá trị `0 / 2048 / 4095` (3đ), định dạng `:.4f` và nhận xét (2đ).
 
-### Bài 3 (BT1.3) – Tính công suất tức thời và tỷ số dòng điện của máy bơm DC [30 phút]
-
-Tại đầu vào máy bơm DC 12 V (dòng định mức giả định `I_rated = 1.5 A`), khối giám sát đo được điện áp `Pump_Voltage_V` (`V`) và dòng điện `Pump_Current_A` (`A`). Viết chương trình đọc hai giá trị này từ bàn phím và tính:
-- Công suất điện tức thời: `P = U × I` (đơn vị `W`).
-- Tỷ số dòng điện so với định mức: `K_I = I / 1.5`.
-
-Nhật ký chạy mẫu:
+### Bài 3 (BT1.3) – Tính công suất tức thời và tỷ số dòng điện của máy bơm DC `[M2 – Thực hiện | 30 phút]`
+- **Bối cảnh kỹ thuật:** Khối giám sát điện đo điện áp `Pump_Voltage_V` (`V`) và dòng điện `Pump_Current_A` (`A`) ngay tại đầu vào máy bơm DC 12 V (sau khối đóng/ngắt công suất).
+- **Mục tiêu:** Tính hai đại lượng dẫn xuất `P = U × I` (`W`) và `K_I = I / I_rated` (với `I_rated = 1.5 A` giả định mô phỏng).
+- **Kiến thức và cú pháp sử dụng:** `input()`, `float()`, phép nhân `*`, chia `/`, định dạng phần trăm `:.1%`.
+- **Dữ liệu đầu vào:** `Pump_Voltage_V` (`float`, `V`, `>= 0`) và `Pump_Current_A` (`float`, `A`, `>= 0`).
+- **Yêu cầu thực hiện:**
+  1. Gán hằng số `I_RATED = 1.5`.
+  2. Đọc `Pump_Voltage_V` và `Pump_Current_A` từ bàn phím.
+  3. Tính `power_w = u * i` và `k_i = i / I_RATED`.
+  4. In công suất (`W`, 2 chữ số thập phân) và tỷ số dòng điện (`K_I` và `%` định mức).
+- **Kết quả đầu ra & Kiểm thử:**
+  - *Trường hợp bình thường:* `U = 12.0 V`, `I = 1.50 A` → `P = 18.00 W`, `K_I = 1.00 (100.0%)`.
+  - *Trường hợp biên (máy bơm tắt `OFF`):* `U = 0.0 V`, `I = 0.00 A` → `P = 0.00 W`, `K_I = 0.00 (0.0%)`.
+  - *Trường hợp dòng cao:* `U = 11.8 V`, `I = 1.65 A` → `P = 19.47 W`, `K_I = 1.10 (110.0%)`.
 
 <pre>
-Nhập điện áp máy bơm (V): <b>12.0</b>
-Nhập dòng điện máy bơm (A): <b>1.50</b>
-Công suất tức thời P = 18.00 W
-Tỷ số dòng điện K_I = 1.00 (100.0% định mức)
-
 Nhập điện áp máy bơm (V): <b>11.8</b>
 Nhập dòng điện máy bơm (A): <b>1.65</b>
 Công suất tức thời P = 19.47 W
-Tỷ số dòng điện K_I = 1.10 (110.0% định mức)
+Tỷ số dòng điện K_I = 1.10 (110.0% định mức giả định 1.5 A)
 </pre>
 
-> **Hàm / cú pháp gợi ý:** `input`, `float`, `print`, `f-string (:.2f)`, `:.1%`
+- **Câu hỏi nhận xét:** Vì sao giá trị `P = 19.47 W` chỉ là công suất tức thời tại thời điểm đo chứ không thể trực tiếp nhân với 1 giờ để kết luận điện năng tiêu thụ trong 1 giờ là `19.47 Wh`?
+- **Tiêu chí đánh giá (10 điểm):** Đúng công thức `P` và `K_I` (4đ), kiểm thử đủ 3 trường hợp kể cả biên `0 V / 0 A` (3đ), định dạng đẹp đủ đơn vị (2đ), trả lời đúng câu hỏi nhận xét (1đ).
 
-### Bài 4 (BT1.4) – Tính nhiệt độ trung bình từ 5 mẫu đo liên tiếp [30 phút]
-
-Viết chương trình đọc 5 giá trị nhiệt độ môi trường (`Temperature_C`, đơn vị `°C`) đo liên tiếp tại một trạm bằng 5 lệnh `input()` riêng biệt, sau đó tính tổng và giá trị trung bình của 5 mẫu đo rồi in ra màn hình (làm tròn 2 chữ số thập phân). Nhật ký chạy mẫu:
+### Bài 4 (BT1.4) – Tính nhiệt độ trung bình từ 5 mẫu đo liên tiếp `[M3 – Kết hợp | 30 phút]`
+- **Bối cảnh kỹ thuật:** Tại một trạm cảm biến, hệ thống ghi nhận 5 mẫu nhiệt độ môi trường liên tiếp (chu kỳ lấy mẫu 1 giờ/mẫu) để theo dõi mức nền nhiệt độ trong buổi sáng.
+- **Mục tiêu:** Thực hành quản lý nhiều biến số đo cùng loại, tính tổng và trung bình cộng bằng biểu thức có dấu ngoặc đúng thứ tự ưu tiên.
+- **Kiến thức và cú pháp sử dụng:** `input()`, `float()`, dấu ngoặc `(...)`, phép cộng `+`, chia `/`, `f-string (:.2f)`.
+- **Dữ liệu đầu vào:** 5 giá trị `t1..t5` (`float`, đơn vị `°C`).
+- **Yêu cầu thực hiện:**
+  1. Đọc 5 giá trị nhiệt độ bằng 5 lệnh `input()` riêng biệt.
+  2. Tính `tong = t1 + t2 + t3 + t4 + t5` và `trung_binh = tong / 5`.
+  3. In tổng và giá trị trung bình (2 chữ số thập phân, kèm đơn vị `°C`).
+- **Kết quả đầu ra & Kiểm thử:**
+  - *Trường hợp bình thường:* `26.2, 27.0, 28.4, 29.1, 28.8` → Tổng `139.50 °C`, TB `27.90 °C`.
+  - *Trường hợp biên (5 mẫu giống nhau):* `25.0` × 5 → TB `25.00 °C`.
 
 <pre>
 Mẫu 1 (°C): <b>26.2</b>
@@ -83,65 +132,73 @@ Tổng 5 mẫu nhiệt độ: 139.50 °C
 Nhiệt độ trung bình: 27.90 °C
 </pre>
 
-> **Hàm / cú pháp gợi ý:** `input`, `float`, biểu thức cộng, chia `5`, `print`, `f-string (:.2f)`
+- **Câu hỏi nhận xét:** Nếu viết `t1 + t2 + t3 + t4 + t5 / 5` (quên dấu ngoặc đơn) thì chương trình tính ra giá trị gì và vì sao sai?
+- **Tiêu chí đánh giá (10 điểm):** Nhập đủ 5 biến (2đ), tính tổng và trung bình đúng thứ tự phép toán (4đ), kiểm thử 2 trường hợp (2đ), trình bày và nhận xét (2đ).
 
-### Bài 5 (BT1.5) – Xuất báo cáo tóm tắt một bản ghi đo tại trạm [35 phút]
-
-Viết chương trình đọc từ bàn phím thông tin một bản ghi đo của trạm gồm: `Station_ID`, `Timestamp`, `Temperature_C`, `SoilMoisture_pct`, `Pump_Voltage_V`, `Pump_Current_A`. Chương trình tính công suất tức thời `P = U × I`, tỷ số dòng `K_I = I / 1.5` và in báo cáo dạng phiếu đo rõ ràng, thẳng hàng. Nhật ký chạy mẫu:
+### Bài 5 (BT1.5) – Xuất báo cáo tóm tắt một bản ghi đo hoàn chỉnh tại trạm `[M4 – Phân tích | 40 phút]`
+- **Bối cảnh kỹ thuật:** Một bản ghi giám sát đầy đủ của trạm gồm 3 lớp thông tin: điều kiện môi trường (`Temperature_C`, `SoilMoisture_pct`), lệnh điều khiển (`Pump_Command`) và số đo điện (`Pump_Voltage_V`, `Pump_Current_A`).
+- **Mục tiêu:** Kết hợp nhập nhiều kiểu dữ liệu, tính các đại lượng dẫn xuất và trình bày báo cáo kỹ thuật rõ ràng, chuẩn đơn vị.
+- **Kiến thức và cú pháp sử dụng:** `input()`, `float()`, `print()`, `f-string` căn lề cột.
+- **Dữ liệu đầu vào:** `Station_ID` (`str`), `Timestamp` (`str`), `Temperature_C` (`float`, `°C`), `SoilMoisture_pct` (`float`, `%`), `Pump_Command` (`str`, `ON/OFF`), `Pump_Voltage_V` (`float`, `V`), `Pump_Current_A` (`float`, `A`).
+- **Yêu cầu thực hiện:**
+  1. Đọc 7 trường dữ liệu của một bản ghi đo.
+  2. Tính `Power_W = Pump_Voltage_V * Pump_Current_A` và `K_I = Pump_Current_A / 1.5`.
+  3. Xuất báo cáo dạng phiếu đo căn thẳng cột, tách rõ 3 nhóm thông tin: Môi trường, Điều khiển và Giám sát điện.
+- **Kết quả đầu ra & Kiểm thử:**
+  - *Trường hợp bình thường (`ON`):* `S04`, `2026-01-01 12:00:00`, `31.8 °C`, `28.5%`, `ON`, `12.1 V`, `1.52 A` → `P = 18.39 W`, `K_I = 1.01`.
+  - *Trường hợp biên (`OFF`):* `S01`, `2026-01-01 00:00:00`, `22.9 °C`, `36.0%`, `OFF`, `0.0 V`, `0.0 A` → `P = 0.00 W`, `K_I = 0.00`.
 
 <pre>
-Mã trạm: <b>S04</b>
-Thời điểm đo: <b>2026-01-01 12:00:00</b>
-Nhiệt độ (°C): <b>31.8</b>
-Độ ẩm đất (%): <b>28.5</b>
-Điện áp máy bơm (V): <b>12.1</b>
-Dòng điện máy bơm (A): <b>1.52</b>
 ========================================
-BÁO CÁO ĐO TẠI TRẠM S04
-Thời điểm       : 2026-01-01 12:00:00
-Nhiệt độ        : 31.80 °C
-Độ ẩm đất       : 28.50 %
-Điện áp máy bơm : 12.10 V
-Dòng điện bơm   : 1.52 A (K_I = 1.01)
-Công suất bơm   : 18.39 W
+BÁO CÁO GIÁM SÁT TRẠM S04
+Thời điểm        : 2026-01-01 12:00:00
+[Môi trường]     Nhiệt độ: 31.80 °C | Độ ẩm đất: 28.50 %
+[Điều khiển]     Lệnh máy bơm: ON
+[Giám sát điện]  U = 12.10 V | I = 1.52 A | P = 18.39 W | K_I = 1.01
 ========================================
 </pre>
 
-> **Hàm / cú pháp gợi ý:** `input`, `float`, `print`, `f-string`, căn lề chuỗi
+- **Câu hỏi nhận xét:** Nếu nhập `Pump_Command = ON` nhưng `Pump_Voltage_V = 0.0` và `Pump_Current_A = 0.0`, chương trình ở Buổi 01 có tự phát hiện được dấu hiệu bất thường không? Cần cấu trúc lệnh gì ở Buổi 02 để xử lý?
+- **Tiêu chí đánh giá (10 điểm):** Đọc đúng 7 trường (2đ), tính đúng `P` và `K_I` (3đ), bố cục phiếu báo cáo tách rõ 3 lớp thông tin và đơn vị (3đ), kiểm thử `ON/OFF` và nhận xét (2đ).
 
 ---
 
-## PHẦN B. BÀI TẬP VỀ NHÀ (TỰ NGHIÊN CỨU)
+## 6. Bài tập về nhà (Tự nghiên cứu)
 
-### Bài tập về nhà 1 (HW1.1 – Củng cố) – Tính khoảng cách thẳng giữa hai trạm cảm biến
+### Bài tập về nhà 1 (HW1.1 – Nhóm A: Củng cố) – Tính khoảng cách thẳng giữa hai trạm cảm biến
+- **Mục tiêu:** Củng cố nhập số thực và tính toán công thức hình học Euclide trên lưới tọa độ 4 × 3.
+- **Dữ liệu đầu vào:** Tọa độ `(x1, y1)` và `(x2, y2)` (`float`, `m`).
+- **Yêu cầu & Kiểm thử:** Tính `d = ((x2 - x1)**2 + (y2 - y1)**2) ** 0.5` làm tròn 2 chữ số thập phân. Kiểm thử với `S01 (10, 10)` và `S06 (20, 20)` → `14.14 m`; trường hợp biên hai trạm trùng nhau `(10, 10)` và `(10, 10)` → `0.00 m`.
+- **Câu hỏi nhận xét:** Khoảng cách tính được đại diện cho khoảng cách đường thẳng; trong thực tế đi dây cáp dọc theo luống cây thì chiều dài dây có nhỏ hơn giá trị này được không?
 
-Hai trạm cảm biến đặt tại tọa độ `(x1, y1)` và `(x2, y2)` (đơn vị `m`) trong khu vực hình chữ nhật. Viết chương trình nhập tọa độ hai trạm và tính khoảng cách Euclide `d = sqrt((x2 - x1)^2 + (y2 - y1)^2)`, hiển thị kết quả đến 2 chữ số thập phân. Kiểm thử với `S01 (10, 10)` và `S06 (20, 20)` (kết quả `14.14 m`).
+### Bài tập về nhà 2 (HW1.2 – Nhóm B: Mở rộng) – Tính điện năng tiêu thụ khi biết rõ thời gian máy bơm chạy
+- **Mục tiêu:** Phân biệt chính xác giữa công suất tức thời (`W`) và điện năng tiêu thụ (`Wh`).
+- **Dữ liệu đầu vào:** `U` (`V`), `I` (`A`), và **thời gian máy bơm thực sự chạy** `t_phut` (`phút`).
+- **Yêu cầu & Kiểm thử:** Tính `P = U * I` (`W`), đổi `t_gio = t_phut / 60`, tính `E = P * t_gio` (`Wh`). Kiểm thử với `12.0 V, 1.5 A, 20 phút` → `P = 18.00 W, E = 6.00 Wh`; biên `t_phut = 0` → `E = 0.00 Wh`.
+- **Câu hỏi nhận xét:** Vì sao đề bài phải cung cấp thêm `t_phut` thay vì mặc định máy bơm chạy đủ 60 phút mỗi khi bản ghi theo giờ báo `ON`?
 
-> **Hàm / cú pháp gợi ý:** `input`, `float`, toán tử `** 0.5` hoặc `math.sqrt`, `f-string (:.2f)`
-
-### Bài tập về nhà 2 (HW1.2 – Vận dụng) – Ước tính điện năng khi biết rõ thời gian máy bơm chạy
-
-> **Lưu ý kỹ thuật:** Không được tự suy diễn điện năng tiêu thụ từ một mẫu đo tức thời mỗi giờ nếu không biết thời gian hoạt động thực tế của máy bơm.
-
-Viết chương trình nhập điện áp máy bơm `U` (`V`), dòng điện `I` (`A`) và **thời gian máy bơm thực sự chạy** `t_phut` (đơn vị `phút`), sau đó tính:
-- Công suất tức thời `P = U × I` (`W`).
-- Thời gian chạy đổi sang giờ `t_gio = t_phut / 60`.
-- Điện năng tiêu thụ `E = P × t_gio` (đơn vị `Wh`).
-
-Kiểm thử với `U = 12.0 V`, `I = 1.5 A`, `t_phut = 20 phút` → `P = 18.00 W`, `E = 6.00 Wh`.
-
-> **Hàm / cú pháp gợi ý:** `input`, `float`, toán tử `*`, `/`, `f-string (:.2f)`
-
-### Bài tập về nhà 3 (HW1.3 – Cầu nối sang Buổi 02) – Đọc trước biểu thức so sánh ngưỡng
-
-Chạy thử đoạn mã dưới đây với 3 giá trị độ ẩm đất `28.0`, `35.0`, `42.0` và ghi chú ngắn gọn ý nghĩa của kết quả `True` / `False` trả về (chưa cần viết `if`):
+### Bài tập về nhà 3 (HW1.3 – Nhóm C: Cầu nối sang Buổi 02) – Làm quen biểu thức logic so sánh ngưỡng độ ẩm đất
+- **Mục tiêu:** Nhận diện kiểu `bool` và hai ngưỡng `30% / 40%` trước khi học chính thức `if – elif – else` ở Buổi 02.
+- **Yêu cầu & Kiểm thử:** Chạy đoạn mã dưới đây với 3 giá trị `28.0`, `35.0`, `42.0` và giải thích ý nghĩa kết quả `True / False`:
 
 ```python
 soil_moisture = float(input("Nhập độ ẩm đất (%): "))
 need_pump_on = soil_moisture <= 30.0
 need_pump_off = soil_moisture >= 40.0
-print("Cần bật bơm (<= 30%):", need_pump_on)
-print("Cần tắt bơm (>= 40%):", need_pump_off)
+print("Đạt ngưỡng bật (<= 30%):", need_pump_on)
+print("Đạt ngưỡng tắt (>= 40%):", need_pump_off)
 ```
 
-> **Hàm / cú pháp gợi ý:** `bool`, toán tử so sánh `<=`, `>=`
+- **Câu hỏi nhận xét:** Khi nhập `35.0`, cả hai biểu thức đều trả về `False` — khi đó chỉ nhìn giá trị `35.0` mà không biết trạng thái trước đó thì có quyết định được lệnh `ON` hay `OFF` không?
+
+---
+
+## 7. Tổng kết kiến thức, năng lực đạt được và Rubric đánh giá
+- **Năng lực kỹ thuật đạt được (SK01, SK03):** Phân biệt được dữ liệu cấu hình và dữ liệu đo; chuyển đổi đúng ADC 12 bit sang `Sensor_Output_V`; tính đúng `P` và `K_I` có đơn vị chuẩn.
+- **Rubric chấm điểm tham khảo Buổi 01 (thang 10 điểm):**
+  - Hiểu đúng yêu cầu và xác định đúng kiểu dữ liệu, đơn vị: `1.5 đ`
+  - Sử dụng đúng cú pháp Python tuần tự (`input`, ép kiểu, `f-string`): `2.5 đ`
+  - Công thức và thứ tự ưu tiên phép toán chính xác: `3.0 đ`
+  - Kiểm thử đủ trường hợp bình thường và trường hợp biên: `1.5 đ`
+  - Trình bày mã rõ ràng và trả lời câu hỏi nhận xét: `1.5 đ`
+- **Phân hóa mức độ:** *Cơ bản* (đúng BT1.1–BT1.4) | *Khá* (hoàn thành đủ BT1.5 và kiểm thử biên) | *Tốt* (trả lời chặt chẽ các câu hỏi nhận xét kỹ thuật) | *Mở rộng* (hoàn thành đầy đủ HW1.1–HW1.3).
