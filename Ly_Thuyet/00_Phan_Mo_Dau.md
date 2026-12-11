@@ -12,7 +12,7 @@ Giáo trình này được biên soạn theo định hướng **học qua bài t
 ## 3. Mục tiêu học tập toàn học phần
 Sau khi hoàn thành giáo trình, sinh viên có khả năng:
 1. Hiểu và vận dụng vững các cấu trúc lập trình cơ bản của Python (biến, kiểu dữ liệu, điều kiện, vòng lặp, chuỗi, danh sách, hàm).
-2. Xây dựng chương trình giải quyết các bài toán tính toán kỹ thuật Điện – Điện tử (định luật Ohm, công suất, chuyển đổi đơn vị, quy đổi `ADC`).
+2. Xây dựng chương trình giải quyết các bài toán tính toán kỹ thuật Điện – Điện tử (định luật Ohm, công suất tức thời, chuyển đổi đơn vị, quy đổi `ADC`) mang tính hệ thống đơn giản, nhằm giúp người học có cơ hội vận dụng xuyên suốt kiến thức Python để giải quyết nội dung chuyên môn thông qua mô hình **hệ thống 12 trạm giám sát độ ẩm đất và điều khiển máy bơm tưới DC 12 V**.
 3. Tổ chức, đọc, ghi và kiểm định dữ liệu đo lường bằng `TXT/CSV`, `Dictionary` và quy trình Python thuần.
 4. Sử dụng `NumPy` để tính toán vectơ hóa, lọc theo mặt nạ logic và phân biệt dữ liệu ngoài giới hạn kỹ thuật với bất thường thống kê.
 5. Sử dụng `Matplotlib` để lựa chọn đúng biểu đồ kỹ thuật và diễn giải định lượng kết quả đo.
