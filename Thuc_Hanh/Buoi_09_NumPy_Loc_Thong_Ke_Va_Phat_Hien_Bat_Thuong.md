@@ -1,6 +1,6 @@
 # BUỔI 09: NUMPY – LỌC, PHÂN LOẠI VÀ KIỂM TRA CHẤT LƯỢNG DỮ LIỆU
 
-> **Trạng thái kiểm định:** Buổi kiểm định mẫu (chuẩn hóa theo Chỉ thị kỹ thuật và Phụ lục kiểm soát chất lượng).
+> **Trạng thái kiểm định:** Đã chuẩn hóa theo Chỉ thị kỹ thuật và Phụ lục kiểm soát chất lượng.
 
 ## 1. Thông tin buổi học
 - **Thời lượng:** 1 tiết lý thuyết định hướng + 3 tiết thực hành tại lớp (150 phút)
@@ -46,6 +46,8 @@ Sau buổi học, sinh viên có khả năng:
 - **Câu hỏi nhận xét:** Nếu không kiểm tra `np.any(mask)` mà gọi thẳng `temp[mask].mean()` khi mặt nạ toàn `False`, NumPy trả về giá trị gì?
 - **Tiêu chí đánh giá (10 điểm):** Tạo mặt nạ đúng không dùng vòng lặp (3đ), kết quả khớp `20` mẫu và `28.56 °C` (3đ), xử lý an toàn trường hợp mặt nạ rỗng (2đ), nhận xét (2đ).
 
+> **Hàm / cú pháp gợi ý:** `Boolean Mask`, `np.sum()`, `np.where()`, `np.any()`
+
 ### Bài 2 (BT9.2) – Phân loại 288 mẫu thành 3 vùng độ ẩm đất bằng mặt nạ kết hợp `[M2 – Thực hiện | 25 phút]`
 - **Bối cảnh kỹ thuật:** Mô hình điều khiển vùng trễ chia miền độ ẩm đất thành 3 vùng không giao nhau: vùng bật (`<= 30%`), vùng trễ (`30% – 40%`) và vùng tắt (`>= 40%`).
 - **Mục tiêu:** Kết hợp điều kiện bằng toán tử `&` có ngoặc đơn đúng cú pháp NumPy và đối chiếu trạng thái `ON/OFF` bên trong vùng trễ.
@@ -61,6 +63,8 @@ Sau buổi học, sinh viên có khả năng:
   - Vùng đủ ẩm (`>= 40%`): `54` mẫu. Tổng kiểm chứng: `288 / 288`.
 - **Câu hỏi nhận xét:** Vì sao trong cùng vùng trễ `30% – 40%` lại tồn tại song song `41` mẫu `ON` và `173` mẫu `OFF`?
 - **Tiêu chí đánh giá (10 điểm):** Cú pháp `&` có ngoặc đơn chuẩn (3đ), không sót biên `30.0`/`40.0` và tổng bằng `288` (4đ), phân tách đúng `ON/OFF` trong vùng trễ (2đ), nhận xét (1đ).
+
+> **Hàm / cú pháp gợi ý:** Toán tử `&`, `|`, `~` (có ngoặc đơn quanh từng điều kiện), `np.sum()`
 
 ### Bài 3 (BT9.3) – Kiểm tra giới hạn mô phỏng điện áp và dòng điện máy bơm khi `ON` `[M3 – Kết hợp | 30 phút]`
 - **Bối cảnh kỹ thuật:** Cần đối chiếu các số đo điện khi máy bơm có lệnh `ON` trên `measurements_missing.csv` với khoảng mô phỏng bình thường (`11.4 – 12.6 V` và `1.20 – 1.80 A`).
@@ -79,6 +83,8 @@ Sau buổi học, sinh viên có khả năng:
 - **Câu hỏi nhận xét:** Vì sao cần phân biệt rõ khoảng `1.20 – 1.80 A` ở đây là *khoảng mô phỏng bình thường của bộ dữ liệu* chứ không gọi là *ngưỡng cắt bảo vệ của rơ-le nhiệt*?
 - **Tiêu chí đánh giá (10 điểm):** Xử lý đúng `np.isnan()` và loại `S99` trước khi lọc (3đ), khớp chính xác các `Sample_ID` bất thường (4đ), mã nguồn rõ ràng không vòng lặp (2đ), nhận xét (1đ).
 
+> **Hàm / cú pháp gợi ý:** `np.isnan()`, `~`, `&`, `|`, trích xuất `sample_id[mask]`
+
 ### Bài 4 (BT9.4) – Thống kê dòng điện khi `ON` và gắn cờ theo quy tắc `±2σ` `[M4 – Phân tích | 35 phút]`
 - **Bối cảnh kỹ thuật:** Bên cạnh ngưỡng kỹ thuật cố định, kỹ sư thường dùng quy tắc thống kê `|x - μ| > kσ` để khoanh vùng nhanh các điểm đo lệch xa phân bố chung.
 - **Mục tiêu:** Tính `mean` (`μ`), `std` (`σ`) trên tập dòng điện khi `ON` (không có `NaN`), gắn cờ `±2σ` và so sánh với kết quả kiểm tra ngưỡng ở BT9.3.
@@ -94,6 +100,8 @@ Sau buổi học, sinh viên có khả năng:
   - Các `Sample_ID` vượt `±2σ`: `[16, 58, 92, 161]`.
 - **Câu hỏi nhận xét:** Nếu trong tập dữ liệu thực tế có một mẫu vượt `±2σ`, có được tự động xóa mẫu đó hoặc kết luận ngay máy bơm hỏng không? Hãy giải thích ngắn gọn.
 - **Tiêu chí đánh giá (10 điểm):** Tính đúng `μ` và `σ` (3đ), gắn cờ khớp `[16, 58, 92, 161]` (3đ), đối chiếu rõ với BT9.3 (2đ), giải thích đúng bản chất dấu hiệu thống kê (2đ).
+
+> **Hàm / cú pháp gợi ý:** `np.mean()`, `np.std()`, `np.abs()`, `Boolean Mask`
 
 ### Bài 5 (BT9.5) – Kiểm tra chéo 3 lớp thông tin phát hiện mọi dấu hiệu bất đồng bộ `[M5 – Tích hợp | 40 phút]`
 - **Bối cảnh kỹ thuật:** Một bản ghi đo có thể hợp lệ từng đại lượng riêng lẻ nhưng lại mâu thuẫn khi đặt cạnh lệnh điều khiển (ví dụ `OFF` nhưng vẫn có `12.10 V` và `1.48 A`).
@@ -114,6 +122,9 @@ Sau buổi học, sinh viên có khả năng:
 - **Câu hỏi nhận xét:** Vì sao ta lưu mảng cờ `is_flagged` cùng kích thước `288` thay vì xóa thẳng các dòng bất thường ngay lập tức?
 - **Tiêu chí đánh giá (10 điểm):** Xây dựng đúng 3 mặt nạ kiểm tra chéo (4đ), khớp toàn bộ `Sample_ID` đối chiếu (3đ), tạo đúng mảng cờ tổng hợp giữ nguyên chỉ số (2đ), nhận xét (1đ).
 
+> **Hàm / cú pháp gợi ý:** Kết hợp nhiều `Boolean Mask`, `np.where()`, mảng cờ `bool`
+
+
 ---
 
 ## 6. Bài tập về nhà (Tự nghiên cứu)
@@ -123,15 +134,22 @@ Sau buổi học, sinh viên có khả năng:
 - **Yêu cầu & Kiểm thử:** Phân loại các mẫu `valid_on` thành 4 nhãn `"MAT_DONG"`, `"DONG_THAP"`, `"TRONG_KHOANG_MP"`, `"DONG_CAO"` và in bảng đếm số lượng từng nhãn.
 - **Câu hỏi nhận xét:** So với viết vòng lặp `for + if – elif – else`, `np.where()` có ưu điểm gì khi xử lý mảng lớn?
 
+> **Hàm / cú pháp gợi ý:** `np.where(cond, val_true, val_false)`, `np.unique(..., return_counts=True)`
+
 ### Bài tập về nhà 2 (HW9.2 – Nhóm B: Mở rộng) – So sánh `mean` và `std` dòng điện trước và sau khi tách mẫu bất thường
 - **Mục tiêu:** Đánh giá định lượng ảnh hưởng của các mẫu bất thường lên các đại lượng thống kê.
 - **Yêu cầu & Kiểm thử:** Tính `mean` và `std` của `Pump_Current_A` (khi `ON`) trên `measurements_missing.csv` trước khi tách và sau khi tách các mẫu ngoài khoảng mô phỏng `[1.20, 1.80] A` (ghi rõ tiêu chí tách).
 - **Câu hỏi nhận xét:** Độ lệch chuẩn `std` giảm mạnh sau khi tách các mẫu bất thường cho thấy điều gì về độ nhạy của `mean/std` trước ngoại lai?
 
+> **Hàm / cú pháp gợi ý:** `np.mean()`, `np.std()`, lọc theo khoảng mô phỏng `[1.20, 1.80]`
+
 ### Bài tập về nhà 3 (HW9.3 – Nhóm C: Cầu nối sang Buổi 10) – Trích xuất chuỗi 24 giờ của trạm `S01` kèm mặt nạ `ON`
 - **Mục tiêu:** Chuẩn bị mảng trục hoành `hours = np.arange(24)`, mảng độ ẩm `s01_moist` và mặt nạ `s01_on` cho bài vẽ đồ thị kèm vùng trễ ở Buổi 10.
 - **Yêu cầu & Kiểm thử:** Lọc `station_ids == "S01"` trên `measurements.csv`, xác nhận độ dài bằng `24` và in ra các giờ `S01` có lệnh `ON`.
 - **Câu hỏi nhận xét:** Khi vẽ biểu đồ độ ẩm đất của `S01` ở Buổi 10, mặt nạ `s01_on` giúp ta đánh dấu nổi bật thông tin gì trên đường cong?
+
+> **Hàm / cú pháp gợi ý:** `np.arange(24)`, mặt nạ `station_ids == "S01"`, `cmd == "ON"`
+
 
 ---
 

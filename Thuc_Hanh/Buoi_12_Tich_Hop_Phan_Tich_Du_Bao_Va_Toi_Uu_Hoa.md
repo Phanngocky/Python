@@ -1,6 +1,6 @@
 # BUỔI 12: ỨNG DỤNG PYTHON TRONG PHÂN TÍCH, DỰ BÁO VÀ GIẢI QUYẾT BÀI TOÁN KỸ THUẬT
 
-> **Trạng thái kiểm định:** Buổi kiểm định mẫu (chuẩn hóa theo Chỉ thị kỹ thuật và Phụ lục kiểm soát chất lượng).
+> **Trạng thái kiểm định:** Đã chuẩn hóa theo Chỉ thị kỹ thuật và Phụ lục kiểm soát chất lượng.
 
 ## 1. Thông tin buổi học
 - **Thời lượng:** 1 tiết lý thuyết định hướng + 3 tiết thực hành tại lớp (150 phút)
@@ -44,6 +44,8 @@ Sau buổi học, sinh viên có khả năng:
 - **Câu hỏi nhận xét:** Nếu dùng `how="inner"` ngay từ đầu thay vì `how="outer", indicator=True`, rủi ro kỹ thuật gì có thể xảy ra?
 - **Tiêu chí đánh giá (10 điểm):** Dùng đúng `outer + indicator=True` (3đ), phát hiện chính xác 2 dòng `S99` và tình trạng thiếu 2 dòng của `S01` (4đ), tách đúng tập hợp lệ (2đ), nhận xét (1đ).
 
+> **Hàm / cú pháp gợi ý:** `pd.merge(..., on="Station_ID", how="outer", indicator=True)`, `.value_counts()`
+
 ### Bài 2 (BT12.2) – Phân tích tổng hợp 3 góc nhìn và kiểm tra tỷ số dòng `K_I` `[M3 – Kết hợp | 30 phút]`
 - **Bối cảnh kỹ thuật:** Một báo cáo vận hành hệ thống cần đồng thời trả lời: trạm nào khô nhất, khung giờ nào nóng nhất và tổng thể hệ thống tiêu thụ công suất tức thời ra sao.
 - **Mục tiêu:** Ghép `measurements.csv` với `stations.csv`, tính `Power_W` và `K_I` rồi tổng hợp đủ 3 góc nhìn.
@@ -57,6 +59,8 @@ Sau buổi học, sinh viên có khả năng:
 - **Kết quả đầu ra & Kiểm thử:** Khớp trạm khô nhất `S11` (`34.23%`), trạm bật bơm nhiều nhất `S06` (`7` giờ), toàn hệ thống `61` mẫu `ON`.
 - **Câu hỏi nhận xét:** Vì sao khi tính `Power_ON_Mean` theo từng trạm ta phải lọc riêng các mẫu `Pump_Command == "ON"` thay vì lấy trung bình cả 24 giờ?
 - **Tiêu chí đánh giá (10 điểm):** Ghép bảng và tính đúng `Power_W`, `K_I` (3đ), đủ 3 góc nhìn khớp số liệu đối chiếu (5đ), trình bày bảng rõ đơn vị và nhận xét (2đ).
+
+> **Hàm / cú pháp gợi ý:** `pd.merge()`, `pd.to_datetime()`, `.dt.hour`, `.groupby().agg()`
 
 ### Bài 3 (BT12.3) – Làm mượt chuỗi thời gian bằng trung bình trượt (`Moving Average`) `[M3 – Kết hợp | 25 phút]`
 - **Bối cảnh kỹ thuật:** Dữ liệu cảm biến theo giờ có dao động nhỏ; trung bình trượt giúp quan sát xu hướng biến thiên mượt hơn.
@@ -72,6 +76,8 @@ Sau buổi học, sinh viên có khả năng:
 - **Câu hỏi nhận xét:** Nếu tăng cửa sổ trượt từ `3` giờ lên `8` giờ thì đường mượt hơn nhưng xảy ra hạn chế gì về độ trễ phản ứng?
 - **Tiêu chí đánh giá (10 điểm):** Lọc và sắp xếp đúng thứ tự thời gian (2đ), tính đúng `rolling(3)` không `NaN` đầu chuỗi (3đ), biểu đồ đủ nhãn/đơn vị/chú giải (3đ), nhận xét (2đ).
 
+> **Hàm / cú pháp gợi ý:** `.sort_values("Timestamp")`, `.rolling(window=3, min_periods=1).mean()`, `plt.plot()`
+
 ### Bài 4 (BT12.4) – Dự báo xu hướng bằng hồi quy tuyến tính đơn giản và đánh giá `MAE` `[M4 – Phân tích | 35 phút]`
 - **Bối cảnh kỹ thuật:** Minh họa cách thiết lập một bài toán dự báo cơ bản trên chuỗi thời gian đo lường và đánh giá sai số bằng chỉ số định lượng `MAE`.
 - **Mục tiêu:** Chia tập huấn luyện/kiểm tra `18/6` theo đúng trình tự thời gian (không trộn ngẫu nhiên), khớp đường thẳng hồi quy `y_hat = a * t + b` và tính `MAE`.
@@ -86,6 +92,8 @@ Sau buổi học, sinh viên có khả năng:
   - `SoilMoisture_pct`: `a = 0.1260`, `b = 34.22`, `MAE = 4.55 %`.
 - **Câu hỏi nhận xét:** Vì sao mô hình đường thẳng lại cho sai số `MAE` đáng kể khi dự báo nhiệt độ buổi tối (`18:00–23:00`) từ xu hướng tăng của ban ngày (`00:00–17:00`)?
 - **Tiêu chí đánh giá (10 điểm):** Chia đúng `18/6` theo thời gian (3đ), tính đúng hệ số và `MAE` khớp đối chiếu (3đ), vẽ đồ thị phân tách rõ vùng train/test (2đ), phân tích đúng giới hạn mô hình tuyến tính (2đ).
+
+> **Hàm / cú pháp gợi ý:** `np.polyfit(t_train, y_train, 1)`, `np.mean(np.abs(y_test - y_pred))`, `plt.axvline(17.5)`
 
 ### Bài 5 (BT12.5 – Sản phẩm tích hợp cuối học phần) – Chương trình phân tích hoàn chỉnh hệ thống 12 trạm `[M5 – Tích hợp | 40 phút]`
 - **Bối cảnh kỹ thuật:** Đây là sản phẩm chứng minh sinh viên kết nối được toàn bộ kiến thức 12 buổi thành một công cụ phân tích dữ liệu kỹ thuật hoàn chỉnh.
@@ -105,9 +113,14 @@ Sau buổi học, sinh viên có khả năng:
 
 ---
 
+> **Hàm / cú pháp gợi ý:** `def`, `pandas`, `numpy`, `plt.subplots(2, 2)`, `plt.savefig(..., dpi=150)`, `.to_csv()`
+
 ### Bài mở rộng (BT12.6 – Không bắt buộc, điểm cộng) – Thuật toán Dijkstra tìm đường đi ngắn nhất giữa hai trạm `[M5 – Mở rộng]`
 - **Bản chất kỹ thuật:** Thuật toán **Dijkstra** tìm **đường đi ngắn nhất giữa hai nút xác định** trên đồ thị có trọng số không âm (`Distance_m > 0`); đây **không phải** thuật toán bố trí vị trí trạm tối ưu hay bài toán đi qua tất cả 12 trạm.
 - **Yêu cầu & Kiểm thử:** Đọc `data/He_12_Tram/station_graph.csv` (21 cạnh), cài đặt `dijkstra(graph, start, end)` bằng `heapq`. Kiểm thử `S01 -> S12` → `S01 -> S06 -> S07 -> S12`, tổng chiều dài `38.28 m`; kiểm thử biên `S01 -> S01` → `0.00 m`.
+
+> **Hàm / cú pháp gợi ý:** `import heapq`, `heapq.heappush()`, `heapq.heappop()`, từ điển danh sách kề
+
 
 ---
 
@@ -117,13 +130,20 @@ Sau buổi học, sinh viên có khả năng:
 - **Mục tiêu:** Rèn kỹ năng trình bày kết quả phân tích dữ liệu thành kết luận kỹ thuật ngắn gọn, có dẫn chứng số liệu.
 - **Yêu cầu:** Từ kết quả của `final_pipeline.py`, viết báo cáo nhận xét tối đa 1 trang gồm: tổng quan chất lượng dữ liệu, xếp hạng 3 trạm khô nhất, đánh giá tình trạng hoạt động máy bơm và danh sách `Sample_ID` bất thường cần kiểm tra.
 
+> **Hàm / cú pháp gợi ý:** Tích hợp `Pandas`, `NumPy`, `Matplotlib`, báo cáo kỹ thuật có dẫn chứng
+
 ### Bài tập về nhà 2 (HW12.2 – Nhóm B: Mở rộng) – So sánh sai số dự báo `MAE` trên 3 trạm `S01`, `S06`, `S12`
 - **Mục tiêu:** Thấy rõ độ nhạy của hồi quy tuyến tính trước đặc trưng dao động của từng trạm.
 - **Yêu cầu & Kiểm thử:** Gọi lại hàm `run_forecast_demo()` cho 3 trạm `S01`, `S06`, `S12`, lập bảng so sánh `MAE` và giải thích nguyên nhân chênh lệch.
 
+> **Hàm / cú pháp gợi ý:** Vòng lặp qua `["S01", "S06", "S12"]`, `run_forecast_demo()`, bảng so sánh `MAE`
+
 ### Bài tập về nhà 3 (HW12.3 – Nhóm C: Hoàn thiện sản phẩm nộp LMS) – Đóng gói và kiểm thử toàn bộ mã nguồn đồ án
 - **Mục tiêu:** Bảo đảm sản phẩm cuối kỳ chạy lặp lại ổn định trên máy chấm của giảng viên.
 - **Yêu cầu:** Kiểm tra đường dẫn tương đối (`data/He_12_Tram/...`), chạy lại từ đầu (`Run All`), xác nhận không có lỗi cú pháp hay tệp tạm dư thừa trước khi nộp lên LMS.
+
+> **Hàm / cú pháp gợi ý:** Đường dẫn tương đối `data/He_12_Tram/...`, chạy kiểm thử từ đầu (`Run All`)
+
 
 ---
 

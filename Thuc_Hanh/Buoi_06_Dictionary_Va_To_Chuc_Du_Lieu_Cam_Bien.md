@@ -1,6 +1,6 @@
 # BUỔI 06: DICTIONARY VÀ TỔ CHỨC DỮ LIỆU NHIỀU CẢM BIẾN
 
-> **Trạng thái kiểm định:** Buổi kiểm định mẫu (chuẩn hóa theo Chỉ thị kỹ thuật và Phụ lục kiểm soát chất lượng).
+> **Trạng thái kiểm định:** Đã chuẩn hóa theo Chỉ thị kỹ thuật và Phụ lục kiểm soát chất lượng.
 
 ## 1. Thông tin buổi học
 - **Thời lượng:** 1 tiết lý thuyết định hướng + 3 tiết thực hành tại lớp (150 phút)
@@ -44,6 +44,8 @@ Sau buổi học, sinh viên có khả năng:
 - **Câu hỏi nhận xét:** Điều gì xảy ra nếu dùng `station_s01["Last_Maintenance"]` thay vì `station_s01.get("Last_Maintenance", "Chưa ghi nhận")`?
 - **Tiêu chí đánh giá (10 điểm):** Khởi tạo đúng tên khóa chuẩn (3đ), dùng đúng `.items()` và `.get()` (4đ), bổ sung khóa mới chính xác (2đ), nhận xét (1đ).
 
+> **Hàm / cú pháp gợi ý:** `dict`, `.items()`, `.get(key, default)`, gán khóa mới `d[key] = value`
+
 ### Bài 2 (BT6.2) – Cập nhật trạng thái một trạm theo chuỗi mẫu đo và vùng trễ `[M2 – Thực hiện | 25 phút]`
 - **Bối cảnh kỹ thuật:** Trạng thái hoạt động của trạm thay đổi theo từng thời điểm ghi nhận; từ điển cần lưu trạng thái mới nhất để làm căn cứ cho quy tắc vùng trễ `30% / 40%`.
 - **Mục tiêu:** Cập nhật giá trị các khóa trong `dict` và sử dụng khóa `"Pump_Command"` hiện tại làm trạng thái trước đó cho bước tiếp theo (mô hình rời rạc đơn giản hóa).
@@ -65,6 +67,8 @@ Bước 3: Độ ẩm = <b>42.0</b>% | U = <b>0.0</b> V  | I = <b>0.00</b> A -> 
 - **Câu hỏi nhận xét:** Vì sao trong bài này ta phải lưu khóa `"Pump_Command"` ngay trong từ điển `station_s01` thay vì tính độc lập từ độ ẩm đất hiện tại?
 - **Tiêu chí đánh giá (10 điểm):** Cập nhật đúng các khóa (3đ), xử lý đúng vùng trễ giữ trạng thái ở bước `35.0%` (4đ), tính đúng `Power_W` (2đ), nhận xét (1đ).
 
+> **Hàm / cú pháp gợi ý:** Cập nhật `dict[key] = value`, `if – elif – else`, biến trạng thái vùng trễ
+
 ### Bài 3 (BT6.3) – Quản lý thêm, sửa, xóa trạm trong từ điển mạng lưới `[M3 – Kết hợp | 30 phút]`
 - **Bối cảnh kỹ thuật:** Trong thực tế vận hành, hệ thống có thể bổ sung trạm mới, hiệu chỉnh thông số cấu hình hoặc tạm gỡ một trạm đang bảo trì.
 - **Mục tiêu:** Thực hiện thành thạo thao tác thêm, sửa, xóa khóa trên từ điển nhiều trạm có kiểm tra an toàn.
@@ -81,6 +85,8 @@ Bước 3: Độ ẩm = <b>42.0</b>% | U = <b>0.0</b> V  | I = <b>0.00</b> A -> 
 - **Câu hỏi nhận xét:** So với thao tác `del network["S99"]`, phương thức `network.pop("S99", None)` có ưu điểm an toàn gì?
 - **Tiêu chí đánh giá (10 điểm):** Thêm có chống ghi đè (3đ), sửa đúng khóa lồng (2đ), xóa an toàn cả mã hợp lệ và `S99` (3đ), nhận xét (2đ).
 
+> **Hàm / cú pháp gợi ý:** `in`, `not in`, `.pop(key, None)`, `.keys()`
+
 ### Bài 4 (BT6.4) – Tổ chức 12 trạm bằng `List of Dictionaries` và so sánh với `Dictionary` `[M3 – Kết hợp | 35 phút]`
 - **Bối cảnh kỹ thuật:** Khi đọc `stations.csv`, `csv.DictReader` trả về từng dòng là một `dict`, tự nhiên tạo thành cấu trúc `List of Dictionaries`.
 - **Mục tiêu:** Nạp `stations.csv` thành `stations_list` (12 phần tử) và đối chiếu cách truy vấn theo vị trí/điều kiện với cách truy vấn theo khóa.
@@ -95,6 +101,8 @@ Bước 3: Độ ẩm = <b>42.0</b>% | U = <b>0.0</b> V  | I = <b>0.00</b> A -> 
   - *Trường hợp không hợp lệ:* tìm `S99` in thông báo không tìm thấy.
 - **Câu hỏi nhận xét:** Khi cần tra cứu nhanh theo `Station_ID` hàng nghìn lần, vì sao chuyển `stations_list` sang `dict` lấy `Station_ID` làm khóa lại hiệu quả hơn duyệt `list` tuần tự?
 - **Tiêu chí đánh giá (10 điểm):** Đọc và chuyển đúng kiểu số (3đ), lọc đúng hàng `Y_m == 20` (3đ), tìm kiếm có xử lý `S99` (2đ), so sánh đúng `List of Dicts` và `Dict` (2đ).
+
+> **Hàm / cú pháp gợi ý:** `csv.DictReader`, `List of Dictionaries`, `int()`, `float()`, vòng lặp `for + if`
 
 ### Bài 5 (BT6.5) – `Nested Dictionary` quản lý trọn vẹn 12 trạm và 288 bản ghi đo `[M5 – Tích hợp | 40 phút]`
 - **Bối cảnh kỹ thuật:** Cần gộp thông tin cấu hình tĩnh của 12 trạm (`stations.csv`) và chuỗi 24 giờ đo của từng trạm (`measurements.csv`) vào một mô hình dữ liệu thống nhất trong bộ nhớ.
@@ -111,6 +119,9 @@ Bước 3: Độ ẩm = <b>42.0</b>% | U = <b>0.0</b> V  | I = <b>0.00</b> A -> 
 - **Câu hỏi nhận xét:** Cấu trúc `stations_db[sid]["records"]` giải quyết được vấn đề gì so với việc giữ `stations.csv` và `measurements.csv` ở hai danh sách tách rời?
 - **Tiêu chí đánh giá (10 điểm):** Khởi tạo đúng cấu trúc `Nested Dictionary` cho 12 trạm (3đ), nạp đủ 24 bản ghi/trạm không lệch mã (3đ), truy vấn và xử lý tốt mã không tồn tại (2đ), trình bày và nhận xét (2đ).
 
+> **Hàm / cú pháp gợi ý:** `Nested Dictionary`, `csv.DictReader`, `.strip().upper()`, `list.append()`
+
+
 ---
 
 ## 6. Bài tập về nhà (Tự nghiên cứu)
@@ -120,15 +131,22 @@ Bước 3: Độ ẩm = <b>42.0</b>% | U = <b>0.0</b> V  | I = <b>0.00</b> A -> 
 - **Yêu cầu & Kiểm thử:** Đọc `measurements.csv`, tạo từ điển `pump_on_counts` cho 12 trạm (kể cả trạm có `0` giờ `ON` nếu có), in ra trạm bật bơm nhiều giờ nhất và ít giờ nhất.
 - **Câu hỏi nhận xét:** Vì sao cần khởi tạo sẵn giá trị `0` cho cả 12 trạm trước khi đếm thay vì chỉ thêm khóa khi gặp `Pump_Command == "ON"`?
 
+> **Hàm / cú pháp gợi ý:** `dict.get(sid, 0) + 1`, `max(..., key=...)`, `min(..., key=...)`
+
 ### Bài tập về nhà 2 (HW6.2 – Nhóm B: Mở rộng) – Xây dựng từ điển tra cứu ngược từ `Pump_ID` sang `Station_ID`
 - **Mục tiêu:** Biết xây dựng ánh xạ ngược phục vụ bảo trì thiết bị.
 - **Yêu cầu & Kiểm thử:** Từ `stations.csv`, tạo `pump_to_station` ánh xạ `"P01" -> ("S01", 10, 10)`. Kiểm thử tra cứu `"P07"` → `("S07", 30, 20)` và mã không tồn tại `"P99"`.
 - **Câu hỏi nhận xét:** Điều kiện nào để có thể tạo ánh xạ ngược 1–1 từ `Pump_ID` sang `Station_ID`? (Gợi ý: mỗi trạm có 1 máy bơm riêng, mã bơm không trùng lặp).
 
+> **Hàm / cú pháp gợi ý:** Dictionary comprehension `{r["Pump_ID"]: ...}`, `tuple`, `.get()`
+
 ### Bài tập về nhà 3 (HW6.3 – Nhóm C: Cầu nối sang Buổi 07) – Xuất từ điển tóm tắt 12 trạm phục vụ sắp xếp
 - **Mục tiêu:** Chuẩn bị dữ liệu tổng hợp từ `stations_db` (BT6.5) để dùng trực tiếp cho các bài lọc, tìm kiếm, sắp xếp ở Buổi 07.
 - **Yêu cầu:** Tạo từ điển `summary_by_station` ánh xạ mỗi `Station_ID` tới `{"temp_avg": ..., "moist_avg": ..., "on_hours": ...}` và in ra 3 trạm đầu tiên `S01`, `S02`, `S03`.
 - **Câu hỏi nhận xét:** Để sắp xếp 12 trạm theo `moist_avg` tăng dần từ `summary_by_station`, ta cần truyền tham số gì cho hàm `sorted()` ở Buổi 07?
+
+> **Hàm / cú pháp gợi ý:** `Nested Dictionary`, hàm `def`, `return` (chuẩn bị `sorted` ở Buổi 07)
+
 
 ---
 

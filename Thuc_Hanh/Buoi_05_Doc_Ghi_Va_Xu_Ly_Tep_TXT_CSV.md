@@ -1,6 +1,6 @@
 # BUỔI 05: ĐỌC, GHI VÀ XỬ LÝ TỆP TXT, CSV
 
-> **Trạng thái kiểm định:** Buổi kiểm định mẫu (chuẩn hóa theo Chỉ thị kỹ thuật và Phụ lục kiểm soát chất lượng).
+> **Trạng thái kiểm định:** Đã chuẩn hóa theo Chỉ thị kỹ thuật và Phụ lục kiểm soát chất lượng.
 
 ## 1. Thông tin buổi học
 - **Thời lượng:** 1 tiết lý thuyết định hướng + 3 tiết thực hành tại lớp (150 phút)
@@ -57,6 +57,8 @@ Tổng số trạm hợp lệ đọc được: 3
 - **Câu hỏi nhận xét:** Vì sao nên dùng khối `with open(...)` thay vì gọi `open()` và `close()` thủ công?
 - **Tiêu chí đánh giá (10 điểm):** Tạo và đọc tệp đúng `utf-8` (3đ), lọc đúng dòng trống và `#` (3đ), xử lý trường hợp tệp rỗng/không tồn tại (2đ), trình bày và nhận xét (2đ).
 
+> **Hàm / cú pháp gợi ý:** `with open(..., encoding="utf-8")`, `.strip()`, `.startswith("#")`, `.split(",")`, `FileNotFoundError`
+
 ### Bài 2 (BT5.2) – Đọc tệp `measurements.csv` và tính thống kê cơ bản `[M2 – Thực hiện | 25 phút]`
 - **Bối cảnh kỹ thuật:** Kế thừa phép tính thống kê ở Buổi 03–04 nhưng nạp dữ liệu trực tiếp từ tệp CSV 288 bản ghi của cả 12 trạm.
 - **Mục tiêu:** Đọc tệp CSV bằng `csv.DictReader`, chuyển đúng kiểu số và tính các chỉ số tổng hợp toàn hệ thống.
@@ -72,6 +74,8 @@ Tổng số trạm hợp lệ đọc được: 3
 - **Câu hỏi nhận xét:** Vì sao mọi giá trị đọc ra từ `csv.DictReader` đều có kiểu `str` dù trong tệp CSV trông như số thực?
 - **Tiêu chí đánh giá (10 điểm):** Đọc đúng tệp bằng `csv.DictReader` (2đ), ép kiểu chính xác (2đ), kết quả khớp hoàn toàn số liệu đối chiếu (4đ), trình bày và nhận xét (2đ).
 
+> **Hàm / cú pháp gợi ý:** `import csv`, `csv.DictReader`, `float()`, `sum()`, `min()`, `max()`
+
 ### Bài 3 (BT5.3) – Đối chiếu danh sách 12 trạm giữa `stations.csv` và `measurements.csv` `[M3 – Kết hợp | 25 phút]`
 - **Bối cảnh kỹ thuật:** Trong hệ thống nhiều trạm, cần xác minh tính đầy đủ của dữ liệu (mỗi trạm phải đủ 24 mẫu trong 1 ngày và không có trạm lạ).
 - **Mục tiêu:** Đọc đồng thời hai tệp CSV, lấy danh mục mã trạm chuẩn từ `stations.csv` và kiểm đếm số mẫu của từng trạm trong `measurements.csv`.
@@ -86,6 +90,8 @@ Tổng số trạm hợp lệ đọc được: 3
   - *Trường hợp kiểm thử bổ sung:* Chạy lại hàm đếm trên `measurements_missing.csv` để thấy `S01` chỉ còn `22` bản ghi (vì 2 bản ghi đã bị thay thành `S99`).
 - **Câu hỏi nhận xét:** Vì sao không nên viết cứng danh sách `["S01", ..., "S12"]` trong mã nguồn mà nên đọc trực tiếp từ `stations.csv`?
 - **Tiêu chí đánh giá (10 điểm):** Đọc đúng 2 tệp (3đ), đếm chính xác cho 12 trạm (4đ), kiểm thử trên cả 2 tệp dữ liệu (2đ), nhận xét (1đ).
+
+> **Hàm / cú pháp gợi ý:** `csv.DictReader`, `list`, vòng lặp `for`, định dạng cột `f-string`
 
 ### Bài 4 (BT5.4) – Kiểm định 5 nhóm lỗi dữ liệu trên `measurements_missing.csv` `[M4 – Phân tích | 40 phút]`
 - **Bối cảnh kỹ thuật:** Dữ liệu đo thực địa có thể phát sinh ô trống, chuỗi sai kiểu (`"ERR"`, `"N/A"`), số đo ngoài miền vật lý, sai mã trạm (`S99`) hoặc dấu hiệu bất đồng bộ giữa lệnh bơm và số đo điện.
@@ -111,6 +117,8 @@ Tổng số trạm hợp lệ đọc được: 3
 - **Câu hỏi nhận xét:** Vì sao khi gặp dòng có `Pump_Command = ON` nhưng `Pump_Current_A = 0.00 A`, ta chỉ ghi nhận là **dấu hiệu bất thường trong dữ liệu mô phỏng** chứ không kết luận ngay máy bơm đã cháy cuộn dây?
 - **Tiêu chí đánh giá (10 điểm):** Bắt đúng lỗi thiếu và sai kiểu không sập chương trình (3đ), phát hiện đủ 5 nhóm khớp `Sample_ID` đối chiếu (4đ), giữ nguyên dữ liệu gốc (1đ), trả lời câu hỏi nhận xét (2đ).
 
+> **Hàm / cú pháp gợi ý:** `csv.DictReader`, `try – except ValueError`, `if – elif – else`, danh sách lưu `Sample_ID`
+
 ### Bài 5 (BT5.5) – Xuất tệp dữ liệu sạch và báo cáo kiểm định `[M5 – Tích hợp | 40 phút]`
 - **Bối cảnh kỹ thuật:** Sau bước kiểm định, kỹ sư cần lưu bản sao sạch phục vụ tính toán tiếp theo và giữ lại biên bản lỗi để đối soát.
 - **Mục tiêu:** Ghi tệp CSV sạch (`clean_measurements.csv`) và tệp báo cáo văn bản (`audit_report.txt`), sau đó đọc kiểm chứng lại tệp đầu ra.
@@ -124,6 +132,9 @@ Tổng số trạm hợp lệ đọc được: 3
 - **Câu hỏi nhận xét:** Nếu quên tham số `newline=""` khi mở tệp ghi CSV trên Windows, tệp xuất ra sẽ gặp hiện tượng gì?
 - **Tiêu chí đánh giá (10 điểm):** Ghi đúng `clean_measurements.csv` đủ 8 cột và `266` dòng (4đ), báo cáo `audit_report.txt` đầy đủ 5 nhóm lỗi (3đ), có bước đọc kiểm chứng lại tệp (2đ), nhận xét (1đ).
 
+> **Hàm / cú pháp gợi ý:** `csv.DictWriter`, `writeheader()`, `writerows()`, `newline=""`, `encoding="utf-8"`
+
+
 ---
 
 ## 6. Bài tập về nhà (Tự nghiên cứu)
@@ -133,15 +144,22 @@ Tổng số trạm hợp lệ đọc được: 3
 - **Yêu cầu & Kiểm thử:** Lọc các dòng `Pump_Command == "ON"` nhưng `Pump_Current_A == 0.0` trong `measurements_missing.csv` (`Sample_ID = [16, 92]`) và ghi nối tiếp vào `pump_alerts.log`. Chạy chương trình 2 lần và xác nhận số dòng trong `pump_alerts.log` tăng gấp đôi.
 - **Câu hỏi nhận xét:** Khác biệt cốt lõi giữa `mode="w"` và `mode="a"` khi ghi nhật ký vận hành thiết bị là gì?
 
+> **Hàm / cú pháp gợi ý:** `open(..., "a", encoding="utf-8")`, `csv.DictReader`
+
 ### Bài tập về nhà 2 (HW5.2 – Nhóm B: Mở rộng) – Kiểm chứng công thức quy đổi trên `adc_measurements.csv`
 - **Mục tiêu:** Áp dụng đọc CSV vào tệp riêng `adc_measurements.csv` (288 dòng) và kiểm tra tính nhất quán số học.
 - **Yêu cầu & Kiểm thử:** Đọc `adc_measurements.csv`, tính lại `v_calc = int(ADC_Value) / 4095 * 3.3`, tìm sai số lớn nhất `max(|v_calc - float(Sensor_Output_V)|)` và xác nhận nhỏ hơn `0.0002 V` (đồng thời kiểm tra toàn bộ `ADC_Value` nằm trong `[0, 4095]`).
 - **Câu hỏi nhận xét:** Vì sao tệp `adc_measurements.csv` phải tách riêng khỏi `measurements.csv` thay vì gộp chung điện áp cảm biến vào cột `Pump_Voltage_V`?
 
+> **Hàm / cú pháp gợi ý:** `csv.DictReader`, `int()`, `float()`, `abs()`, `max()`
+
 ### Bài tập về nhà 3 (HW5.3 – Nhóm C: Cầu nối sang Buổi 06) – Phân tích hạn chế của nhiều `list` rời khi quản lý 12 trạm
 - **Mục tiêu:** Tạo động lực sư phạm cho kiểu `Dictionary` ở Buổi 06.
 - **Yêu cầu:** Từ BT5.3, liệt kê ít nhất 2 rủi ro khi dùng 5 `list` rời (`station_ids`, `xs`, `ys`, `pump_ids`, `counts`) để lưu thông tin 12 trạm, và viết phác thảo cấu trúc cặp `khóa : giá trị` cho trạm `S01`.
 - **Câu hỏi nhận xét:** Nếu chỉ biết mã trạm `"S07"`, thao tác tra cứu trên `list` và trên `dict` khác nhau như thế nào?
+
+> **Hàm / cú pháp gợi ý:** Ánh xạ `Station_ID -> dict thông tin trạm` (chuẩn bị cho Buổi 06)
+
 
 ---
 

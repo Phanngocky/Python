@@ -1,6 +1,6 @@
 # BUỔI 01: PYTHON CƠ BẢN VÀ CÁC ĐẠI LƯỢNG KỸ THUẬT
 
-> **Trạng thái kiểm định:** Buổi kiểm định mẫu (chuẩn hóa theo Chỉ thị kỹ thuật và Phụ lục kiểm soát chất lượng).
+> **Trạng thái kiểm định:** Đã chuẩn hóa theo Chỉ thị kỹ thuật và Phụ lục kiểm soát chất lượng.
 
 ## 1. Thông tin buổi học
 - **Thời lượng:** 1 tiết lý thuyết định hướng + 3 tiết thực hành tại lớp (150 phút)
@@ -62,6 +62,8 @@ Công suất định mức lý thuyết: 18.00 W
 - **Câu hỏi nhận xét:** Vì sao `Station_ID` và `Pump_ID` phải lưu ở kiểu `str` thay vì `int`, còn `Pump_RatedCurrent_A` phải chuyển sang `float`?
 - **Tiêu chí đánh giá (10 điểm):** Đọc đúng 6 biến (2đ), chuyển kiểu chính xác (2đ), tính đúng `P_rated` (3đ), trình bày đúng đơn vị và định dạng `:.2f` (2đ), trả lời câu hỏi nhận xét (1đ).
 
+> **Hàm / cú pháp gợi ý:** `input()`, `float()`, `print()`, `f-string (:.2f)`, toán tử `*`
+
 ### Bài 2 (BT1.2) – Chuyển đổi giá trị ADC 12 bit sang điện áp ngõ ra cảm biến `[M2 – Thực hiện | 25 phút]`
 - **Bối cảnh kỹ thuật:** Khối cảm biến độ ẩm đất xuất tín hiệu tương tự vào bộ ADC 12 bit (`0–4095`, `V_ref = 3.3 V`). Đại lượng `Sensor_Output_V` này tách biệt hoàn toàn với nguồn cấp máy bơm `12 V`.
 - **Mục tiêu:** Áp dụng công thức quy đổi ADC 12 bit sang điện áp ngõ ra cảm biến bằng biểu thức số học Python.
@@ -83,6 +85,8 @@ ADC_Value = 2048 -> Sensor_Output_V = 1.6504 V
 
 - **Câu hỏi nhận xét:** Nếu dùng phép chia nguyên `//` thay cho phép chia thực `/` trong công thức `ADC_Value / 4095 * 3.3`, kết quả với `ADC_Value = 2048` sẽ sai như thế nào?
 - **Tiêu chí đánh giá (10 điểm):** Khai báo hằng số rõ ràng (2đ), công thức đúng thứ tự ưu tiên (3đ), kiểm thử đủ 3 giá trị `0 / 2048 / 4095` (3đ), định dạng `:.4f` và nhận xét (2đ).
+
+> **Hàm / cú pháp gợi ý:** `input()`, `int()`, hằng số `V_REF = 3.3`, toán tử `/`, `*`, `f-string (:.4f)`
 
 ### Bài 3 (BT1.3) – Tính công suất tức thời và tỷ số dòng điện của máy bơm DC `[M2 – Thực hiện | 30 phút]`
 - **Bối cảnh kỹ thuật:** Khối giám sát điện đo điện áp `Pump_Voltage_V` (`V`) và dòng điện `Pump_Current_A` (`A`) ngay tại đầu vào máy bơm DC 12 V (sau khối đóng/ngắt công suất).
@@ -108,6 +112,8 @@ Tỷ số dòng điện K_I = 1.10 (110.0% định mức giả định 1.5 A)
 
 - **Câu hỏi nhận xét:** Vì sao giá trị `P = 19.47 W` chỉ là công suất tức thời tại thời điểm đo chứ không thể trực tiếp nhân với 1 giờ để kết luận điện năng tiêu thụ trong 1 giờ là `19.47 Wh`?
 - **Tiêu chí đánh giá (10 điểm):** Đúng công thức `P` và `K_I` (4đ), kiểm thử đủ 3 trường hợp kể cả biên `0 V / 0 A` (3đ), định dạng đẹp đủ đơn vị (2đ), trả lời đúng câu hỏi nhận xét (1đ).
+
+> **Hàm / cú pháp gợi ý:** `input()`, `float()`, hằng số `I_RATED = 1.5`, `f-string (:.2f, :.1%)`
 
 ### Bài 4 (BT1.4) – Tính nhiệt độ trung bình từ 5 mẫu đo liên tiếp `[M3 – Kết hợp | 30 phút]`
 - **Bối cảnh kỹ thuật:** Tại một trạm cảm biến, hệ thống ghi nhận 5 mẫu nhiệt độ môi trường liên tiếp (chu kỳ lấy mẫu 1 giờ/mẫu) để theo dõi mức nền nhiệt độ trong buổi sáng.
@@ -135,6 +141,8 @@ Nhiệt độ trung bình: 27.90 °C
 - **Câu hỏi nhận xét:** Nếu viết `t1 + t2 + t3 + t4 + t5 / 5` (quên dấu ngoặc đơn) thì chương trình tính ra giá trị gì và vì sao sai?
 - **Tiêu chí đánh giá (10 điểm):** Nhập đủ 5 biến (2đ), tính tổng và trung bình đúng thứ tự phép toán (4đ), kiểm thử 2 trường hợp (2đ), trình bày và nhận xét (2đ).
 
+> **Hàm / cú pháp gợi ý:** `input()`, `float()`, dấu ngoặc `(...)`, toán tử `+`, `/`, `f-string (:.2f)`
+
 ### Bài 5 (BT1.5) – Xuất báo cáo tóm tắt một bản ghi đo hoàn chỉnh tại trạm `[M4 – Phân tích | 40 phút]`
 - **Bối cảnh kỹ thuật:** Một bản ghi giám sát đầy đủ của trạm gồm 3 lớp thông tin: điều kiện môi trường (`Temperature_C`, `SoilMoisture_pct`), lệnh điều khiển (`Pump_Command`) và số đo điện (`Pump_Voltage_V`, `Pump_Current_A`).
 - **Mục tiêu:** Kết hợp nhập nhiều kiểu dữ liệu, tính các đại lượng dẫn xuất và trình bày báo cáo kỹ thuật rõ ràng, chuẩn đơn vị.
@@ -161,6 +169,9 @@ Thời điểm        : 2026-01-01 12:00:00
 - **Câu hỏi nhận xét:** Nếu nhập `Pump_Command = ON` nhưng `Pump_Voltage_V = 0.0` và `Pump_Current_A = 0.0`, chương trình ở Buổi 01 có tự phát hiện được dấu hiệu bất thường không? Cần cấu trúc lệnh gì ở Buổi 02 để xử lý?
 - **Tiêu chí đánh giá (10 điểm):** Đọc đúng 7 trường (2đ), tính đúng `P` và `K_I` (3đ), bố cục phiếu báo cáo tách rõ 3 lớp thông tin và đơn vị (3đ), kiểm thử `ON/OFF` và nhận xét (2đ).
 
+> **Hàm / cú pháp gợi ý:** `input()`, `float()`, `print()`, `f-string` căn lề cột
+
+
 ---
 
 ## 6. Bài tập về nhà (Tự nghiên cứu)
@@ -171,11 +182,15 @@ Thời điểm        : 2026-01-01 12:00:00
 - **Yêu cầu & Kiểm thử:** Tính `d = ((x2 - x1)**2 + (y2 - y1)**2) ** 0.5` làm tròn 2 chữ số thập phân. Kiểm thử với `S01 (10, 10)` và `S06 (20, 20)` → `14.14 m`; trường hợp biên hai trạm trùng nhau `(10, 10)` và `(10, 10)` → `0.00 m`.
 - **Câu hỏi nhận xét:** Khoảng cách tính được đại diện cho khoảng cách đường thẳng; trong thực tế đi dây cáp dọc theo luống cây thì chiều dài dây có nhỏ hơn giá trị này được không?
 
+> **Hàm / cú pháp gợi ý:** `input()`, `float()`, toán tử `** 0.5` hoặc `math.sqrt()`, `f-string (:.2f)`
+
 ### Bài tập về nhà 2 (HW1.2 – Nhóm B: Mở rộng) – Tính điện năng tiêu thụ khi biết rõ thời gian máy bơm chạy
 - **Mục tiêu:** Phân biệt chính xác giữa công suất tức thời (`W`) và điện năng tiêu thụ (`Wh`).
 - **Dữ liệu đầu vào:** `U` (`V`), `I` (`A`), và **thời gian máy bơm thực sự chạy** `t_phut` (`phút`).
 - **Yêu cầu & Kiểm thử:** Tính `P = U * I` (`W`), đổi `t_gio = t_phut / 60`, tính `E = P * t_gio` (`Wh`). Kiểm thử với `12.0 V, 1.5 A, 20 phút` → `P = 18.00 W, E = 6.00 Wh`; biên `t_phut = 0` → `E = 0.00 Wh`.
 - **Câu hỏi nhận xét:** Vì sao đề bài phải cung cấp thêm `t_phut` thay vì mặc định máy bơm chạy đủ 60 phút mỗi khi bản ghi theo giờ báo `ON`?
+
+> **Hàm / cú pháp gợi ý:** `input()`, `float()`, toán tử `*`, `/`, `f-string (:.2f)`
 
 ### Bài tập về nhà 3 (HW1.3 – Nhóm C: Cầu nối sang Buổi 02) – Làm quen biểu thức logic so sánh ngưỡng độ ẩm đất
 - **Mục tiêu:** Nhận diện kiểu `bool` và hai ngưỡng `30% / 40%` trước khi học chính thức `if – elif – else` ở Buổi 02.
@@ -190,6 +205,9 @@ print("Đạt ngưỡng tắt (>= 40%):", need_pump_off)
 ```
 
 - **Câu hỏi nhận xét:** Khi nhập `35.0`, cả hai biểu thức đều trả về `False` — khi đó chỉ nhìn giá trị `35.0` mà không biết trạng thái trước đó thì có quyết định được lệnh `ON` hay `OFF` không?
+
+> **Hàm / cú pháp gợi ý:** `float()`, `bool`, toán tử so sánh `<=`, `>=`
+
 
 ---
 

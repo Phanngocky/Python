@@ -1,106 +1,151 @@
 # BUỔI 08: NUMPY CƠ BẢN – MẢNG SỐ VÀ TÍNH TOÁN VECTOR HÓA
 
-- **Thời lượng:** 1 tiết lý thuyết định hướng + 3 tiết thực hành tại lớp
+> **Trạng thái kiểm định:** Đã chuẩn hóa theo Chỉ thị kỹ thuật và Phụ lục kiểm soát chất lượng.
+
+## 1. Thông tin buổi học
+- **Thời lượng:** 1 tiết lý thuyết định hướng + 3 tiết thực hành tại lớp (150 phút)
 - **Liên kết lý thuyết:** [Chương 9 – NumPy: Mảng số, vectơ hóa, lọc và bất thường](../Ly_Thuyet/Chuong_09_NumPy_Mang_So_Vecto_Hoa_Va_Loc_Du_Lieu.md)
-- **Mục tiêu trọng tâm:** Làm chủ mảng `ndarray`, các thuộc tính (`dtype`, `shape`, `size`, `ndim`), truy cập chỉ số/cắt lát (`indexing`/`slicing`), tính toán vectơ hóa toàn bộ tập 288 mẫu đo (`Temperature_C`, `SoilMoisture_pct`, `Pump_Voltage_V`, `Pump_Current_A`, `ADC_Value`) và tính công suất `P = U × I`, tỷ số dòng `K_I = I / 1.5`.
-- **Tệp dữ liệu chuẩn:** [`data/He_12_Tram/measurements.csv`](data/He_12_Tram/measurements.csv) và [`data/He_12_Tram/adc_measurements.csv`](data/He_12_Tram/adc_measurements.csv).
+- **Vị trí trong tiến trình 12 buổi:** Chuyển từ vòng lặp Python thuần (Buổi 07) sang tính toán vectơ hóa trên toàn bộ mảng `ndarray` 288 mẫu (chưa đưa `Boolean Mask` phức hợp vào yêu cầu bắt buộc — phần đó dành cho Buổi 09).
+
+## 2. Mục tiêu thực hành
+Sau buổi học, sinh viên có khả năng:
+1. Khởi tạo mảng `ndarray` 1D/2D từ tệp CSV, kiểm tra `dtype`, `ndim`, `shape`, `size` và tái cấu trúc ma trận `(24, 12)` đúng theo thứ tự `(Timestamp, Station_ID)`.
+2. Thực hiện `Indexing` và `Slicing` 2 chiều để trích xuất chuỗi 24 giờ của một trạm bất kỳ hoặc mặt cắt 12 trạm tại một thời điểm bất kỳ.
+3. Tính toán vectơ hóa toàn mảng cho `Sensor_Output_V` (từ `adc_measurements.csv`), `Power_W = U × I`, `K_I = I / 1.5` và thống kê theo trục `axis=0`, `axis=1`.
+
+## 3. Kiến thức cần chuẩn bị
+| Đã học ở lý thuyết | Đã thực hành ở buổi trước | Mới dùng trong buổi này |
+| :--- | :--- | :--- |
+| Mảng `ndarray`, thuộc tính mảng, `reshape`, `indexing/slicing`, vectơ hóa, `axis=0/1` (Chương 9) | Đọc CSV 288 dòng, tính `P`, `K_I`, thử `np.array` (Buổi 07 & HW7.3) | Ma trận `(24, 12)`, tính toán không vòng lặp trên 288 mẫu, thống kê theo `axis` |
+
+## 4. Công cụ và dữ liệu sử dụng
+- **Thư viện:** `numpy` (kết hợp `csv` chuẩn để đọc dữ liệu).
+- **Dữ liệu chuẩn:** [`data/He_12_Tram/measurements.csv`](data/He_12_Tram/measurements.csv) (288 dòng, sắp xếp theo `(Timestamp, Station_ID)` nên `reshape(24, 12)` cho **24 hàng = 24 giờ**, **12 cột = 12 trạm `S01`–`S12`**) và [`data/He_12_Tram/adc_measurements.csv`](data/He_12_Tram/adc_measurements.csv) (288 dòng).
 
 ---
 
-## PHẦN A. BÀI TẬP THỰC HÀNH TẠI LỚP
+## 5. Nội dung bài tập thực hành tại lớp
 
-### Bài 1 (BT8.1) – Khởi tạo mảng `ndarray` từ dữ liệu đo cảm biến [20 phút]
+### Bài 1 (BT8.1) – Khởi tạo mảng `ndarray` và kiểm tra cấu trúc `(24, 12)` `[M1 – Nhận biết | 20 phút]`
+- **Bối cảnh kỹ thuật:** Khác với `list` Python lưu phần tử phân tán, `ndarray` lưu đồng nhất một kiểu dữ liệu số học giúp tính toán đồng loạt.
+- **Mục tiêu:** Đọc 4 cột số của `measurements.csv` vào 4 mảng `float64` (288 phần tử) và định hình lại thành ma trận `(24, 12)`.
+- **Kiến thức và cú pháp sử dụng:** `np.array(..., dtype=float)`, `.dtype`, `.ndim`, `.shape`, `.size`, `.nbytes`, `.reshape(24, 12)`.
+- **Dữ liệu đầu vào:** `measurements.csv` (288 dòng × 8 cột).
+- **Yêu cầu thực hiện:**
+  1. Tạo 4 mảng 1D `temp`, `moist`, `volt`, `curr` kiểu `float64`.
+  2. In `dtype`, `ndim`, `shape`, `size`, `nbytes` của `temp`.
+  3. Tạo `temp_2d = temp.reshape(24, 12)` (hàng = giờ `00..23`, cột = trạm `S01..S12`) và kiểm tra `temp_2d.shape == (24, 12)`.
+- **Kết quả đầu ra & Kiểm thử:**
+  - `temp`: `dtype=float64 | ndim=1 | shape=(288,) | size=288 | nbytes=2304`.
+  - `temp_2d.shape == (24, 12)`.
+- **Câu hỏi nhận xét:** Vì tệp `measurements.csv` sắp xếp theo `(Timestamp, Station_ID)`, nếu gọi nhầm `.reshape(12, 24)` thay vì `.reshape(24, 12)` thì hàng đầu tiên của ma trận sẽ bị lẫn dữ liệu như thế nào?
+- **Tiêu chí đánh giá (10 điểm):** Đọc đúng 4 mảng `float64` (3đ), in đủ 5 thuộc tính (3đ), `reshape(24, 12)` đúng thứ tự dữ liệu (2đ), trả lời chính xác nhận xét (2đ).
 
-Đọc tệp `data/He_12_Tram/measurements.csv` (dùng `csv.DictReader` hoặc `np.genfromtxt`) để tạo 4 mảng NumPy 1 chiều (`float64`) có kích thước `288` phần tử: `temp`, `moist`, `volt`, `curr`. Thực hiện:
-1. In các thuộc tính `dtype`, `ndim`, `shape`, `size` của từng mảng.
-2. Kiểm tra kích thước bộ nhớ (`nbytes`) của mảng `temp`.
-3. Chuyển đổi mảng `temp` sang ma trận 2 chiều `temp_2d` có kích thước `(12, 24)` tương ứng `12 trạm × 24 giờ` bằng `.reshape(12, 24)` và in `temp_2d.shape`.
+> **Hàm / cú pháp gợi ý:** `import numpy as np`, `np.array(..., dtype=float)`, `.dtype`, `.shape`, `.size`, `.reshape(24, 12)`
 
-<pre>
-temp: dtype=float64 | ndim=1 | shape=(288,) | size=288
-temp_2d: shape=(12, 24)
-</pre>
+### Bài 2 (BT8.2) – Truy cập chỉ số (`Indexing`) và cắt lát (`Slicing`) trên ma trận `(24, 12)` `[M2 – Thực hiện | 25 phút]`
+- **Bối cảnh kỹ thuật:** Khi dữ liệu đã nằm trong ma trận `(24 giờ × 12 trạm)`, việc lấy lát cắt theo trạm hoặc theo khung giờ chỉ cần một biểu thức chỉ số.
+- **Mục tiêu:** Thành thạo cắt lát 2 chiều theo hàng (giờ), theo cột (trạm) và theo khối con.
+- **Kiến thức và cú pháp sử dụng:** `arr[row, col]`, `arr[:, 0]`, `arr[12, :]`, `arr[6:18, 0:4]`.
+- **Dữ liệu đầu vào:** `temp_2d` và `moist_2d` kích thước `(24, 12)` từ BT8.1.
+- **Yêu cầu thực hiện:**
+  1. Trích xuất chuỗi 24 giờ độ ẩm đất của `S01` (cột `0`: `moist_2d[:, 0]`) và `S12` (cột `-1`).
+  2. Trích xuất nhiệt độ cả 12 trạm lúc `12:00` (hàng `12`: `temp_2d[12, :]`) và tính trung bình.
+  3. Cắt khối con ban ngày (`06:00 – 17:00`) của 4 trạm hàng đầu (`S01`–`S04`): `temp_2d[6:18, 0:4]` và kiểm tra `shape == (12, 4)`.
+- **Kết quả đầu ra & Kiểm thử:**
+  - `S01` độ ẩm lúc `00:00`: `36.00%`, lúc `23:00`: `41.35%`.
+  - Nhiệt độ TB 12 trạm lúc `12:00`: `31.97 °C`.
+  - Kích thước lát cắt ban ngày: `(12, 4)`.
+- **Câu hỏi nhận xét:** Vì sao lát cắt `6:18` lại gồm đúng 12 giờ (`06:00` đến `17:00`) chứ không bao gồm `18:00`?
+- **Tiêu chí đánh giá (10 điểm):** Trích xuất đúng cột trạm và hàng giờ (4đ), khớp số liệu đối chiếu (4đ), nhận xét đúng quy ước chỉ số nửa mở `[start:stop)` (2đ).
 
-> **Hàm / cú pháp gợi ý:** `import numpy as np`, `np.array(..., dtype=float)`, `.dtype`, `.shape`, `.size`, `.reshape(12, 24)`
+> **Hàm / cú pháp gợi ý:** `arr[:, 0]`, `arr[12, :]`, `arr[6:18, 0:4]`, `.shape`, `.mean()`
 
-### Bài 2 (BT8.2) – Truy cập chỉ số (`Indexing`) và cắt lát (`Slicing`) trên chuỗi 24 giờ [25 phút]
-
-Từ ma trận `moist_2d = moist.reshape(12, 24)` và `temp_2d = temp.reshape(12, 24)`:
-1. Trích xuất chuỗi 24 giờ độ ẩm đất của trạm `S01` (hàng `0`) và trạm `S12` (hàng `-1`).
-2. Trích xuất dữ liệu nhiệt độ của cả 12 trạm tại thời điểm giữa trưa `12:00` (cột `12`).
-3. Cắt lát dữ liệu nhiệt độ của 4 trạm hàng đầu (`S01`–`S04`) trong khung giờ ban ngày `06:00` đến `17:00` (`temp_2d[0:4, 6:18]`) và in kích thước lát cắt `(4, 12)`.
-
-<pre>
-S01 độ ẩm đất 00:00 -> 36.00% | 23:00 -> 41.35%
-Nhiệt độ TB 12 trạm lúc 12:00: 31.97 °C
-Kích thước lát cắt ban ngày (S01-S04, 06h-17h): (4, 12)
-</pre>
-
-> **Hàm / cú pháp gợi ý:** `arr[row, col]`, `arr[:, 12]`, `arr[0:4, 6:18]`
-
-### Bài 3 (BT8.3) – Vectơ hóa chuyển đổi 288 mẫu ADC 12 bit sang điện áp cảm biến [25 phút]
-
-Đọc cột `ADC_Value` và `Sensor_Output_V` từ tệp `data/He_12_Tram/adc_measurements.csv` vào hai mảng `adc` (`int`) và `v_ref_file` (`float`).
-1. Tính đồng loạt 288 giá trị điện áp ngõ ra cảm biến bằng biểu thức vectơ hóa (không dùng vòng lặp `for`): `v_calc = adc / 4095.0 * 3.3`.
-2. Tính mảng sai số tuyệt đối `err = np.abs(v_calc - v_ref_file)` và in sai số lớn nhất `err.max()`.
-3. Tính `min`, `max`, `mean`, `std` của `v_calc`.
-
-<pre>
-Số mẫu ADC: 288 | Sai số lớn nhất so với tệp: 0.000050 V
-Sensor_Output_V: Min = 1.4328 V | Max = 1.9566 V | TB = 1.6955 V
-</pre>
+### Bài 3 (BT8.3) – Vectơ hóa quy đổi 288 mẫu ADC 12 bit sang điện áp cảm biến `[M2 – Thực hiện | 25 phút]`
+- **Bối cảnh kỹ thuật:** Kế thừa phép tính ADC ở Buổi 01 và HW5.2, nay quy đổi đồng loạt 288 mẫu trong tệp `adc_measurements.csv` bằng một dòng lệnh duy nhất.
+- **Mục tiêu:** Thực hiện phép toán vectơ hóa không vòng lặp và kiểm chứng sai số tuyệt đối lớn nhất.
+- **Kiến thức và cú pháp sử dụng:** `adc / 4095.0 * 3.3`, `np.abs()`, `.max()`, `.min()`, `.mean()`, `.std()`.
+- **Dữ liệu đầu vào:** `data/He_12_Tram/adc_measurements.csv` (288 dòng).
+- **Yêu cầu thực hiện:**
+  1. Đọc cột `ADC_Value` (`int`) và `Sensor_Output_V` (`float`).
+  2. Tính mảng `v_calc = adc / 4095.0 * 3.3`.
+  3. Tính `max_err = np.abs(v_calc - v_file).max()` và thống kê `min, max, mean, std` của `v_calc`.
+- **Kết quả đầu ra & Kiểm thử:**
+  - `max_err = 0.000050 V` (`< 0.0002 V`).
+  - `Sensor_Output_V`: `Min = 1.4328 V`, `Max = 1.9566 V`, `TB = 1.6955 V`.
+- **Câu hỏi nhận xét:** Vì sao sai số `max_err` vẫn còn một giá trị rất nhỏ (khoảng `0.00005 V`) thay vì bằng đúng `0.0`? (Gợi ý: làm tròn 4 chữ số thập phân khi lưu CSV).
+- **Tiêu chí đánh giá (10 điểm):** Tính vectơ hóa không dùng vòng lặp (4đ), khớp chính xác số liệu đối chiếu (4đ), nhận xét đúng về sai số làm tròn (2đ).
 
 > **Hàm / cú pháp gợi ý:** Phép toán vectơ hóa `/`, `*`, `np.abs()`, `.min()`, `.max()`, `.mean()`, `.std()`
 
-### Bài 4 (BT8.4) – Tính toán vectơ hóa công suất `P = U × I` và tỷ số dòng `K_I` [35 phút]
+### Bài 4 (BT8.4) – Tính toán vectơ hóa công suất `P = U × I` và tỷ số dòng `K_I` `[M3 – Kết hợp | 35 phút]`
+- **Bối cảnh kỹ thuật:** Tính toàn bộ đại lượng dẫn xuất điện và thống kê tổng quát trên cả 288 bản ghi.
+- **Mục tiêu:** Thực hiện nhân/chia từng phần tử trên mảng `volt`, `curr` và nắm rõ các hàm thống kê cơ bản (`mean`, `std`, `min`, `max`, `ptp`).
+- **Kiến thức và cú pháp sử dụng:** `volt * curr`, `curr / 1.5`, `np.mean`, `np.std`, `np.ptp`.
+- **Dữ liệu đầu vào:** `temp`, `moist`, `volt`, `curr` từ `measurements.csv` (288 phần tử).
+- **Yêu cầu thực hiện:**
+  1. Tính `power = volt * curr` (`W`) và `k_i = curr / 1.5`.
+  2. In `mean`, `std`, `min`, `max` của `temp`, `moist`, `power` và biên độ dao động nhiệt độ `np.ptp(temp)`.
+  3. In `k_i.max()` để kiểm tra tỷ số dòng lớn nhất toàn tập chuẩn.
+- **Kết quả đầu ra & Kiểm thử:**
+  - `Temperature_C`: TB `27.51 °C`, Std `3.71`, Min `21.28`, Max `33.61`, `ptp = 12.33 °C`.
+  - `SoilMoisture_pct`: TB `36.07%`, Std `3.95`, Min `28.14`, Max `44.00`.
+  - `Power_W` (gồm cả giờ `OFF`): TB `3.80 W`, Max `19.70 W`, `K_I max = 1.093`.
+- **Câu hỏi nhận xét:** Vì sao giá trị `Power_W` trung bình toàn tập (`3.80 W`) lại nhỏ hơn rất nhiều so với công suất định mức `18.0 W`?
+- **Tiêu chí đánh giá (10 điểm):** Tính vectơ hóa đúng `power` và `k_i` (3đ), khớp toàn bộ số liệu đối chiếu (4đ), dùng đúng `np.ptp()` (1đ), giải thích đúng ảnh hưởng của mẫu `OFF = 0 W` (2đ).
 
-Từ hai mảng `volt` (`Pump_Voltage_V`) và `curr` (`Pump_Current_A`) của `measurements.csv` (288 mẫu):
-1. Tính mảng công suất tức thời `power = volt * curr` (đơn vị `W`).
-2. Tính mảng tỷ số dòng điện `k_i = curr / 1.5` (giả định `I_rated = 1.5 A` cho cả 12 máy bơm).
-3. Tính thống kê trên **toàn bộ 288 mẫu**: `mean`, `min`, `max`, `std` của `temp`, `moist`, `power`.
-4. Tính độ chênh lệch nhiệt độ giữa mức cao nhất và thấp nhất toàn hệ thống bằng `np.ptp(temp)`.
+> **Hàm / cú pháp gợi ý:** `volt * curr`, `curr / 1.5`, `np.mean`, `np.std`, `np.ptp`
 
-<pre>
-Toàn hệ thống (288 mẫu):
-- Temperature_C    : TB = 27.51 °C | Std = 3.71 | Min = 21.28 | Max = 33.61
-- SoilMoisture_pct : TB = 36.07 %  | Std = 3.95 | Min = 28.14 | Max = 44.00
-- Power_W (gồm OFF): TB = 3.80 W  | Max = 19.70 W | K_I max = 1.093
-</pre>
+### Bài 5 (BT8.5) – Thống kê theo trục (`axis=0`, `axis=1`) trên ma trận `(24, 12)` `[M4 – Phân tích | 40 phút]`
+- **Bối cảnh kỹ thuật:** Ma trận `(24 giờ × 12 trạm)` cho phép tính đồng thời thống kê theo từng trạm (`axis=0`, gom dọc 24 giờ) hoặc theo từng giờ (`axis=1`, gom ngang 12 trạm) chỉ bằng một lệnh.
+- **Mục tiêu:** Phân biệt chính xác `axis=0` và `axis=1`, kết hợp `np.argmin()` và `np.argmax()` để tìm trạm khô nhất và giờ nóng nhất.
+- **Kiến thức và cú pháp sử dụng:** `.mean(axis=0)`, `.mean(axis=1)`, `np.argmin()`, `np.argmax()`.
+- **Dữ liệu đầu vào:** `temp_2d`, `moist_2d` kích thước `(24, 12)`.
+- **Yêu cầu thực hiện:**
+  1. Tính `station_moist_mean = moist_2d.mean(axis=0)` (12 phần tử, 1 giá trị cho mỗi trạm) và tìm trạm khô nhất bằng `np.argmin()`.
+  2. Tính `hourly_temp_mean = temp_2d.mean(axis=1)` (24 phần tử, 1 giá trị cho mỗi giờ) và tìm giờ nóng nhất trong ngày bằng `np.argmax()`.
+  3. Kiểm tra kích thước mảng kết quả (`(12,)` và `(24,)`) để tránh nhầm trục.
+- **Kết quả đầu ra & Kiểm thử:**
+  - Trạm khô nhất (`axis=0`): `S11` (`34.23%`).
+  - Giờ nóng nhất (`axis=1`): `14:00` (`32.76 °C`).
+- **Câu hỏi nhận xét:** Mẹo nhanh nào (kiểm tra `.shape`) giúp người lập trình phát hiện ngay nếu mình lỡ dùng nhầm `axis=0` thay cho `axis=1`?
+- **Tiêu chí đánh giá (10 điểm):** Dùng đúng `axis=0` và `axis=1` (4đ), tìm đúng `S11` và `14:00` bằng `argmin/argmax` (4đ), trả lời đúng nhận xét (2đ).
 
-> **Hàm / cú pháp gợi ý:** Phép nhân từng phần tử `volt * curr`, `curr / 1.5`, `np.mean`, `np.std`, `np.ptp`
-
-### Bài 5 (BT8.5) – Thống kê theo trục (`axis=0`, `axis=1`) trên ma trận `(12, 24)` [40 phút]
-
-Chuyển `temp`, `moist`, `power` sang dạng ma trận `(12, 24)` (12 hàng = 12 trạm, 24 cột = 24 giờ). Sử dụng tham số `axis`:
-1. `axis=1` (theo từng trạm): tính nhiệt độ TB và độ ẩm đất TB của từng trạm (mảng 12 phần tử); dùng `np.argmin` / `np.argmax` xác định chỉ số trạm khô nhất và trạm nóng nhất.
-2. `axis=0` (theo từng giờ): tính nhiệt độ TB toàn khu vực tại từng giờ `00:00`–`23:00` (mảng 24 phần tử); dùng `np.argmax` tìm giờ nóng nhất trong ngày.
-3. Giải thích ngắn gọn ý nghĩa khác biệt giữa `axis=0` và `axis=1`.
-
-<pre>
-Trạm khô nhất (axis=1) : S11 (34.23 %)
-Giờ nóng nhất (axis=0) : 14:00 (32.76 °C)
-</pre>
-
-> **Hàm / cú pháp gợi ý:** `.reshape(12, 24)`, `.mean(axis=0)`, `.mean(axis=1)`, `np.argmin()`, `np.argmax()`
+> **Hàm / cú pháp gợi ý:** `.mean(axis=0)`, `.mean(axis=1)`, `np.argmin()`, `np.argmax()`, `.shape`
 
 ---
 
-## PHẦN B. BÀI TẬP VỀ NHÀ (TỰ NGHIÊN CỨU)
+## 6. Bài tập về nhà (Tự nghiên cứu)
 
-### Bài tập về nhà 1 (HW8.1 – Củng cố) – Chuyển đổi đơn vị nhiệt độ `°C` sang `K` và `°F`
+### Bài tập về nhà 1 (HW8.1 – Nhóm A: Củng cố) – Đổi đơn vị nhiệt độ `°C` sang `K` và `°F`
+- **Mục tiêu:** Củng cố tính toán vectơ hóa và cơ chế `Broadcasting` giữa mảng và số vô hướng.
+- **Yêu cầu & Kiểm thử:** Tính `temp_k = temp + 273.15` và `temp_f = temp * 9 / 5 + 32`, in 5 mẫu đầu và giá trị trung bình của mỗi mảng (kiểm chứng `temp_k.mean() == temp.mean() + 273.15`).
+- **Câu hỏi nhận xét:** Vì sao ta không cần tạo một mảng 288 phần tử chứa toàn số `273.15` trước khi cộng với `temp`?
 
-Dùng phép toán vectơ hóa trên mảng `temp` (288 phần tử) để tạo mảng `temp_k = temp + 273.15` và `temp_f = temp * 9 / 5 + 32`. In 5 phần tử đầu tiên và giá trị trung bình của mỗi mảng.
+> **Hàm / cú pháp gợi ý:** Broadcasting, phép toán `+`, `*`, `/`, cắt lát `[:5]`
 
-> **Hàm / cú pháp gợi ý:** Broadcasting trong NumPy, cắt lát `[:5]`
+### Bài tập về nhà 2 (HW8.2 – Nhóm B: Mở rộng) – Chuẩn hóa Min-Max mảng độ ẩm đất về đoạn `[0, 1]`
+- **Mục tiêu:** Áp dụng công thức tiền xử lý dữ liệu chuẩn hóa phổ biến trong phân tích kỹ thuật.
+- **Yêu cầu & Kiểm thử:** Tính `m_norm = (moist - moist.min()) / (moist.max() - moist.min())`, xác nhận `m_norm.min() == 0.0` và `m_norm.max() == 1.0`. Kiểm thử thêm trường hợp biên mảng hằng số (`max == min`) để tránh chia cho 0.
+- **Câu hỏi nhận xét:** Khi tất cả các mẫu đo bằng nhau (`max == min`), biểu thức chuẩn hóa Min-Max gặp vấn đề gì?
 
-### Bài tập về nhà 2 (HW8.2 – Vận dụng) – Chuẩn hóa Min-Max cho mảng độ ẩm đất
+> **Hàm / cú pháp gợi ý:** `.min()`, `.max()`, kiểm tra `if denom > 0:`
 
-Áp dụng công thức chuẩn hóa Min-Max `m_norm = (moist - moist.min()) / (moist.max() - moist.min())` để đưa toàn bộ 288 mẫu độ ẩm đất về đoạn `[0, 1]`. Xác minh `m_norm.min() == 0.0` và `m_norm.max() == 1.0`.
+### Bài tập về nhà 3 (HW8.3 – Nhóm C: Cầu nối sang Buổi 09) – Làm quen `Boolean Mask` đơn giản
+- **Mục tiêu:** Nhận diện mảng mặt nạ `bool` trước khi học lọc đa điều kiện ở Buổi 09.
+- **Yêu cầu:** Chạy `mask_on = curr > 0`, in `mask_on.dtype`, `np.sum(mask_on)` (`61`) và so sánh `power[mask_on].mean()` (`17.95 W`) với `power.mean()` ở BT8.4 (`3.80 W`).
+- **Câu hỏi nhận xét:** Sự chênh lệch giữa hai giá trị trung bình này giải thích rõ điều gì về cách lọc dữ liệu trước khi thống kê?
 
-> **Hàm / cú pháp gợi ý:** `.min()`, `.max()`, biểu thức vectơ hóa
+> **Hàm / cú pháp gợi ý:** `mask = curr > 0`, `np.sum(mask)`, chỉ mục logic `power[mask]`
 
-### Bài tập về nhà 3 (HW8.3 – Cầu nối sang Buổi 09) – Tạo mặt nạ logic (`Boolean Mask`) đơn giản
+---
 
-Chạy biểu thức `mask_on = (curr > 0)` trên mảng 288 phần tử, in ra kiểu dữ liệu `mask_on.dtype`, tổng số phần tử `True` bằng `np.sum(mask_on)` và tính công suất trung bình **chỉ trên các mẫu máy bơm đang chạy** bằng `power[mask_on].mean()`. So sánh với giá trị `power.mean()` ở BT8.4 (có lẫn mẫu `0 W` khi `OFF`).
-
-> **Hàm / cú pháp gợi ý:** Biểu thức so sánh tạo mảng `bool`, `np.sum(mask)`, chỉ mục logic `arr[mask]`
+## 7. Tổng kết kiến thức, năng lực đạt được và Rubric đánh giá
+- **Năng lực kỹ thuật đạt được (SK06, SK07):** Tổ chức dữ liệu đo thành mảng `ndarray` 1D/2D, cắt lát đúng chiều và tính toán vectơ hóa toàn bộ đại lượng kỹ thuật không cần vòng lặp.
+- **Rubric chấm điểm tham khảo Buổi 08 (thang 10 điểm):**
+  - Khởi tạo mảng và `reshape(24, 12)` đúng thứ tự dữ liệu: `2.0 đ`
+  - `Indexing/Slicing` 2 chiều chính xác: `2.0 đ`
+  - Vectơ hóa hoàn toàn (không lạm dụng vòng lặp `for`): `3.0 đ`
+  - Dùng đúng `axis=0/1`, `argmin/argmax` khớp số liệu đối chiếu: `2.0 đ`
+  - Trả lời đúng các câu hỏi nhận xét: `1.0 đ`
+- **Phân hóa mức độ:** *Cơ bản* (BT8.1–BT8.2) | *Khá* (BT8.3–BT8.4) | *Tốt* (BT8.5) | *Mở rộng* (đủ HW8.1–HW8.3).
