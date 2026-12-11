@@ -170,6 +170,19 @@ Các bộ định dạng dùng thường xuyên trong báo cáo kỹ thuật:
 <p align="center"><img src="assets/ch01/fig01_02_chuyen_doi_adc_12bit_va_dinh_dang.png" alt="Chuyển đổi ADC 12-bit sang điện áp và phân biệt giá trị gốc với định dạng hiển thị" width="780"/></p>
 <p align="center"><em>Hình 2.1: Ánh xạ mẫu chuẩn ADC 12 bit ($V_{\text{ref}} = 3.3\text{ V}$) và sự khác biệt giữa giá trị lưu trong biến với kết quả định dạng hiển thị.</em></p>
 
+### 2.7.3. So sánh các cách định dạng chuỗi trong `print()`
+
+Bên cạnh `f-string`, trong mã nguồn Python thực tế còn xuất hiện hai cách định dạng chuỗi khác là phương thức `.format()` và toán tử `%` (gần với `printf()` trong ngôn ngữ C). Bảng dưới đây đối chiếu ba cách viết cho cùng một dòng xuất thông số cảm biến:
+
+| Tiêu chí | `f-string` (Python 3.6+) | `.format()` (Python 3) | Toán tử `%` (kiểu C cũ) |
+| :--- | :--- | :--- | :--- |
+| **Cú pháp minh họa** | `print(f"ST01 {adc1:<8} {voltage1:.3f} V")` | `print("ST01 {:<8} {:.3f} V".format(adc1, voltage1))` | `print("ST01 %-8d %.3f V" % (adc1, voltage1))` |
+| **Tính dễ đọc** | Cao, tên biến nằm trực tiếp tại vị trí hiển thị. | Trung bình, phải đối chiếu thứ tự biến ở cuối lệnh. | Thấp, dễ nhầm kiểu (`%d`, `%f`) khi có nhiều biến. |
+| **Nhúng biểu thức** | Cho phép tính trực tiếp trong `{}` (ví dụ `{voltage1 * 1000:.1f}`). | Không tính trực tiếp trong `{}`, phải tính ở đối số truyền vào. | Không tính trực tiếp trong chuỗi định dạng. |
+| **Khuyến nghị sử dụng** | **Chuẩn ưu tiên** cho mọi chương trình Python hiện đại. | Dùng khi cần tái sử dụng một mẫu chuỗi (*template*) nhiều lần. | Không dùng cho mã mới; chỉ nhận biết để đọc mã cũ. |
+
+> **Quy ước học phần:** Trong toàn bộ giáo trình và các bài thực hành, ta thống nhất sử dụng **`f-string`**. Hai cách `.format()` và `%` chỉ dừng ở mức **nhận biết** giúp người lập trình đọc hiểu mã nguồn kế thừa (đặc biệt với sinh viên đã quen `printf()` của ngôn ngữ C).
+
 ---
 
 ## 2.8. Các ví dụ ứng dụng trong kỹ thuật Điện – Điện tử
