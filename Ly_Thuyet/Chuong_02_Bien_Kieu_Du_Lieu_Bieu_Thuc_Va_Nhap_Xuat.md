@@ -166,7 +166,7 @@ Trong `f-string`, đặc tả định dạng đặt sau dấu hai chấm `:` tro
 **Phân biệt giá trị gốc và giá trị hiển thị:** Định dạng `:.2f` hay `:.3f` chỉ làm tròn chuỗi ký tự xuất ra màn hình, **không làm thay đổi giá trị dấu phẩy động gốc đang lưu trong biến**.
 
 <p align="center"><img src="assets/ch01/fig01_02_chuyen_doi_adc_12bit_va_dinh_dang.png" alt="Chuyển đổi ADC 12-bit sang điện áp và phân biệt giá trị gốc với định dạng hiển thị" width="780"/></p>
-<p align="center"><em>Hình 2.1: Ánh xạ mẫu chuẩn ADC 12 bit ($V_{\text{ref}} = 3.3\text{ V}$) và sự khác biệt giữa giá trị lưu trong biến với kết quả định dạng hiển thị.</em></p>
+<p align="center"><em>Hình 2.1: Ánh xạ mẫu chuẩn ADC 12 bit (V<sub>ref</sub> = 3.3 V) và sự khác biệt giữa giá trị lưu trong biến với kết quả định dạng hiển thị.</em></p>
 
 ### 2.7.3. So sánh các cách định dạng chuỗi trong `print()`
 
