@@ -52,7 +52,7 @@ plt.plot(x, y, format_string, **kwargs)
 - **`x`:** Dữ liệu trục hoành (`list`, `tuple`, mảng `NumPy` hoặc cột `Pandas`). **Nếu bỏ qua `x`**, Python tự lấy chỉ số `0, 1, ..., len(y) - 1`.
 - **`y`:** Dữ liệu trục tung (**tham số bắt buộc**).
 - **`format_string`:** Chuỗi viết tắt kết hợp nhanh `[màu][kiểu đường][kiểu điểm]` (ví dụ `"r--o"` = đường nét đứt màu đỏ kèm chấm tròn).
-- **`**kwargs`:** Các tham số từ khóa tường minh giúp mã dễ đọc và tinh chỉnh chính xác hơn.
+- **`**kwargs` (*keyword arguments*):** Các tham số từ khóa tường minh giúp mã dễ đọc và tinh chỉnh chính xác hơn.
 
 | Nhóm hiệu chỉnh | Mã viết tắt / Tham số `**kwargs` | Các giá trị thông dụng | Ý nghĩa kỹ thuật |
 | :--- | :--- | :--- | :--- |
