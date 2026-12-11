@@ -84,8 +84,6 @@ plt.show()
 
 ### Ví dụ 10.2 (Nâng cao): Vẽ tín hiệu điện áp hình sin, hiệu chỉnh đầy đủ trục và chú thích điểm đỉnh (`annotate`)
 
-Hình 10.1 minh họa toàn bộ các thành phần chuẩn của một đồ thị kỹ thuật được tạo ra từ đoạn mã ngay bên dưới:
-
 <p align="center"><img src="assets/ch10/fig10_01_cau_truc_va_hieu_chinh_do_thi.png" alt="Minh họa đầy đủ thành phần đồ thị kỹ thuật trong Matplotlib" width="780"/></p>
 <p align="center"><em>Hình 10.1: Đồ thị tín hiệu điện áp <code>v(t) = 1.65 + 1.25 sin(t)</code> minh họa đầy đủ <code>Line</code>, <code>Marker</code>, <code>Grid</code>, <code>xlim/ylim</code>, <code>Legend</code> và mũi tên chú thích <code>annotate()</code>.</em></p>
 
@@ -183,8 +181,6 @@ Mỗi câu hỏi kỹ thuật đòi hỏi một loại biểu đồ phù hợp:
 | **Biểu đồ tần suất (Histogram)** | `ax.hist(data, bins=k)` | Quan sát phân bố mật độ của biến số liên tục | Phân bố `288` mẫu nhiệt độ toàn mạng 12 trạm |
 
 ### Ví dụ 10.4: Lưới `2 × 2` tổng hợp bốn biểu đồ `bar`, `scatter + annotate`, `step` và `pie`
-
-Hình 10.3 minh họa trực quan cả bốn dạng biểu đồ trên cùng một lưới `plt.subplots(2, 2)`:
 
 <p align="center"><img src="assets/ch10/fig10_03_bon_loai_bieu_do_ky_thuat.png" alt="Lưới 2x2 minh họa 4 biểu đồ kỹ thuật: Bar, Scatter có Annotate, Step xung số và Pie tỷ lệ trạng thái" width="780"/></p>
 <p align="center"><em>Hình 10.3: Bốn dạng biểu đồ chuyên dụng trên dữ liệu hệ 12 trạm và tín hiệu xung số <code>3.3 V</code> (<code>bar</code>, <code>scatter + annotate</code>, <code>step</code> và <code>pie</code>).</em></p>

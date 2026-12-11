@@ -253,10 +253,8 @@ except ValueError:
 
 ### Ví dụ 3.5: Thống kê chuỗi ADC hợp lệ kết hợp bắt lỗi nhập và kiểm tra miền
 
-Hình 3.2 trình bày luồng xử lý chuẩn năm bước cho chương trình thu thập và thống kê ADC có kiểm tra toàn vẹn dữ liệu.
-
 <p align="center"><img src="assets/ch02/fig02_02_luong_vong_lap_sentinel_va_try_except.png" alt="Luồng vòng lặp while kết hợp try-except, sentinel và kiểm tra miền ADC" width="780"/></p>
-<p align="center"><em>Hình 3.2: Luồng xử lý năm bước kết hợp <code>try-except ValueError</code>, kiểm tra sentinel <code>-1</code>, lọc miền <code>0–4095</code> và bảo vệ chia cho <code>0</code>.</em></p>
+<p align="center"><em>Hình 3.2: Luồng xử lý bốn bước kết hợp <code>try-except ValueError</code>, kiểm tra sentinel <code>-1</code>, lọc miền <code>0–4095</code> và bảo vệ chia cho <code>0</code>.</em></p>
 
 ```python
 total = 0
