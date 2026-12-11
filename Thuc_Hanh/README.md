@@ -8,7 +8,7 @@
 > **Hệ thống 12 trạm giám sát độ ẩm đất và điều khiển máy bơm tưới DC 12 V** (`S01`–`S12` bố trí 4 cột × 3 hàng, mỗi trạm quản lý 1 máy bơm riêng `P01`–`P12`, giả định mô phỏng `12.0 V / 1.5 A`, điều khiển vùng trễ `30% / 40%`, chu kỳ lấy mẫu `1 giờ × 24 giờ = 288 bản ghi`). Xem đặc tả chi tiết tại [`data/He_12_Tram/Data_Dictionary_12_Stations.md`](data/He_12_Tram/Data_Dictionary_12_Stations.md).
 
 
-> **Trạng thái kiểm soát chất lượng (QA):** **Toàn bộ 12 buổi thực hành (Buổi 01 – Buổi 12)** đã được nâng cấp đồng bộ theo *Phụ lục tiêu chuẩn kiểm soát chất lượng* (đủ 7 phần buổi học, 10 thành phần mỗi bài tập, kiểm thử biên/lỗi, câu hỏi nhận xét, dòng `Hàm / cú pháp gợi ý` dưới mỗi bài và Rubric thang 10 điểm) cùng bộ dữ liệu chuẩn 288 dòng sắp xếp theo `(Timestamp, Station_ID)`.
+> **Trạng thái kiểm định:** Đã hiệu chỉnh đồng bộ 12 buổi theo *Bản góp ý chuyên môn* và kiểm định 4 vòng tự động trên bộ dữ liệu chuẩn 288 dòng (`(Timestamp, Station_ID)`); sẵn sàng cho bước giảng thử và nghiệm thu xuất bản. (Quy ước thư mục làm việc: `Thuc_Hanh/`, không ghi đè tệp trong `data/He_12_Tram/`).
 
 Mỗi tệp `Buoi_XX_...md` chứa đầy đủ **Bài tập thực hành tại lớp (5 bài)** và **Bài tập về nhà (3 bài)** của buổi tương ứng. Bộ dữ liệu chuẩn nằm tại [`data/He_12_Tram/`](data/He_12_Tram/).
 

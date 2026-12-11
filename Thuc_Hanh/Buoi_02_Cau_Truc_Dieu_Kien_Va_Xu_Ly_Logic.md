@@ -53,7 +53,7 @@ Cảnh báo: Giá trị độ ẩm đất ngoài miền hợp lệ [0, 100]!
 </pre>
 
 - **Câu hỏi nhận xét:** Nếu viết nhánh điều kiện `< 30.0` thay vì `<= 30.0`, giá trị biên `30.0%` sẽ bị xếp nhầm vào vùng nào?
-- **Tiêu chí đánh giá (10 điểm):** Kiểm tra miền hợp lệ trước (3đ), xử lý đúng 3 vùng và 2 điểm biên `30.0/40.0` (4đ), kiểm thử đủ 4 giá trị (2đ), nhận xét (1đ).
+- **Bảng kiểm chất lượng thực hiện:** Kiểm tra miền hợp lệ trước (3đ), xử lý đúng 3 vùng và 2 điểm biên `30.0/40.0` (4đ), kiểm thử đủ 4 giá trị (2đ), nhận xét (1đ).
 
 > **Hàm / cú pháp gợi ý:** `input`, `float`, `if`, `elif`, `else`, `or`, `<=`, `>=`
 
@@ -76,7 +76,7 @@ Lỗi: Giá trị ADC không hợp lệ (yêu cầu 0..4095).
 </pre>
 
 - **Câu hỏi nhận xét:** Vì sao cần kiểm tra `0 <= adc <= 4095` trước khi tính `Sensor_Output_V` thay vì tính xong rồi mới kiểm tra?
-- **Tiêu chí đánh giá (10 điểm):** Chặn đúng ADC ngoài `[0, 4095]` (3đ), tính đúng `Sensor_Output_V` và phân loại 3 mức (4đ), kiểm thử đủ bình thường/biên/lỗi (2đ), nhận xét (1đ).
+- **Bảng kiểm chất lượng thực hiện:** Chặn đúng ADC ngoài `[0, 4095]` (3đ), tính đúng `Sensor_Output_V` và phân loại 3 mức (4đ), kiểm thử đủ bình thường/biên/lỗi (2đ), nhận xét (1đ).
 
 > **Hàm / cú pháp gợi ý:** `int`, `0 <= adc <= 4095`, `if`, `elif`, `else`, `f-string (:.4f)`
 
@@ -104,7 +104,7 @@ Kết luận : Có dấu hiệu bất thường cần kiểm tra
 </pre>
 
 - **Câu hỏi nhận xét:** Tại sao khi `I = 2.45 A` (> 1.80 A), ta chỉ ghi nhận là dấu hiệu bất thường trong dữ liệu mô phỏng mà không khẳng định ngay đó là ngưỡng ngắt bảo vệ thực tế?
-- **Tiêu chí đánh giá (10 điểm):** Chặn giá trị âm (2đ), đánh giá đúng cả U và I (4đ), kiểm thử đủ trường hợp (2đ), dùng đúng thuật ngữ kỹ thuật và trả lời nhận xét (2đ).
+- **Bảng kiểm chất lượng thực hiện:** Chặn giá trị âm (2đ), đánh giá đúng cả U và I (4đ), kiểm thử đủ trường hợp (2đ), dùng đúng thuật ngữ kỹ thuật và trả lời nhận xét (2đ).
 
 > **Hàm / cú pháp gợi ý:** `float`, `if`, `elif`, `else`, `and`, `or`
 
@@ -129,7 +129,7 @@ Lệnh điều khiển mới: ON (giữ trạng thái trong vùng trễ 30% - 40
 </pre>
 
 - **Câu hỏi nhận xét:** Vì sao một câu lệnh điều kiện chỉ xét `SoilMoisture_pct` độc lập (không có `Prev_Command`) không thể mô phỏng đúng quy tắc vùng trễ?
-- **Tiêu chí đánh giá (10 điểm):** Kiểm tra hợp lệ cả độ ẩm và `Prev_Command` (2đ), logic vùng trễ đúng mọi trường hợp kể cả biên (5đ), kiểm thử đủ 5 cặp giá trị (2đ), nhận xét (1đ).
+- **Bảng kiểm chất lượng thực hiện:** Kiểm tra hợp lệ cả độ ẩm và `Prev_Command` (2đ), logic vùng trễ đúng mọi trường hợp kể cả biên (5đ), kiểm thử đủ 5 cặp giá trị (2đ), nhận xét (1đ).
 
 > **Hàm / cú pháp gợi ý:** `.strip().upper()`, `in ("ON", "OFF")`, `if`, `elif`, `else`
 
@@ -144,9 +144,9 @@ Lệnh điều khiển mới: ON (giữ trạng thái trong vùng trễ 30% - 40
   3. Nếu `OFF`: hợp lệ mô hình khi `U == 0` và `I == 0`; nếu `U > 0` hoặc `I > 0` thì báo `Dấu hiệu bất thường: Lệnh OFF nhưng vẫn ghi nhận điện áp/dòng điện`.
 - **Kết quả đầu ra & Kiểm thử:**
   - *Bình thường:* `("ON", 12.0, 1.50)` → phù hợp; `("OFF", 0.0, 0.0)` → phù hợp.
-  - *Bất thường:* `("ON", 12.0, 0.0)` → dấu hiệu không có dòng; `("OFF", 12.1, 1.48)` → dấu hiệu lệnh OFF nhưng vẫn có điện.
-- **Câu hỏi nhận xét:** Trong thực tế đo lường, khi thấy `Pump_Command = OFF` nhưng `U = 12.1 V, I = 1.48 A`, có những nguyên nhân kỹ thuật khả dĩ nào cần kiểm tra thực địa?
-- **Tiêu chí đánh giá (10 điểm):** Kiểm tra hợp lệ đầu vào (2đ), xử lý đầy đủ nhánh `ON` và `OFF` (5đ), kiểm thử 4 tình huống (2đ), nhận xét kỹ thuật đúng mức chứng cứ (1đ).
+  - *Bất thường (kiểm thử đầy đủ):* `("ON", 12.0, 0.0)` (có áp nhưng mất dòng); `("ON", 0.0, 0.0)` (lệnh ON nhưng cả áp và dòng đều bằng 0); `("OFF", 12.1, 1.48)` (lệnh OFF vẫn có cả áp và dòng); `("OFF", 12.1, 0.0)` (lệnh OFF vẫn còn điện áp); `("OFF", 0.0, 1.48)` (lệnh OFF nhưng ghi nhận dòng khác 0).
+- **Câu hỏi nhận xét:** Trong thực tế đo lường, khi thấy `Pump_Command = OFF` nhưng `U = 12.1 V, I = 1.48 A`, hãy nêu ít nhất hai khả năng cần kiểm tra thực địa (không kết luận một nguyên nhân duy nhất chỉ từ một bản ghi)?
+- **Bảng kiểm chất lượng thực hiện:** Kiểm tra hợp lệ đầu vào (2đ), xử lý đầy đủ nhánh `ON` và `OFF` (5đ), kiểm thử 4 tình huống (2đ), nhận xét kỹ thuật đúng mức chứng cứ (1đ).
 
 > **Hàm / cú pháp gợi ý:** `if`, `elif`, `else` lồng nhau, `and`, `or`, `.strip().upper()`
 
@@ -154,7 +154,7 @@ Lệnh điều khiển mới: ON (giữ trạng thái trong vùng trễ 30% - 40
 
 ## 6. Bài tập về nhà (Tự nghiên cứu)
 
-### Bài tập về nhà 1 (HW2.1 – Nhóm A: Củng cố) – Phân loại nhiệt độ môi trường tại trạm
+### Bài tập về nhà 1 (HW2.1 – Bài A – Củng cố (bắt buộc)) – Phân loại nhiệt độ môi trường tại trạm
 - **Mục tiêu:** Củng cố kiểm tra miền vật lý và phân nhánh nhiều khoảng.
 - **Dữ liệu đầu vào:** `Temperature_C` (`float`, `°C`).
 - **Yêu cầu & Kiểm thử:** Kiểm tra miền `[-10, 60] °C` (ngoài miền báo lỗi cảm biến); nếu hợp lệ phân loại `< 20` (`Lạnh`), `20–32` (`Bình thường`), `> 32` (`Nhiệt độ cao`). Kiểm thử `-15.0`, `20.0`, `32.0`, `99.5`.
@@ -162,14 +162,14 @@ Lệnh điều khiển mới: ON (giữ trạng thái trong vùng trễ 30% - 40
 
 > **Hàm / cú pháp gợi ý:** `if`, `elif`, `else`, `or`
 
-### Bài tập về nhà 2 (HW2.2 – Nhóm B: Mở rộng) – Phân loại mức tải máy bơm theo tỷ số `K_I`
+### Bài tập về nhà 2 (HW2.2 – Bài B – Mở rộng (khuyến khích)) – Phân loại mức tải máy bơm theo tỷ số `K_I`
 - **Mục tiêu:** Kết hợp công thức `K_I = I / 1.5` (Buổi 01) với cấu trúc phân nhánh (Buổi 02).
 - **Yêu cầu & Kiểm thử:** Nhập dòng đo `I` (`>= 0`) khi `ON`, tính `K_I = I / 1.5` và phân loại: `K_I == 0` (`Không có dòng`), `0 < K_I < 0.80` (`Dòng thấp`), `0.80 <= K_I <= 1.20` (`Trong khoảng mô phỏng`), `K_I > 1.20` (`Dòng cao`). Kiểm thử `0.0`, `1.20`, `1.80`, `2.45`.
 - **Câu hỏi nhận xét:** Khoảng `0.80 <= K_I <= 1.20` tương ứng với khoảng dòng điện nào tính theo Ampe khi `I_rated = 1.5 A`?
 
 > **Hàm / cú pháp gợi ý:** `if`, `elif`, `else`, `f-string (:.2f)`
 
-### Bài tập về nhà 3 (HW2.3 – Nhóm C: Cầu nối sang Buổi 03) – Cập nhật trạng thái vùng trễ qua 3 giờ liên tiếp
+### Bài tập về nhà 3 (HW2.3 – Bài C – Chuẩn bị buổi sau (bắt buộc) – Cầu nối sang Buổi 03) – Cập nhật trạng thái vùng trễ qua 3 giờ liên tiếp
 - **Mục tiêu:** Nhận thấy nhu cầu tất yếu của vòng lặp khi phải lặp lại logic điều kiện trên nhiều mẫu theo thời gian.
 - **Yêu cầu & Kiểm thử:** Với trạng thái khởi tạo mẫu đầu theo quy tắc (`m0 <= 30 → ON`, ngược lại `OFF`), xét 3 mẫu liên tiếp `34.0%`, `29.0%`, `35.5%`. Cập nhật biến `cmd` tuần tự qua 3 bước (kết quả: `OFF → ON → ON`).
 - **Câu hỏi nhận xét:** Nếu phải xử lý 24 giờ cho 12 trạm (288 mẫu), việc viết lặp lại thủ công khối `if` có khả thi không?
@@ -180,6 +180,7 @@ Lệnh điều khiển mới: ON (giữ trạng thái trong vùng trễ 30% - 40
 
 ## 7. Tổng kết kiến thức, năng lực đạt được và Rubric đánh giá
 - **Năng lực kỹ thuật đạt được (SK02, SK08, SK11):** Xây dựng đúng logic điều kiện, xử lý điểm biên, mô phỏng vùng trễ phụ thuộc trạng thái trước và đối chiếu 3 lớp thông tin đo lường.
+- **Quy ước đánh giá:** Rubric cuối buổi dưới đây là căn cứ chấm điểm tổng thể của buổi học; *Bảng kiểm chất lượng thực hiện* trong từng bài dùng để sinh viên tự kiểm tra (không cộng dồn thành điểm buổi học). Với bài tập về nhà: **Bài A (Củng cố)** và **Bài C (Chuẩn bị buổi sau)** là bắt buộc; **Bài B (Mở rộng)** khuyến khích cho sinh viên hoàn thành thêm.
 - **Rubric chấm điểm tham khảo Buổi 02 (thang 10 điểm):**
   - Xác định đúng miền hợp lệ và chặn dữ liệu sai: `2.0 đ`
   - Dùng đúng cú pháp `if – elif – else` và toán tử logic: `2.5 đ`

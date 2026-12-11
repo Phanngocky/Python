@@ -51,7 +51,7 @@ Danh sách lỗi cố ý (22 dòng có lỗi, các dòng còn lại sạch):
 3. **Giá trị ngoài miền vật lý (3 dòng):**
    - `Sample_ID = 80` (`Temperature_C = 99.50 °C`), `Sample_ID = 152` (`SoilMoisture_pct = -5.00%`), `Sample_ID = 235` (`SoilMoisture_pct = 115.00%`).
 4. **Mã trạm không tồn tại (`S99` – 2 dòng, thay thế trực tiếp vào 2 bản ghi chuẩn nên tổng vẫn là `288` dòng):**
-   - `Sample_ID = 145` (thay thế trạm gốc `S01` lúc `2026-01-01 12:00:00`), `Sample_ID = 277` (thay thế trạm gốc `S01` lúc `2026-01-01 23:00:00`). (Do thay thế trực tiếp, trạm gốc tương ứng còn `23` bản ghi hợp lệ khi đối chiếu).
+   - `Sample_ID = 145` (thay thế trạm gốc `S01` lúc `2026-01-01 12:00:00`), `Sample_ID = 277` (thay thế trạm gốc `S01` lúc `2026-01-01 23:00:00`). (Do thay thế trực tiếp, trạm gốc `S01` còn `22` bản ghi hợp lệ khi đối chiếu (24 - 2 = 22)).
 5. **Dấu hiệu bất đồng bộ giữa lệnh điều khiển và thông số điện (7 dòng):**
    - Lệnh `ON` nhưng `Pump_Current_A = 0.00 A`: `Sample_ID = [16, 92]`.
    - Lệnh `ON` nhưng điện áp thấp (`< 11.4 V`): `Sample_ID = 36` (`8.40 V`), `Sample_ID = 143` (`9.10 V`).

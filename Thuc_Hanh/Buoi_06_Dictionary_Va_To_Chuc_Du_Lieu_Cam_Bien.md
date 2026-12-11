@@ -21,7 +21,7 @@ Sau buổi học, sinh viên có khả năng:
 > **Giới hạn bắt buộc của Buổi 06:** Tập trung vào cấu trúc dữ liệu `Dictionary` (không lặp lại bài tập thiết kế hàm cơ bản của Buổi 04; không dùng `Pandas`/`NumPy`).
 
 ## 4. Công cụ và dữ liệu sử dụng
-- **Dữ liệu chuẩn:** [`data/He_12_Tram/stations.csv`](data/He_12_Tram/stations.csv) (12 trạm) và [`data/He_12_Tram/measurements.csv`](data/He_12_Tram/measurements.csv) (288 bản ghi, sắp xếp theo `(Timestamp, Station_ID)`).
+- **Dữ liệu chuẩn (thư mục làm việc `Thuc_Hanh/`):** [`data/He_12_Tram/stations.csv`](data/He_12_Tram/stations.csv) (12 trạm) và [`data/He_12_Tram/measurements.csv`](data/He_12_Tram/measurements.csv) (288 bản ghi, sắp xếp theo `(Timestamp, Station_ID)`).
 - **Quy ước kỹ thuật:** Mỗi trạm quản lý 1 máy bơm riêng (`P01`–`P12`, `12.0 V`, `1.5 A` giả định mô phỏng); lệnh điều khiển vùng trễ `30% / 40%` phải dựa vào trạng thái trước đó của đúng trạm tương ứng.
 
 ---
@@ -42,7 +42,7 @@ Sau buổi học, sinh viên có khả năng:
   - *Trường hợp bình thường:* `station_s01["Rated_Power_W"] == 18.0`.
   - *Trường hợp biên / không tồn tại:* truy xuất khóa `"Last_Maintenance"` trả về `"Chưa ghi nhận"`.
 - **Câu hỏi nhận xét:** Điều gì xảy ra nếu dùng `station_s01["Last_Maintenance"]` thay vì `station_s01.get("Last_Maintenance", "Chưa ghi nhận")`?
-- **Tiêu chí đánh giá (10 điểm):** Khởi tạo đúng tên khóa chuẩn (3đ), dùng đúng `.items()` và `.get()` (4đ), bổ sung khóa mới chính xác (2đ), nhận xét (1đ).
+- **Bảng kiểm chất lượng thực hiện:** Khởi tạo đúng tên khóa chuẩn (3đ), dùng đúng `.items()` và `.get()` (4đ), bổ sung khóa mới chính xác (2đ), nhận xét (1đ).
 
 > **Hàm / cú pháp gợi ý:** `dict`, `.items()`, `.get(key, default)`, gán khóa mới `d[key] = value`
 
@@ -65,7 +65,7 @@ Bước 3: Độ ẩm = <b>42.0</b>% | U = <b>0.0</b> V  | I = <b>0.00</b> A -> 
 </pre>
 
 - **Câu hỏi nhận xét:** Vì sao trong bài này ta phải lưu khóa `"Pump_Command"` ngay trong từ điển `station_s01` thay vì tính độc lập từ độ ẩm đất hiện tại?
-- **Tiêu chí đánh giá (10 điểm):** Cập nhật đúng các khóa (3đ), xử lý đúng vùng trễ giữ trạng thái ở bước `35.0%` (4đ), tính đúng `Power_W` (2đ), nhận xét (1đ).
+- **Bảng kiểm chất lượng thực hiện:** Cập nhật đúng các khóa (3đ), xử lý đúng vùng trễ giữ trạng thái ở bước `35.0%` (4đ), tính đúng `Power_W` (2đ), nhận xét (1đ).
 
 > **Hàm / cú pháp gợi ý:** Cập nhật `dict[key] = value`, `if – elif – else`, biến trạng thái vùng trễ
 
@@ -76,14 +76,14 @@ Bước 3: Độ ẩm = <b>42.0</b>% | U = <b>0.0</b> V  | I = <b>0.00</b> A -> 
 - **Dữ liệu đầu vào:** Từ điển `network` khởi tạo sẵn 3 trạm `S01`, `S02`, `S03`.
 - **Yêu cầu thực hiện:**
   1. Thêm trạm `S04` (nếu mã đã tồn tại thì cảnh báo, không ghi đè).
-  2. Sửa thông số `Pump_RatedCurrent_A` của `S02` thành `1.6` (chỉ để thử nghiệm thao tác sửa).
+  2. Sửa tạm thông số `Pump_RatedCurrent_A` của `S02` trong RAM thành `1.6` để minh họa thao tác cập nhật cấu hình (không làm thay đổi tệp chuẩn `stations.csv`).
   3. Xóa trạm `S03` bằng `.pop("S03", None)` và thử xóa mã không tồn tại `"S99"` để kiểm chứng không phát sinh `KeyError`.
   4. In danh sách các mã trạm hiện có.
 - **Kết quả đầu ra & Kiểm thử:**
   - *Trường hợp bình thường:* thêm `S04`, xóa `S03` → còn `['S01', 'S02', 'S04']`.
   - *Trường hợp biên / không hợp lệ:* thêm trùng `S01` bị từ chối; xóa `S99` trả về `None` và in thông báo không tìm thấy.
 - **Câu hỏi nhận xét:** So với thao tác `del network["S99"]`, phương thức `network.pop("S99", None)` có ưu điểm an toàn gì?
-- **Tiêu chí đánh giá (10 điểm):** Thêm có chống ghi đè (3đ), sửa đúng khóa lồng (2đ), xóa an toàn cả mã hợp lệ và `S99` (3đ), nhận xét (2đ).
+- **Bảng kiểm chất lượng thực hiện:** Thêm có chống ghi đè (3đ), sửa đúng khóa lồng (2đ), xóa an toàn cả mã hợp lệ và `S99` (3đ), nhận xét (2đ).
 
 > **Hàm / cú pháp gợi ý:** `in`, `not in`, `.pop(key, None)`, `.keys()`
 
@@ -99,8 +99,8 @@ Bước 3: Độ ẩm = <b>42.0</b>% | U = <b>0.0</b> V  | I = <b>0.00</b> A -> 
 - **Kết quả đầu ra & Kiểm thử:**
   - *Trường hợp bình thường:* hàng `Y_m == 20` có 4 trạm; `S10` ở `(20, 30) m`, bơm `P10`.
   - *Trường hợp không hợp lệ:* tìm `S99` in thông báo không tìm thấy.
-- **Câu hỏi nhận xét:** Khi cần tra cứu nhanh theo `Station_ID` hàng nghìn lần, vì sao chuyển `stations_list` sang `dict` lấy `Station_ID` làm khóa lại hiệu quả hơn duyệt `list` tuần tự?
-- **Tiêu chí đánh giá (10 điểm):** Đọc và chuyển đúng kiểu số (3đ), lọc đúng hàng `Y_m == 20` (3đ), tìm kiếm có xử lý `S99` (2đ), so sánh đúng `List of Dicts` và `Dict` (2đ).
+- **Câu hỏi nhận xét:** Khi cần tra cứu nhanh theo `Station_ID` hàng nghìn lần, vì sao cấu trúc `dict` lấy `Station_ID` làm khóa có ưu thế tra cứu trung bình tốt hơn so với duyệt `list` tuần tự (đặc biệt khi số lượng trạm/bản ghi lớn)?
+- **Bảng kiểm chất lượng thực hiện:** Đọc và chuyển đúng kiểu số (3đ), lọc đúng hàng `Y_m == 20` (3đ), tìm kiếm có xử lý `S99` (2đ), so sánh đúng `List of Dicts` và `Dict` (2đ).
 
 > **Hàm / cú pháp gợi ý:** `csv.DictReader`, `List of Dictionaries`, `int()`, `float()`, vòng lặp `for + if`
 
@@ -112,12 +112,21 @@ Bước 3: Độ ẩm = <b>42.0</b>% | U = <b>0.0</b> V  | I = <b>0.00</b> A -> 
 - **Yêu cầu thực hiện:**
   1. Đọc `stations.csv` để khởi tạo `stations_db[sid]` gồm tọa độ, thông số máy bơm và khóa `"records": []`.
   2. Đọc `measurements.csv` (288 dòng) và gắn từng bản ghi đo (đã chuyển kiểu số) vào `stations_db[sid]["records"]`.
-  3. Cho người dùng nhập một mã trạm (chuẩn hóa `.strip().upper()`). Nếu tồn tại, in tọa độ, mã máy bơm, số bản ghi (`24`), nhiệt độ TB, độ ẩm đất TB và số giờ `ON`; nếu không tồn tại (ví dụ `S99`), in cảnh báo.
+  3. Đảm bảo đúng kiểu dữ liệu sau khi đọc CSV (`X_m`, `Y_m`: `int`; thông số định mức và đại lượng đo: `float`; mã trạm, mã bơm, `Pump_Command`: `str`). Cho người dùng nhập một mã trạm (chuẩn hóa `.strip().upper()`). Nếu tồn tại, in tọa độ, mã máy bơm, số bản ghi (`24`), nhiệt độ TB, độ ẩm đất TB và **số mẫu ghi nhận lệnh `ON` (`ON_Samples`)**; nếu không tồn tại (`S99`), in cảnh báo.
+  - *Mã khung khởi tạo `stations_db`:*
+
+```python
+def load_stations_db(stations_path, meas_path):
+    stations_db = {}
+    # TODO 1: Đọc stations_path -> khởi tạo stations_db[sid] kèm "records": []
+    # TODO 2: Đọc meas_path -> ép kiểu số và append vào stations_db[sid]["records"]
+    return stations_db
+```
 - **Kết quả đầu ra & Kiểm thử:**
-  - *Trường hợp bình thường:* nhập `S01` → `24` bản ghi, tọa độ `(10, 10) m`, bơm `P01`, kèm đúng nhiệt độ TB, độ ẩm đất TB và số giờ `ON`.
+  - *Trường hợp bình thường:* nhập `S01` → `24` bản ghi, tọa độ `(10, 10) m`, bơm `P01`, nhiệt độ TB `27.19 °C`, độ ẩm đất TB `35.36%`, `ON_Samples = 6` mẫu.
   - *Trường hợp không hợp lệ:* nhập `S99` → báo `Không tồn tại mã trạm S99 trong hệ thống`.
 - **Câu hỏi nhận xét:** Cấu trúc `stations_db[sid]["records"]` giải quyết được vấn đề gì so với việc giữ `stations.csv` và `measurements.csv` ở hai danh sách tách rời?
-- **Tiêu chí đánh giá (10 điểm):** Khởi tạo đúng cấu trúc `Nested Dictionary` cho 12 trạm (3đ), nạp đủ 24 bản ghi/trạm không lệch mã (3đ), truy vấn và xử lý tốt mã không tồn tại (2đ), trình bày và nhận xét (2đ).
+- **Bảng kiểm chất lượng thực hiện:** Khởi tạo đúng cấu trúc `Nested Dictionary` cho 12 trạm (3đ), nạp đủ 24 bản ghi/trạm không lệch mã (3đ), truy vấn và xử lý tốt mã không tồn tại (2đ), trình bày và nhận xét (2đ).
 
 > **Hàm / cú pháp gợi ý:** `Nested Dictionary`, `csv.DictReader`, `.strip().upper()`, `list.append()`
 
@@ -126,23 +135,23 @@ Bước 3: Độ ẩm = <b>42.0</b>% | U = <b>0.0</b> V  | I = <b>0.00</b> A -> 
 
 ## 6. Bài tập về nhà (Tự nghiên cứu)
 
-### Bài tập về nhà 1 (HW6.1 – Nhóm A: Củng cố) – Đếm số giờ máy bơm `ON` theo từng trạm bằng `dict`
+### Bài tập về nhà 1 (HW6.1 – Bài A – Củng cố (bắt buộc)) – Đếm số mẫu ghi nhận lệnh `ON` (`ON_Samples`) theo từng trạm bằng `dict`
 - **Mục tiêu:** Thành thạo mẫu cộng dồn tần suất `counts[sid] = counts.get(sid, 0) + 1`.
-- **Yêu cầu & Kiểm thử:** Đọc `measurements.csv`, tạo từ điển `pump_on_counts` cho 12 trạm (kể cả trạm có `0` giờ `ON` nếu có), in ra trạm bật bơm nhiều giờ nhất và ít giờ nhất.
+- **Yêu cầu & Kiểm thử:** Đọc `measurements.csv`, tạo từ điển `pump_on_counts` cho 12 trạm (kể cả trạm có `0` mẫu `ON` nếu có), in ra trạm có số mẫu ghi nhận lệnh `ON` nhiều nhất và ít nhất.
 - **Câu hỏi nhận xét:** Vì sao cần khởi tạo sẵn giá trị `0` cho cả 12 trạm trước khi đếm thay vì chỉ thêm khóa khi gặp `Pump_Command == "ON"`?
 
 > **Hàm / cú pháp gợi ý:** `dict.get(sid, 0) + 1`, `max(..., key=...)`, `min(..., key=...)`
 
-### Bài tập về nhà 2 (HW6.2 – Nhóm B: Mở rộng) – Xây dựng từ điển tra cứu ngược từ `Pump_ID` sang `Station_ID`
+### Bài tập về nhà 2 (HW6.2 – Bài B – Mở rộng (khuyến khích)) – Xây dựng từ điển tra cứu ngược từ `Pump_ID` sang `Station_ID`
 - **Mục tiêu:** Biết xây dựng ánh xạ ngược phục vụ bảo trì thiết bị.
 - **Yêu cầu & Kiểm thử:** Từ `stations.csv`, tạo `pump_to_station` ánh xạ `"P01" -> ("S01", 10, 10)`. Kiểm thử tra cứu `"P07"` → `("S07", 30, 20)` và mã không tồn tại `"P99"`.
 - **Câu hỏi nhận xét:** Điều kiện nào để có thể tạo ánh xạ ngược 1–1 từ `Pump_ID` sang `Station_ID`? (Gợi ý: mỗi trạm có 1 máy bơm riêng, mã bơm không trùng lặp).
 
 > **Hàm / cú pháp gợi ý:** Dictionary comprehension `{r["Pump_ID"]: ...}`, `tuple`, `.get()`
 
-### Bài tập về nhà 3 (HW6.3 – Nhóm C: Cầu nối sang Buổi 07) – Xuất từ điển tóm tắt 12 trạm phục vụ sắp xếp
+### Bài tập về nhà 3 (HW6.3 – Bài C – Chuẩn bị buổi sau (bắt buộc) – Cầu nối sang Buổi 07) – Xuất từ điển tóm tắt 12 trạm phục vụ sắp xếp
 - **Mục tiêu:** Chuẩn bị dữ liệu tổng hợp từ `stations_db` (BT6.5) để dùng trực tiếp cho các bài lọc, tìm kiếm, sắp xếp ở Buổi 07.
-- **Yêu cầu:** Tạo từ điển `summary_by_station` ánh xạ mỗi `Station_ID` tới `{"temp_avg": ..., "moist_avg": ..., "on_hours": ...}` và in ra 3 trạm đầu tiên `S01`, `S02`, `S03`.
+- **Yêu cầu:** Tạo từ điển `summary_by_station` ánh xạ mỗi `Station_ID` tới `{"temp_avg": ..., "moist_avg": ..., "ON_Samples": ...}` và in ra 3 trạm đầu tiên `S01`, `S02`, `S03`.
 - **Câu hỏi nhận xét:** Để sắp xếp 12 trạm theo `moist_avg` tăng dần từ `summary_by_station`, ta cần truyền tham số gì cho hàm `sorted()` ở Buổi 07?
 
 > **Hàm / cú pháp gợi ý:** `Nested Dictionary`, hàm `def`, `return` (chuẩn bị `sorted` ở Buổi 07)
@@ -152,6 +161,7 @@ Bước 3: Độ ẩm = <b>42.0</b>% | U = <b>0.0</b> V  | I = <b>0.00</b> A -> 
 
 ## 7. Tổng kết kiến thức, năng lực đạt được và Rubric đánh giá
 - **Năng lực kỹ thuật đạt được (SK04, SK05):** Tổ chức dữ liệu nhiều trạm–nhiều thiết bị có cấu trúc bằng `Dictionary` và `Nested Dictionary`, tra cứu an toàn không phát sinh `KeyError`.
+- **Quy ước đánh giá:** Rubric cuối buổi dưới đây là căn cứ chấm điểm tổng thể của buổi học; *Bảng kiểm chất lượng thực hiện* trong từng bài dùng để sinh viên tự kiểm tra (không cộng dồn thành điểm buổi học). Với bài tập về nhà: **Bài A (Củng cố)** và **Bài C (Chuẩn bị buổi sau)** là bắt buộc; **Bài B (Mở rộng)** khuyến khích cho sinh viên hoàn thành thêm.
 - **Rubric chấm điểm tham khảo Buổi 06 (thang 10 điểm):**
   - Chọn đúng cấu trúc `Dict` / `List of Dicts` / `Nested Dict`: `2.5 đ`
   - Truy xuất, cập nhật, xóa an toàn (`.get()`, `.pop()`, kiểm tra `in`): `2.5 đ`

@@ -20,7 +20,7 @@ Sau buổi học, sinh viên có khả năng:
 
 ## 4. Công cụ và dữ liệu sử dụng
 - **Thư viện:** `matplotlib.pyplot`, `numpy` (và `csv` chuẩn).
-- **Dữ liệu chuẩn:** `measurements.csv` (288 mẫu chuẩn) và `measurements_missing.csv` (288 mẫu có 22 dòng lỗi).
+- **Dữ liệu chuẩn (thư mục làm việc `Thuc_Hanh/`):** `measurements.csv` (288 mẫu chuẩn) và `measurements_missing.csv` (288 mẫu có 22 dòng lỗi).
 - **Nguyên tắc bắt buộc:** Tuyệt đối **không trộn** các đại lượng khác đơn vị/biên độ (`V`, `A`, `W`) lên cùng một trục tung duy nhất.
 
 ---
@@ -36,9 +36,9 @@ Sau buổi học, sinh viên có khả năng:
   1. Vẽ 3 đường biểu diễn `S01`, `S06`, `S12` với kiểu nét/điểm đánh dấu phân biệt.
   2. Ghi đủ tiêu đề, trục hoành `Thời gian (giờ)`, trục tung `Nhiệt độ (°C)`, lưới và chú giải.
   3. Dùng `annotate()` chỉ mũi tên vào điểm nhiệt độ lớn nhất của `S01`.
-- **Kết quả đầu ra & Kiểm thử:** Biểu đồ sắc nét, không đè chữ, hiển thị đủ 24 mốc giờ `0..23`.
+- **Kết quả đầu ra & Kiểm thử:** Biểu đồ sắc nét, không đè chữ, hiển thị đủ 24 mốc giờ `0..23`. Tham chiếu điểm cực đại nhiệt độ: `S01` đạt cực đại `32.56 °C` lúc `13:00`; `S06` đạt cực đại `32.68 °C` lúc `14:00`; `S12` đạt cực đại `33.35 °C` lúc `14:00`.
 - **Câu hỏi nhận xét:** Nhiệt độ cả 3 trạm đạt đỉnh vào khoảng khung giờ nào trong ngày và chênh lệch giữa 3 trạm có lớn không?
-- **Tiêu chí đánh giá (10 điểm):** Vẽ đúng 3 chuỗi dữ liệu (3đ), đủ tiêu đề/nhãn/đơn vị/chú giải/lưới (3đ), `annotate()` đúng đỉnh `S01` (2đ), nhận xét có căn cứ (2đ).
+- **Bảng kiểm chất lượng thực hiện:** Vẽ đúng 3 chuỗi dữ liệu (3đ), đủ tiêu đề/nhãn/đơn vị/chú giải/lưới (3đ), `annotate()` đúng đỉnh `S01` (2đ), nhận xét có căn cứ (2đ).
 
 > **Hàm / cú pháp gợi ý:** `plt.figure()`, `plt.plot()`, `plt.xlabel()`, `plt.ylabel()`, `plt.legend()`, `plt.annotate()`
 
@@ -51,9 +51,9 @@ Sau buổi học, sinh viên có khả năng:
   1. Vẽ đường cong `SoilMoisture_pct` theo 24 giờ.
   2. Kẻ 2 đường ngang nét đứt tại `30%` (ngưỡng bật) và `40%` (ngưỡng tắt), tô nhạt vùng trễ bằng `axhspan(30, 40, alpha=0.12)`.
   3. Dùng `scatter()` chấm màu nổi bật lên đúng các thời điểm máy bơm đang `ON`.
-- **Kết quả đầu ra & Kiểm thử:** Hình vẽ thể hiện trực quan chu kỳ giảm ẩm khi `OFF` và tăng ẩm khi `ON`, không bị cắt nhãn.
+- **Kết quả đầu ra & Kiểm thử:** Hình vẽ thể hiện trực quan diễn biến độ ẩm đất khi lệnh điều khiển ở trạng thái `ON/OFF` trong bộ dữ liệu mô phỏng (không suy diễn quan hệ nhân quả phần cứng chỉ từ đồ thị).
 - **Câu hỏi nhận xét:** Nhìn trên biểu đồ, hãy chỉ ra ít nhất một giờ nằm trong vùng `30% – 40%` có chấm `ON` và giải thích vì sao bơm chưa tắt tại giờ đó.
-- **Tiêu chí đánh giá (10 điểm):** Vẽ đúng đường cong và 2 ngưỡng `30%/40%` (3đ), tô vùng trễ và chấm đúng các điểm `ON` (4đ), thẩm mỹ rõ ràng (1đ), nhận xét đúng bản chất vùng trễ (2đ).
+- **Bảng kiểm chất lượng thực hiện:** Vẽ đúng đường cong và 2 ngưỡng `30%/40%` (3đ), tô vùng trễ và chấm đúng các điểm `ON` (4đ), thẩm mỹ rõ ràng (1đ), nhận xét đúng bản chất vùng trễ (2đ).
 
 > **Hàm / cú pháp gợi ý:** `plt.plot()`, `plt.axhline()`, `plt.axhspan()`, `plt.scatter()`, `plt.legend()`
 
@@ -68,7 +68,7 @@ Sau buổi học, sinh viên có khả năng:
   3. Ghi giá trị số trên đỉnh từng cột và vẽ đường ngang nét đứt mức trung bình toàn hệ thống.
 - **Kết quả đầu ra & Kiểm thử:** 12 cột có đủ nhãn `S01`–`S12`, số liệu trên đỉnh không chồng lên tiêu đề.
 - **Câu hỏi nhận xét:** Vì sao không nên dùng biểu đồ đường (`Line`) nối liền từ `S01` sang `S12` cho phép so sánh này?
-- **Tiêu chí đánh giá (10 điểm):** Tính và vẽ đúng 12 cột (3đ), tô nổi bật `S11` và kẻ đường TB hệ thống (3đ), gắn nhãn giá trị gọn đẹp (2đ), nhận xét đúng loại biểu đồ (2đ).
+- **Bảng kiểm chất lượng thực hiện:** Tính và vẽ đúng 12 cột (3đ), tô nổi bật `S11` và kẻ đường TB hệ thống (3đ), gắn nhãn giá trị gọn đẹp (2đ), nhận xét đúng loại biểu đồ (2đ).
 
 > **Hàm / cú pháp gợi ý:** `plt.bar()`, `plt.axhline()`, `plt.text()`, `np.argmin()`
 
@@ -82,8 +82,8 @@ Sau buổi học, sinh viên có khả năng:
   2. Trục phải: `Histogram` dòng điện khi `ON` (`61` mẫu, `bins=10`), kẻ `axvline` tại dòng định mức giả định `1.5 A`.
   3. Đặt `tight_layout()` để hai hình không chồng chữ.
 - **Kết quả đầu ra & Kiểm thử:** Cả hai hình có đủ tiêu đề con, đơn vị trục hoành và trục tung (`Số mẫu`).
-- **Câu hỏi nhận xét:** Vì sao để đánh giá dạng phân bố bằng `Histogram`, ta cần tập dữ liệu đủ lớn (như 288 mẫu) thay vì chỉ dùng 10 mẫu?
-- **Tiêu chí đánh giá (10 điểm):** Bố cục `subplots(1, 2)` sạch đẹp (3đ), vẽ đúng 2 `Histogram` kèm đường tham chiếu (4đ), đủ đơn vị/tiêu đề (1đ), nhận xét thuyết phục (2đ).
+- **Câu hỏi nhận xét:** Vẫn có thể vẽ `Histogram` với 10 mẫu, nhưng vì sao khi tăng kích thước mẫu (như 288 mẫu) và chọn số `bins` phù hợp thì hình dạng phân bố ổn định và mang tính đại diện cao hơn?
+- **Bảng kiểm chất lượng thực hiện:** Bố cục `subplots(1, 2)` sạch đẹp (3đ), vẽ đúng 2 `Histogram` kèm đường tham chiếu (4đ), đủ đơn vị/tiêu đề (1đ), nhận xét thuyết phục (2đ).
 
 > **Hàm / cú pháp gợi ý:** `plt.subplots(1, 2)`, `ax.hist(..., bins=..., edgecolor="black")`, `ax.axvline()`, `plt.tight_layout()`
 
@@ -91,15 +91,15 @@ Sau buổi học, sinh viên có khả năng:
 - **Bối cảnh kỹ thuật:** Kế thừa kết quả lọc bất thường ở Buổi 09 trên `measurements_missing.csv`, ta cần biểu diễn đồng thời `Pump_Voltage_V`, `Pump_Current_A` và `Power_W` mà **không trộn đơn vị**.
 - **Mục tiêu:** Thiết kế bảng 3 biểu đồ con xếp dọc (`3 × 1`, dùng chung trục hoành), đánh dấu nổi bật các mẫu bất thường và lưu tệp ảnh độ phân giải cao.
 - **Kiến thức và cú pháp sử dụng:** `plt.subplots(3, 1, sharex=True)`, `ax.axhspan()`, `ax.scatter()`, `plt.savefig(..., dpi=150)`.
-- **Dữ liệu đầu vào:** Các mẫu `valid_on` (đã loại `NaN` và `S99`) từ `measurements_missing.csv`.
+- **Dữ liệu đầu vào:** Các mẫu `on_complete_records` (đã loại `NaN` và `S99`) từ `measurements_missing.csv`.
 - **Yêu cầu thực hiện:**
   1. Trục 1 (`V`): `Pump_Voltage_V`, dải mô phỏng `11.4 – 12.6 V`, khoanh tròn đỏ các mẫu điện áp thấp (`Sample_ID = [36, 143]`).
   2. Trục 2 (`A`): `Pump_Current_A`, dải mô phỏng `1.20 – 1.80 A`, khoanh tròn đỏ các mẫu mất dòng (`[16, 92]`) và dòng cao (`[58, 161]`).
-  3. Trục 3 (`W`): `Power_W = U * I`, đường ngang công suất định mức lý thuyết `18.0 W`.
+  3. Trục 3 (`W`): `Power_W = U * I`, kẻ đường ngang công suất định mức lý thuyết `18.0 W` theo thông số giả định `12 V × 1.5 A` (không phải ngưỡng giới hạn công suất thực tế); các điểm khoanh đỏ là dấu hiệu bất thường trong dữ liệu mô phỏng, không kết luận hỏng máy bơm.
   4. Xuất ảnh `pump_diagnostics.png` (`dpi=150`) và viết 3–4 dòng nhận xét kỹ thuật tổng hợp.
 - **Kết quả đầu ra & Kiểm thử:** Tệp `pump_diagnostics.png` hiển thị rõ cả 3 trục, không bị cắt chữ, điểm bất thường nổi bật dễ nhận diện.
 - **Câu hỏi nhận xét:** Vì sao một mẫu có `U = 12.0 V` bình thường ở Trục 1 nhưng `I = 0.0 A` ở Trục 2 lại khiến công suất ở Trục 3 rơi về `0 W`?
-- **Tiêu chí đánh giá (10 điểm):** Tách đúng 3 trục đơn vị `V / A / W` (3đ), khoanh đúng tất cả điểm bất thường theo đáp án (3đ), xuất ảnh `dpi=150` đẹp gọn (2đ), nhận xét kỹ thuật chính xác (2đ).
+- **Bảng kiểm chất lượng thực hiện:** Tách đúng 3 trục đơn vị `V / A / W` (3đ), khoanh đúng tất cả điểm bất thường theo đáp án (3đ), xuất ảnh `dpi=150` đẹp gọn (2đ), nhận xét kỹ thuật chính xác (2đ).
 
 > **Hàm / cú pháp gợi ý:** `plt.subplots(3, 1, sharex=True)`, `ax.axhspan()`, `ax.scatter(..., color="red")`, `plt.savefig(..., dpi=150)`
 
@@ -107,21 +107,21 @@ Sau buổi học, sinh viên có khả năng:
 
 ## 6. Bài tập về nhà (Tự nghiên cứu)
 
-### Bài tập về nhà 1 (HW10.1 – Nhóm A: Củng cố) – Biểu đồ phân tán (`Scatter`) giữa nhiệt độ và độ ẩm đất
+### Bài tập về nhà 1 (HW10.1 – Bài A – Củng cố (bắt buộc)) – Biểu đồ phân tán (`Scatter`) giữa nhiệt độ và độ ẩm đất
 - **Mục tiêu:** Rèn cách chọn biểu đồ `Scatter` để quan sát quan hệ giữa 2 đại lượng liên tục.
 - **Yêu cầu & Kiểm thử:** Vẽ `Scatter` (`Temperature_C` trục hoành, `SoilMoisture_pct` trục tung) cho 288 mẫu trong `measurements.csv`, phân 2 màu riêng cho `Pump_Command == "ON"` và `"OFF"`.
 - **Câu hỏi nhận xét:** Dựa trên đám mây điểm, khi nhiệt độ tăng cao vào ban ngày thì nhóm điểm `ON` tập trung ở vùng nào?
 
 > **Hàm / cú pháp gợi ý:** `plt.scatter()`, `alpha=0.7`, `plt.legend()`
 
-### Bài tập về nhà 2 (HW10.2 – Nhóm B: Mở rộng) – Bản đồ không gian 12 trạm trên lưới 4 × 3
+### Bài tập về nhà 2 (HW10.2 – Bài B – Mở rộng (khuyến khích)) – Bản đồ không gian 12 trạm trên lưới 4 × 3
 - **Mục tiêu:** Biểu diễn đồng thời vị trí hình học `(X_m, Y_m)` và giá trị đo bằng thang màu (`colormap`).
 - **Yêu cầu & Kiểm thử:** Vẽ 12 điểm theo tọa độ từ `stations.csv`, tô màu theo độ ẩm đất trung bình (`cmap="YlGnBu"`), gắn nhãn `S01`–`S12` và thanh màu `plt.colorbar(label="Độ ẩm đất TB (%)")`.
 - **Câu hỏi nhận xét:** Có xuất hiện khu vực nào trên lưới 4 × 3 khô tập trung hơn các khu vực còn lại không?
 
 > **Hàm / cú pháp gợi ý:** `plt.scatter(x, y, c=..., cmap="YlGnBu")`, `plt.colorbar()`, `plt.annotate()`
 
-### Bài tập về nhà 3 (HW10.3 – Nhóm C: Cầu nối sang Buổi 11) – Làm quen gom nhóm nhanh bằng `Pandas`
+### Bài tập về nhà 3 (HW10.3 – Bài C – Chuẩn bị buổi sau (bắt buộc) – Cầu nối sang Buổi 11) – Làm quen gom nhóm nhanh bằng `Pandas`
 - **Mục tiêu:** Thấy rõ sự tiện lợi của `DataFrame.groupby()` so với tính trung bình thủ công từng trạm trước khi vẽ.
 - **Yêu cầu:** Chạy 3 dòng lệnh sau và đối chiếu kết quả cột `SoilMoisture_pct` với biểu đồ cột ở BT10.3:
 
@@ -139,6 +139,7 @@ print(df.groupby("Station_ID")[["Temperature_C", "SoilMoisture_pct"]].mean().rou
 
 ## 7. Tổng kết kiến thức, năng lực đạt được và Rubric đánh giá
 - **Năng lực kỹ thuật đạt được (SK09, SK10):** Lựa chọn đúng loại đồ thị cho từng mục đích, tuân thủ tách trục đơn vị và diễn giải ý nghĩa kỹ thuật có căn cứ từ hình vẽ.
+- **Quy ước đánh giá:** Rubric cuối buổi dưới đây là căn cứ chấm điểm tổng thể của buổi học; *Bảng kiểm chất lượng thực hiện* trong từng bài dùng để sinh viên tự kiểm tra (không cộng dồn thành điểm buổi học). Với bài tập về nhà: **Bài A (Củng cố)** và **Bài C (Chuẩn bị buổi sau)** là bắt buộc; **Bài B (Mở rộng)** khuyến khích cho sinh viên hoàn thành thêm.
 - **Rubric chấm điểm tham khảo Buổi 10 (thang 10 điểm):**
   - Chọn đúng loại biểu đồ và tách trục chuẩn đơn vị: `2.5 đ`
   - Biểu diễn chính xác dữ liệu, ngưỡng `30%/40%` và dấu hiệu bất thường: `3.0 đ`

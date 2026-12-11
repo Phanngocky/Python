@@ -51,12 +51,12 @@ Danh sách mã trạm đã chuẩn hóa: ['S01', 'S05', 'S12']
 </pre>
 
 - **Câu hỏi nhận xét:** Nếu không chuẩn hóa `.strip().upper()`, phép so sánh `"s01 " == "S01"` trong Python trả về gì và gây hệ quả gì khi tra cứu trạm?
-- **Tiêu chí đánh giá (10 điểm):** Kiểm tra `n > 0` (2đ), dùng vòng lặp và chuẩn hóa đúng (4đ), lưu `list` và in đúng kết quả (3đ), nhận xét (1đ).
+- **Bảng kiểm chất lượng thực hiện:** Kiểm tra `n > 0` (2đ), dùng vòng lặp và chuẩn hóa đúng (4đ), lưu `list` và in đúng kết quả (3đ), nhận xét (1đ).
 
 > **Hàm / cú pháp gợi ý:** `for`, `range`, `.strip()`, `.upper()`, `list.append()`
 
 ### Bài 2 (BT3.2) – Tách thành phần từ chuỗi bản ghi đo của một trạm `[M2 – Thực hiện | 25 phút]`
-- **Bối cảnh kỹ thuật:** Bản ghi đo truyền từ trạm thường có dạng chuỗi phân tách bằng dấu phẩy, tương tự một dòng trong tệp CSV sau này.
+- **Bối cảnh kỹ thuật:** Bản ghi đo truyền từ trạm được biểu diễn dưới dạng chuỗi 7 trường phân tách bằng dấu phẩy (đây là định dạng bản ghi giản lược dùng riêng cho bài tập thao tác chuỗi, không phải cấu trúc CSV chuẩn 8 cột của hệ thống).
 - **Mục tiêu:** Tách chuỗi bản ghi thành 7 trường, ép đúng kiểu dữ liệu và tính công suất tức thời `P = U × I`.
 - **Kiến thức và cú pháp sử dụng:** `.split(",")`, `.strip()`, `len()`, `float()`.
 - **Dữ liệu đầu vào:** Chuỗi bản ghi dạng `"S01,P01,28.5,29.2,ON,12.05,1.52"`.
@@ -77,7 +77,7 @@ Nhiệt độ: 28.50 °C | Độ ẩm đất: 29.20 %
 </pre>
 
 - **Câu hỏi nhận xét:** Vì sao cần kiểm tra `len(parts) == 7` trước khi truy cập `parts[6]`?
-- **Tiêu chí đánh giá (10 điểm):** Tách chuỗi và kiểm tra đủ 7 trường (3đ), ép kiểu và tính đúng `P` (4đ), kiểm thử đủ 3 trường hợp (2đ), nhận xét (1đ).
+- **Bảng kiểm chất lượng thực hiện:** Tách chuỗi và kiểm tra đủ 7 trường (3đ), ép kiểu và tính đúng `P` (4đ), kiểm thử đủ 3 trường hợp (2đ), nhận xét (1đ).
 
 > **Hàm / cú pháp gợi ý:** `.split(",")`, `.strip()`, `len()`, `float()`, `f-string`
 
@@ -88,30 +88,30 @@ Nhiệt độ: 28.50 °C | Độ ẩm đất: 29.20 %
 - **Dữ liệu đầu vào:** `n` cặp `(Pump_Voltage_V, Pump_Current_A)` (`float`, `>= 0`).
 - **Yêu cầu thực hiện:**
   1. Nhập `n` cặp `(u, i)` lưu vào hai danh sách `voltages` và `currents`.
-  2. Duyệt theo chỉ số tạo danh sách `powers` (`round(u * i, 2)`).
+  2. Kiểm tra điều kiện đồng bộ `len(voltages) == len(currents)` trước khi duyệt theo chỉ số để tạo danh sách `powers` (`round(u * i, 2)`).
   3. Tính công suất TB, nhỏ nhất, lớn nhất và đếm số mẫu ngoài khoảng mô phỏng.
 - **Kết quả đầu ra & Kiểm thử:**
   - *Bình thường:* `(12.0, 1.50)`, `(11.2, 1.55)`, `(12.1, 1.95)` → `powers = [18.0, 17.36, 23.6]`, TB `19.65 W`, ngoài khoảng mô phỏng: `2` mẫu.
   - *Biên:* `n = 1` với `(11.4, 1.80)` → TB = Min = Max = `20.52 W`, ngoài khoảng: `0`.
 - **Câu hỏi nhận xét:** Nếu chỉ lưu `powers` mà không lưu `voltages` và `currents`, liệu có kiểm tra được mẫu nào bị sụt áp hoặc quá dòng không?
-- **Tiêu chí đánh giá (10 điểm):** Lưu đúng 3 danh sách song song (3đ), thống kê chính xác (3đ), đếm đúng số mẫu ngoài khoảng mô phỏng (2đ), kiểm thử và nhận xét (2đ).
+- **Bảng kiểm chất lượng thực hiện:** Lưu đúng 3 danh sách song song (3đ), thống kê chính xác (3đ), đếm đúng số mẫu ngoài khoảng mô phỏng (2đ), kiểm thử và nhận xét (2đ).
 
 > **Hàm / cú pháp gợi ý:** `list`, `append`, `for`, `range(len(...))`, `sum`, `min`, `max`
 
 ### Bài 4 (BT3.4) – Duyệt chuỗi độ ẩm đất theo giờ mô phỏng điều khiển vùng trễ `[M4 – Phân tích | 35 phút]`
 - **Bối cảnh kỹ thuật:** Kế thừa BT2.4 và HW2.3, ta áp dụng quy tắc khởi tạo và vùng trễ `30% / 40%` trên chuỗi 8 giờ liên tiếp của trạm `S01` (mô hình rời rạc đơn giản hóa).
-- **Mục tiêu:** Dùng vòng lặp cập nhật biến trạng thái `cmd` xuyên suốt chuỗi mẫu và đếm tổng số giờ có lệnh `ON`.
+- **Mục tiêu:** Dùng vòng lặp cập nhật biến trạng thái `cmd` xuyên suốt chuỗi mẫu và đếm tổng số mẫu ghi nhận lệnh `ON`.
 - **Kiến thức và cú pháp sử dụng:** `enumerate()`, `for`, `if – elif – else`, biến trạng thái `cmd`.
 - **Dữ liệu đầu vào:** `moistures = [36.0, 34.2, 31.8, 29.4, 33.8, 38.5, 41.2, 37.9]` (`%`).
 - **Yêu cầu thực hiện:**
   1. Với mẫu đầu tiên (`i == 0`): nếu `<= 30.0` khởi tạo `cmd = "ON"`, ngược lại `cmd = "OFF"`.
   2. Từ mẫu thứ hai trở đi (`i > 0`): `<= 30.0 → "ON"`, `>= 40.0 → "OFF"`, trong `(30.0, 40.0)` giữ nguyên `cmd`.
-  3. In bảng từng giờ và tổng số giờ `ON` (`3 / 8` giờ).
+  3. In bảng từng giờ và tổng số mẫu ghi nhận lệnh `ON` (`3 / 8` mẫu).
 - **Kết quả đầu ra & Kiểm thử:**
-  - *Bình thường:* chuỗi trên cho kết quả `OFF, OFF, OFF, ON, ON, ON, OFF, OFF` (`3 / 8` giờ `ON`).
-  - *Biên:* thử chuỗi khởi đầu khô `[28.0, 33.0, 37.0, 42.0, 36.0, 29.0]` → khớp đúng bảng ví dụ chuẩn `ON, ON, ON, OFF, OFF, ON` (`4 / 6` giờ `ON`).
+  - *Bình thường:* chuỗi trên cho kết quả `OFF, OFF, OFF, ON, ON, ON, OFF, OFF` (`3 / 8` mẫu `ON`).
+  - *Biên:* thử chuỗi khởi đầu khô `[28.0, 33.0, 37.0, 42.0, 36.0, 29.0]` → khớp đúng bảng ví dụ chuẩn `ON, ON, ON, OFF, OFF, ON` (`4 / 6` mẫu `ON`).
 - **Câu hỏi nhận xét:** Tại giờ 04 (`33.8%`) và giờ 07 (`37.9%`), độ ẩm đất đều nằm trong `(30%, 40%)` nhưng lệnh bơm lại khác nhau (`ON` vs `OFF`) — giải thích ngắn gọn vì sao.
-- **Tiêu chí đánh giá (10 điểm):** Khởi tạo đúng mẫu đầu (2đ), cập nhật đúng vùng trễ trong vòng lặp (4đ), kiểm thử cả 2 chuỗi khớp đáp án (2đ), nhận xét (2đ).
+- **Bảng kiểm chất lượng thực hiện:** Khởi tạo đúng mẫu đầu (2đ), cập nhật đúng vùng trễ trong vòng lặp (4đ), kiểm thử cả 2 chuỗi khớp đáp án (2đ), nhận xét (2đ).
 
 > **Hàm / cú pháp gợi ý:** `enumerate`, `for`, `if – elif – else`, biến trạng thái `cmd`
 
@@ -128,7 +128,7 @@ Nhiệt độ: 28.50 °C | Độ ẩm đất: 29.20 %
   - `valid_unique = ['S01', 'S02', 'S05', 'S12']`, `duplicates = ['S02', 'S01']`, `invalid_ids = ['S99', 'S13', 'AB1']`.
   - *Biên:* `raw_ids = []` → cả 3 danh sách đều rỗng, không lỗi.
 - **Câu hỏi nhận xét:** Vì sao trong tệp `measurements.csv` sau này, một mã trạm `S01` xuất hiện 24 lần nhưng **không** bị coi là bản ghi trùng? (Gợi ý: khóa nhận diện là cặp `(Timestamp, Station_ID)`).
-- **Tiêu chí đánh giá (10 điểm):** Tạo đúng danh mục `S01`–`S12` (2đ), phân tách chuẩn 3 danh sách (5đ), kiểm chứng tổng số phần tử và trường hợp rỗng (2đ), nhận xét (1đ).
+- **Bảng kiểm chất lượng thực hiện:** Tạo đúng danh mục `S01`–`S12` (2đ), phân tách chuẩn 3 danh sách (5đ), kiểm chứng tổng số phần tử và trường hợp rỗng (2đ), nhận xét (1đ).
 
 > **Hàm / cú pháp gợi ý:** `for`, `in`, `not in`, `.strip().upper()`, `f"S{i:02d}"`
 
@@ -136,21 +136,21 @@ Nhiệt độ: 28.50 °C | Độ ẩm đất: 29.20 %
 
 ## 6. Bài tập về nhà (Tự nghiên cứu)
 
-### Bài tập về nhà 1 (HW3.1 – Nhóm A: Củng cố) – Nhập kiểm chứng `ADC_Value` bằng vòng lặp `while`
+### Bài tập về nhà 1 (HW3.1 – Bài A – Củng cố (bắt buộc)) – Nhập kiểm chứng `ADC_Value` bằng vòng lặp `while`
 - **Mục tiêu:** Thành thạo vòng lặp không biết trước số lần lặp để xác thực dữ liệu nhập.
 - **Yêu cầu & Kiểm thử:** Dùng `while` yêu cầu nhập lại nếu `ADC_Value` ngoài `[0, 4095]`; khi hợp lệ thì tính và in `Sensor_Output_V = ADC_Value / 4095 * 3.3`. Kiểm thử nhập sai `-5`, `5000` rồi nhập đúng `2048`.
 - **Câu hỏi nhận xét:** Vì sao bài toán yêu cầu nhập lại cho đến khi đúng phù hợp với `while` hơn là `for`?
 
 > **Hàm / cú pháp gợi ý:** `while True`, `int`, `if`, `break`
 
-### Bài tập về nhà 2 (HW3.2 – Nhóm B: Mở rộng) – Lọc và thống kê mẫu nhiệt độ hợp lệ
+### Bài tập về nhà 2 (HW3.2 – Bài B – Mở rộng (khuyến khích)) – Lọc và thống kê mẫu nhiệt độ hợp lệ
 - **Mục tiêu:** Tách mẫu ngoài miền vật lý trước khi tính thống kê để tránh làm méo giá trị trung bình.
 - **Yêu cầu & Kiểm thử:** Với `temps = [25.4, 26.8, 99.5, 28.1, -15.0, 29.3, 30.2, 27.6]`, lọc các mẫu trong `[-10.0, 60.0] °C` sang danh sách mới (kết quả: `6` mẫu hợp lệ, `TB = 27.90 °C`, `Min = 25.40 °C`, `Max = 30.20 °C`; xử lý an toàn nếu không có mẫu nào hợp lệ).
 - **Câu hỏi nhận xét:** So sánh `TB` trước lọc (`32.74 °C`) và sau lọc (`27.90 °C`) để thấy mức độ sai lệch chỉ từ 2 mẫu lỗi cảm biến.
 
 > **Hàm / cú pháp gợi ý:** `for`, `if`, `append`, `sum`, `min`, `max`, `len`
 
-### Bài tập về nhà 3 (HW3.3 – Nhóm C: Cầu nối sang Buổi 04) – Nhận diện khối mã lặp để đóng gói thành hàm
+### Bài tập về nhà 3 (HW3.3 – Bài C – Chuẩn bị buổi sau (bắt buộc) – Cầu nối sang Buổi 04) – Nhận diện khối mã lặp để đóng gói thành hàm
 - **Mục tiêu:** Chuẩn bị tư duy mô-đun hóa trước khi học `def` ở Buổi 04.
 - **Yêu cầu:** Viết đoạn mã tính `P = U * I` và đếm mẫu ngoài khoảng mô phỏng cho 2 danh sách đo riêng biệt của `S01` và `S02`, sau đó chỉ ra đoạn mã nào đang phải sao chép giống hệt nhau.
 - **Câu hỏi nhận xét:** Nếu phải làm thao tác đó cho cả 12 trạm, việc đóng gói thành một hàm `def` mang lại những lợi ích gì?
@@ -161,6 +161,7 @@ Nhiệt độ: 28.50 °C | Độ ẩm đất: 29.20 %
 
 ## 7. Tổng kết kiến thức, năng lực đạt được và Rubric đánh giá
 - **Năng lực kỹ thuật đạt được (SK02, SK03, SK04):** Tự động hóa xử lý chuỗi nhiều mẫu đo bằng vòng lặp, chuẩn hóa mã thiết bị, tách chuỗi dữ liệu và mô phỏng chuỗi trạng thái vùng trễ.
+- **Quy ước đánh giá:** Rubric cuối buổi dưới đây là căn cứ chấm điểm tổng thể của buổi học; *Bảng kiểm chất lượng thực hiện* trong từng bài dùng để sinh viên tự kiểm tra (không cộng dồn thành điểm buổi học). Với bài tập về nhà: **Bài A (Củng cố)** và **Bài C (Chuẩn bị buổi sau)** là bắt buộc; **Bài B (Mở rộng)** khuyến khích cho sinh viên hoàn thành thêm.
 - **Rubric chấm điểm tham khảo Buổi 03 (thang 10 điểm):**
   - Chọn đúng `for` / `while` và không lặp vô hạn: `2.5 đ`
   - Thao tác chuẩn chuỗi (`.strip`, `.upper`, `.split`) và `list`: `2.5 đ`

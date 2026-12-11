@@ -33,14 +33,14 @@ Sau buổi học, sinh viên có khả năng:
 - **Dữ liệu đầu vào:** `adc_value` (`int`), `v_ref=3.3` (`float`, `V`), `bits=12` (`int`).
 - **Yêu cầu thực hiện:**
   1. Viết `adc_to_voltage(adc_value, v_ref=3.3, bits=12)` tính `adc_value / (2**bits - 1) * v_ref` làm tròn 4 chữ số thập phân.
-  2. Nếu `adc_value < 0` hoặc `adc_value > 2**bits - 1`, trả về `None`.
+  2. Kiểm tra điều kiện đầu vào hợp lệ (`bits > 0`, `v_ref > 0` và `0 <= adc_value <= 2**bits - 1`); nếu vi phạm thì trả về `None`.
   3. Kiểm thử hàm bằng vòng lặp qua `[0, 1024, 2048, 4095, -1, 5000]`.
 - **Kết quả đầu ra & Kiểm thử:**
   - *Bình thường:* `2048 → 1.6504 V`.
   - *Biên:* `0 → 0.0000 V`, `4095 → 3.3000 V`.
   - *Không hợp lệ:* `-1`, `5000` → `None`.
 - **Câu hỏi nhận xét:** Vì sao hàm nên `return None` khi gặp lỗi thay vì chỉ `print("Lỗi")` bên trong hàm?
-- **Tiêu chí đánh giá (10 điểm):** Đúng chữ ký hàm và tham số mặc định (3đ), tính chính xác và trả về `None` khi sai miền (4đ), kiểm thử đủ 6 giá trị (2đ), nhận xét (1đ).
+- **Bảng kiểm chất lượng thực hiện:** Đúng chữ ký hàm và tham số mặc định (3đ), tính chính xác và trả về `None` khi sai miền (4đ), kiểm thử đủ 6 giá trị (2đ), nhận xét (1đ).
 
 > **Hàm / cú pháp gợi ý:** `def`, tham số mặc định `v_ref=3.3, bits=12`, `return`, `None`, `round`
 
@@ -50,7 +50,7 @@ Sau buổi học, sinh viên có khả năng:
 - **Kiến thức và cú pháp sử dụng:** `def`, `return (power_w, k_i)`, giải nén `p, ki = pump_power(...)`.
 - **Dữ liệu đầu vào:** `voltage_v` (`float`, `V`), `current_a` (`float`, `A`), `rated_current=1.5` (`float`, `A`).
 - **Yêu cầu thực hiện:**
-  1. Nếu `voltage_v < 0` hoặc `current_a < 0` hoặc `rated_current <= 0`, trả về `(None, None)`.
+  1. Nếu `voltage_v < 0` hoặc `current_a < 0` hoặc `rated_current <= 0`, trả về `(None, None)` (quy ước lỗi có chủ ý, chương trình gọi hàm phải kiểm tra `is None` trước khi tính tiếp).
   2. Ngược lại trả về `(round(voltage_v * current_a, 2), round(current_a / rated_current, 3))`.
   3. Kiểm thử với `(0.0, 0.0)`, `(12.0, 1.50)`, `(11.9, 2.45)` và `(-1.0, 1.5)`.
 - **Kết quả đầu ra & Kiểm thử:**
@@ -58,7 +58,7 @@ Sau buổi học, sinh viên có khả năng:
   - *Bình thường:* `(12.0, 1.50) → (18.0, 1.0)`.
   - *Dòng cao / không hợp lệ:* `(11.9, 2.45) → (29.16, 1.633)`; `(-1.0, 1.5) → (None, None)`.
 - **Câu hỏi nhận xét:** Vì sao cần kiểm tra thêm `rated_current <= 0` dù giá trị mặc định là `1.5`?
-- **Tiêu chí đánh giá (10 điểm):** Chặn đầu vào âm và chia 0 (3đ), trả về đúng `tuple` 2 giá trị (4đ), kiểm thử đủ 4 bộ dữ liệu (2đ), nhận xét (1đ).
+- **Bảng kiểm chất lượng thực hiện:** Chặn đầu vào âm và chia 0 (3đ), trả về đúng `tuple` 2 giá trị (4đ), kiểm thử đủ 4 bộ dữ liệu (2đ), nhận xét (1đ).
 
 > **Hàm / cú pháp gợi ý:** `def`, `return (p, k_i)`, giải nén `p, ki = ...`, `round`
 
@@ -69,13 +69,13 @@ Sau buổi học, sinh viên có khả năng:
 - **Dữ liệu đầu vào:** Chuỗi kiểm thử `[36.0, 29.5, 34.0, 40.5, 35.0]` (`%`) và `prev_cmd = None` (mẫu đầu tự khởi tạo theo quy tắc `<= 30 → ON`, `> 30 → OFF`).
 - **Yêu cầu thực hiện:**
   1. `classify_soil_moisture(m)` trả về `"INVALID"`, `"DRY"`, `"HYSTERESIS"` hoặc `"WET"`.
-  2. `next_pump_command(m, prev_cmd=None)` trả về `"ON"`, `"OFF"` hoặc `None` nếu `m` ngoài `[0, 100]`.
+  2. `next_pump_command(m, prev_cmd=None)` kiểm tra cả `0 <= m <= 100` lẫn `prev_cmd in (None, "ON", "OFF")`; nếu đầu vào sai thì trả về `None`, ngược lại trả về `"ON"` hoặc `"OFF"`.
   3. Kiểm thử trên chuỗi 5 mẫu trên (kết quả lệnh: `OFF, ON, ON, OFF, OFF`) và giá trị lỗi `-5.0`.
 - **Kết quả đầu ra & Kiểm thử:**
   - *Bình thường:* `36.0 → OFF`, `29.5 → ON`, `34.0 → ON`, `40.5 → OFF`, `35.0 → OFF`.
   - *Biên / không hợp lệ:* `30.0 → ON`, `40.0 → OFF`, `-5.0 → INVALID / None`.
 - **Câu hỏi nhận xét:** Lợi ích của việc tách thành 2 hàm nhỏ thay vì gộp chung vào một hàm dài là gì?
-- **Tiêu chí đánh giá (10 điểm):** Đúng 2 hàm độc lập (4đ), xử lý chuẩn mẫu khởi tạo `prev_cmd=None` và vùng trễ (3đ), kiểm thử đủ biên và lỗi (2đ), nhận xét (1đ).
+- **Bảng kiểm chất lượng thực hiện:** Đúng 2 hàm độc lập (4đ), xử lý chuẩn mẫu khởi tạo `prev_cmd=None` và vùng trễ (3đ), kiểm thử đủ biên và lỗi (2đ), nhận xét (1đ).
 
 > **Hàm / cú pháp gợi ý:** `def`, tham số mặc định `prev_cmd=None`, `if – elif – else`, `return`
 
@@ -92,7 +92,7 @@ Sau buổi học, sinh viên có khả năng:
   - *Bình thường:* `(5, 28.8, 24.5, 32.8)`.
   - *Biên:* `[25.0] → (1, 25.0, 25.0, 25.0)`; `[] → (0, None, None, None)`.
 - **Câu hỏi nhận xét:** Trong thực tế phân tích 12 trạm, khi nào danh sách `powers_on` của một trạm có thể rỗng `[]`?
-- **Tiêu chí đánh giá (10 điểm):** Xử lý đúng danh sách rỗng không gây `ZeroDivisionError` (3đ), tính chính xác 4 chỉ số (4đ), kiểm thử 3 trường hợp (2đ), nhận xét (1đ).
+- **Bảng kiểm chất lượng thực hiện:** Xử lý đúng danh sách rỗng không gây `ZeroDivisionError` (3đ), tính chính xác 4 chỉ số (4đ), kiểm thử 3 trường hợp (2đ), nhận xét (1đ).
 
 > **Hàm / cú pháp gợi ý:** `def`, `if not values:`, `len`, `sum`, `min`, `max`, `return`
 
@@ -112,13 +112,24 @@ currents = [0.0, 1.50, 1.54, 1.48, 0.0, 0.0]
 
 - **Yêu cầu thực hiện:**
   1. Viết `analyze_station(station_id, temps, moistures, voltages, currents)` gọi lại `next_pump_command`, `pump_power` và `compute_stats`.
-  2. Mô phỏng chuỗi lệnh bơm, tính danh sách công suất riêng cho các giờ `ON` và in báo cáo tổng hợp.
-  3. Kiểm thử thêm trường hợp biên một trạm có cả 6 giờ đều `OFF` (không có giờ nào `ON`).
+  2. Mô phỏng chuỗi lệnh bơm, tính danh sách công suất riêng cho các mẫu ghi nhận lệnh `ON` và in báo cáo tổng hợp.
+  3. Kiểm thử thêm trường hợp biên một trạm có cả 6 mẫu đều `OFF` (`0` mẫu `ON`).
 - **Kết quả đầu ra & Kiểm thử:**
-  - *Bình thường (`S01`):* `3` giờ `ON`; Nhiệt độ TB `28.33 °C` (`24.20 – 32.10`); Độ ẩm đất TB `35.65%` (`29.20 – 41.00`); Công suất khi `ON` TB `18.14 W` (`17.91 – 18.45`).
-  - *Biên (0 giờ `ON`):* in `Không có giờ máy bơm ON` thay vì sập chương trình.
+  - *Bảng kết quả tham chiếu đầy đủ cho `S01` (6 mẫu):*
+
+| Mẫu | Nhiệt độ (°C) | Độ ẩm đất (%) | Lệnh mô phỏng | U (V) | I (A) | Công suất khi ON (W) |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 1 | 24.20 | 35.00 | OFF | 0.00 | 0.00 | – |
+| 2 | 26.50 | 29.20 | ON | 12.05 | 1.50 | 18.08 |
+| 3 | 29.80 | 33.50 | ON | 11.98 | 1.54 | 18.45 |
+| 4 | 32.10 | 38.80 | ON | 12.10 | 1.48 | 17.91 |
+| 5 | 30.40 | 41.00 | OFF | 0.00 | 0.00 | – |
+| 6 | 27.00 | 36.40 | OFF | 0.00 | 0.00 | – |
+
+  - *Tổng hợp:* `3` mẫu ghi nhận lệnh `ON`; Nhiệt độ TB `28.33 °C` (`24.20 – 32.10`); Độ ẩm đất TB `35.65%` (`29.20 – 41.00`); Công suất tức thời khi `ON` TB `18.14 W` (`17.91 – 18.45`).
+  - *Biên (0 mẫu `ON`):* in `Không có mẫu nào ghi nhận lệnh ON` thay vì phát sinh lỗi chia cho 0.
 - **Câu hỏi nhận xét:** Nếu giả định dòng định mức máy bơm đổi từ `1.5 A` sang `2.0 A`, với cấu trúc hàm hiện tại ta cần sửa ở mấy vị trí?
-- **Tiêu chí đánh giá (10 điểm):** Tái sử dụng đúng các hàm đã viết (3đ), kết quả khớp chính xác số liệu đối chiếu (4đ), xử lý an toàn trường hợp 0 giờ `ON` (2đ), nhận xét (1đ).
+- **Bảng kiểm chất lượng thực hiện:** Tái sử dụng đúng các hàm đã viết (3đ), kết quả khớp chính xác số liệu đối chiếu (4đ), xử lý an toàn trường hợp `0` mẫu `ON` (2đ), nhận xét (1đ).
 
 > **Hàm / cú pháp gợi ý:** `def`, hàm gọi hàm, `zip()`, `compute_stats`, `pump_power`, `next_pump_command`
 
@@ -126,21 +137,21 @@ currents = [0.0, 1.50, 1.54, 1.48, 0.0, 0.0]
 
 ## 6. Bài tập về nhà (Tự nghiên cứu)
 
-### Bài tập về nhà 1 (HW4.1 – Nhóm A: Củng cố) – Hàm kiểm tra tính đồng bộ 3 lớp `check_pump_consistency`
+### Bài tập về nhà 1 (HW4.1 – Bài A – Củng cố (bắt buộc)) – Hàm kiểm tra tính đồng bộ 3 lớp `check_pump_consistency`
 - **Mục tiêu:** Đóng gói logic BT2.5 thành hàm trả về mã trạng thái chuẩn.
 - **Yêu cầu & Kiểm thử:** Viết `check_pump_consistency(cmd, u, i)` trả về `"OK"` hoặc chuỗi mô tả dấu hiệu bất thường cụ thể. Kiểm thử ít nhất 5 trường hợp (`ON` chuẩn, `ON` mất dòng, `ON` sụt áp, `OFF` chuẩn, `OFF` có điện).
 - **Câu hỏi nhận xét:** Vì sao hàm trả về mã trạng thái ngắn gọn giúp dễ đếm thống kê trên hàng trăm dòng ở Buổi 05?
 
 > **Hàm / cú pháp gợi ý:** `def`, `if – elif – else`, `return`
 
-### Bài tập về nhà 2 (HW4.2 – Nhóm B: Mở rộng) – Hàm phân tách an toàn một dòng CSV `parse_record(line)`
+### Bài tập về nhà 2 (HW4.2 – Bài B – Mở rộng (khuyến khích)) – Hàm phân tách an toàn một dòng CSV `parse_record(line)`
 - **Mục tiêu:** Chuẩn bị trực tiếp hàm phân tách chuỗi cho Buổi 05 (Đọc tệp CSV).
 - **Yêu cầu & Kiểm thử:** Nhận chuỗi `"1,2026-01-01 00:00:00,S01,25.50,36.00,OFF,0.00,0.00"`, tách và ép kiểu thành `tuple` 8 phần tử; nếu thiếu cột hoặc có chữ `"ERR"` thì bắt `ValueError` và trả về `None`.
 - **Câu hỏi nhận xét:** Điều gì xảy ra nếu không có `try – except ValueError` khi dòng CSV chứa ô trống `""` hoặc `"ERR"`?
 
 > **Hàm / cú pháp gợi ý:** `.strip().split(",")`, `len()`, `try – except ValueError`
 
-### Bài tập về nhà 3 (HW4.3 – Nhóm C: Cầu nối sang Buổi 05) – Hàm định dạng báo cáo nhiều dòng sẵn sàng ghi tệp
+### Bài tập về nhà 3 (HW4.3 – Bài C – Chuẩn bị buổi sau (bắt buộc) – Cầu nối sang Buổi 05) – Hàm định dạng báo cáo nhiều dòng sẵn sàng ghi tệp
 - **Mục tiêu:** Tách phần tạo nội dung văn bản báo cáo để ở Buổi 05 chỉ việc truyền vào `f.write(...)`.
 - **Yêu cầu:** Viết `format_station_report(station_id, temp_stats, moist_stats)` trả về chuỗi nhiều dòng dùng `
 ` và in kiểm tra ra màn hình.
@@ -153,6 +164,7 @@ currents = [0.0, 1.50, 1.54, 1.48, 0.0, 0.0]
 
 ## 7. Tổng kết kiến thức, năng lực đạt được và Rubric đánh giá
 - **Năng lực kỹ thuật đạt được (SK03, SK04, SK08):** Tổ chức chương trình kỹ thuật thành các hàm độc lập, dễ kiểm thử, tránh lặp mã và xử lý an toàn trường hợp biên (`None`, danh sách rỗng).
+- **Quy ước đánh giá:** Rubric cuối buổi dưới đây là căn cứ chấm điểm tổng thể của buổi học; *Bảng kiểm chất lượng thực hiện* trong từng bài dùng để sinh viên tự kiểm tra (không cộng dồn thành điểm buổi học). Với bài tập về nhà: **Bài A (Củng cố)** và **Bài C (Chuẩn bị buổi sau)** là bắt buộc; **Bài B (Mở rộng)** khuyến khích cho sinh viên hoàn thành thêm.
 - **Rubric chấm điểm tham khảo Buổi 04 (thang 10 điểm):**
   - Thiết kế chữ ký hàm, tham số mặc định và `return` đúng chuẩn: `3.0 đ`
   - Xử lý an toàn đầu vào sai miền / danh sách rỗng: `2.0 đ`
