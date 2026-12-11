@@ -29,7 +29,7 @@ pip install numpy matplotlib pandas scikit-learn
 ## Phụ lục C. Quy ước tệp dữ liệu CSV xuyên suốt (Hệ 12 trạm × 24 giờ)
 
 - **`stations.csv` (12 dòng):** `Station_ID`, `X`, `Y` ($X \in \{10, 20, 30, 40\}$, $Y \in \{10, 20, 30\}$, đơn vị `m`).
-- **`measurements.csv` (288 dòng chuẩn):** `Sample_ID`, `Time` (`00:00` → `23:00`), `Station_ID` (`S01`–`S12`), `Temperature_C` (`°C`), `Humidity_pct` (`%`), `Light_lux` (`lux`), `Voltage_V` (`V`).
+- **`measurements.csv` (288 dòng chuẩn):** `Timestamp` (`00:00` → `23:00`), `Station_ID` (`S01`–`S12`), `Temperature_C` (`°C`, nhiệt độ môi trường), `Humidity_pct` (`%`, độ ẩm đất — phân biệt với độ ẩm không khí `%RH`), `Voltage_V` (`V`, điện áp cấp máy bơm DC `12 V`), `Current_A` (`A`, dòng điện tiêu thụ tải), `Pump_Status` (`ON`/`OFF`).
 - **`measurements_missing.csv` (290 dòng kiểm thử):** chứa 6 ô thiếu `Temperature_C`, 4 ô thiếu `Voltage_V` và 2 bản ghi mã trạm `S99` không có trong `stations.csv`.
 - **`station_graph.csv` (21 cạnh):** `Source`, `Target`, `Distance_m` (trọng số không âm, tính theo khoảng cách Euclid).
 
@@ -37,7 +37,7 @@ pip install numpy matplotlib pandas scikit-learn
 
 ## Phụ lục D. Tổng hợp các công thức kỹ thuật và toán học trong giáo trình
 
-1. **Định luật Ohm và công suất điện:** $I = \frac{U}{R}$ (`A`), $P = U \cdot I = \frac{U^2}{R} = I^2 R$ (`W`).
+1. **Định luật Ohm và công suất điện (tải DC):** $I = \frac{U}{R}$ (`A`), $P = U \times I = \frac{U^2}{R} = I^2 R$ (`W`). *(Lưu ý: với động cơ xoay chiều AC, cần xét thêm hệ số công suất $\cos\varphi$ và phép đo công suất tác dụng thực.)*
 2. **Quy đổi ADC $N$ bit (toàn thang mã):** $V = \frac{\text{ADC}}{2^N - 1} V_{\text{ref}}$ (với 12 bit, $V_{\text{ref}} = 3{,}3\text{ V}$: $V = \frac{\text{ADC}}{4095} \times 3{,}3$).
 3. **Cảm biến nhiệt độ tuyến tính LM35 (giả thiết chuyên biệt):** $T = \frac{V_{\text{out}}}{0{,}010}$ (`°C`, ứng với độ nhạy $10\text{ mV/°C}$).
 4. **Độ lệch chuẩn tổng thể (`ddof=0`) và mẫu (`ddof=1`):**

@@ -98,7 +98,7 @@ mg = pd.merge(ms_m, st, on="Station_ID", how="outer", indicator=True)
 print("Thống kê 3 trường hợp khớp khóa:\n", mg["_merge"].value_counts())
 
 unmatched = mg[mg["_merge"] == "left_only"].drop(columns=["_merge"])
-print("Các bản ghi không có trong stations.csv:\n", unmatched[["Sample_ID", "Time", "Station_ID", "Temperature_C"]])
+print("Các bản ghi không có trong stations.csv:\n", unmatched[["Timestamp", "Station_ID", "Temperature_C", "Pump_Status"]])
 ```
 
 **Kết quả thực thi:**
@@ -125,7 +125,7 @@ df = pd.merge(ms, st, on="Station_ID", how="inner")
 by_station = df.groupby("Station_ID")["Temperature_C"].agg(["mean", "min", "max"]).round(2)
 
 # Góc nhìn 2: Theo từng thời điểm trong ngày (so sánh 12 trạm tại cùng 1 giờ -> 24 dòng)
-by_time = df.groupby("Time")["Temperature_C"].agg(["mean", "min", "max"]).round(2)
+by_time = df.groupby("Timestamp")["Temperature_C"].agg(["mean", "min", "max"]).round(2)
 
 # Góc nhìn 3: Toàn hệ thống (tổng hợp cả 288 bản ghi)
 print(f"Toàn hệ thống (288 mẫu): TB = {df['Temperature_C'].mean():.2f} °C | Max = {df['Temperature_C'].max():.1f} °C")
@@ -145,10 +145,10 @@ $$\bar{x}_t = \frac{1}{w} \sum_{i=0}^{w-1} x_{t-i}$$
 ### Ví dụ 12.4: Tính trung bình trượt `window = 3` cho trạm `S01`
 
 ```python
-s01 = df[df["Station_ID"] == "S01"].sort_values("Time").reset_index(drop=True).copy()
+s01 = df[df["Station_ID"] == "S01"].sort_values("Timestamp").reset_index(drop=True).copy()
 s01["Moving_Average"] = s01["Temperature_C"].rolling(window=3).mean()
 
-print(s01[["Time", "Temperature_C", "Moving_Average"]].head(6))
+print(s01[["Timestamp", "Temperature_C", "Moving_Average"]].head(6))
 ```
 
 **Kết quả thực thi:**
@@ -288,7 +288,7 @@ Hình 12.3 biểu diễn trực quan sơ đồ lưới 12 trạm (`stations.csv`
 ## 12.9. Giới thiệu định hướng về Học sâu (*Deep Learning*)
 
 Trong các bài toán kỹ thuật phức tạp hơn (như dự báo tải điện nhiều ngày theo chu kỳ phi tuyến, phát hiện hư hỏng sớm của động cơ hay phân loại trạng thái thiết bị từ đồng thời nhiệt độ, điện áp và dòng điện), mô hình tuyến tính đơn giản không còn đủ sức biểu diễn. **Học sâu (*Deep Learning*)** sử dụng mạng nơ-ron nhiều lớp gồm:
-- **Lớp đầu vào (*Input Layer*):** nhận các đặc trưng kỹ thuật (*Features*, ví dụ `Temperature_C`, `Humidity_pct`, `Voltage_V`).
+- **Lớp đầu vào (*Input Layer*):** nhận các đặc trưng kỹ thuật (*Features*, ví dụ `Temperature_C`, `Humidity_pct`, `Voltage_V`, `Current_A`).
 - **Các lớp ẩn (*Hidden Layers*):** kết hợp trọng số và hàm kích hoạt phi tuyến để học các quy luật phức tạp giữa nhiều đại lượng đo.
 - **Lớp đầu ra (*Output Layer*):** trả về giá trị dự báo (*Target*) hoặc nhãn trạng thái (*Label*, ví dụ `Normal`/`Warning`).
 
@@ -301,7 +301,7 @@ Trong các bài toán kỹ thuật phức tạp hơn (như dự báo tải đi�
 | Lỗi thường gặp | Nguyên nhân | Cách khắc phục |
 | :--- | :--- | :--- |
 | Bỏ sót mã trạm lỗi `S99` khi `merge()` | Dùng `how="inner"` mà không kiểm tra số dòng trước/sau ghép | Dùng `how="outer", indicator=True` để kiểm tra đủ 3 trường hợp khóa |
-| Tính `rolling(3)` khi bảng chưa sắp theo thời gian | Trộn thứ tự giờ hoặc trộn nhiều trạm chung một chuỗi | Lọc riêng 1 trạm rồi `sort_values("Time")` trước khi `.rolling(3).mean()` |
+| Tính `rolling(3)` khi bảng chưa sắp theo thời gian | Trộn thứ tự giờ hoặc trộn nhiều trạm chung một chuỗi | Lọc riêng 1 trạm rồi `sort_values("Timestamp")` trước khi `.rolling(3).mean()` |
 | Dùng `train_test_split(..., shuffle=True)` cho chuỗi thời gian | Làm rò rỉ dữ liệu tương lai vào tập huấn luyện | Cắt lát theo trình tự thời gian (`[:18]` và `[18:]`) |
 | Áp dụng `Dijkstra` cho đồ thị có trọng số âm hoặc nhầm với bài toán qua mọi trạm | Chưa nắm điều kiện áp dụng thuật toán | Kiểm tra mọi $w \ge 0$; phân biệt đường ngắn nhất 2 nút (`Dijkstra`) với `TSP` |
 

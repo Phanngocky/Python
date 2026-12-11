@@ -15,7 +15,7 @@ Trước khi sử dụng các thư viện chuyên dụng như `NumPy` và `Panda
 ## 8.2. Mục tiêu học tập
 
 Sau khi hoàn thành Chương 8, sinh viên có khả năng:
-1. Tổ chức dữ liệu đo đọc từ `CSV` thành `List of Dictionaries` để duy trì liên kết chặt giữa `Time`, `Station_ID`, `Temperature_C`, `Voltage_V`.
+1. Tổ chức dữ liệu đo đọc từ `CSV` thành `List of Dictionaries` để duy trì liên kết chặt giữa `Timestamp`, `Station_ID`, `Temperature_C`, `Voltage_V`, `Current_A`, `Pump_Status`.
 2. Cài đặt quy trình lọc đơn điều kiện, đa điều kiện, tìm giá trị cực trị kèm vị trí/thời điểm xuất hiện bằng Python thuần.
 3. Sử dụng thành thạo `sorted(..., key=lambda r: r[...], reverse=...)` để sắp xếp bản ghi mà **không làm lệch quan hệ giữa các trường**.
 4. Tính thống kê theo nhóm (`Station_ID`) bằng `Dictionary` tích lũy và kiểm thử các trường hợp biên (danh sách rỗng, dữ liệu thiếu).
@@ -49,16 +49,18 @@ with open("data/measurements.csv", "r", encoding="utf-8", newline="") as f:
     header = next(reader)
     for row in reader:
         records.append({
-            "Time": row[1],
-            "Station_ID": row[2],
-            "Temperature_C": float(row[3]),
-            "Voltage_V": float(row[6]),
+            "Timestamp": row[0],
+            "Station_ID": row[1],
+            "Temperature_C": float(row[2]),
+            "Voltage_V": float(row[4]),
+            "Current_A": float(row[5]),
+            "Pump_Status": row[6],
         })
 
-# 1. Lọc đa điều kiện: T > 30.0 °C và Voltage_V > 1.30 V
-hot_records = [r for r in records if r["Temperature_C"] > 30.0 and r["Voltage_V"] > 1.30]
+# 1. Lọc đa điều kiện: T > 30.0 °C và máy bơm đang bật (Pump_Status == 'ON')
+hot_records = [r for r in records if r["Temperature_C"] > 30.0 and r["Pump_Status"] == "ON"]
 
-# 2. Tìm bản ghi có nhiệt độ cao nhất (bảo toàn đầy đủ Time & Station_ID)
+# 2. Tìm bản ghi có nhiệt độ cao nhất (bảo toàn đầy đủ Timestamp & Station_ID)
 if len(records) > 0:
     max_rec = max(records, key=lambda r: r["Temperature_C"])
     print(f"Tổng bản ghi: {len(records)} | Thỏa lọc: {len(hot_records)}")
@@ -68,10 +70,10 @@ if len(records) > 0:
 ### Ví dụ 8.2: Sắp xếp `sorted()` với `key=lambda` và thống kê theo từng trạm
 
 ```python
-# Sắp xếp 5 bản ghi có nhiệt độ cao nhất (giữ nguyên liên kết Time, Station_ID, Voltage_V)
+# Sắp xếp 5 bản ghi có nhiệt độ cao nhất (giữ nguyên liên kết Timestamp, Station_ID, Voltage_V, Current_A)
 top5 = sorted(records, key=lambda r: r["Temperature_C"], reverse=True)[:5]
 for r in top5:
-    print(f"{r['Station_ID']} | {r['Time']} | {r['Temperature_C']:.1f} °C | {r['Voltage_V']:.2f} V")
+    print(f"{r['Station_ID']} | {r['Timestamp']} | {r['Temperature_C']:.1f} °C | {r['Voltage_V']:.2f} V")
 
 # Thống kê nhiệt độ trung bình theo từng trạm bằng Dictionary
 groups = {}

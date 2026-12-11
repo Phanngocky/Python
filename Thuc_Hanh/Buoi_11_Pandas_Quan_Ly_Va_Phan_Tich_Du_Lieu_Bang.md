@@ -11,7 +11,7 @@
 
 ### Bài 1 (BT11.1 – Bắt buộc) – Tổ chức dữ liệu cảm biến bằng `DataFrame` (kế thừa `Dictionary`)
 
-Tạo `Dictionary` gồm các khóa `Station_ID`, `Time`, `Temperature_C`, `Voltage_V`, chuyển thành `DataFrame` bằng `pd.DataFrame()`, sau đó thử truy xuất 1 cột (`Series`), nhiều cột (`DataFrame`), lát cắt hàng và in `shape`, `columns`.
+Tạo `Dictionary` gồm các khóa `Timestamp`, `Station_ID`, `Temperature_C`, `Humidity_pct`, `Voltage_V`, `Current_A`, `Pump_Status`, chuyển thành `DataFrame` bằng `pd.DataFrame()`, sau đó thử truy xuất 1 cột (`Series`), nhiều cột (`DataFrame`), lát cắt hàng và in `shape`, `columns`.
 
 > **Hàm / cú pháp hữu ích:** `import pandas as pd`, `pd.DataFrame()`, `df["col"]`, `df[["c1", "c2"]]`, `df.shape`
 
@@ -32,7 +32,7 @@ Tổng số ô thiếu   : 0
 
 ### Bài 3 (BT11.3 – Bắt buộc) – Tìm kiếm, lọc đa điều kiện và sắp xếp
 
-Trên bảng `measurements.csv`: (1) lấy toàn bộ bản ghi của trạm `S01`; (2) lọc các mẫu có `Temperature_C > 30.0` và `Voltage_V > 1.3`; (3) sắp xếp giảm dần theo nhiệt độ; (4) tìm bản ghi có nhiệt độ lớn nhất bằng `idxmax()` và xuất kết quả lọc ra `bt11_3_filtered_sorted.csv` (`index=False`).
+Trên bảng `measurements.csv`: (1) lấy toàn bộ bản ghi của trạm `S01`; (2) lọc các mẫu có `Temperature_C > 30.0` và `Pump_Status == "ON"` (kèm tính cột công suất `Power_W = Voltage_V * Current_A`); (3) sắp xếp giảm dần theo nhiệt độ; (4) tìm bản ghi có nhiệt độ lớn nhất bằng `idxmax()` và xuất kết quả lọc ra `bt11_3_filtered_sorted.csv` (`index=False`).
 
 > **Hàm / cú pháp hữu ích:** `df.loc[]`, `&`, `sort_values(by=..., ascending=False)`, `idxmax()`, `to_csv(..., index=False)`
 
@@ -61,4 +61,4 @@ Xây dựng chương trình đọc `measurements.csv`, kiểm tra chất lượn
 Tính số mẫu hợp lệ, nhiệt độ TB/min/max, số lần vượt ngưỡng và **tỷ lệ phần trăm mẫu cảnh báo** của từng trạm.
 
 ### Bài 3 (HW11.3 – Cầu nối sang Buổi 12) – Chuẩn bị bảng đặc trưng và nhãn
-Tạo tệp `sensor_dataset.csv` gồm 4 cột (`Temperature_C`, `Humidity_pct`, `Voltage_V`, `Status`), thống kê số lượng từng nhãn `Normal`/`Warning` (chưa huấn luyện mô hình).
+Tạo tệp `sensor_dataset.csv` gồm các cột (`Temperature_C`, `Humidity_pct`, `Voltage_V`, `Current_A`, `Power_W`, `Pump_Status`), thống kê số lượng trạng thái `ON`/`OFF` và công suất trung bình khi bơm chạy (chưa huấn luyện mô hình).

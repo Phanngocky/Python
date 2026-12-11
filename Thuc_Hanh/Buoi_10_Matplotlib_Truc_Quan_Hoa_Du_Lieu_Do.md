@@ -31,11 +31,11 @@ temperature = np.array([
 
 ### Bài 2 (BT10.2 – Bắt buộc) – Biểu diễn đồng thời 3 đại lượng đo bằng `subplots`
 
-Từ [`data/He_12_Tram/measurements.csv`](data/He_12_Tram/measurements.csv), lấy 24 giờ của trạm `S01` và vẽ **Nhiệt độ (`°C`)**, **Độ ẩm (`%`)** và **Cường độ ánh sáng (`lux`)** trên ba đồ thị con xếp dọc (`plt.subplots(3, 1, sharex=True)`).
+Từ [`data/He_12_Tram/measurements.csv`](data/He_12_Tram/measurements.csv), lấy 24 giờ của trạm `S01` và vẽ **Nhiệt độ (`°C`)**, **Độ ẩm (`%`)** và **Dòng điện tiêu thụ máy bơm (`A`)** trên ba đồ thị con xếp dọc (`plt.subplots(3, 1, sharex=True)`).
 
 > **Lưu ý kỹ thuật:** Không gộp 3 đại lượng khác đơn vị lên cùng một trục tung.
 
-**Đầu ra cần nộp:** Ảnh `bt10_2_three_quantities_s01.png` + nhận xét mối liên hệ xu hướng giữa ánh sáng, nhiệt độ và độ ẩm.
+**Đầu ra cần nộp:** Ảnh `bt10_2_three_quantities_s01.png` + nhận xét mối liên hệ xu hướng giữa độ ẩm đất dưới ngưỡng tưới `45%` và dòng điện máy bơm DC bật (`ON`).
 
 ---
 
@@ -66,10 +66,10 @@ Cho chuỗi nhiệt độ 24 giờ có 2 mẫu vượt ngưỡng cảnh báo (`>
 ## PHẦN B. BÀI TẬP VỀ NHÀ
 
 ### Bài 1 (HW10.1 – Củng cố) – Trực quan hóa 3 đại lượng đo của trạm `S04`
-Vẽ 3 đồ thị riêng cho nhiệt độ, độ ẩm và ánh sáng trong 24 giờ của trạm `S04` kèm nhận xét xu hướng.
+Vẽ 3 đồ thị riêng cho nhiệt độ, độ ẩm đất và dòng điện máy bơm trong 24 giờ của trạm `S04` kèm nhận xét xu hướng.
 
 ### Bài 2 (HW10.2 – Mở rộng) – Biểu đồ cột xếp hạng cả 12 trạm
 Tính nhiệt độ trung bình của cả 12 trạm (`S01`–`S12`), sắp xếp giảm dần, vẽ `Bar Chart` kèm đường trung bình toàn mạng và chỉ ra trạm cao nhất/thấp nhất.
 
 ### Bài 3 (HW10.3 – Tích hợp) – Biểu đồ phân tán (`Scatter`) Nhiệt độ – Điện áp
-Vẽ biểu đồ `Scatter` khảo sát quan hệ `Temperature_C` và `Voltage_V` trên 288 mẫu, dùng `annotate()` đánh dấu điểm nhiệt độ cực đại và lưu tệp ảnh.
+Vẽ biểu đồ `Scatter` khảo sát đặc tuyến `Current_A` – `Voltage_V` (sụt áp nguồn DC khi máy bơm chạy tải) trên 288 mẫu, dùng `annotate()` đánh dấu điểm nhiệt độ cực đại và lưu tệp ảnh.

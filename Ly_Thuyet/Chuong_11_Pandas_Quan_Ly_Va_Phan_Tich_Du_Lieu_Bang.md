@@ -8,7 +8,7 @@
 
 ## 11.1. Giới thiệu chương
 
-Ở Chương 7 và Chương 9, dữ liệu đo được lưu dưới dạng `Dictionary` hoặc các mảng `NumPy` rời nhau (`station_ids`, `temps`, `volts`, `humidities`). Khi bảng đo mở rộng lên **7 cột khác kiểu dữ liệu** (`Sample_ID`, `Time`, `Station_ID`, `Temperature_C`, `Humidity_pct`, `Light_lux`, `Voltage_V`) trên **288 bản ghi** kèm các ô bị thiếu (`NaN`), việc đồng bộ 7 mảng song song mỗi khi lọc hay sắp xếp trở nên rất dễ sai lệch chỉ số.
+Ở Chương 7 và Chương 9, dữ liệu đo được lưu dưới dạng `Dictionary` hoặc các mảng `NumPy` rời nhau (`station_ids`, `temps`, `volts`, `humidities`). Khi bảng đo mở rộng lên **7 cột khác kiểu dữ liệu** (`Timestamp`, `Station_ID`, `Temperature_C`, `Humidity_pct`, `Voltage_V`, `Current_A`, `Pump_Status`) trên **288 bản ghi** kèm các ô bị thiếu (`NaN`), việc đồng bộ 7 mảng song song mỗi khi lọc hay sắp xếp trở nên rất dễ sai lệch chỉ số.
 
 **Pandas** (*Python Data Analysis Library*) đánh dấu bước chuyển tư duy quan trọng: chuyển từ quản lý các mảng rời rạc sang **quản lý dữ liệu có cấu trúc dạng bảng (`DataFrame`)** — nơi mỗi **hàng** là một bản ghi đo hoàn chỉnh và mỗi **cột** là một thuộc tính kỹ thuật có tên và kiểu dữ liệu riêng. Toàn bộ các thao tác đọc/ghi CSV, tìm kiếm, lọc, sắp xếp và liên kết từ điển (kế thừa từ Lab 9 gốc) nay được thực hiện gọn gàng, an toàn và nhất quán trên một cấu trúc thống nhất.
 
@@ -66,7 +66,9 @@ print("Nhiệt độ TB (Series):", s_temp.mean(), "°C | Max:", s_temp.max(), "
 df_mini = pd.DataFrame({
     "Station_ID": ["S01", "S02", "S03"],
     "Temperature_C": [28.1, 28.5, 31.2],
-    "Voltage_V": [1.29, 1.30, 1.35],
+    "Voltage_V": [12.04, 12.02, 11.78],
+    "Current_A": [0.05, 0.05, 0.92],
+    "Pump_Status": ["OFF", "OFF", "ON"],
 })
 print(df_mini)
 print("Các trạm > 30 °C:\n", df_mini[df_mini["Temperature_C"] > 30.0])
@@ -99,7 +101,7 @@ print("Kích thước bảng:", df.shape)
 print("Số mã trạm duy nhất:", df["Station_ID"].nunique())
 print("Số ô thiếu từng cột:\n", df.isna().sum())
 print("\n5 bản ghi đầu:\n", df.head())
-print("\nThống kê mô tả các cột số:\n", df[["Temperature_C", "Humidity_pct", "Light_lux", "Voltage_V"]].describe().round(2))
+print("\nThống kê mô tả các cột số:\n", df[["Temperature_C", "Humidity_pct", "Voltage_V", "Current_A"]].describe().round(2))
 ```
 
 **Phân tích kỹ thuật:** `shape = (288, 7)` và `nunique() = 12` xác nhận đủ 12 trạm (`S01`–`S12`) × 24 giờ; `isna().sum()` bằng `0` trên cả 7 cột xác nhận đây là bộ dữ liệu sạch chuẩn.
@@ -125,24 +127,24 @@ Khi xuất bảng kết quả lọc ra tệp `CSV` bằng `to_csv("output/...", 
 # 1. Lấy dữ liệu của riêng trạm S01
 df_s01 = df[df["Station_ID"] == "S01"]
 
-# 2. Lọc đa điều kiện: nhiệt độ > 30 °C VÀ điện áp > 1.3 V, sắp xếp giảm dần theo nhiệt độ
-df_hot = df[(df["Temperature_C"] > 30.0) & (df["Voltage_V"] > 1.3)].sort_values(
+# 2. Lọc đa điều kiện: nhiệt độ > 30 °C VÀ máy bơm đang bật (`Pump_Status == 'ON'`), sắp xếp giảm dần theo nhiệt độ
+df_hot = df[(df["Temperature_C"] > 30.0) & (df["Pump_Status"] == "ON")].sort_values(
     by="Temperature_C", ascending=False
 )
 
 # 3. Tìm bản ghi có nhiệt độ lớn nhất toàn hệ thống bằng idxmax()
 max_idx = df["Temperature_C"].idxmax()
-max_record = df.loc[max_idx, ["Time", "Station_ID", "Temperature_C", "Voltage_V"]]
+max_record = df.loc[max_idx, ["Timestamp", "Station_ID", "Temperature_C", "Voltage_V", "Current_A", "Pump_Status"]]
 
 print("Số bản ghi S01:", len(df_s01))
-print("Số bản ghi T > 30 °C & V > 1.3 V:", len(df_hot))
+print("Số bản ghi T > 30 °C & Pump_Status == ON:", len(df_hot))
 print("Bản ghi nóng nhất:", max_record.to_dict())
 
 # Xuất kết quả lọc ra CSV (bắt buộc index=False để không sinh cột chỉ số thừa)
 df_hot.to_csv("output/bt11_3_filtered_sorted.csv", index=False)
 ```
 
-**Phân tích kỹ thuật:** `loc[]` truy xuất theo **nhãn hàng/tên cột** (ví dụ `df.loc[max_idx, ["Time", "Temperature_C"]]`), còn `iloc[]` truy xuất theo **vị trí số nguyên** (ví dụ `df.iloc[0:5, 0:3]`). Tham số `index=False` trong `to_csv()` giúp tệp đầu ra sạch, không sinh thêm cột `Unnamed: 0` khi đọc lại.
+**Phân tích kỹ thuật:** `loc[]` truy xuất theo **nhãn hàng/tên cột** (ví dụ `df.loc[max_idx, ["Timestamp", "Temperature_C"]]`), còn `iloc[]` truy xuất theo **vị trí số nguyên** (ví dụ `df.iloc[0:5, 0:3]`). Tham số `index=False` trong `to_csv()` giúp tệp đầu ra sạch, không sinh thêm cột `Unnamed: 0` khi đọc lại.
 
 ---
 
@@ -170,7 +172,7 @@ print("Số ô thiếu điện áp :", int(df_m12["Voltage_V"].isna().sum()))
 
 # Tổng hợp theo từng trạm: phân biệt count() (chỉ đếm non-null) với tổng số hàng
 miss_summary = df_m12.groupby("Station_ID").agg(
-    Total_Rows=("Sample_ID", "count"),
+    Total_Rows=("Timestamp", "count"),
     Valid_Temp=("Temperature_C", "count"),
     Missing_Temp_Pct=("Temperature_C", lambda s: round(float(s.isna().mean() * 100), 2)),
     Mean_Temp=("Temperature_C", "mean"),
@@ -217,13 +219,9 @@ Hình 11.2 trực quan hóa trực tiếp kết quả tổng hợp `groupby("Sta
 ```python
 import numpy as np
 
-dataset = df[["Temperature_C", "Humidity_pct", "Voltage_V"]].dropna().copy()
-dataset["Status"] = np.where(
-    (dataset["Temperature_C"] > 30.0) | (dataset["Voltage_V"] > 1.40),
-    "Warning",
-    "Normal",
-)
-print("Phân bố nhãn trạng thái:\n", dataset["Status"].value_counts())
+dataset = df[["Temperature_C", "Humidity_pct", "Voltage_V", "Current_A", "Pump_Status"]].dropna().copy()
+dataset["Power_W"] = (dataset["Voltage_V"] * dataset["Current_A"]).round(2)
+print("Phân bố nhãn trạng thái:\n", dataset["Pump_Status"].value_counts())
 dataset.to_csv("output/sensor_dataset.csv", index=False)
 ```
 

@@ -103,7 +103,7 @@ Lớn nhất   : 3.300 V (ADC = 4095)
 
 ### Bài 5 (BT8.5 – Tích hợp) – Phân tích dữ liệu đo 3 đại lượng của một trạm
 
-Đọc 24 mẫu `Temperature_C`, `Humidity_pct` và `Light_lux` của trạm `S01` từ [`data/He_12_Tram/measurements.csv`](data/He_12_Tram/measurements.csv) vào ba mảng `NumPy`. Kiểm tra cả ba mảng có cùng số phần tử (`24`), tính `mean`, `min`, `max`, `std` cho từng đại lượng và in báo cáo nhận xét.
+Đọc 24 mẫu `Temperature_C`, `Humidity_pct` (độ ẩm đất), `Voltage_V` và `Current_A` (tính thêm công suất tải DC $P = U \times I$) của trạm `S01` từ [`data/He_12_Tram/measurements.csv`](data/He_12_Tram/measurements.csv) vào ba mảng `NumPy`. Kiểm tra cả ba mảng có cùng số phần tử (`24`), tính `mean`, `min`, `max`, `std` cho từng đại lượng và in báo cáo nhận xét.
 
 > **Hàm / cú pháp hữu ích:** `np.array()`, `arr.size`, `np.mean()`, `np.min()`, `np.max()`, `np.std()`
 

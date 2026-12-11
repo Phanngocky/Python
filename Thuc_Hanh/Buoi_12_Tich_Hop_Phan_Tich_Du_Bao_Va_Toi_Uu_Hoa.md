@@ -28,16 +28,16 @@ Chỉ có ở bảng trạm (right_only): 0 trạm
 
 Trên bảng hợp nhất 288 bản ghi hợp lệ, thực hiện và so sánh ba góc nhìn thống kê:
 1. **Theo trạm** (`groupby("Station_ID")`): nhiệt độ TB/min/max của 12 trạm, xác định trạm nóng nhất.
-2. **Theo thời điểm** (`groupby("Time")`): nhiệt độ TB tại 24 khung giờ, xác định giờ nóng nhất/mát nhất.
+2. **Theo thời điểm** (`groupby("Timestamp")`): nhiệt độ TB tại 24 khung giờ, xác định giờ nóng nhất/mát nhất.
 3. **Toàn hệ thống:** tổng hợp trên cả 288 bản ghi và vẽ đồ thị so sánh một số trạm đại diện.
 
 ---
 
 ### Bài 3 (BT12.3 – Bắt buộc) – Làm trơn chuỗi thời gian bằng trung bình trượt (`window = 3`)
 
-Lọc 24 giờ của trạm `S01`, sắp xếp tăng dần theo `Time`, tạo cột `Moving_Average = s01["Temperature_C"].rolling(window=3).mean()`, vẽ chung đường gốc và đường làm trơn trên cùng một đồ thị và giải thích vì sao 2 mẫu đầu là `NaN`.
+Lọc 24 giờ của trạm `S01`, sắp xếp tăng dần theo `Timestamp`, tạo cột `Moving_Average = s01["Temperature_C"].rolling(window=3).mean()`, vẽ chung đường gốc và đường làm trơn trên cùng một đồ thị và giải thích vì sao 2 mẫu đầu là `NaN`.
 
-> **Hàm / cú pháp hữu ích:** `sort_values("Time")`, `.rolling(window=3).mean()`, `ax.plot()`
+> **Hàm / cú pháp hữu ích:** `sort_values("Timestamp")`, `.rolling(window=3).mean()`, `ax.plot()`
 
 ---
 

@@ -137,28 +137,28 @@ Khi cần quan sát đồng thời nhiều chuỗi đo hoặc nhiều đại lư
 
 ### Ví dụ 10.3: Biểu diễn đồng thời 3 đại lượng khác đơn vị bằng `plt.subplots(3, 1, sharex=True)`
 
-Một trạm cảm biến đo đồng thời nhiệt độ (`°C`), độ ẩm (`%`) và cường độ ánh sáng (`lux`). Nếu vẽ cả ba lên cùng một trục tung (`0–800`), đường nhiệt độ (`23–32`) bị ép phẳng sát đáy làm mất hoàn toàn thông tin biến thiên. Hình 10.2 cho thấy cách trình bày chuẩn trên ba hệ trục con thẳng hàng theo trục giờ:
+Một trạm cảm biến đo đồng thời nhiệt độ (`°C`), độ ẩm (`%`) và dòng điện tiêu thụ máy bơm (`A`). Nếu vẽ cả ba lên cùng một trục tung (`0–800`), đường nhiệt độ (`23–32`) bị ép phẳng sát đáy làm mất hoàn toàn thông tin biến thiên. Hình 10.2 cho thấy cách trình bày chuẩn trên ba hệ trục con thẳng hàng theo trục giờ:
 
-<p align="center"><img src="assets/ch10/fig10_02_ba_dai_luong_subplots.png" alt="Ba đồ thị con subplots(3,1) biểu diễn Nhiệt độ, Độ ẩm và Ánh sáng trạm S01" width="760"/></p>
+<p align="center"><img src="assets/ch10/fig10_02_ba_dai_luong_subplots.png" alt="Ba đồ thị con subplots(3,1) biểu diễn Nhiệt độ, Độ ẩm đất và Dòng điện máy bơm trạm S01" width="760"/></p>
 <p align="center"><em>Hình 10.2: Biểu diễn ba đại lượng khác đơn vị của trạm <code>S01</code> trong 24 giờ bằng <code>plt.subplots(3, 1, sharex=True)</code>.</em></p>
 
 ```python
 import pandas as pd
 
 df = pd.read_csv("data/measurements.csv")
-s01 = df[df["Station_ID"] == "S01"].sort_values("Time").reset_index(drop=True)
+s01 = df[df["Station_ID"] == "S01"].sort_values("Timestamp").reset_index(drop=True)
 hours = np.arange(24)
 
 fig, axes = plt.subplots(3, 1, figsize=(9.2, 7.6), sharex=True, dpi=180)
 axes[0].plot(hours, s01["Temperature_C"], color="#DC2626", marker="o", ms=4.5, lw=2.0)
-axes[0].set_title("Trạm S01: Biến thiên Nhiệt độ, Độ ẩm và Cường độ ánh sáng (24 giờ)")
+axes[0].set_title("Trạm S01: Biến thiên Nhiệt độ, Độ ẩm đất và Dòng điện máy bơm (24 giờ)")
 axes[0].set_ylabel("Nhiệt độ (°C)"); axes[0].grid(True, linestyle="--", alpha=0.5)
 
 axes[1].plot(hours, s01["Humidity_pct"], color="#0284C7", marker="s", ms=4.5, lw=2.0)
-axes[1].set_ylabel("Độ ẩm (%)"); axes[1].grid(True, linestyle="--", alpha=0.5)
+axes[1].set_ylabel("Độ ẩm đất (%)"); axes[1].grid(True, linestyle="--", alpha=0.5)
 
-axes[2].plot(hours, s01["Light_lux"], color="#D97706", marker="^", ms=5.0, lw=2.0)
-axes[2].set_ylabel("Ánh sáng (lux)"); axes[2].set_xlabel("Thời điểm đo trong ngày (giờ)")
+axes[2].plot(hours, s01["Current_A"], color="#D97706", marker="^", ms=5.0, lw=2.0)
+axes[2].set_ylabel("Dòng điện bơm (A)"); axes[2].set_xlabel("Thời điểm đo trong ngày (giờ)")
 axes[2].set_xticks(range(0, 24, 2)); axes[2].grid(True, linestyle="--", alpha=0.5)
 
 fig.tight_layout()
@@ -166,7 +166,7 @@ fig.savefig("output/bt10_2_three_quantities_s01.png")
 plt.close(fig)
 ```
 
-**Phân tích kỹ thuật:** Khi ánh sáng đạt đỉnh vào `11:00–13:00` (khoảng `800 lux`), nhiệt độ tăng lên cực đại khoảng `31 °C` (trễ pha nhẹ khoảng `1 giờ`) còn độ ẩm tương đối giảm xuống mức thấp nhất (khoảng `58%`) — quy luật vật lý ngược chiều hiện ra ngay lập tức nhờ dùng chung trục hoành `sharex=True`.
+**Phân tích kỹ thuật:** Khi nhiệt độ tăng cao vào khung giờ trưa, **độ ẩm đất** giảm xuống dưới ngưỡng tưới (`45%`), bộ điều khiển lập tức kích hoạt máy bơm (`Pump_Status = ON`) khiến **dòng điện tiêu thụ** nhảy từ mức chờ (`0.05 A`) lên `0.8–1.1 A` — mối liên hệ trực tiếp giữa cảm biến môi trường và tải công suất hiện rõ nhờ dùng chung trục hoành `sharex=True`.
 
 ---
 
@@ -177,7 +177,7 @@ Mỗi câu hỏi kỹ thuật đòi hỏi một loại biểu đồ phù hợp:
 | Loại biểu đồ | Hàm `Matplotlib` | Câu hỏi kỹ thuật giải quyết | Ví dụ ứng dụng Điện tử |
 | :--- | :--- | :--- | :--- |
 | **Biểu đồ cột (Bar)** | `ax.bar(x, height)` | So sánh giá trị tổng hợp giữa các nhóm rời rạc | So sánh nhiệt độ trung bình 12 trạm `S01`–`S12` |
-| **Biểu đồ phân tán (Scatter)** | `ax.scatter(x, y, s, color, marker)` | Khảo sát quan hệ giữa 2 đại lượng số | Quan hệ Nhiệt độ (`°C`) ↔ Điện áp cảm biến (`V`) |
+| **Biểu đồ phân tán (Scatter)** | `ax.scatter(x, y, s, color, marker)` | Khảo sát quan hệ giữa 2 đại lượng số | Quan hệ Dòng điện tải (`A`) ↔ Điện áp cấp DC (`V`) |
 | **Biểu đồ bậc thang (Step)** | `ax.step(x, y, where="post")` | Biểu diễn tín hiệu chuyển mức tức thời | Xung vuông `PWM`, tín hiệu số `0/3.3 V`, bậc `ADC` |
 | **Biểu đồ tròn (Pie)** | `ax.pie(sizes, labels, autopct)` | Thể hiện tỷ trọng phần trăm từng trạng thái | Tỷ lệ mẫu `Thấp` / `Bình thường` / `Cảnh báo` |
 | **Biểu đồ tần suất (Histogram)** | `ax.hist(data, bins=k)` | Quan sát phân bố mật độ của biến số liên tục | Phân bố `288` mẫu nhiệt độ toàn mạng 12 trạm |
@@ -199,12 +199,12 @@ axes[0, 0].axhline(df["Temperature_C"].mean(), color="#DC2626", ls="--", lw=1.6)
 axes[0, 0].set_title("1. Bar: Nhiệt độ TB 12 trạm")
 
 # 2. Scatter + Annotate: quan hệ Nhiệt độ - Điện áp (288 mẫu)
-axes[0, 1].scatter(df["Temperature_C"], df["Voltage_V"], color="#0D9488", alpha=0.72)
-idx_m = int(df["Temperature_C"].idxmax())
-tm, vm = df.loc[idx_m, "Temperature_C"], df.loc[idx_m, "Voltage_V"]
-axes[0, 1].annotate(f"Max ({tm:.1f}°C, {vm:.2f}V)", xy=(tm, vm), xytext=(23.3, 1.385),
+axes[0, 1].scatter(df["Current_A"], df["Voltage_V"], color="#0D9488", alpha=0.72)
+idx_m = int(df["Current_A"].idxmax())
+im, vm = df.loc[idx_m, "Current_A"], df.loc[idx_m, "Voltage_V"]
+axes[0, 1].annotate(f"Tải cực đại ({im:.2f}A, {vm:.2f}V)", xy=(im, vm), xytext=(0.45, 1.158),
                     arrowprops=dict(arrowstyle="->", color="#DC2626", lw=1.6))
-axes[0, 1].set_title("2. Scatter: Nhiệt độ – Điện áp")
+axes[0, 1].set_title("2. Scatter: Dòng điện – Điện áp (Đặc tuyến nguồn)")
 
 # 3. Step Plot: tín hiệu xung vuông số 0 / 3.3 V
 t_clk = np.arange(0, 12)
@@ -301,7 +301,7 @@ with open("output/bt10_5_monitoring_report.txt", "w", encoding="utf-8") as f:
 
 | Lỗi thường gặp | Nguyên nhân | Cách khắc phục |
 | :--- | :--- | :--- |
-| Vẽ chung `Temperature_C`, `Humidity_pct`, `Light_lux` trên một trục tung | Chênh lệch thang đo quá lớn (`30 °C` vs `800 lux`) | Dùng `plt.subplots(3, 1, sharex=True)` tạo trục riêng cho từng đại lượng |
+| Vẽ chung `Temperature_C`, `Humidity_pct`, `Current_A` trên một trục tung | Chênh lệch thang đo quá lớn (`50 %` vs `1.0 A`) | Dùng `plt.subplots(3, 1, sharex=True)` tạo trục riêng cho từng đại lượng |
 | Ảnh lưu bằng `savefig()` bị trắng tinh | Gọi `plt.show()` trước `plt.savefig()` làm xóa bộ đệm vẽ | Luôn gọi `fig.savefig(...)` **trước** `plt.show()` (hoặc `plt.close(fig)`) |
 | Nhãn chú thích `annotate()` đè lên dữ liệu hoặc `legend()` | Không chọn vùng trống cho `xytext` | Đặt `xytext` vào khoảng trống trên đồ thị và kiểm tra lại ảnh xuất |
 | Đường đồ thị nối thẳng qua điểm cảm biến hỏng (`62 °C`) | Vẽ trực tiếp mảng thô chưa tách mặt nạ hợp lệ | Vẽ `plot` trên `arr[valid_m]` và vẽ `scatter` riêng cho `arr[~valid_m]` |
@@ -321,7 +321,7 @@ with open("output/bt10_5_monitoring_report.txt", "w", encoding="utf-8") as f:
 1. Trình bày mối quan hệ giữa ba đối tượng `Figure`, `Axes` và `Plot` trong `Matplotlib`.
 2. Giải thích các tham số trong `plot(x, y, format_string, **kwargs)`. Điều gì xảy ra khi bỏ qua tham số `x`?
 3. Khi nào dùng `plt.step()` thay cho `plt.plot()`? Phân biệt `Bar Chart` với `Histogram`.
-4. Vì sao không nên vẽ nhiệt độ (`°C`), độ ẩm (`%`) và ánh sáng (`lux`) trên cùng một trục tung?
+4. Vì sao không nên vẽ nhiệt độ (`°C`), độ ẩm đất (`%`) và dòng điện (`A`) trên cùng một trục tung?
 5. Giải thích ý nghĩa các tham số `xy`, `xytext`, `arrowprops` trong `ax.annotate()` và vì sao không nối mẫu lỗi kỹ thuật (`62 °C`) vào đường đo hợp lệ.
 
 ---
