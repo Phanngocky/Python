@@ -28,7 +28,7 @@ Sau buổi học, sinh viên có khả năng:
 
 ## 5. Nội dung bài tập thực hành tại lớp
 
-### Bài 1 (BT6.1) – Xây dựng và truy xuất Dictionary cho một trạm và máy bơm `[M1 – Nhận biết | 20 phút]`
+### BT_TL_6.1 – Xây dựng và truy xuất Dictionary cho một trạm và máy bơm `[M1 – Nhận biết | 20 phút]`
 - **Bối cảnh kỹ thuật:** Mỗi trạm có nhiều thuộc tính khác kiểu dữ liệu (chuỗi, số nguyên, số thực), phù hợp để lưu theo cặp `khóa : giá trị` thay vì chỉ số `0, 1, 2...`.
 - **Mục tiêu:** Tạo `dict` cho trạm `S01`, truy xuất an toàn khóa có sẵn và khóa chưa có bằng `.get()`, thêm khóa dẫn xuất.
 - **Kiến thức và cú pháp sử dụng:** `dict`, `.items()`, `.get(key, default)`, gán khóa mới.
@@ -46,7 +46,7 @@ Sau buổi học, sinh viên có khả năng:
 
 > **Hàm / cú pháp gợi ý:** `dict`, `.items()`, `.get(key, default)`, gán khóa mới `d[key] = value`
 
-### Bài 2 (BT6.2) – Cập nhật trạng thái một trạm theo chuỗi mẫu đo và vùng trễ `[M2 – Thực hiện | 25 phút]`
+### BT_TL_6.2 – Cập nhật trạng thái một trạm theo chuỗi mẫu đo và vùng trễ `[M2 – Thực hiện | 25 phút]`
 - **Bối cảnh kỹ thuật:** Trạng thái hoạt động của trạm thay đổi theo từng thời điểm ghi nhận; từ điển cần lưu trạng thái mới nhất để làm căn cứ cho quy tắc vùng trễ `30% / 40%`.
 - **Mục tiêu:** Cập nhật giá trị các khóa trong `dict` và sử dụng khóa `"Pump_Command"` hiện tại làm trạng thái trước đó cho bước tiếp theo (mô hình rời rạc đơn giản hóa).
 - **Kiến thức và cú pháp sử dụng:** Cập nhật giá trị theo khóa `d[key] = new_val`, `if – elif – else`.
@@ -69,7 +69,7 @@ Bước 3: Độ ẩm = <b>42.0</b>% | U = <b>0.0</b> V  | I = <b>0.00</b> A -> 
 
 > **Hàm / cú pháp gợi ý:** Cập nhật `dict[key] = value`, `if – elif – else`, biến trạng thái vùng trễ
 
-### Bài 3 (BT6.3) – Quản lý thêm, sửa, xóa trạm trong từ điển mạng lưới `[M3 – Kết hợp | 30 phút]`
+### BT_TL_6.3 – Quản lý thêm, sửa, xóa trạm trong từ điển mạng lưới `[M3 – Kết hợp | 30 phút]`
 - **Bối cảnh kỹ thuật:** Trong thực tế vận hành, hệ thống có thể bổ sung trạm mới, hiệu chỉnh thông số cấu hình hoặc tạm gỡ một trạm đang bảo trì.
 - **Mục tiêu:** Thực hiện thành thạo thao tác thêm, sửa, xóa khóa trên từ điển nhiều trạm có kiểm tra an toàn.
 - **Kiến thức và cú pháp sử dụng:** `in`, `not in`, `.pop(key, None)`, `.keys()`.
@@ -87,7 +87,7 @@ Bước 3: Độ ẩm = <b>42.0</b>% | U = <b>0.0</b> V  | I = <b>0.00</b> A -> 
 
 > **Hàm / cú pháp gợi ý:** `in`, `not in`, `.pop(key, None)`, `.keys()`
 
-### Bài 4 (BT6.4) – Tổ chức 12 trạm bằng `List of Dictionaries` và so sánh với `Dictionary` `[M3 – Kết hợp | 35 phút]`
+### BT_TL_6.4 – Tổ chức 12 trạm bằng `List of Dictionaries` và so sánh với `Dictionary` `[M3 – Kết hợp | 35 phút]`
 - **Bối cảnh kỹ thuật:** Khi đọc `stations.csv`, `csv.DictReader` trả về từng dòng là một `dict`, tự nhiên tạo thành cấu trúc `List of Dictionaries`.
 - **Mục tiêu:** Nạp `stations.csv` thành `stations_list` (12 phần tử) và đối chiếu cách truy vấn theo vị trí/điều kiện với cách truy vấn theo khóa.
 - **Kiến thức và cú pháp sử dụng:** `csv.DictReader`, `list` của `dict`, vòng lặp `for`, `if`.
@@ -104,7 +104,7 @@ Bước 3: Độ ẩm = <b>42.0</b>% | U = <b>0.0</b> V  | I = <b>0.00</b> A -> 
 
 > **Hàm / cú pháp gợi ý:** `csv.DictReader`, `List of Dictionaries`, `int()`, `float()`, vòng lặp `for + if`
 
-### Bài 5 (BT6.5) – `Nested Dictionary` quản lý trọn vẹn 12 trạm và 288 bản ghi đo `[M5 – Tích hợp | 40 phút]`
+### BT_TL_6.5 – `Nested Dictionary` quản lý trọn vẹn 12 trạm và 288 bản ghi đo `[M5 – Tích hợp | 40 phút]`
 - **Bối cảnh kỹ thuật:** Cần gộp thông tin cấu hình tĩnh của 12 trạm (`stations.csv`) và chuỗi 24 giờ đo của từng trạm (`measurements.csv`) vào một mô hình dữ liệu thống nhất trong bộ nhớ.
 - **Mục tiêu:** Xây dựng `Nested Dictionary` `stations_db` ánh xạ mỗi `Station_ID` tới thông tin cấu hình và danh sách 24 bản ghi đo của riêng trạm đó.
 - **Kiến thức và cú pháp sử dụng:** `Nested Dictionary`, `csv.DictReader`, `list.append()`, tra cứu theo khóa.
@@ -135,22 +135,22 @@ def load_stations_db(stations_path, meas_path):
 
 ## 6. Bài tập về nhà (Tự nghiên cứu)
 
-### Bài tập về nhà 1 (HW6.1 – Bài A – Củng cố (bắt buộc)) – Đếm số mẫu ghi nhận lệnh `ON` (`ON_Samples`) theo từng trạm bằng `dict`
+### BT_VN_6.1 (Bài A – Củng cố (bắt buộc)) – Đếm số mẫu ghi nhận lệnh `ON` (`ON_Samples`) theo từng trạm bằng `dict`
 - **Mục tiêu:** Thành thạo mẫu cộng dồn tần suất `counts[sid] = counts.get(sid, 0) + 1`.
 - **Yêu cầu & Kiểm thử:** Đọc `measurements.csv`, tạo từ điển `pump_on_counts` cho 12 trạm (kể cả trạm có `0` mẫu `ON` nếu có), in ra trạm có số mẫu ghi nhận lệnh `ON` nhiều nhất và ít nhất.
 - **Câu hỏi nhận xét:** Vì sao cần khởi tạo sẵn giá trị `0` cho cả 12 trạm trước khi đếm thay vì chỉ thêm khóa khi gặp `Pump_Command == "ON"`?
 
 > **Hàm / cú pháp gợi ý:** `dict.get(sid, 0) + 1`, `max(..., key=...)`, `min(..., key=...)`
 
-### Bài tập về nhà 2 (HW6.2 – Bài B – Mở rộng (khuyến khích)) – Xây dựng từ điển tra cứu ngược từ `Pump_ID` sang `Station_ID`
+### BT_VN_6.2 (Bài B – Mở rộng (khuyến khích)) – Xây dựng từ điển tra cứu ngược từ `Pump_ID` sang `Station_ID`
 - **Mục tiêu:** Biết xây dựng ánh xạ ngược phục vụ bảo trì thiết bị.
 - **Yêu cầu & Kiểm thử:** Từ `stations.csv`, tạo `pump_to_station` ánh xạ `"P01" -> ("S01", 10, 10)`. Kiểm thử tra cứu `"P07"` → `("S07", 30, 20)` và mã không tồn tại `"P99"`.
 - **Câu hỏi nhận xét:** Điều kiện nào để có thể tạo ánh xạ ngược 1–1 từ `Pump_ID` sang `Station_ID`? (Gợi ý: mỗi trạm có 1 máy bơm riêng, mã bơm không trùng lặp).
 
 > **Hàm / cú pháp gợi ý:** Dictionary comprehension `{r["Pump_ID"]: ...}`, `tuple`, `.get()`
 
-### Bài tập về nhà 3 (HW6.3 – Bài C – Chuẩn bị buổi sau (bắt buộc) – Cầu nối sang Buổi 07) – Xuất từ điển tóm tắt 12 trạm phục vụ sắp xếp
-- **Mục tiêu:** Chuẩn bị dữ liệu tổng hợp từ `stations_db` (BT6.5) để dùng trực tiếp cho các bài lọc, tìm kiếm, sắp xếp ở Buổi 07.
+### BT_VN_6.3 (Bài C – Chuẩn bị buổi sau (bắt buộc) – Cầu nối sang Buổi 07) – Xuất từ điển tóm tắt 12 trạm phục vụ sắp xếp
+- **Mục tiêu:** Chuẩn bị dữ liệu tổng hợp từ `stations_db` (BT_TL_6.5) để dùng trực tiếp cho các bài lọc, tìm kiếm, sắp xếp ở Buổi 07.
 - **Yêu cầu:** Tạo từ điển `summary_by_station` ánh xạ mỗi `Station_ID` tới `{"temp_avg": ..., "moist_avg": ..., "ON_Samples": ...}` và in ra 3 trạm đầu tiên `S01`, `S02`, `S03`.
 - **Câu hỏi nhận xét:** Để sắp xếp 12 trạm theo `moist_avg` tăng dần từ `summary_by_station`, ta cần truyền tham số gì cho hàm `sorted()` ở Buổi 07?
 
@@ -168,4 +168,4 @@ def load_stations_db(stations_path, meas_path):
   - Nạp chính xác 12 trạm × 24 bản ghi vào `stations_db`: `3.0 đ`
   - Kiểm thử cả mã hợp lệ và `S99`: `1.0 đ`
   - Giải thích đúng ưu điểm của `Dictionary` so với `List`: `1.0 đ`
-- **Phân hóa mức độ:** *Cơ bản* (BT6.1–BT6.3) | *Khá* (BT6.4) | *Tốt* (BT6.5 hoàn chỉnh) | *Mở rộng* (đủ HW6.1–HW6.3).
+- **Phân hóa mức độ:** *Cơ bản* (BT_TL_6.1–BT_TL_6.3) | *Khá* (BT_TL_6.4) | *Tốt* (BT_TL_6.5 hoàn chỉnh) | *Mở rộng* (đủ BT_VN_6.1–BT_VN_6.3).

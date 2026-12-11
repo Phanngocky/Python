@@ -26,13 +26,13 @@ Sau buổi học, sinh viên có khả năng:
 
 ## 5. Nội dung bài tập thực hành tại lớp
 
-### Bài 1 (BT7.1) – Nạp độc lập và kiểm chứng dữ liệu đồng bộ của 12 trạm `[M1 – Nhận biết | 20 phút]`
-- **Bối cảnh kỹ thuật:** Kế thừa trực tiếp `stations_db` ở BT6.5, ta kiểm tra chuỗi 24 giờ của từng trạm trong tệp `measurements.csv` (vốn đang sắp xếp theo `(Timestamp, Station_ID)`).
+### BT_TL_7.1 – Nạp độc lập và kiểm chứng dữ liệu đồng bộ của 12 trạm `[M1 – Nhận biết | 20 phút]`
+- **Bối cảnh kỹ thuật:** Kế thừa trực tiếp `stations_db` ở BT_TL_6.5, ta kiểm tra chuỗi 24 giờ của từng trạm trong tệp `measurements.csv` (vốn đang sắp xếp theo `(Timestamp, Station_ID)`).
 - **Mục tiêu:** Nạp đầy đủ 12 trạm × 24 bản ghi và in bảng tổng quan giờ đầu (`00:00`) – giờ cuối (`23:00`) của mỗi trạm.
 - **Kiến thức và cú pháp sử dụng:** `csv.DictReader`, `Nested Dictionary`, `sorted(stations_db.keys())`.
 - **Dữ liệu đầu vào:** `stations.csv` và `measurements.csv`.
 - **Yêu cầu thực hiện:**
-  1. Tái sử dụng hàm `load_stations_db(stations_path, meas_path)` từ Buổi 06 (đặt trong cùng tệp hoặc import thành mô-đun dùng chung) để nạp độc lập `stations_db` cho 12 trạm, không viết lặp lại thao tác đọc tệp ở các bài BT7.2–BT7.5.
+  1. Tái sử dụng hàm `load_stations_db(stations_path, meas_path)` từ Buổi 06 (đặt trong cùng tệp hoặc import thành mô-đun dùng chung) để nạp độc lập `stations_db` cho 12 trạm, không viết lặp lại thao tác đọc tệp ở các bài BT_TL_7.2–BT_TL_7.5.
   2. Kiểm tra mọi trạm đều có đúng `24` bản ghi.
   3. In bảng 12 dòng: `Station_ID`, tọa độ `(X_m, Y_m)`, `Pump_ID`, độ ẩm đất lúc `00:00` và lúc `23:00`.
 - **Kết quả đầu ra & Kiểm thử:**
@@ -43,7 +43,7 @@ Sau buổi học, sinh viên có khả năng:
 
 > **Hàm / cú pháp gợi ý:** `csv.DictReader`, `Nested Dictionary`, `sorted()`, `f-string` căn cột
 
-### Bài 2 (BT7.2) – Lọc các bản ghi đất khô `<= 30%` và kiểm chứng quy tắc bật bơm `[M2 – Thực hiện | 25 phút]`
+### BT_TL_7.2 – Lọc các bản ghi đất khô `<= 30%` và kiểm chứng quy tắc bật bơm `[M2 – Thực hiện | 25 phút]`
 - **Bối cảnh kỹ thuật:** Cần rà soát tất cả các thời điểm đất khô trên toàn mạng lưới và xác minh mô hình điều khiển không bỏ sót lệnh `ON` nào.
 - **Mục tiêu:** Viết hàm lọc bằng Python thuần và dùng `all()` để kiểm chứng tính nhất quán điều khiển.
 - **Kiến thức và cú pháp sử dụng:** List comprehension, `set`, `all()`, `len()`.
@@ -60,11 +60,11 @@ Sau buổi học, sinh viên có khả năng:
 
 > **Hàm / cú pháp gợi ý:** List comprehension `[r for r in ... if ...]`, `set()`, `sorted()`, `all()`
 
-### Bài 3 (BT7.3) – Tìm kiếm và sắp xếp 12 trạm theo tiêu chí kỹ thuật `[M3 – Kết hợp | 30 phút]`
+### BT_TL_7.3 – Tìm kiếm và sắp xếp 12 trạm theo tiêu chí kỹ thuật `[M3 – Kết hợp | 30 phút]`
 - **Bối cảnh kỹ thuật:** Người vận hành cần xếp hạng ngay các trạm khô nhất và các trạm có số mẫu ghi nhận lệnh `ON` nhiều nhất để lên lịch kiểm tra.
 - **Mục tiêu:** Dùng `sorted(..., key=lambda ..., reverse=...)` để xếp hạng danh sách từ điển tổng hợp 12 trạm.
 - **Kiến thức và cú pháp sử dụng:** `sorted()`, `key=lambda`, `reverse=True`, cắt lát `[:3]`.
-- **Dữ liệu đầu vào:** `stations_db` từ BT7.1.
+- **Dữ liệu đầu vào:** `stations_db` từ BT_TL_7.1.
 - **Yêu cầu thực hiện:**
   1. Tạo danh sách tóm tắt 12 trạm gồm `Station_ID`, `Temp_Mean`, `Moist_Mean`, `ON_Samples`.
   2. Sắp xếp theo `Moist_Mean` tăng dần để tìm trạm khô nhất và ẩm nhất.
@@ -77,7 +77,7 @@ Sau buổi học, sinh viên có khả năng:
 
 > **Hàm / cú pháp gợi ý:** `sorted()`, `key=lambda x: x["Moist_Mean"]`, `reverse=True`, `[:3]`
 
-### Bài 4 (BT7.4) – Thống kê thông số điện máy bơm riêng từng trạm `[M4 – Phân tích | 35 phút]`
+### BT_TL_7.4 – Thống kê thông số điện máy bơm riêng từng trạm `[M4 – Phân tích | 35 phút]`
 - **Bối cảnh kỹ thuật:** Công suất tiêu thụ chỉ có ý nghĩa đánh giá tải máy bơm khi xét riêng các mẫu ghi nhận lệnh `ON` (`Pump_Command == "ON"`).
 - **Mục tiêu:** Viết hàm `station_pump_stats(records)` tính thống kê điện khi `ON` và xử lý an toàn trường hợp trạm có `0` mẫu `ON`.
 - **Kiến thức và cú pháp sử dụng:** `def`, lọc theo điều kiện, `sum()`, `max()`, kiểm tra `len(on_recs) == 0`.
@@ -110,7 +110,7 @@ Sau buổi học, sinh viên có khả năng:
 
 > **Hàm / cú pháp gợi ý:** `def`, list comprehension lọc `ON`, `sum`, `max`, kiểm tra `if not on_recs:`
 
-### Bài 5 (BT7.5) – Chương trình tổng hợp và xuất báo cáo 12 trạm bằng Python thuần `[M5 – Tích hợp | 40 phút]`
+### BT_TL_7.5 – Chương trình tổng hợp và xuất báo cáo 12 trạm bằng Python thuần `[M5 – Tích hợp | 40 phút]`
 - **Bối cảnh kỹ thuật:** Đóng gói toàn bộ quy trình xử lý bằng Python thuần thành một kịch bản chạy độc lập và xuất tệp CSV tổng hợp.
 - **Mục tiêu:** Tổ chức chương trình gồm các hàm rõ ràng, in thống kê toàn hệ thống và xuất tệp `pure_python_summary.csv`.
 - **Kiến thức và cú pháp sử dụng:** `csv.DictWriter`, `if __name__ == "__main__":`, hàm điều phối.
@@ -119,7 +119,7 @@ Sau buổi học, sinh viên có khả năng:
   1. Tính thống kê toàn hệ thống (`288` bản ghi, `61` `ON`, `227` `OFF`, nhiệt độ TB `27.51 °C`, độ ẩm đất TB `36.07%`).
   2. Ghép bảng tổng hợp 12 trạm đã sắp xếp theo `Moist_Mean` tăng dần.
   3. Xuất ra `pure_python_summary.csv` ở thư mục làm việc (đủ tiêu đề cột, `encoding="utf-8-sig"`, `newline=""`).
-  - *Mã khung gợi ý cho BT7.5:*
+  - *Mã khung gợi ý cho BT_TL_7.5:*
 
 ```python
 def export_summary_csv(summary_rows, out_path="pure_python_summary.csv"):
@@ -127,7 +127,7 @@ def export_summary_csv(summary_rows, out_path="pure_python_summary.csv"):
     pass
 ```
 - **Kết quả đầu ra & Kiểm thử:** Tệp `pure_python_summary.csv` có đúng 1 dòng tiêu đề + 12 dòng dữ liệu, mở kiểm tra không lỗi phông chữ.
-- **Câu hỏi nhận xét:** Qua BT7.5, hãy nêu 2 thao tác tốn nhiều vòng lặp nhất khi viết bằng Python thuần mà ta kỳ vọng các thư viện `NumPy`/`Pandas` sẽ rút gọn.
+- **Câu hỏi nhận xét:** Qua BT_TL_7.5, hãy nêu 2 thao tác tốn nhiều vòng lặp nhất khi viết bằng Python thuần mà ta kỳ vọng các thư viện `NumPy`/`Pandas` sẽ rút gọn.
 - **Bảng kiểm chất lượng thực hiện:** Tổ chức chương trình mô-đun sạch (2đ), số liệu toàn hệ thống và 12 trạm khớp đáp án (4đ), xuất CSV chuẩn không lỗi (2đ), nhận xét (2đ).
 
 > **Hàm / cú pháp gợi ý:** `csv.DictWriter`, `writeheader()`, `writerows()`, `if __name__ == "__main__":`
@@ -136,23 +136,23 @@ def export_summary_csv(summary_rows, out_path="pure_python_summary.csv"):
 
 ## 6. Bài tập về nhà (Tự nghiên cứu)
 
-### Bài tập về nhà 1 (HW7.1 – Bài A – Củng cố (bắt buộc)) – Truy vấn bản ghi theo trạm và khung giờ
+### BT_VN_7.1 (Bài A – Củng cố (bắt buộc)) – Truy vấn bản ghi theo trạm và khung giờ
 - **Mục tiêu:** Kết hợp lọc đa điều kiện trên chuỗi thời gian và mã trạm.
 - **Yêu cầu & Kiểm thử:** Viết `query_records(records, station_id, start_hour, end_hour)` tách giờ bằng `int(r["Timestamp"][11:13])`. Kiểm thử với `("S01", 8, 16)` (đúng `9` bản ghi) và trường hợp biên `("S01", 20, 10)` (`start > end` → `[]`).
 - **Câu hỏi nhận xét:** Vì sao cách cắt chuỗi `Timestamp[11:13]` chỉ an toàn khi mọi dòng đều tuân thủ đúng định dạng chuẩn `YYYY-MM-DD HH:MM:SS`?
 
 > **Hàm / cú pháp gợi ý:** Cắt chuỗi `ts[11:13]`, `int()`, list comprehension
 
-### Bài tập về nhà 2 (HW7.2 – Bài B – Mở rộng (khuyến khích) tùy chọn) – Tính chiều dài tuyến dây theo một cấu hình kết nối xác định (không phải tối ưu tổng quát)
+### BT_VN_7.2 (Bài B – Mở rộng (khuyến khích) tùy chọn) – Tính chiều dài tuyến dây theo một cấu hình kết nối xác định (không phải tối ưu tổng quát)
 - **Mục tiêu:** Vận dụng tọa độ `(X_m, Y_m)` từ `stations.csv` vào bài toán hình học lưới trạm.
 - **Yêu cầu & Kiểm thử:** Tính tổng chiều dài nối 3 hàng ngang (`S01->S04`, `S05->S08`, `S09->S12`) cộng 2 đoạn nối dọc (`S01->S05->S09`) bằng `math.hypot()`. Kết quả kiểm chứng: `3 × 30 + 2 × 10 = 110.00 m`.
 - **Câu hỏi nhận xét:** Nếu chỉ nối giữa 2 trạm đầu cuối `S01` và `S12` có các đường chéo `14.14 m`, chiều dài ngắn nhất sẽ nhỏ hơn hay lớn hơn `50 m`?
 
 > **Hàm / cú pháp gợi ý:** `import math`, `math.hypot(x2 - x1, y2 - y1)`, `for`
 
-### Bài tập về nhà 3 (HW7.3 – Bài C – Chuẩn bị buổi sau (bắt buộc) – Cầu nối sang Buổi 08) – Trải nghiệm phép nhân vectơ hóa với `NumPy`
+### BT_VN_7.3 (Bài C – Chuẩn bị buổi sau (bắt buộc) – Cầu nối sang Buổi 08) – Trải nghiệm phép nhân vectơ hóa với `NumPy`
 - **Mục tiêu:** Tạo cầu nối trực quan giữa vòng lặp Python thuần và phép toán mảng `NumPy`.
-- **Yêu cầu:** Cài đặt phép nhân 5 phần tử `u * i` bằng `numpy.array` và so sánh số dòng mã với vòng lặp `for` ở BT7.4.
+- **Yêu cầu:** Cài đặt phép nhân 5 phần tử `u * i` bằng `numpy.array` và so sánh số dòng mã với vòng lặp `for` ở BT_TL_7.4.
 - **Câu hỏi nhận xét:** Ngoài việc viết gọn hơn, vì sao `NumPy` xử lý nhanh hơn `list` Python khi số mẫu tăng lên hàng chục nghìn?
 
 > **Hàm / cú pháp gợi ý:** `import numpy as np`, `np.array([...])`, phép nhân `u * i`
@@ -168,4 +168,4 @@ def export_summary_csv(summary_rows, out_path="pure_python_summary.csv"):
   - Tính thống kê riêng từng trạm an toàn (xử lý `0` mẫu `ON`): `2.5 đ`
   - Xuất `pure_python_summary.csv` chuẩn và kiểm thử biên: `1.5 đ`
   - Trả lời chặt chẽ câu hỏi nhận xét: `1.0 đ`
-- **Phân hóa mức độ:** *Cơ bản* (BT7.1–BT7.2) | *Khá* (BT7.3) | *Tốt* (BT7.4–BT7.5) | *Mở rộng* (đủ HW7.1–HW7.3).
+- **Phân hóa mức độ:** *Cơ bản* (BT_TL_7.1–BT_TL_7.2) | *Khá* (BT_TL_7.3) | *Tốt* (BT_TL_7.4–BT_TL_7.5) | *Mở rộng* (đủ BT_VN_7.1–BT_VN_7.3).

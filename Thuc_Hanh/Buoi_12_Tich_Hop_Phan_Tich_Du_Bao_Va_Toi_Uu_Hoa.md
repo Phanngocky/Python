@@ -29,7 +29,7 @@ Sau buổi học, sinh viên có khả năng:
 
 ## 5. Nội dung bài tập thực hành tại lớp
 
-### Bài 1 (BT12.1) – Kết hợp dữ liệu nhiều nguồn (`merge`) và kiểm tra mã trạm không khớp `[M2 – Thực hiện | 25 phút]`
+### BT_TL_12.1 – Kết hợp dữ liệu nhiều nguồn (`merge`) và kiểm tra mã trạm không khớp `[M2 – Thực hiện | 25 phút]`
 - **Bối cảnh kỹ thuật:** Dữ liệu đo từ thực địa (`measurements_missing.csv`) cần được đối chiếu với danh mục trạm chuẩn (`stations.csv`) để bổ sung tọa độ `(X_m, Y_m)` và thông số máy bơm định mức, đồng thời phát hiện ngay mã trạm lạ (`S99`).
 - **Mục tiêu:** Dùng `pd.merge(..., how="outer", indicator=True)` để kiểm định khóa ghép `Station_ID` trước khi phân tích.
 - **Kiến thức và cú pháp sử dụng:** `pd.merge()`, `how="outer"`, `indicator=True`, `.value_counts()`.
@@ -46,7 +46,7 @@ Sau buổi học, sinh viên có khả năng:
 
 > **Hàm / cú pháp gợi ý:** `pd.merge(..., on="Station_ID", how="outer", indicator=True)`, `.value_counts()`
 
-### Bài 2 (BT12.2) – Phân tích tổng hợp 3 góc nhìn và kiểm tra tỷ số dòng `K_I` `[M3 – Kết hợp | 25 phút]`
+### BT_TL_12.2 – Phân tích tổng hợp 3 góc nhìn và kiểm tra tỷ số dòng `K_I` `[M3 – Kết hợp | 25 phút]`
 - **Bối cảnh kỹ thuật:** Một báo cáo vận hành hệ thống cần đồng thời trả lời: trạm nào khô nhất, khung giờ nào nóng nhất và tổng thể hệ thống tiêu thụ công suất tức thời ra sao.
 - **Mục tiêu:** Ghép `measurements.csv` với `stations.csv`, tính `Power_W` và `K_I` rồi tổng hợp đủ 3 góc nhìn.
 - **Kiến thức và cú pháp sử dụng:** `pd.merge()`, `pd.to_datetime()`, `.dt.hour`, `.groupby().agg()`.
@@ -62,7 +62,7 @@ Sau buổi học, sinh viên có khả năng:
 
 > **Hàm / cú pháp gợi ý:** `pd.merge()`, `pd.to_datetime()`, `.dt.hour`, `.groupby().agg()`
 
-### Bài 3 (BT12.3) – Làm mượt chuỗi thời gian bằng trung bình trượt (`Moving Average`) `[M3 – Kết hợp | 25 phút]`
+### BT_TL_12.3 – Làm mượt chuỗi thời gian bằng trung bình trượt (`Moving Average`) `[M3 – Kết hợp | 25 phút]`
 - **Bối cảnh kỹ thuật:** Dữ liệu cảm biến theo giờ có dao động nhỏ; trung bình trượt giúp quan sát xu hướng biến thiên mượt hơn.
 - **Mục tiêu:** Áp dụng `.rolling(window=3, min_periods=1).mean()` trên chuỗi 24 giờ của trạm `S01` và đối chiếu trực quan với dữ liệu gốc.
 - **Kiến thức và cú pháp sử dụng:** `.sort_values("Timestamp")`, `.rolling(window=3, min_periods=1).mean()`, `plt.plot()`.
@@ -78,7 +78,7 @@ Sau buổi học, sinh viên có khả năng:
 
 > **Hàm / cú pháp gợi ý:** `.sort_values("Timestamp")`, `.rolling(window=3, min_periods=1).mean()`, `plt.plot()`
 
-### Bài 4 (BT12.4) – Dự báo xu hướng bằng hồi quy tuyến tính đơn giản và đánh giá `MAE` `[M4 – Phân tích | 35 phút]`
+### BT_TL_12.4 – Dự báo xu hướng bằng hồi quy tuyến tính đơn giản và đánh giá `MAE` `[M4 – Phân tích | 35 phút]`
 - **Bối cảnh kỹ thuật:** Xây dựng mô hình hồi quy tuyến tính **minh họa** quy trình chia tập theo thời gian và đánh giá sai số bằng `MAE` (không phải mô hình dự báo vận hành đáng tin cậy cho chuỗi chu kỳ phi tuyến).
 - **Mục tiêu:** Chia tập huấn luyện/kiểm tra `18/6` theo đúng trình tự thời gian (không trộn ngẫu nhiên), khớp đường thẳng hồi quy `y_hat = a * t + b` và tính `MAE`.
 - **Kiến thức và cú pháp sử dụng:** `np.polyfit(t_train, y_train, 1)`, `np.mean(np.abs(y_test - y_pred))`, `plt.axvline(17.5)`.
@@ -95,7 +95,7 @@ Sau buổi học, sinh viên có khả năng:
 
 > **Hàm / cú pháp gợi ý:** `np.polyfit(t_train, y_train, 1)`, `np.mean(np.abs(y_test - y_pred))`, `plt.axvline(17.5)`
 
-### Bài 5 (BT12.5 – Sản phẩm tích hợp cuối học phần) – Chương trình phân tích hoàn chỉnh hệ thống 12 trạm `[M5 – Tích hợp | 40 phút]`
+### BT_TL_12.5 (Sản phẩm tích hợp cuối học phần) – Chương trình phân tích hoàn chỉnh hệ thống 12 trạm `[M5 – Tích hợp | 40 phút]`
 - **Bối cảnh kỹ thuật:** Đây là sản phẩm chứng minh sinh viên kết nối được toàn bộ kiến thức 12 buổi thành một công cụ phân tích dữ liệu kỹ thuật hoàn chỉnh.
 - **Mục tiêu:** Xây dựng tệp chương trình `final_pipeline.py` tổ chức thành các hàm rõ ràng, thực thi khép kín 6 bước từ tệp thô đến báo cáo và bảng điều khiển trực quan.
 - **Kiến thức và cú pháp sử dụng:** Tích hợp `def`, `pandas`, `numpy`, `matplotlib`, `with open`.
@@ -145,7 +145,7 @@ def export_reports(st_summary, audit_info):
 
 > **Hàm / cú pháp gợi ý:** `def`, `pandas`, `numpy`, `plt.subplots(2, 2)`, `plt.savefig(..., dpi=150)`, `.to_csv()`
 
-### Bài mở rộng (BT12.6 – Không bắt buộc, điểm cộng) – Thuật toán Dijkstra tìm đường đi ngắn nhất giữa hai trạm `[M5 – Mở rộng]`
+### BT_TL_12.6 (Mở rộng – Không bắt buộc, điểm cộng) – Thuật toán Dijkstra tìm đường đi ngắn nhất giữa hai trạm `[M5 – Mở rộng]`
 - **Bản chất kỹ thuật:** Thuật toán **Dijkstra** tìm **đường đi ngắn nhất giữa hai nút xác định** trên đồ thị có trọng số không âm (`Distance_m > 0`); đây **không phải** thuật toán bố trí vị trí trạm tối ưu hay bài toán đi qua tất cả 12 trạm.
 - **Yêu cầu & Kiểm thử:** Đọc `data/He_12_Tram/station_graph.csv` (21 cạnh **vô hướng** — khi xây dựng danh sách kề bắt buộc thêm cả hai chiều `u -> v` và `v -> u`), cài đặt `dijkstra(graph, start, end)` bằng `heapq`. Kiểm thử `S01 -> S12` → `S01 -> S06 -> S07 -> S12`, tổng chiều dài `38.28 m`; kiểm thử biên `S01 -> S01` → `0.00 m`.
 
@@ -156,19 +156,19 @@ def export_reports(st_summary, audit_info):
 
 ## 6. Bài tập về nhà (Chuẩn bị đồ án cuối kỳ)
 
-### Bài tập về nhà 1 (HW12.1 – Bài A – Củng cố / Phần bắt buộc cuối kỳ) – Hoàn thiện báo cáo kỹ thuật 1 trang
+### BT_VN_12.1 (Bài A – Củng cố / Phần bắt buộc cuối kỳ) – Hoàn thiện báo cáo kỹ thuật 1 trang
 - **Mục tiêu:** Rèn kỹ năng trình bày kết quả phân tích dữ liệu thành kết luận kỹ thuật ngắn gọn, có dẫn chứng số liệu.
 - **Yêu cầu:** Từ kết quả của `final_pipeline.py`, viết báo cáo nhận xét tối đa 1 trang gồm: tổng quan chất lượng dữ liệu, xếp hạng 3 trạm khô nhất, đánh giá tình trạng hoạt động máy bơm và danh sách `Sample_ID` bất thường cần kiểm tra.
 
 > **Hàm / cú pháp gợi ý:** Tích hợp `Pandas`, `NumPy`, `Matplotlib`, báo cáo kỹ thuật có dẫn chứng
 
-### Bài tập về nhà 2 (HW12.2 – Bài B – Mở rộng (khuyến khích)) – So sánh sai số dự báo `MAE` trên 3 trạm `S01`, `S06`, `S12`
+### BT_VN_12.2 (Bài B – Mở rộng (khuyến khích)) – So sánh sai số dự báo `MAE` trên 3 trạm `S01`, `S06`, `S12`
 - **Mục tiêu:** Thấy rõ độ nhạy của hồi quy tuyến tính trước đặc trưng dao động của từng trạm.
 - **Yêu cầu & Kiểm thử:** Gọi lại hàm `run_forecast_demo()` cho 3 trạm `S01`, `S06`, `S12`, lập bảng so sánh `MAE` và giải thích nguyên nhân chênh lệch.
 
 > **Hàm / cú pháp gợi ý:** Vòng lặp qua `["S01", "S06", "S12"]`, `run_forecast_demo()`, bảng so sánh `MAE`
 
-### Bài tập về nhà 3 (HW12.3 – Bài C – Hoàn thiện sản phẩm nộp LMS (bắt buộc)) – Đóng gói và kiểm thử toàn bộ mã nguồn đồ án
+### BT_VN_12.3 (Bài C – Hoàn thiện sản phẩm nộp LMS (bắt buộc)) – Đóng gói và kiểm thử toàn bộ mã nguồn đồ án
 - **Mục tiêu:** Bảo đảm sản phẩm cuối kỳ chạy lặp lại ổn định trên máy chấm của giảng viên.
 - **Yêu cầu:** Kiểm tra đường dẫn tương đối (`data/He_12_Tram/...`), chạy lại từ đầu (`Run All`), xác nhận không có lỗi cú pháp hay tệp tạm dư thừa trước khi nộp lên LMS.
 
@@ -186,4 +186,4 @@ def export_reports(st_summary, audit_info):
   - Biểu đồ `dashboard` tách trục đơn vị, rõ ràng, đúng mục đích: `2.0 đ`
   - Cấu trúc mã nguồn mô-đun (`final_pipeline.py`) chạy khép kín không lỗi: `1.5 đ`
   - Nhận xét kỹ thuật và giới hạn mô hình có căn cứ số liệu: `1.5 đ`
-- **Phân hóa mức độ:** *Cơ bản* (BT12.1–BT12.3) | *Khá* (BT12.4) | *Tốt* (BT12.5 chạy khép kín + báo cáo có căn cứ) | *Mở rộng* (BT12.6 Dijkstra + HW12.2).
+- **Phân hóa mức độ:** *Cơ bản* (BT_TL_12.1–BT_TL_12.3) | *Khá* (BT_TL_12.4) | *Tốt* (BT_TL_12.5 chạy khép kín + báo cáo có căn cứ) | *Mở rộng* (BT_TL_12.6 Dijkstra + BT_VN_12.2).

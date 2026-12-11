@@ -32,7 +32,7 @@ Sau buổi học, sinh viên có khả năng:
 
 ## 5. Nội dung bài tập thực hành tại lớp
 
-### Bài 1 (BT5.1) – Đọc tệp cấu hình trạm dạng văn bản TXT `[M1 – Nhận biết | 20 phút]`
+### BT_TL_5.1 – Đọc tệp cấu hình trạm dạng văn bản TXT `[M1 – Nhận biết | 20 phút]`
 - **Bối cảnh kỹ thuật:** Trước khi nạp tệp đo lường, hệ thống thường đọc tệp cấu hình văn bản có dòng chú thích bắt đầu bằng `#`.
 - **Mục tiêu:** Sử dụng `with open(..., "r", encoding="utf-8")` để đọc tệp văn bản, bỏ qua dòng trống và dòng chú thích.
 - **Kiến thức và cú pháp sử dụng:** `with open`, vòng lặp `for line in f`, `.strip()`, `.startswith("#")`, `.split(",")`.
@@ -67,7 +67,7 @@ Tổng số trạm hợp lệ đọc được: 3
 
 > **Hàm / cú pháp gợi ý:** `with open(..., encoding="utf-8")`, `.strip()`, `.startswith("#")`, `.split(",")`, `FileNotFoundError`
 
-### Bài 2 (BT5.2) – Đọc tệp `measurements.csv` và tính thống kê cơ bản `[M2 – Thực hiện | 25 phút]`
+### BT_TL_5.2 – Đọc tệp `measurements.csv` và tính thống kê cơ bản `[M2 – Thực hiện | 25 phút]`
 - **Bối cảnh kỹ thuật:** Kế thừa phép tính thống kê ở Buổi 03–04 nhưng nạp dữ liệu trực tiếp từ tệp CSV 288 bản ghi của cả 12 trạm.
 - **Mục tiêu:** Đọc tệp CSV bằng `csv.DictReader`, chuyển đúng kiểu số và tính các chỉ số tổng hợp toàn hệ thống.
 - **Kiến thức và cú pháp sử dụng:** `import csv`, `csv.DictReader`, `float()`, `sum()`, `min()`, `max()`.
@@ -84,7 +84,7 @@ Tổng số trạm hợp lệ đọc được: 3
 
 > **Hàm / cú pháp gợi ý:** `import csv`, `csv.DictReader`, `float()`, `sum()`, `min()`, `max()`
 
-### Bài 3 (BT5.3) – Đối chiếu danh sách 12 trạm giữa `stations.csv` và `measurements.csv` `[M3 – Kết hợp | 25 phút]`
+### BT_TL_5.3 – Đối chiếu danh sách 12 trạm giữa `stations.csv` và `measurements.csv` `[M3 – Kết hợp | 25 phút]`
 - **Bối cảnh kỹ thuật:** Trong hệ thống nhiều trạm, cần xác minh tính đầy đủ của dữ liệu (mỗi trạm phải đủ 24 mẫu trong 1 ngày và không có trạm lạ).
 - **Mục tiêu:** Đọc đồng thời hai tệp CSV, lấy danh mục mã trạm chuẩn từ `stations.csv` và kiểm đếm số mẫu của từng trạm trong `measurements.csv`.
 - **Kiến thức và cú pháp sử dụng:** `csv.DictReader`, `list`, vòng lặp `for`, định dạng cột.
@@ -101,7 +101,7 @@ Tổng số trạm hợp lệ đọc được: 3
 
 > **Hàm / cú pháp gợi ý:** `csv.DictReader`, `list`, vòng lặp `for`, định dạng cột `f-string`
 
-### Bài 4 (BT5.4) – Kiểm định 5 nhóm lỗi dữ liệu trên `measurements_missing.csv` `[M4 – Phân tích | 40 phút]`
+### BT_TL_5.4 – Kiểm định 5 nhóm lỗi dữ liệu trên `measurements_missing.csv` `[M4 – Phân tích | 40 phút]`
 - **Bối cảnh kỹ thuật:** Dữ liệu đo thực địa có thể phát sinh ô trống, chuỗi sai kiểu (`"ERR"`, `"N/A"`), số đo ngoài miền vật lý, sai mã trạm (`S99`) hoặc dấu hiệu bất đồng bộ giữa lệnh bơm và số đo điện.
 - **Mục tiêu:** Xây dựng quy trình rà soát và phân loại chính xác 5 nhóm lỗi trên `measurements_missing.csv` (288 dòng) mà không làm mất dấu `Sample_ID`.
 - **Kiến thức và cú pháp sử dụng:** `csv.DictReader`, `try – except ValueError`, `if – elif – else`, các danh sách lưu `Sample_ID`.
@@ -115,7 +115,7 @@ Tổng số trạm hợp lệ đọc được: 3
      - *Nhóm 4 – Ngoài miền vật lý* (`Temperature_C` ngoài `[-10, 60] °C` hoặc `SoilMoisture_pct` ngoài `[0, 100]%`).
      - *Nhóm 5 – Dấu hiệu bất đồng bộ lệnh–điện* (so với khoảng mô phỏng bình thường: `ON` phải có `11.4 <= U <= 12.6` và `1.20 <= I <= 1.80`; `OFF` phải có `U == 0` và `I == 0`).
   3. In số lượng và danh sách `Sample_ID` của từng nhóm lỗi.
-  - *Mã khung gợi ý cho BT5.4 – BT5.5 (sinh viên hoàn thiện phần `# TODO`):*
+  - *Mã khung gợi ý cho BT_TL_5.4 – BT_TL_5.5 (sinh viên hoàn thiện phần `# TODO`):*
 
 ```python
 import csv
@@ -139,11 +139,11 @@ def audit_measurements(meas_path, stations_path):
 
 > **Hàm / cú pháp gợi ý:** `csv.DictReader`, `try – except ValueError`, `if – elif – else`, danh sách lưu `Sample_ID`
 
-### Bài 5 (BT5.5) – Xuất tệp dữ liệu sạch và báo cáo kiểm định `[M5 – Tích hợp | 40 phút]`
+### BT_TL_5.5 – Xuất tệp dữ liệu sạch và báo cáo kiểm định `[M5 – Tích hợp | 40 phút]`
 - **Bối cảnh kỹ thuật:** Sau bước kiểm định, kỹ sư cần lưu bản sao sạch phục vụ tính toán tiếp theo và giữ lại biên bản lỗi để đối soát.
 - **Mục tiêu:** Ghi tệp CSV sạch (`clean_measurements.csv`) và tệp báo cáo văn bản (`audit_report.txt`), sau đó đọc kiểm chứng lại tệp đầu ra.
 - **Kiến thức và cú pháp sử dụng:** `csv.DictWriter`, `writeheader()`, `writerows()`, `with open(..., "w", encoding="utf-8")`.
-- **Dữ liệu đầu vào:** Kết quả phân loại từ BT5.4.
+- **Dữ liệu đầu vào:** Kết quả phân loại từ BT_TL_5.4.
 - **Yêu cầu thực hiện:**
   1. Ghi `266` dòng hoàn toàn sạch ra `clean_measurements.csv` (đủ 8 cột tiêu đề chuẩn).
   2. Ghi báo cáo kiểm định ra `audit_report.txt` gồm tổng số dòng đầu vào (`288`), số dòng sạch (`266`), số dòng và danh sách `Sample_ID` của từng nhóm lỗi.
@@ -159,23 +159,23 @@ def audit_measurements(meas_path, stations_path):
 
 ## 6. Bài tập về nhà (Tự nghiên cứu)
 
-### Bài tập về nhà 1 (HW5.1 – Bài A – Củng cố (bắt buộc)) – Ghi nối tiếp nhật ký cảnh báo (`append`)
+### BT_VN_5.1 (Bài A – Củng cố (bắt buộc)) – Ghi nối tiếp nhật ký cảnh báo (`append`)
 - **Mục tiêu:** Thực hành chế độ ghi nối tiếp `mode="a"` mà không xóa lịch sử cũ.
 - **Yêu cầu & Kiểm thử:** Lọc riêng một loại dấu hiệu cụ thể là `Pump_Command == "ON"` nhưng `Pump_Current_A == 0.0` (không phải nhật ký tổng hợp mọi lỗi điện) trong `measurements_missing.csv` (`Sample_ID = [16, 92]`) và ghi nối tiếp vào `pump_alerts.log`. Chạy chương trình 2 lần và xác nhận số dòng trong `pump_alerts.log` tăng gấp đôi.
 - **Câu hỏi nhận xét:** Khác biệt cốt lõi giữa `mode="w"` và `mode="a"` khi ghi nhật ký vận hành thiết bị là gì?
 
 > **Hàm / cú pháp gợi ý:** `open(..., "a", encoding="utf-8")`, `csv.DictReader`
 
-### Bài tập về nhà 2 (HW5.2 – Bài B – Mở rộng (khuyến khích)) – Kiểm chứng công thức quy đổi trên `adc_measurements.csv`
+### BT_VN_5.2 (Bài B – Mở rộng (khuyến khích)) – Kiểm chứng công thức quy đổi trên `adc_measurements.csv`
 - **Mục tiêu:** Áp dụng đọc CSV vào tệp riêng `adc_measurements.csv` (288 dòng) và kiểm tra tính nhất quán số học.
 - **Yêu cầu & Kiểm thử:** Đọc `adc_measurements.csv`, tính lại `v_calc = int(ADC_Value) / 4095 * 3.3`, tìm sai số lớn nhất `max(|v_calc - float(Sensor_Output_V)|)` và xác nhận nhỏ hơn `0.0002 V` (đồng thời kiểm tra toàn bộ `ADC_Value` nằm trong `[0, 4095]`).
 - **Câu hỏi nhận xét:** Vì sao tệp `adc_measurements.csv` phải tách riêng khỏi `measurements.csv` thay vì gộp chung điện áp cảm biến vào cột `Pump_Voltage_V`?
 
 > **Hàm / cú pháp gợi ý:** `csv.DictReader`, `int()`, `float()`, `abs()`, `max()`
 
-### Bài tập về nhà 3 (HW5.3 – Bài C – Chuẩn bị buổi sau (bắt buộc) – Cầu nối sang Buổi 06) – Phân tích hạn chế của nhiều `list` rời khi quản lý 12 trạm
+### BT_VN_5.3 (Bài C – Chuẩn bị buổi sau (bắt buộc) – Cầu nối sang Buổi 06) – Phân tích hạn chế của nhiều `list` rời khi quản lý 12 trạm
 - **Mục tiêu:** Tạo động lực sư phạm cho kiểu `Dictionary` ở Buổi 06.
-- **Yêu cầu:** Từ BT5.3, liệt kê ít nhất 2 rủi ro khi dùng 5 `list` rời (`station_ids`, `xs`, `ys`, `pump_ids`, `counts`) để lưu thông tin 12 trạm, và viết phác thảo cấu trúc cặp `khóa : giá trị` cho trạm `S01`.
+- **Yêu cầu:** Từ BT_TL_5.3, liệt kê ít nhất 2 rủi ro khi dùng 5 `list` rời (`station_ids`, `xs`, `ys`, `pump_ids`, `counts`) để lưu thông tin 12 trạm, và viết phác thảo cấu trúc cặp `khóa : giá trị` cho trạm `S01`.
 - **Câu hỏi nhận xét:** Nếu chỉ biết mã trạm `"S07"`, thao tác tra cứu trên `list` và trên `dict` khác nhau như thế nào?
 
 > **Hàm / cú pháp gợi ý:** Ánh xạ `Station_ID -> dict thông tin trạm` (chuẩn bị cho Buổi 06)
@@ -192,4 +192,4 @@ def audit_measurements(meas_path, stations_path):
   - Kết quả đếm và danh sách `Sample_ID` khớp đáp án chuẩn: `2.5 đ`
   - Tổ chức mã nguồn rõ ràng, không ghi đè tệp gốc: `1.0 đ`
   - Trả lời chặt chẽ câu hỏi nhận xét kỹ thuật: `1.0 đ`
-- **Phân hóa mức độ:** *Cơ bản* (BT5.1–BT5.3) | *Khá* (BT5.4 đủ 5 nhóm lỗi) | *Tốt* (BT5.5 kèm đọc kiểm chứng) | *Mở rộng* (đủ HW5.1–HW5.3).
+- **Phân hóa mức độ:** *Cơ bản* (BT_TL_5.1–BT_TL_5.3) | *Khá* (BT_TL_5.4 đủ 5 nhóm lỗi) | *Tốt* (BT_TL_5.5 kèm đọc kiểm chứng) | *Mở rộng* (đủ BT_VN_5.1–BT_VN_5.3).

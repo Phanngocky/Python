@@ -16,7 +16,7 @@ Sau buổi học, sinh viên có khả năng:
 ## 3. Kiến thức cần chuẩn bị
 | Đã học ở lý thuyết | Đã thực hành ở buổi trước | Mới dùng trong buổi này |
 | :--- | :--- | :--- |
-| Mảng `ndarray`, thuộc tính mảng, `reshape`, `indexing/slicing`, vectơ hóa, `axis=0/1` (Chương 9) | Đọc CSV 288 dòng, tính `P`, `K_I`, thử `np.array` (Buổi 07 & HW7.3) | Ma trận `(24, 12)`, tính toán không vòng lặp trên 288 mẫu, thống kê theo `axis` |
+| Mảng `ndarray`, thuộc tính mảng, `reshape`, `indexing/slicing`, vectơ hóa, `axis=0/1` (Chương 9) | Đọc CSV 288 dòng, tính `P`, `K_I`, thử `np.array` (Buổi 07 & BT_VN_7.3) | Ma trận `(24, 12)`, tính toán không vòng lặp trên 288 mẫu, thống kê theo `axis` |
 
 ## 4. Công cụ và dữ liệu sử dụng
 - **Thư viện:** `numpy` (kết hợp `csv` chuẩn để đọc dữ liệu).
@@ -26,7 +26,7 @@ Sau buổi học, sinh viên có khả năng:
 
 ## 5. Nội dung bài tập thực hành tại lớp
 
-### Bài 1 (BT8.1) – Khởi tạo mảng `ndarray` và kiểm tra cấu trúc `(24, 12)` `[M1 – Nhận biết | 20 phút]`
+### BT_TL_8.1 – Khởi tạo mảng `ndarray` và kiểm tra cấu trúc `(24, 12)` `[M1 – Nhận biết | 20 phút]`
 - **Bối cảnh kỹ thuật:** Khác với `list` Python lưu phần tử phân tán, `ndarray` lưu đồng nhất một kiểu dữ liệu số học giúp tính toán đồng loạt.
 - **Mục tiêu:** Đọc 4 cột số của `measurements.csv` vào 4 mảng `float64` (288 phần tử) và định hình lại thành ma trận `(24, 12)`.
 - **Kiến thức và cú pháp sử dụng:** `np.array(..., dtype=float)`, `.dtype`, `.ndim`, `.shape`, `.size`, `.nbytes`, `.reshape(24, 12)`.
@@ -43,11 +43,11 @@ Sau buổi học, sinh viên có khả năng:
 
 > **Hàm / cú pháp gợi ý:** `import numpy as np`, `np.array(..., dtype=float)`, `.dtype`, `.shape`, `.size`, `.reshape(24, 12)`
 
-### Bài 2 (BT8.2) – Truy cập chỉ số (`Indexing`) và cắt lát (`Slicing`) trên ma trận `(24, 12)` `[M2 – Thực hiện | 25 phút]`
+### BT_TL_8.2 – Truy cập chỉ số (`Indexing`) và cắt lát (`Slicing`) trên ma trận `(24, 12)` `[M2 – Thực hiện | 25 phút]`
 - **Bối cảnh kỹ thuật:** Khi dữ liệu đã nằm trong ma trận `(24 giờ × 12 trạm)`, việc lấy lát cắt theo trạm hoặc theo khung giờ chỉ cần một biểu thức chỉ số.
 - **Mục tiêu:** Thành thạo cắt lát 2 chiều theo hàng (giờ), theo cột (trạm) và theo khối con.
 - **Kiến thức và cú pháp sử dụng:** `arr[row, col]`, `arr[:, 0]`, `arr[12, :]`, `arr[6:18, 0:4]`.
-- **Dữ liệu đầu vào:** `temp_2d` và `moist_2d` kích thước `(24, 12)` từ BT8.1.
+- **Dữ liệu đầu vào:** `temp_2d` và `moist_2d` kích thước `(24, 12)` từ BT_TL_8.1.
 - **Yêu cầu thực hiện:**
   1. Trích xuất chuỗi 24 giờ độ ẩm đất của `S01` (cột `0`: `moist_2d[:, 0]`) và `S12` (cột `-1`).
   2. Trích xuất nhiệt độ cả 12 trạm lúc `12:00` (theo quy ước chỉ số: hàng `0` là `00:00`, hàng `12` là `12:00` → `temp_2d[12, :]`) và tính trung bình.
@@ -61,8 +61,8 @@ Sau buổi học, sinh viên có khả năng:
 
 > **Hàm / cú pháp gợi ý:** `arr[:, 0]`, `arr[12, :]`, `arr[6:18, 0:4]`, `.shape`, `.mean()`
 
-### Bài 3 (BT8.3) – Vectơ hóa quy đổi 288 mẫu ADC 12 bit sang điện áp cảm biến `[M2 – Thực hiện | 25 phút]`
-- **Bối cảnh kỹ thuật:** Kế thừa phép tính ADC ở Buổi 01 và HW5.2, nay quy đổi đồng loạt 288 mẫu trong tệp `adc_measurements.csv` bằng một dòng lệnh duy nhất.
+### BT_TL_8.3 – Vectơ hóa quy đổi 288 mẫu ADC 12 bit sang điện áp cảm biến `[M2 – Thực hiện | 25 phút]`
+- **Bối cảnh kỹ thuật:** Kế thừa phép tính ADC ở Buổi 01 và BT_VN_5.2, nay quy đổi đồng loạt 288 mẫu trong tệp `adc_measurements.csv` bằng một dòng lệnh duy nhất.
 - **Mục tiêu:** Thực hiện phép toán vectơ hóa không vòng lặp và kiểm chứng sai số tuyệt đối lớn nhất.
 - **Kiến thức và cú pháp sử dụng:** `adc / 4095.0 * 3.3`, `np.abs()`, `.max()`, `.min()`, `.mean()`, `.std()`.
 - **Dữ liệu đầu vào:** `data/He_12_Tram/adc_measurements.csv` (288 dòng).
@@ -78,7 +78,7 @@ Sau buổi học, sinh viên có khả năng:
 
 > **Hàm / cú pháp gợi ý:** Phép toán vectơ hóa `/`, `*`, `np.abs()`, `.min()`, `.max()`, `.mean()`, `.std()`
 
-### Bài 4 (BT8.4) – Tính toán vectơ hóa công suất `P = U × I` và tỷ số dòng `K_I` `[M3 – Kết hợp | 35 phút]`
+### BT_TL_8.4 – Tính toán vectơ hóa công suất `P = U × I` và tỷ số dòng `K_I` `[M3 – Kết hợp | 35 phút]`
 - **Bối cảnh kỹ thuật:** Tính toàn bộ đại lượng dẫn xuất điện và thống kê tổng quát trên cả 288 bản ghi.
 - **Mục tiêu:** Thực hiện nhân/chia từng phần tử trên mảng `volt`, `curr` và nắm rõ các hàm thống kê cơ bản (`mean`, `std`, `min`, `max`, `ptp`).
 - **Kiến thức và cú pháp sử dụng:** `volt * curr`, `curr / 1.5`, `np.mean`, `np.std`, `np.ptp`.
@@ -96,7 +96,7 @@ Sau buổi học, sinh viên có khả năng:
 
 > **Hàm / cú pháp gợi ý:** `volt * curr`, `curr / 1.5`, `np.mean`, `np.std`, `np.ptp`
 
-### Bài 5 (BT8.5) – Thống kê theo trục (`axis=0`, `axis=1`) trên ma trận `(24, 12)` `[M4 – Phân tích | 40 phút]`
+### BT_TL_8.5 – Thống kê theo trục (`axis=0`, `axis=1`) trên ma trận `(24, 12)` `[M4 – Phân tích | 40 phút]`
 - **Bối cảnh kỹ thuật:** Ma trận `(24 giờ × 12 trạm)` cho phép tính đồng thời thống kê theo từng trạm (`axis=0`, gom dọc 24 giờ) hoặc theo từng giờ (`axis=1`, gom ngang 12 trạm) chỉ bằng một lệnh.
 - **Mục tiêu:** Phân biệt chính xác `axis=0` và `axis=1`, kết hợp `np.argmin()` và `np.argmax()` để tìm trạm khô nhất và giờ nóng nhất.
 - **Kiến thức và cú pháp sử dụng:** `.mean(axis=0)`, `.mean(axis=1)`, `np.argmin()`, `np.argmax()`.
@@ -117,23 +117,23 @@ Sau buổi học, sinh viên có khả năng:
 
 ## 6. Bài tập về nhà (Tự nghiên cứu)
 
-### Bài tập về nhà 1 (HW8.1 – Bài A – Củng cố (bắt buộc)) – Đổi đơn vị nhiệt độ `°C` sang `K` và `°F`
+### BT_VN_8.1 (Bài A – Củng cố (bắt buộc)) – Đổi đơn vị nhiệt độ `°C` sang `K` và `°F`
 - **Mục tiêu:** Củng cố tính toán vectơ hóa và cơ chế `Broadcasting` giữa mảng và số vô hướng.
 - **Yêu cầu & Kiểm thử:** Tính `temp_k = temp + 273.15` và `temp_f = temp * 9 / 5 + 32`, in 5 mẫu đầu và giá trị trung bình của mỗi mảng (kiểm chứng `temp_k.mean() == temp.mean() + 273.15`).
 - **Câu hỏi nhận xét:** Vì sao ta không cần tạo một mảng 288 phần tử chứa toàn số `273.15` trước khi cộng với `temp`?
 
 > **Hàm / cú pháp gợi ý:** Broadcasting, phép toán `+`, `*`, `/`, cắt lát `[:5]`
 
-### Bài tập về nhà 2 (HW8.2 – Bài B – Mở rộng (khuyến khích)) – Chuẩn hóa Min-Max mảng độ ẩm đất về đoạn `[0, 1]`
+### BT_VN_8.2 (Bài B – Mở rộng (khuyến khích)) – Chuẩn hóa Min-Max mảng độ ẩm đất về đoạn `[0, 1]`
 - **Mục tiêu:** Áp dụng công thức tiền xử lý dữ liệu chuẩn hóa phổ biến trong phân tích kỹ thuật.
 - **Yêu cầu & Kiểm thử:** Tính `m_norm = (moist - moist.min()) / (moist.max() - moist.min())`, xác nhận `m_norm.min() == 0.0` và `m_norm.max() == 1.0`. Kiểm thử thêm trường hợp biên mảng hằng số (`max == min`) để tránh chia cho 0.
 - **Câu hỏi nhận xét:** Khi tất cả các mẫu đo bằng nhau (`max == min`), biểu thức chuẩn hóa Min-Max gặp vấn đề gì?
 
 > **Hàm / cú pháp gợi ý:** `.min()`, `.max()`, kiểm tra `if denom > 0:`
 
-### Bài tập về nhà 3 (HW8.3 – Bài C – Chuẩn bị buổi sau (bắt buộc) – Cầu nối sang Buổi 09) – Làm quen `Boolean Mask` đơn giản
+### BT_VN_8.3 (Bài C – Chuẩn bị buổi sau (bắt buộc) – Cầu nối sang Buổi 09) – Làm quen `Boolean Mask` đơn giản
 - **Mục tiêu:** Nhận diện mảng mặt nạ `bool` trước khi học lọc đa điều kiện ở Buổi 09.
-- **Yêu cầu:** Chạy `mask_on = curr > 0`, in `mask_on.dtype`, `np.sum(mask_on)` (`61`) và so sánh `power[mask_on].mean()` (`17.95 W`) với `power.mean()` ở BT8.4 (`3.80 W`).
+- **Yêu cầu:** Chạy `mask_on = curr > 0`, in `mask_on.dtype`, `np.sum(mask_on)` (`61`) và so sánh `power[mask_on].mean()` (`17.95 W`) với `power.mean()` ở BT_TL_8.4 (`3.80 W`).
 - **Câu hỏi nhận xét:** Sự chênh lệch giữa hai giá trị trung bình này giải thích rõ điều gì về cách lọc dữ liệu trước khi thống kê?
 
 > **Hàm / cú pháp gợi ý:** `mask = curr > 0`, `np.sum(mask)`, chỉ mục logic `power[mask]`
@@ -149,4 +149,4 @@ Sau buổi học, sinh viên có khả năng:
   - Vectơ hóa hoàn toàn (không lạm dụng vòng lặp `for`): `3.0 đ`
   - Dùng đúng `axis=0/1`, `argmin/argmax` khớp số liệu đối chiếu: `2.0 đ`
   - Trả lời đúng các câu hỏi nhận xét: `1.0 đ`
-- **Phân hóa mức độ:** *Cơ bản* (BT8.1–BT8.2) | *Khá* (BT8.3–BT8.4) | *Tốt* (BT8.5) | *Mở rộng* (đủ HW8.1–HW8.3).
+- **Phân hóa mức độ:** *Cơ bản* (BT_TL_8.1–BT_TL_8.2) | *Khá* (BT_TL_8.3–BT_TL_8.4) | *Tốt* (BT_TL_8.5) | *Mở rộng* (đủ BT_VN_8.1–BT_VN_8.3).

@@ -26,8 +26,8 @@ Sau buổi học, sinh viên có khả năng:
 
 ## 5. Nội dung bài tập thực hành tại lớp
 
-### Bài 1 (BT4.1) – Hàm chuyển đổi ADC 12 bit sang điện áp cảm biến `[M1 – Nhận biết | 20 phút]`
-- **Bối cảnh kỹ thuật:** Kế thừa BT1.2 và BT2.2, ta đóng gói phép quy đổi ADC thành hàm tái sử dụng cho nhiều cảm biến có độ phân giải hoặc `V_ref` khác nhau.
+### BT_TL_4.1 – Hàm chuyển đổi ADC 12 bit sang điện áp cảm biến `[M1 – Nhận biết | 20 phút]`
+- **Bối cảnh kỹ thuật:** Kế thừa BT_TL_1.2 và BT_TL_2.2, ta đóng gói phép quy đổi ADC thành hàm tái sử dụng cho nhiều cảm biến có độ phân giải hoặc `V_ref` khác nhau.
 - **Mục tiêu:** Viết hàm có tham số mặc định và trả về `None` khi đầu vào sai miền.
 - **Kiến thức và cú pháp sử dụng:** `def`, tham số mặc định, `return`, `None`, `round()`.
 - **Dữ liệu đầu vào:** `adc_value` (`int`), `v_ref=3.3` (`float`, `V`), `bits=12` (`int`).
@@ -44,7 +44,7 @@ Sau buổi học, sinh viên có khả năng:
 
 > **Hàm / cú pháp gợi ý:** `def`, tham số mặc định `v_ref=3.3, bits=12`, `return`, `None`, `round`
 
-### Bài 2 (BT4.2) – Hàm tính công suất tức thời và tỷ số dòng điện máy bơm `[M2 – Thực hiện | 25 phút]`
+### BT_TL_4.2 – Hàm tính công suất tức thời và tỷ số dòng điện máy bơm `[M2 – Thực hiện | 25 phút]`
 - **Bối cảnh kỹ thuật:** Đóng gói phép tính `P = U × I` và `K_I = I / I_rated` (với giả định `rated_current=1.5 A`) thành hàm trả về đồng thời hai giá trị.
 - **Mục tiêu:** Thành thạo trả về `tuple` và giải nén kết quả khi gọi hàm.
 - **Kiến thức và cú pháp sử dụng:** `def`, `return (power_w, k_i)`, giải nén `p, ki = pump_power(...)`.
@@ -62,7 +62,7 @@ Sau buổi học, sinh viên có khả năng:
 
 > **Hàm / cú pháp gợi ý:** `def`, `return (p, k_i)`, giải nén `p, ki = ...`, `round`
 
-### Bài 3 (BT4.3) – Cặp hàm phân loại độ ẩm đất và cập nhật lệnh vùng trễ `[M3 – Kết hợp | 30 phút]`
+### BT_TL_4.3 – Cặp hàm phân loại độ ẩm đất và cập nhật lệnh vùng trễ `[M3 – Kết hợp | 30 phút]`
 - **Bối cảnh kỹ thuật:** Tách logic phân loại độ ẩm đất và logic cập nhật trạng thái máy bơm thành hai hàm ngắn gọn, dễ kiểm thử độc lập.
 - **Mục tiêu:** Thiết kế 2 hàm `classify_soil_moisture(m)` và `next_pump_command(m, prev_cmd)` tuân thủ chặt quy tắc khởi tạo và vùng trễ `30% / 40%`.
 - **Kiến thức và cú pháp sử dụng:** `def`, `if – elif – else`, `return`.
@@ -79,7 +79,7 @@ Sau buổi học, sinh viên có khả năng:
 
 > **Hàm / cú pháp gợi ý:** `def`, tham số mặc định `prev_cmd=None`, `if – elif – else`, `return`
 
-### Bài 4 (BT4.4) – Hàm thống kê an toàn `compute_stats(values)` `[M3 – Kết hợp | 30 phút]`
+### BT_TL_4.4 – Hàm thống kê an toàn `compute_stats(values)` `[M3 – Kết hợp | 30 phút]`
 - **Bối cảnh kỹ thuật:** Mọi buổi sau đều cần tính nhanh `count, mean, min, max` cho nhiều danh sách số đo khác nhau mà không lo lỗi chia cho 0 khi danh sách rỗng.
 - **Mục tiêu:** Viết hàm `compute_stats(values)` trả về `(count, mean_val, min_val, max_val)` an toàn với danh sách rỗng.
 - **Kiến thức và cú pháp sử dụng:** `def`, `len()`, `sum()`, `min()`, `max()`, `return`.
@@ -96,8 +96,8 @@ Sau buổi học, sinh viên có khả năng:
 
 > **Hàm / cú pháp gợi ý:** `def`, `if not values:`, `len`, `sum`, `min`, `max`, `return`
 
-### Bài 5 (BT4.5) – Hàm điều phối tích hợp phân tích 6 giờ đo của một trạm `[M5 – Tích hợp | 45 phút]`
-- **Bối cảnh kỹ thuật:** Ghép nối các hàm BT4.2, BT4.3 và BT4.4 thành một chương trình hoàn chỉnh phân tích dữ liệu 6 giờ đo của trạm `S01`.
+### BT_TL_4.5 – Hàm điều phối tích hợp phân tích 6 giờ đo của một trạm `[M5 – Tích hợp | 45 phút]`
+- **Bối cảnh kỹ thuật:** Ghép nối các hàm BT_TL_4.2, BT_TL_4.3 và BT_TL_4.4 thành một chương trình hoàn chỉnh phân tích dữ liệu 6 giờ đo của trạm `S01`.
 - **Mục tiêu:** Rèn tư duy tổ chức chương trình mô-đun (hàm gọi hàm, không viết lặp lại logic đã có).
 - **Kiến thức và cú pháp sử dụng:** Hàm gọi hàm, `zip()`, `f-string`.
 - **Dữ liệu đầu vào:**
@@ -137,21 +137,21 @@ currents = [0.0, 1.50, 1.54, 1.48, 0.0, 0.0]
 
 ## 6. Bài tập về nhà (Tự nghiên cứu)
 
-### Bài tập về nhà 1 (HW4.1 – Bài A – Củng cố (bắt buộc)) – Hàm kiểm tra tính đồng bộ 3 lớp `check_pump_consistency`
-- **Mục tiêu:** Đóng gói logic BT2.5 thành hàm trả về mã trạng thái chuẩn.
+### BT_VN_4.1 (Bài A – Củng cố (bắt buộc)) – Hàm kiểm tra tính đồng bộ 3 lớp `check_pump_consistency`
+- **Mục tiêu:** Đóng gói logic BT_TL_2.5 thành hàm trả về mã trạng thái chuẩn.
 - **Yêu cầu & Kiểm thử:** Viết `check_pump_consistency(cmd, u, i)` trả về `"OK"` hoặc chuỗi mô tả dấu hiệu bất thường cụ thể. Kiểm thử ít nhất 5 trường hợp (`ON` chuẩn, `ON` mất dòng, `ON` sụt áp, `OFF` chuẩn, `OFF` có điện).
 - **Câu hỏi nhận xét:** Vì sao hàm trả về mã trạng thái ngắn gọn giúp dễ đếm thống kê trên hàng trăm dòng ở Buổi 05?
 
 > **Hàm / cú pháp gợi ý:** `def`, `if – elif – else`, `return`
 
-### Bài tập về nhà 2 (HW4.2 – Bài B – Mở rộng (khuyến khích)) – Hàm phân tách an toàn một dòng CSV `parse_record(line)`
+### BT_VN_4.2 (Bài B – Mở rộng (khuyến khích)) – Hàm phân tách an toàn một dòng CSV `parse_record(line)`
 - **Mục tiêu:** Chuẩn bị trực tiếp hàm phân tách chuỗi cho Buổi 05 (Đọc tệp CSV).
 - **Yêu cầu & Kiểm thử:** Nhận chuỗi `"1,2026-01-01 00:00:00,S01,25.50,36.00,OFF,0.00,0.00"`, tách và ép kiểu thành `tuple` 8 phần tử; nếu thiếu cột hoặc có chữ `"ERR"` thì bắt `ValueError` và trả về `None`.
 - **Câu hỏi nhận xét:** Điều gì xảy ra nếu không có `try – except ValueError` khi dòng CSV chứa ô trống `""` hoặc `"ERR"`?
 
 > **Hàm / cú pháp gợi ý:** `.strip().split(",")`, `len()`, `try – except ValueError`
 
-### Bài tập về nhà 3 (HW4.3 – Bài C – Chuẩn bị buổi sau (bắt buộc) – Cầu nối sang Buổi 05) – Hàm định dạng báo cáo nhiều dòng sẵn sàng ghi tệp
+### BT_VN_4.3 (Bài C – Chuẩn bị buổi sau (bắt buộc) – Cầu nối sang Buổi 05) – Hàm định dạng báo cáo nhiều dòng sẵn sàng ghi tệp
 - **Mục tiêu:** Tách phần tạo nội dung văn bản báo cáo để ở Buổi 05 chỉ việc truyền vào `f.write(...)`.
 - **Yêu cầu:** Viết `format_station_report(station_id, temp_stats, moist_stats)` trả về chuỗi nhiều dòng dùng `
 ` và in kiểm tra ra màn hình.
@@ -168,7 +168,7 @@ currents = [0.0, 1.50, 1.54, 1.48, 0.0, 0.0]
 - **Rubric chấm điểm tham khảo Buổi 04 (thang 10 điểm):**
   - Thiết kế chữ ký hàm, tham số mặc định và `return` đúng chuẩn: `3.0 đ`
   - Xử lý an toàn đầu vào sai miền / danh sách rỗng: `2.0 đ`
-  - Tích hợp hàm gọi hàm chính xác ở BT4.5: `3.0 đ`
+  - Tích hợp hàm gọi hàm chính xác ở BT_TL_4.5: `3.0 đ`
   - Kiểm thử đủ các trường hợp biên: `1.0 đ`
   - Giải thích đúng giá trị của mô-đun hóa: `1.0 đ`
-- **Phân hóa mức độ:** *Cơ bản* (BT4.1–BT4.2) | *Khá* (BT4.3–BT4.4) | *Tốt* (BT4.5 hoàn chỉnh) | *Mở rộng* (đủ HW4.1–HW4.3).
+- **Phân hóa mức độ:** *Cơ bản* (BT_TL_4.1–BT_TL_4.2) | *Khá* (BT_TL_4.3–BT_TL_4.4) | *Tốt* (BT_TL_4.5 hoàn chỉnh) | *Mở rộng* (đủ BT_VN_4.1–BT_VN_4.3).

@@ -23,13 +23,13 @@ Sau buổi học, sinh viên có khả năng:
 ## 4. Công cụ và dữ liệu sử dụng
 - **Công cụ:** Python 3.x (VS Code hoặc Google Colab).
 - **Dữ liệu:** Nhập từ bàn phím hoặc khởi tạo sẵn dạng `list` trong chương trình theo đúng tên trường và đơn vị của hệ thống 12 trạm.
-- **Lưu ý mô hình:** Mô phỏng điều khiển trên danh sách mẫu theo giờ ở BT3.4 là **mô hình rời rạc đơn giản hóa phục vụ học tập**.
+- **Lưu ý mô hình:** Mô phỏng điều khiển trên danh sách mẫu theo giờ ở BT_TL_3.4 là **mô hình rời rạc đơn giản hóa phục vụ học tập**.
 
 ---
 
 ## 5. Nội dung bài tập thực hành tại lớp
 
-### Bài 1 (BT3.1) – Chuẩn hóa danh sách mã trạm cảm biến `[M1 – Nhận biết | 25 phút]`
+### BT_TL_3.1 – Chuẩn hóa danh sách mã trạm cảm biến `[M1 – Nhận biết | 25 phút]`
 - **Bối cảnh kỹ thuật:** Khi nhập liệu thủ công hoặc đọc chuỗi thô từ thiết bị, mã trạm thường bị dư khoảng trắng hoặc lẫn chữ thường (`" s01 "`).
 - **Mục tiêu:** Dùng vòng lặp `for` đọc `n` mã trạm, chuẩn hóa bằng `.strip().upper()` và lưu vào `list`.
 - **Kiến thức và cú pháp sử dụng:** `for`, `range()`, `.strip()`, `.upper()`, `list.append()`.
@@ -55,7 +55,7 @@ Danh sách mã trạm đã chuẩn hóa: ['S01', 'S05', 'S12']
 
 > **Hàm / cú pháp gợi ý:** `for`, `range`, `.strip()`, `.upper()`, `list.append()`
 
-### Bài 2 (BT3.2) – Tách thành phần từ chuỗi bản ghi đo của một trạm `[M2 – Thực hiện | 25 phút]`
+### BT_TL_3.2 – Tách thành phần từ chuỗi bản ghi đo của một trạm `[M2 – Thực hiện | 25 phút]`
 - **Bối cảnh kỹ thuật:** Bản ghi đo truyền từ trạm được biểu diễn dưới dạng chuỗi 7 trường phân tách bằng dấu phẩy (đây là định dạng bản ghi giản lược dùng riêng cho bài tập thao tác chuỗi, không phải cấu trúc CSV chuẩn 8 cột của hệ thống).
 - **Mục tiêu:** Tách chuỗi bản ghi thành 7 trường, ép đúng kiểu dữ liệu và tính công suất tức thời `P = U × I`.
 - **Kiến thức và cú pháp sử dụng:** `.split(",")`, `.strip()`, `len()`, `float()`.
@@ -81,8 +81,8 @@ Nhiệt độ: 28.50 °C | Độ ẩm đất: 29.20 %
 
 > **Hàm / cú pháp gợi ý:** `.split(",")`, `.strip()`, `len()`, `float()`, `f-string`
 
-### Bài 3 (BT3.3) – Lưu và thống kê danh sách điện áp, dòng điện máy bơm `[M3 – Kết hợp | 30 phút]`
-- **Bối cảnh kỹ thuật:** Kế thừa BT1.3 và BT2.3, ta cần thống kê nhiều mẫu điện áp và dòng điện liên tiếp của một máy bơm khi có lệnh `ON`.
+### BT_TL_3.3 – Lưu và thống kê danh sách điện áp, dòng điện máy bơm `[M3 – Kết hợp | 30 phút]`
+- **Bối cảnh kỹ thuật:** Kế thừa BT_TL_1.3 và BT_TL_2.3, ta cần thống kê nhiều mẫu điện áp và dòng điện liên tiếp của một máy bơm khi có lệnh `ON`.
 - **Mục tiêu:** Lưu chuỗi số đo vào `list`, tạo danh sách công suất `powers`, tính `mean/min/max` và đếm mẫu ngoài khoảng mô phỏng bình thường (`11.4–12.6 V`, `1.20–1.80 A`).
 - **Kiến thức và cú pháp sử dụng:** `list`, `for`, `range(len(...))`, `sum()`, `min()`, `max()`.
 - **Dữ liệu đầu vào:** `n` cặp `(Pump_Voltage_V, Pump_Current_A)` (`float`, `>= 0`).
@@ -98,8 +98,8 @@ Nhiệt độ: 28.50 °C | Độ ẩm đất: 29.20 %
 
 > **Hàm / cú pháp gợi ý:** `list`, `append`, `for`, `range(len(...))`, `sum`, `min`, `max`
 
-### Bài 4 (BT3.4) – Duyệt chuỗi độ ẩm đất theo giờ mô phỏng điều khiển vùng trễ `[M4 – Phân tích | 35 phút]`
-- **Bối cảnh kỹ thuật:** Kế thừa BT2.4 và HW2.3, ta áp dụng quy tắc khởi tạo và vùng trễ `30% / 40%` trên chuỗi 8 giờ liên tiếp của trạm `S01` (mô hình rời rạc đơn giản hóa).
+### BT_TL_3.4 – Duyệt chuỗi độ ẩm đất theo giờ mô phỏng điều khiển vùng trễ `[M4 – Phân tích | 35 phút]`
+- **Bối cảnh kỹ thuật:** Kế thừa BT_TL_2.4 và BT_VN_2.3, ta áp dụng quy tắc khởi tạo và vùng trễ `30% / 40%` trên chuỗi 8 giờ liên tiếp của trạm `S01` (mô hình rời rạc đơn giản hóa).
 - **Mục tiêu:** Dùng vòng lặp cập nhật biến trạng thái `cmd` xuyên suốt chuỗi mẫu và đếm tổng số mẫu ghi nhận lệnh `ON`.
 - **Kiến thức và cú pháp sử dụng:** `enumerate()`, `for`, `if – elif – else`, biến trạng thái `cmd`.
 - **Dữ liệu đầu vào:** `moistures = [36.0, 34.2, 31.8, 29.4, 33.8, 38.5, 41.2, 37.9]` (`%`).
@@ -115,7 +115,7 @@ Nhiệt độ: 28.50 °C | Độ ẩm đất: 29.20 %
 
 > **Hàm / cú pháp gợi ý:** `enumerate`, `for`, `if – elif – else`, biến trạng thái `cmd`
 
-### Bài 5 (BT3.5) – Phân loại mã trạm hợp lệ, trùng lặp và không hợp lệ `[M4 – Phân tích | 35 phút]`
+### BT_TL_3.5 – Phân loại mã trạm hợp lệ, trùng lặp và không hợp lệ `[M4 – Phân tích | 35 phút]`
 - **Bối cảnh kỹ thuật:** Dữ liệu thu nhận từ mạng cảm biến có thể chứa mã trùng hoặc mã lạ không thuộc hệ thống `S01`–`S12`.
 - **Mục tiêu:** Dùng vòng lặp và toán tử thành viên `in / not in` tách danh sách đầu vào thành 3 nhóm rạch ròi.
 - **Kiến thức và cú pháp sử dụng:** `for`, `in`, `not in`, `f"S{i:02d}"`, `list.append()`.
@@ -136,21 +136,21 @@ Nhiệt độ: 28.50 °C | Độ ẩm đất: 29.20 %
 
 ## 6. Bài tập về nhà (Tự nghiên cứu)
 
-### Bài tập về nhà 1 (HW3.1 – Bài A – Củng cố (bắt buộc)) – Nhập kiểm chứng `ADC_Value` bằng vòng lặp `while`
+### BT_VN_3.1 (Bài A – Củng cố (bắt buộc)) – Nhập kiểm chứng `ADC_Value` bằng vòng lặp `while`
 - **Mục tiêu:** Thành thạo vòng lặp không biết trước số lần lặp để xác thực dữ liệu nhập.
 - **Yêu cầu & Kiểm thử:** Dùng `while` yêu cầu nhập lại nếu `ADC_Value` ngoài `[0, 4095]`; khi hợp lệ thì tính và in `Sensor_Output_V = ADC_Value / 4095 * 3.3`. Kiểm thử nhập sai `-5`, `5000` rồi nhập đúng `2048`.
 - **Câu hỏi nhận xét:** Vì sao bài toán yêu cầu nhập lại cho đến khi đúng phù hợp với `while` hơn là `for`?
 
 > **Hàm / cú pháp gợi ý:** `while True`, `int`, `if`, `break`
 
-### Bài tập về nhà 2 (HW3.2 – Bài B – Mở rộng (khuyến khích)) – Lọc và thống kê mẫu nhiệt độ hợp lệ
+### BT_VN_3.2 (Bài B – Mở rộng (khuyến khích)) – Lọc và thống kê mẫu nhiệt độ hợp lệ
 - **Mục tiêu:** Tách mẫu ngoài miền vật lý trước khi tính thống kê để tránh làm méo giá trị trung bình.
 - **Yêu cầu & Kiểm thử:** Với `temps = [25.4, 26.8, 99.5, 28.1, -15.0, 29.3, 30.2, 27.6]`, lọc các mẫu trong `[-10.0, 60.0] °C` sang danh sách mới (kết quả: `6` mẫu hợp lệ, `TB = 27.90 °C`, `Min = 25.40 °C`, `Max = 30.20 °C`; xử lý an toàn nếu không có mẫu nào hợp lệ).
 - **Câu hỏi nhận xét:** So sánh `TB` trước lọc (`32.74 °C`) và sau lọc (`27.90 °C`) để thấy mức độ sai lệch chỉ từ 2 mẫu lỗi cảm biến.
 
 > **Hàm / cú pháp gợi ý:** `for`, `if`, `append`, `sum`, `min`, `max`, `len`
 
-### Bài tập về nhà 3 (HW3.3 – Bài C – Chuẩn bị buổi sau (bắt buộc) – Cầu nối sang Buổi 04) – Nhận diện khối mã lặp để đóng gói thành hàm
+### BT_VN_3.3 (Bài C – Chuẩn bị buổi sau (bắt buộc) – Cầu nối sang Buổi 04) – Nhận diện khối mã lặp để đóng gói thành hàm
 - **Mục tiêu:** Chuẩn bị tư duy mô-đun hóa trước khi học `def` ở Buổi 04.
 - **Yêu cầu:** Viết đoạn mã tính `P = U * I` và đếm mẫu ngoài khoảng mô phỏng cho 2 danh sách đo riêng biệt của `S01` và `S02`, sau đó chỉ ra đoạn mã nào đang phải sao chép giống hệt nhau.
 - **Câu hỏi nhận xét:** Nếu phải làm thao tác đó cho cả 12 trạm, việc đóng gói thành một hàm `def` mang lại những lợi ích gì?
@@ -168,4 +168,4 @@ Nhiệt độ: 28.50 °C | Độ ẩm đất: 29.20 %
   - Mô phỏng đúng vùng trễ và phân loại chính xác 3 nhóm mã trạm: `3.0 đ`
   - Kiểm thử đủ biên/rỗng/lỗi định dạng: `1.0 đ`
   - Trình bày và trả lời câu hỏi nhận xét: `1.0 đ`
-- **Phân hóa mức độ:** *Cơ bản* (BT3.1–BT3.2) | *Khá* (BT3.3) | *Tốt* (BT3.4–BT3.5) | *Mở rộng* (đủ HW3.1–HW3.3).
+- **Phân hóa mức độ:** *Cơ bản* (BT_TL_3.1–BT_TL_3.2) | *Khá* (BT_TL_3.3) | *Tốt* (BT_TL_3.4–BT_TL_3.5) | *Mở rộng* (đủ BT_VN_3.1–BT_VN_3.3).

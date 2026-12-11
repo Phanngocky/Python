@@ -33,7 +33,7 @@ Sau buổi học, sinh viên có khả năng:
 
 ## 5. Nội dung bài tập thực hành tại lớp
 
-### Bài 1 (BT1.1) – Khai báo và hiển thị thông tin một trạm và máy bơm `[M1 – Nhận biết | 20 phút]`
+### BT_TL_1.1 – Khai báo và hiển thị thông tin một trạm và máy bơm `[M1 – Nhận biết | 20 phút]`
 - **Bối cảnh kỹ thuật:** Mỗi trạm trong mạng lưới gồm mã trạm, tọa độ đặt trạm và 1 máy bơm DC 12 V riêng có thông số cấu hình cố định.
 - **Mục tiêu:** Nhập, lưu trữ đúng kiểu dữ liệu và xuất bảng thông tin cấu hình của 1 trạm kèm công suất định mức lý thuyết.
 - **Kiến thức và cú pháp sử dụng:** `input()`, `float()`, `print()`, `f-string (:.2f)`, phép nhân `*`.
@@ -64,7 +64,7 @@ Công suất định mức lý thuyết: 18.00 W
 
 > **Hàm / cú pháp gợi ý:** `input()`, `float()`, `print()`, `f-string (:.2f)`, toán tử `*`
 
-### Bài 2 (BT1.2) – Chuyển đổi giá trị ADC 12 bit sang điện áp ngõ ra cảm biến `[M2 – Thực hiện | 25 phút]`
+### BT_TL_1.2 – Chuyển đổi giá trị ADC 12 bit sang điện áp ngõ ra cảm biến `[M2 – Thực hiện | 25 phút]`
 - **Bối cảnh kỹ thuật:** Khối cảm biến độ ẩm đất xuất tín hiệu tương tự vào bộ ADC 12 bit (`0–4095`, `V_ref = 3.3 V`). Cần phân biệt rõ ba đại lượng khác bản chất, không dùng thay thế nhau: mã số `ADC_Value` (`0–4095`), điện áp tín hiệu cảm biến `Sensor_Output_V` (`0–3.3 V`) và điện áp nguồn cấp máy bơm `Pump_Voltage_V` (`0 V` hoặc xấp xỉ `12 V`).
 - **Mục tiêu:** Áp dụng công thức quy đổi ADC 12 bit sang điện áp ngõ ra cảm biến bằng biểu thức số học Python.
 - **Kiến thức và cú pháp sử dụng:** `input()`, `int()`, phép toán `/`, `*`, `f-string (:.4f)`.
@@ -88,7 +88,7 @@ ADC_Value = 2048 -> Sensor_Output_V = 1.6504 V
 
 > **Hàm / cú pháp gợi ý:** `input()`, `int()`, hằng số `V_REF = 3.3`, toán tử `/`, `*`, `f-string (:.4f)`
 
-### Bài 3 (BT1.3) – Tính công suất tức thời và tỷ số dòng điện của máy bơm DC `[M2 – Thực hiện | 30 phút]`
+### BT_TL_1.3 – Tính công suất tức thời và tỷ số dòng điện của máy bơm DC `[M2 – Thực hiện | 30 phút]`
 - **Bối cảnh kỹ thuật:** Khối giám sát điện đo điện áp `Pump_Voltage_V` (`V`) và dòng điện `Pump_Current_A` (`A`) ngay tại đầu vào máy bơm DC 12 V (sau khối đóng/ngắt công suất).
 - **Mục tiêu:** Tính hai đại lượng dẫn xuất `P = U × I` (`W`) và `K_I = I / I_rated` (với `I_rated = 1.5 A` giả định mô phỏng).
 - **Kiến thức và cú pháp sử dụng:** `input()`, `float()`, phép nhân `*`, chia `/`, định dạng phần trăm `:.1%`.
@@ -115,7 +115,7 @@ Tỷ số dòng điện K_I = 1.10 (110.0% định mức giả định 1.5 A)
 
 > **Hàm / cú pháp gợi ý:** `input()`, `float()`, hằng số `I_RATED = 1.5`, `f-string (:.2f, :.1%)`
 
-### Bài 4 (BT1.4) – Tính nhiệt độ trung bình từ 5 mẫu đo liên tiếp `[M3 – Kết hợp | 30 phút]`
+### BT_TL_1.4 – Tính nhiệt độ trung bình từ 5 mẫu đo liên tiếp `[M3 – Kết hợp | 30 phút]`
 - **Bối cảnh kỹ thuật:** Tại một trạm cảm biến, hệ thống ghi nhận 5 mẫu nhiệt độ môi trường liên tiếp (chu kỳ lấy mẫu 1 giờ/mẫu) để theo dõi mức nền nhiệt độ trong buổi sáng.
 - **Mục tiêu:** Thực hành quản lý nhiều biến số đo cùng loại, tính tổng và trung bình cộng bằng biểu thức có dấu ngoặc đúng thứ tự ưu tiên.
 - **Kiến thức và cú pháp sử dụng:** `input()`, `float()`, dấu ngoặc `(...)`, phép cộng `+`, chia `/`, `f-string (:.2f)`.
@@ -143,7 +143,7 @@ Nhiệt độ trung bình: 27.90 °C
 
 > **Hàm / cú pháp gợi ý:** `input()`, `float()`, dấu ngoặc `(...)`, toán tử `+`, `/`, `f-string (:.2f)`
 
-### Bài 5 (BT1.5) – Xuất báo cáo tóm tắt một bản ghi đo hoàn chỉnh tại trạm `[M4 – Phân tích | 40 phút]`
+### BT_TL_1.5 – Xuất báo cáo tóm tắt một bản ghi đo hoàn chỉnh tại trạm `[M4 – Phân tích | 40 phút]`
 - **Bối cảnh kỹ thuật:** Một bản ghi giám sát đầy đủ của trạm gồm 3 lớp thông tin: điều kiện môi trường (`Temperature_C`, `SoilMoisture_pct`), lệnh điều khiển (`Pump_Command`) và số đo điện (`Pump_Voltage_V`, `Pump_Current_A`).
 - **Mục tiêu:** Kết hợp nhập nhiều kiểu dữ liệu, tính các đại lượng dẫn xuất và trình bày báo cáo kỹ thuật rõ ràng, chuẩn đơn vị.
 - **Kiến thức và cú pháp sử dụng:** `input()`, `float()`, `print()`, `f-string` căn lề cột.
@@ -176,7 +176,7 @@ Thời điểm        : 2026-01-01 12:00:00
 
 ## 6. Bài tập về nhà (Tự nghiên cứu)
 
-### Bài tập về nhà 1 (HW1.1 – Bài A – Củng cố (bắt buộc)) – Tính khoảng cách thẳng giữa hai trạm cảm biến
+### BT_VN_1.1 (Bài A – Củng cố (bắt buộc)) – Tính khoảng cách thẳng giữa hai trạm cảm biến
 - **Mục tiêu:** Củng cố nhập số thực và tính toán công thức hình học Euclide trên lưới tọa độ 4 × 3.
 - **Dữ liệu đầu vào:** Tọa độ `(x1, y1)` và `(x2, y2)` (`float`, `m`).
 - **Yêu cầu & Kiểm thử:** Tính `d = ((x2 - x1)**2 + (y2 - y1)**2) ** 0.5` làm tròn 2 chữ số thập phân. Kiểm thử với `S01 (10, 10)` và `S06 (20, 20)` → `14.14 m`; trường hợp biên hai trạm trùng nhau `(10, 10)` và `(10, 10)` → `0.00 m`.
@@ -184,7 +184,7 @@ Thời điểm        : 2026-01-01 12:00:00
 
 > **Hàm / cú pháp gợi ý:** `input()`, `float()`, toán tử `** 0.5` hoặc `math.sqrt()`, `f-string (:.2f)`
 
-### Bài tập về nhà 2 (HW1.2 – Bài B – Mở rộng (khuyến khích)) – Tính điện năng tiêu thụ khi biết rõ thời gian máy bơm chạy
+### BT_VN_1.2 (Bài B – Mở rộng (khuyến khích)) – Tính điện năng tiêu thụ khi biết rõ thời gian máy bơm chạy
 - **Mục tiêu:** Phân biệt chính xác giữa công suất tức thời (`W`) và điện năng tiêu thụ (`Wh`).
 - **Dữ liệu đầu vào:** `U` (`V`), `I` (`A`), và **thời gian máy bơm thực sự chạy** `t_phut` (`phút`).
 - **Yêu cầu & Kiểm thử:** Tính `P = U * I` (`W`), đổi `t_gio = t_phut / 60`, tính `E = P * t_gio` (`Wh`). Kiểm thử với `12.0 V, 1.5 A, 20 phút` → `P = 18.00 W, E = 6.00 Wh`; biên `t_phut = 0` → `E = 0.00 Wh`.
@@ -192,7 +192,7 @@ Thời điểm        : 2026-01-01 12:00:00
 
 > **Hàm / cú pháp gợi ý:** `input()`, `float()`, toán tử `*`, `/`, `f-string (:.2f)`
 
-### Bài tập về nhà 3 (HW1.3 – Bài C – Chuẩn bị buổi sau (bắt buộc) – Cầu nối sang Buổi 02) – Làm quen biểu thức logic so sánh ngưỡng độ ẩm đất
+### BT_VN_1.3 (Bài C – Chuẩn bị buổi sau (bắt buộc) – Cầu nối sang Buổi 02) – Làm quen biểu thức logic so sánh ngưỡng độ ẩm đất
 - **Mục tiêu:** Nhận diện kiểu `bool` và hai ngưỡng `30% / 40%` trước khi học chính thức `if – elif – else` ở Buổi 02.
 - **Yêu cầu & Kiểm thử:** Chạy đoạn mã dưới đây với 3 giá trị `28.0`, `35.0`, `42.0` và giải thích ý nghĩa kết quả `True / False`:
 
@@ -220,4 +220,4 @@ print("Đạt ngưỡng tắt (>= 40%):", need_pump_off)
   - Công thức và thứ tự ưu tiên phép toán chính xác: `3.0 đ`
   - Kiểm thử đủ trường hợp bình thường và trường hợp biên: `1.5 đ`
   - Trình bày mã rõ ràng và trả lời câu hỏi nhận xét: `1.5 đ`
-- **Phân hóa mức độ:** *Cơ bản* (đúng BT1.1–BT1.4) | *Khá* (hoàn thành đủ BT1.5 và kiểm thử biên) | *Tốt* (trả lời chặt chẽ các câu hỏi nhận xét kỹ thuật) | *Mở rộng* (hoàn thành đầy đủ HW1.1–HW1.3).
+- **Phân hóa mức độ:** *Cơ bản* (đúng BT_TL_1.1–BT_TL_1.4) | *Khá* (hoàn thành đủ BT_TL_1.5 và kiểm thử biên) | *Tốt* (trả lời chặt chẽ các câu hỏi nhận xét kỹ thuật) | *Mở rộng* (hoàn thành đầy đủ BT_VN_1.1–BT_VN_1.3).

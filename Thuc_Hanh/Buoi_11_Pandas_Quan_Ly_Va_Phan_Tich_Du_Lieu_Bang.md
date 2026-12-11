@@ -17,7 +17,7 @@ Sau buổi học, sinh viên có khả năng:
 ## 3. Kiến thức cần chuẩn bị
 | Đã học ở lý thuyết | Đã thực hành ở buổi trước | Mới dùng trong buổi này |
 | :--- | :--- | :--- |
-| `Series`, `DataFrame`, `.loc`, lọc bảng, `pd.to_numeric`, `dropna/fillna`, `groupby().agg()`, `to_csv` (Chương 11) | Kiểm định CSV (Buổi 05), lọc NumPy (Buổi 09), chạy thử `groupby()` (HW10.3) | Quản lý bảng dữ liệu có cấu trúc, làm sạch có tiêu chí và tổng hợp đa chỉ số |
+| `Series`, `DataFrame`, `.loc`, lọc bảng, `pd.to_numeric`, `dropna/fillna`, `groupby().agg()`, `to_csv` (Chương 11) | Kiểm định CSV (Buổi 05), lọc NumPy (Buổi 09), chạy thử `groupby()` (BT_VN_10.3) | Quản lý bảng dữ liệu có cấu trúc, làm sạch có tiêu chí và tổng hợp đa chỉ số |
 
 ## 4. Công cụ và dữ liệu sử dụng
 - **Thư viện:** `pandas` (có thể kết hợp `numpy` khi cần).
@@ -27,7 +27,7 @@ Sau buổi học, sinh viên có khả năng:
 
 ## 5. Nội dung bài tập thực hành tại lớp
 
-### Bài 1 (BT11.1) – Nạp `measurements.csv` và khám phá cấu trúc `DataFrame` `[M1 – Nhận biết | 20 phút]`
+### BT_TL_11.1 – Nạp `measurements.csv` và khám phá cấu trúc `DataFrame` `[M1 – Nhận biết | 20 phút]`
 - **Bối cảnh kỹ thuật:** Bước đầu tiên khi tiếp nhận một bảng dữ liệu đo mới là kiểm tra kích thước, kiểu cột, phân bố sơ bộ và tình trạng thiếu dữ liệu.
 - **Mục tiêu:** Dùng bộ lệnh khám phá chuẩn của Pandas để kiểm tra nhanh `measurements.csv`.
 - **Kiến thức và cú pháp sử dụng:** `pd.read_csv()`, `.shape`, `.dtypes`, `.head()`, `.tail()`, `.info()`, `.describe()`, `.isna().sum()`.
@@ -42,7 +42,7 @@ Sau buổi học, sinh viên có khả năng:
 
 > **Hàm / cú pháp gợi ý:** `pd.read_csv()`, `.shape`, `.dtypes`, `.head()`, `.info()`, `.describe()`, `.isna().sum()`
 
-### Bài 2 (BT11.2) – Lựa chọn dòng, cột bằng `.loc`, lọc và sắp xếp `[M2 – Thực hiện | 25 phút]`
+### BT_TL_11.2 – Lựa chọn dòng, cột bằng `.loc`, lọc và sắp xếp `[M2 – Thực hiện | 25 phút]`
 - **Bối cảnh kỹ thuật:** Truy vấn nhanh dữ liệu của một trạm cụ thể hoặc các thời điểm máy bơm chạy trong điều kiện nhiệt độ cao.
 - **Mục tiêu:** Thành thạo `.loc[cond, cols]`, kết hợp điều kiện `&` và `.sort_values()`.
 - **Kiến thức và cú pháp sử dụng:** `df.loc[...]`, `&`, `.sort_values()`, `.head(5)`.
@@ -59,7 +59,7 @@ Sau buổi học, sinh viên có khả năng:
 
 > **Hàm / cú pháp gợi ý:** `df.loc[row_cond, col_list]`, `&`, `.sort_values(by=..., ascending=True)`, `.head(5)`
 
-### Bài 3 (BT11.3) – Phát hiện và xử lý dữ liệu thiếu / sai kiểu theo từng nhóm cột `[M3 – Kết hợp | 35 phút]`
+### BT_TL_11.3 – Phát hiện và xử lý dữ liệu thiếu / sai kiểu theo từng nhóm cột `[M3 – Kết hợp | 35 phút]`
 - **Bối cảnh kỹ thuật:** Không thể áp dụng cùng một chiến lược điền thiếu cho mọi cột: `Temperature_C` và `SoilMoisture_pct` là đại lượng môi trường liên tục theo trạm, còn `Pump_Voltage_V` và `Pump_Current_A` phụ thuộc trạng thái `ON/OFF` nên không được điền trung bình máy móc.
 - **Mục tiêu:** Chuyển kiểu an toàn bằng `pd.to_numeric(..., errors="coerce")`, loại trước 2 dòng `S99` và 3 dòng ngoài miền vật lý, rồi so sánh định lượng các phương án xử lý thiếu theo đúng phạm vi từng cột.
 - **Kiến thức và cú pháp sử dụng:** `pd.to_numeric(..., errors="coerce")`, `.isna().sum()`, `.dropna()`, `.fillna()`, `.groupby("Station_ID")[col].transform("mean")`.
@@ -81,8 +81,8 @@ Sau buổi học, sinh viên có khả năng:
 
 > **Hàm / cú pháp gợi ý:** `pd.to_numeric(..., errors="coerce")`, `.isna().sum()`, `.dropna()`, `.fillna()`, `.groupby("Station_ID").transform("mean")`
 
-### Bài 4 (BT11.4) – Tổng hợp đa chỉ số theo trạm bằng `groupby().agg()` `[M4 – Phân tích | 35 phút]`
-- **Bối cảnh kỹ thuật:** Thay vì viết hàng chục dòng vòng lặp Python thuần như BT7.3–BT7.4, Pandas cho phép tổng hợp nhiều phép thống kê khác nhau trên nhiều cột chỉ bằng một lệnh `groupby().agg()`.
+### BT_TL_11.4 – Tổng hợp đa chỉ số theo trạm bằng `groupby().agg()` `[M4 – Phân tích | 35 phút]`
+- **Bối cảnh kỹ thuật:** Thay vì viết hàng chục dòng vòng lặp Python thuần như BT_TL_7.3–BT_TL_7.4, Pandas cho phép tổng hợp nhiều phép thống kê khác nhau trên nhiều cột chỉ bằng một lệnh `groupby().agg()`.
 - **Mục tiêu:** Tạo bảng `station_summary` 12 dòng gồm `Temp_Mean`, `Temp_Max`, `Moist_Mean`, `Moist_Min`, `ON_Samples`, `Current_Max`.
 - **Kiến thức và cú pháp sử dụng:** `.groupby("Station_ID").agg(...)`, `(df["Pump_Command"] == "ON").astype(int)`, `.sort_values()`, `.round(2)`.
 - **Dữ liệu đầu vào:** `measurements.csv` (288 dòng).
@@ -91,12 +91,12 @@ Sau buổi học, sinh viên có khả năng:
   2. Dùng `groupby("Station_ID").agg(...)` tính đồng thời 6 chỉ số cho cả 12 trạm.
   3. Sắp xếp `station_summary` theo `Moist_Mean` tăng dần và đối chiếu với kết quả Buổi 07.
 - **Kết quả đầu ra & Kiểm thử:** Khớp hoàn toàn Buổi 07: trạm khô nhất `S11` (`34.23%`), trạm có số mẫu ghi nhận lệnh `ON` nhiều nhất `S06` (`7` giờ).
-- **Câu hỏi nhận xét:** So sánh độ dài mã nguồn và khả năng mở rộng khi thêm một chỉ số mới giữa BT7.3 (Python thuần) và BT11.4 (Pandas `groupby`).
+- **Câu hỏi nhận xét:** So sánh độ dài mã nguồn và khả năng mở rộng khi thêm một chỉ số mới giữa BT_TL_7.3 (Python thuần) và BT_TL_11.4 (Pandas `groupby`).
 - **Bảng kiểm chất lượng thực hiện:** Dùng chuẩn `groupby().agg()` (4đ), tính đúng đủ 6 cột cho 12 trạm khớp đối chiếu (4đ), sắp xếp và nhận xét rõ ràng (2đ).
 
 > **Hàm / cú pháp gợi ý:** `.groupby("Station_ID").agg(...)`, `.astype(int)`, `.sort_values()`, `.round(2)`
 
-### Bài 5 (BT11.5) – Tạo cột dẫn xuất `Power_W`, `K_I` và xuất báo cáo CSV `[M5 – Tích hợp | 35 phút]`
+### BT_TL_11.5 – Tạo cột dẫn xuất `Power_W`, `K_I` và xuất báo cáo CSV `[M5 – Tích hợp | 35 phút]`
 - **Bối cảnh kỹ thuật:** Hoàn thiện bảng báo cáo vận hành 12 trạm kèm các chỉ số điện máy bơm khi `ON` và xuất ra tệp CSV chuẩn để chuyển tiếp sang Buổi 12.
 - **Mục tiêu:** Tạo cột dẫn xuất trên `DataFrame`, tổng hợp riêng tập `ON` rồi ghép cột và xuất tệp bằng `.to_csv()`.
 - **Kiến thức và cú pháp sử dụng:** Tạo cột mới `df["Power_W"] = ...`, lọc `df[df["Pump_Command"] == "ON"]`, `.join()`, `.to_csv(..., encoding="utf-8-sig")`.
@@ -104,7 +104,7 @@ Sau buổi học, sinh viên có khả năng:
 - **Yêu cầu thực hiện:**
   1. Khai báo hằng số giả định `I_RATED_A = 1.5` (vì chưa ghép `stations.csv`; sang Buổi 12 sẽ lấy trực tiếp cột `Pump_RatedCurrent_A` theo từng trạm), tạo `df["Power_W"] = (df["Pump_Voltage_V"] * df["Pump_Current_A"]).round(2)` và `df["K_I"] = (df["Pump_Current_A"] / I_RATED_A).round(3)`.
   2. Tính `Power_ON_Mean`, `Power_ON_Max`, `K_I_Max` riêng trên các dòng `Pump_Command == "ON"` theo từng `Station_ID`.
-  3. Ghép vào `station_summary` (BT11.4), xuất `station_report_buoi11.csv` và đọc lại kiểm chứng đủ 12 dòng.
+  3. Ghép vào `station_summary` (BT_TL_11.4), xuất `station_report_buoi11.csv` và đọc lại kiểm chứng đủ 12 dòng.
 - **Kết quả đầu ra & Kiểm thử:** Tệp `station_report_buoi11.csv` mở bằng Excel không lỗi tiếng Việt, đủ 12 trạm và không có giá trị `NaN` ngoài ý muốn.
 - **Câu hỏi nhận xét:** Vì sao khi xuất tệp CSV chứa tiêu đề tiếng Việt để mở bằng Excel trên Windows, ta thường dùng `encoding="utf-8-sig"` thay vì `"utf-8"`?
 - **Bảng kiểm chất lượng thực hiện:** Tạo đúng cột `Power_W` và `K_I` (2đ), tổng hợp chính xác riêng nhóm `ON` (3đ), ghép bảng và xuất/đọc kiểm chứng CSV chuẩn (3đ), nhận xét (2đ).
@@ -115,21 +115,21 @@ Sau buổi học, sinh viên có khả năng:
 
 ## 6. Bài tập về nhà (Tự nghiên cứu)
 
-### Bài tập về nhà 1 (HW11.1 – Bài A – Củng cố (bắt buộc)) – Chuyển `Timestamp` sang `datetime` và tổng hợp theo giờ
+### BT_VN_11.1 (Bài A – Củng cố (bắt buộc)) – Chuyển `Timestamp` sang `datetime` và tổng hợp theo giờ
 - **Mục tiêu:** Làm quen xử lý cột thời gian bằng `pd.to_datetime()` và `.dt.hour`.
 - **Yêu cầu & Kiểm thử:** Tạo cột `Hour = pd.to_datetime(df["Timestamp"]).dt.hour`, dùng `groupby("Hour")` tính nhiệt độ TB và số trạm có lệnh `ON` tại từng thời điểm lấy mẫu `00..23`. Xác nhận giờ nóng nhất khớp Buổi 08 (`14:00`).
 - **Câu hỏi nhận xét:** Ngoài `.dt.hour`, kiểu `datetime` của Pandas còn hỗ trợ trích xuất nhanh những thành phần thời gian nào?
 
 > **Hàm / cú pháp gợi ý:** `pd.to_datetime()`, `.dt.hour`, `.groupby("Hour")`
 
-### Bài tập về nhà 2 (HW11.2 – Bài B – Mở rộng (khuyến khích)) – Đối chiếu `adc_measurements.csv` bằng Pandas
+### BT_VN_11.2 (Bài B – Mở rộng (khuyến khích)) – Đối chiếu `adc_measurements.csv` bằng Pandas
 - **Mục tiêu:** Thực hành kiểm tra nhất quán dữ liệu cảm biến bằng phép tính cột trên `DataFrame`.
 - **Yêu cầu & Kiểm thử:** Đọc `adc_measurements.csv`, tạo cột `V_Check = (df_adc["ADC_Value"] / 4095 * 3.3).round(4)`, đếm số dòng có `|V_Check - Sensor_Output_V| > 0.0002` (kết quả: `0` dòng) và tính `ADC_Value` trung bình theo từng trạm.
 - **Câu hỏi nhận xét:** Trạm nào có `ADC_Value` trung bình cao nhất? Điều đó tương ứng với đất khô hơn hay ẩm hơn theo mô hình cảm biến điện dung?
 
 > **Hàm / cú pháp gợi ý:** `pd.read_csv()`, `.abs()`, `.groupby("Station_ID")["ADC_Value"].mean()`
 
-### Bài tập về nhà 3 (HW11.3 – Bài C – Chuẩn bị buổi sau (bắt buộc) – Cầu nối sang Buổi 12) – Chuẩn bị bảng đặc trưng (`Features`) và nhãn (`Label`)
+### BT_VN_11.3 (Bài C – Chuẩn bị buổi sau (bắt buộc) – Cầu nối sang Buổi 12) – Chuẩn bị bảng đặc trưng (`Features`) và nhãn (`Label`)
 - **Mục tiêu:** Làm quen khái niệm tổ chức bảng đặc trưng–nhãn sạch làm đầu vào cho bài toán dự báo/học máy ở Buổi 12 (chưa huấn luyện mô hình).
 - **Yêu cầu:** Tạo `DataFrame` gồm `["Temperature_C", "SoilMoisture_pct", "Pump_Voltage_V", "Pump_Current_A"]` và cột nhãn `Pump_ON = (df["Pump_Command"] == "ON").astype(int)`, lưu ra `ml_ready_features.csv` (`index=False`).
 - **Câu hỏi nhận xét:** Nếu muốn dự báo `Pump_Command` trước khi cấp điện cho máy bơm, ta có được đưa `Pump_Voltage_V` và `Pump_Current_A` vào làm đặc trưng đầu vào không? (Gợi ý: rò rỉ dữ liệu – *data leakage*).
@@ -147,4 +147,4 @@ Sau buổi học, sinh viên có khả năng:
   - Tổng hợp chính xác bằng `groupby().agg()` khớp đáp án: `2.5 đ`
   - Tạo cột dẫn xuất `Power_W`, `K_I` và xuất CSV chuẩn: `1.5 đ`
   - Trả lời chặt chẽ các câu hỏi nhận xét: `1.0 đ`
-- **Phân hóa mức độ:** *Cơ bản* (BT11.1–BT11.2) | *Khá* (BT11.3) | *Tốt* (BT11.4–BT11.5) | *Mở rộng* (đủ HW11.1–HW11.3).
+- **Phân hóa mức độ:** *Cơ bản* (BT_TL_11.1–BT_TL_11.2) | *Khá* (BT_TL_11.3) | *Tốt* (BT_TL_11.4–BT_TL_11.5) | *Mở rộng* (đủ BT_VN_11.1–BT_VN_11.3).

@@ -30,7 +30,7 @@ Sau buổi học, sinh viên có khả năng:
 
 ## 5. Nội dung bài tập thực hành tại lớp
 
-### Bài 1 (BT9.1) – Lọc các mẫu có độ ẩm đất không vượt quá ngưỡng `30%` (`SoilMoisture_pct <= 30%`) bằng `Boolean Mask` `[M1 – Nhận biết | 20 phút]`
+### BT_TL_9.1 – Lọc các mẫu có độ ẩm đất không vượt quá ngưỡng `30%` (`SoilMoisture_pct <= 30%`) bằng `Boolean Mask` `[M1 – Nhận biết | 20 phút]`
 - **Bối cảnh kỹ thuật:** Kế thừa mảng 288 mẫu ở Buổi 08, ta cần trích xuất riêng những thời điểm độ ẩm đất giảm xuống ngưỡng yêu cầu bật bơm (`<= 30%`) mà không dùng vòng lặp `for`.
 - **Mục tiêu:** Tạo `Boolean Mask`, đếm mẫu, giữ chỉ số gốc bằng `np.where()` và kiểm tra an toàn mảng rỗng trước khi tính trung bình.
 - **Kiến thức và cú pháp sử dụng:** `mask = moist <= 30.0`, `np.sum()`, `np.where()`, `np.any()`.
@@ -48,7 +48,7 @@ Sau buổi học, sinh viên có khả năng:
 
 > **Hàm / cú pháp gợi ý:** `Boolean Mask`, `np.sum()`, `np.where()`, `np.any()`
 
-### Bài 2 (BT9.2) – Phân loại 288 mẫu thành 3 vùng độ ẩm đất bằng mặt nạ kết hợp `[M2 – Thực hiện | 25 phút]`
+### BT_TL_9.2 – Phân loại 288 mẫu thành 3 vùng độ ẩm đất bằng mặt nạ kết hợp `[M2 – Thực hiện | 25 phút]`
 - **Bối cảnh kỹ thuật:** Mô hình điều khiển vùng trễ chia miền độ ẩm đất thành 3 vùng không giao nhau: vùng bật (`<= 30%`), vùng trễ (`30% – 40%`) và vùng tắt (`>= 40%`).
 - **Mục tiêu:** Kết hợp điều kiện bằng toán tử `&` có ngoặc đơn đúng cú pháp NumPy và đối chiếu trạng thái `ON/OFF` bên trong vùng trễ.
 - **Kiến thức và cú pháp sử dụng:** `&`, `|`, `~`, `np.sum()`.
@@ -66,7 +66,7 @@ Sau buổi học, sinh viên có khả năng:
 
 > **Hàm / cú pháp gợi ý:** Toán tử `&`, `|`, `~` (có ngoặc đơn quanh từng điều kiện), `np.sum()`
 
-### Bài 3 (BT9.3) – Kiểm tra giới hạn mô phỏng điện áp và dòng điện máy bơm khi `ON` `[M3 – Kết hợp | 30 phút]`
+### BT_TL_9.3 – Kiểm tra giới hạn mô phỏng điện áp và dòng điện máy bơm khi `ON` `[M3 – Kết hợp | 30 phút]`
 - **Bối cảnh kỹ thuật:** Cần đối chiếu các số đo điện khi máy bơm có lệnh `ON` trên `measurements_missing.csv` với khoảng mô phỏng bình thường (`11.4 – 12.6 V` và `1.20 – 1.80 A`).
 - **Mục tiêu:** Lọc bỏ tạm các ô `NaN` và mã trạm `S99` bằng mặt nạ hợp lệ, sau đó phát hiện các mẫu vượt khoảng mô phỏng điện áp và dòng điện.
 - **Kiến thức và cú pháp sử dụng:** `np.isnan()`, `~`, `&`, `|`, trích xuất `Sample_ID`.
@@ -85,25 +85,25 @@ Sau buổi học, sinh viên có khả năng:
 
 > **Hàm / cú pháp gợi ý:** `np.isnan()`, `~`, `&`, `|`, trích xuất `sample_id[mask]`
 
-### Bài 4 (BT9.4) – Thống kê dòng điện khi `ON` và gắn cờ theo quy tắc `±2σ` `[M4 – Phân tích | 35 phút]`
+### BT_TL_9.4 – Thống kê dòng điện khi `ON` và gắn cờ theo quy tắc `±2σ` `[M4 – Phân tích | 35 phút]`
 - **Bối cảnh kỹ thuật:** Bên cạnh ngưỡng kỹ thuật cố định, kỹ sư thường dùng quy tắc thống kê `|x - μ| > kσ` để khoanh vùng nhanh các điểm đo lệch xa phân bố chung.
-- **Mục tiêu:** Tính `mean` (`μ`), `std` (`σ`) trên tập dòng điện khi `ON` (không có `NaN`), gắn cờ `±2σ` và so sánh với kết quả kiểm tra ngưỡng ở BT9.3.
+- **Mục tiêu:** Tính `mean` (`μ`), `std` (`σ`) trên tập dòng điện khi `ON` (không có `NaN`), gắn cờ `±2σ` và so sánh với kết quả kiểm tra ngưỡng ở BT_TL_9.3.
 - **Kiến thức và cú pháp sử dụng:** `np.mean()`, `np.std()`, `np.abs()`, `Boolean Mask`.
 - **Dữ liệu đầu vào:** Mảng `curr` (lọc `on_complete_records` bỏ `NaN`) từ `measurements_missing.csv`.
 - **Yêu cầu thực hiện:**
   1. Xác nhận số mẫu dòng điện có thể sử dụng `n = len(i_on) = 60`, sau đó tính `mu = np.mean(i_on)` và độ lệch chuẩn tổng thể `sigma = np.std(i_on, ddof=0)` (ghi rõ `ddof=0` để phân biệt với mặc định `ddof=1` của Pandas `.std()`).
   2. Tạo cờ thống kê `flag_2s = np.abs(i_on - mu) > 2.0 * sigma`.
   3. In khoảng `[mu - 2*sigma, mu + 2*sigma]` và các `Sample_ID` bị gắn cờ.
-  4. Đối chiếu danh sách gắn cờ với 4 mẫu dòng bất thường đã biết ở BT9.3 (`[16, 92, 58, 161]`).
+  4. Đối chiếu danh sách gắn cờ với 4 mẫu dòng bất thường đã biết ở BT_TL_9.3 (`[16, 92, 58, 161]`).
 - **Kết quả đầu ra & Kiểm thử (đối chiếu `measurements_missing.csv`):**
   - Số mẫu `n = 60`; `μ = 1.484 A`, `σ = 0.339 A` (`ddof=0`).
   - Các `Sample_ID` vượt `±2σ`: `[16, 58, 92, 161]`.
 - **Câu hỏi nhận xét:** Nếu trong tập dữ liệu thực tế có một mẫu vượt `±2σ`, có được tự động xóa mẫu đó hoặc kết luận ngay máy bơm hỏng không? Hãy giải thích ngắn gọn.
-- **Bảng kiểm chất lượng thực hiện:** Tính đúng `μ` và `σ` (3đ), gắn cờ khớp `[16, 58, 92, 161]` (3đ), đối chiếu rõ với BT9.3 (2đ), giải thích đúng bản chất dấu hiệu thống kê (2đ).
+- **Bảng kiểm chất lượng thực hiện:** Tính đúng `μ` và `σ` (3đ), gắn cờ khớp `[16, 58, 92, 161]` (3đ), đối chiếu rõ với BT_TL_9.3 (2đ), giải thích đúng bản chất dấu hiệu thống kê (2đ).
 
 > **Hàm / cú pháp gợi ý:** `np.mean()`, `np.std(..., ddof=0)`, `np.abs()`, `Boolean Mask`
 
-### Bài 5 (BT9.5) – Kiểm tra chéo 3 lớp thông tin phát hiện đầy đủ các dấu hiệu bất thường `[M5 – Tích hợp | 40 phút]`
+### BT_TL_9.5 – Kiểm tra chéo 3 lớp thông tin phát hiện đầy đủ các dấu hiệu bất thường `[M5 – Tích hợp | 40 phút]`
 - **Bối cảnh kỹ thuật:** Để không bỏ sót bất kỳ dấu hiệu nào trên `measurements_missing.csv`, ta tổ chức bộ mặt nạ kiểm tra thành hai phần gọn gàng: (1) phát hiện từng nhóm dấu hiệu bằng `Boolean Mask` (lưu ý: mọi phép so sánh thông thường với `NaN` đều trả về `False`, nên bắt buộc dùng `np.isnan()`), và (2) tổng hợp mảng cờ `is_flagged`.
 - **Mục tiêu:** Xây dựng bộ mặt nạ đầy đủ cho cả 7 nhóm dấu hiệu bất thường trên 288 bản ghi, giữ nguyên chỉ số gốc để chuyển sang Buổi 10 trực quan hóa.
 - **Kiến thức và cú pháp sử dụng:** Kết hợp nhiều `Boolean Mask`, `np.isnan()`, `np.where()`, toán tử `|`, `&`, `~`.
@@ -130,21 +130,21 @@ Sau buổi học, sinh viên có khả năng:
 
 ## 6. Bài tập về nhà (Tự nghiên cứu)
 
-### Bài tập về nhà 1 (HW9.1 – Bài A – Củng cố (bắt buộc)) – Gắn nhãn phân loại dòng điện khi `ON` bằng `np.where`
+### BT_VN_9.1 (Bài A – Củng cố (bắt buộc)) – Gắn nhãn phân loại dòng điện khi `ON` bằng `np.where`
 - **Mục tiêu:** Thành thạo `np.where()` lồng nhau và đếm nhãn bằng `np.unique(..., return_counts=True)`.
 - **Yêu cầu & Kiểm thử:** Phân loại các mẫu `on_complete_records` thành 4 nhãn `"MAT_DONG"`, `"DONG_THAP"`, `"TRONG_KHOANG_MP"`, `"DONG_CAO"` và in bảng đếm số lượng từng nhãn.
 - **Câu hỏi nhận xét:** So với viết vòng lặp `for + if – elif – else`, `np.where()` có ưu điểm gì khi xử lý mảng lớn?
 
 > **Hàm / cú pháp gợi ý:** `np.where(cond, val_true, val_false)`, `np.unique(..., return_counts=True)`
 
-### Bài tập về nhà 2 (HW9.2 – Bài B – Mở rộng (khuyến khích)) – So sánh `mean` và `std` dòng điện trước và sau khi tách mẫu bất thường
+### BT_VN_9.2 (Bài B – Mở rộng (khuyến khích)) – So sánh `mean` và `std` dòng điện trước và sau khi tách mẫu bất thường
 - **Mục tiêu:** Đánh giá định lượng ảnh hưởng của các mẫu bất thường lên các đại lượng thống kê.
 - **Yêu cầu & Kiểm thử:** Tính `mean` và `std` của `Pump_Current_A` (khi `ON`) trên `measurements_missing.csv` trước khi tách và sau khi tách các mẫu ngoài khoảng mô phỏng `[1.20, 1.80] A` (ghi rõ tiêu chí tách).
 - **Câu hỏi nhận xét:** Độ lệch chuẩn `std` giảm mạnh sau khi tách các mẫu bất thường cho thấy điều gì về độ nhạy của `mean/std` trước ngoại lai?
 
 > **Hàm / cú pháp gợi ý:** `np.mean()`, `np.std()`, lọc theo khoảng mô phỏng `[1.20, 1.80]`
 
-### Bài tập về nhà 3 (HW9.3 – Bài C – Chuẩn bị buổi sau (bắt buộc) – Cầu nối sang Buổi 10) – Trích xuất chuỗi 24 giờ của trạm `S01` kèm mặt nạ `ON`
+### BT_VN_9.3 (Bài C – Chuẩn bị buổi sau (bắt buộc) – Cầu nối sang Buổi 10) – Trích xuất chuỗi 24 giờ của trạm `S01` kèm mặt nạ `ON`
 - **Mục tiêu:** Chuẩn bị mảng trục hoành `hours = np.arange(24)`, mảng độ ẩm `s01_moist` và mặt nạ `s01_on` cho bài vẽ đồ thị kèm vùng trễ ở Buổi 10.
 - **Yêu cầu & Kiểm thử:** Lọc `station_ids == "S01"` trên `measurements.csv`, xác nhận độ dài bằng `24` và in ra các giờ `S01` có lệnh `ON`.
 - **Câu hỏi nhận xét:** Khi vẽ biểu đồ độ ẩm đất của `S01` ở Buổi 10, mặt nạ `s01_on` giúp ta đánh dấu nổi bật thông tin gì trên đường cong?
@@ -163,4 +163,4 @@ Sau buổi học, sinh viên có khả năng:
   - Kết quả lọc và danh sách `Sample_ID` khớp đáp án chuẩn: `3.0 đ`
   - Tổ chức mã nguồn rõ ràng, giữ nguyên chỉ số gốc bằng mảng cờ: `1.0 đ`
   - Trả lời chính xác câu hỏi nhận xét về giới hạn `±2σ` và khoảng mô phỏng: `1.5 đ`
-- **Phân hóa mức độ:** *Cơ bản* (BT9.1–BT9.2) | *Khá* (BT9.3) | *Tốt* (BT9.4–BT9.5 hoàn chỉnh) | *Mở rộng* (đủ HW9.1–HW9.3).
+- **Phân hóa mức độ:** *Cơ bản* (BT_TL_9.1–BT_TL_9.2) | *Khá* (BT_TL_9.3) | *Tốt* (BT_TL_9.4–BT_TL_9.5 hoàn chỉnh) | *Mở rộng* (đủ BT_VN_9.1–BT_VN_9.3).

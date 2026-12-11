@@ -18,7 +18,7 @@ Sau buổi học, sinh viên có khả năng:
 ## 3. Kiến thức cần chuẩn bị
 | Đã học ở lý thuyết | Đã thực hành ở buổi trước | Mới dùng trong buổi này |
 | :--- | :--- | :--- |
-| Cấu trúc `if – elif – else`, biểu thức logic `and/or/not`, điều kiện lồng nhau (Chương 3) | Biến, ép kiểu `int/float`, công thức ADC, `P = U * I`, `K_I = I / 1.5`, biểu thức so sánh `bool` (Buổi 01 & HW1.3) | Phân nhánh nhiều mức, kiểm tra miền hợp lệ, mô phỏng vùng trễ dựa vào trạng thái trước đó |
+| Cấu trúc `if – elif – else`, biểu thức logic `and/or/not`, điều kiện lồng nhau (Chương 3) | Biến, ép kiểu `int/float`, công thức ADC, `P = U * I`, `K_I = I / 1.5`, biểu thức so sánh `bool` (Buổi 01 & BT_VN_1.3) | Phân nhánh nhiều mức, kiểm tra miền hợp lệ, mô phỏng vùng trễ dựa vào trạng thái trước đó |
 
 ## 4. Công cụ và dữ liệu sử dụng
 - **Công cụ:** Python 3.x (VS Code hoặc Google Colab).
@@ -30,7 +30,7 @@ Sau buổi học, sinh viên có khả năng:
 
 ## 5. Nội dung bài tập thực hành tại lớp
 
-### Bài 1 (BT2.1) – Phân loại độ ẩm đất theo hai ngưỡng điều khiển `[M1 – Nhận biết | 25 phút]`
+### BT_TL_2.1 – Phân loại độ ẩm đất theo hai ngưỡng điều khiển `[M1 – Nhận biết | 25 phút]`
 - **Bối cảnh kỹ thuật:** Độ ẩm đất `SoilMoisture_pct` là căn cứ để hệ thống tưới xác định vùng khô, vùng trễ hoặc vùng đủ ẩm.
 - **Mục tiêu:** Kiểm tra miền hợp lệ `[0, 100]%` và phân loại chính xác 3 vùng kể cả hai điểm biên `30.0%` và `40.0%`.
 - **Kiến thức và cú pháp sử dụng:** `if`, `elif`, `else`, `or`, `<=`, `>=`.
@@ -57,8 +57,8 @@ Cảnh báo: Giá trị độ ẩm đất ngoài miền hợp lệ [0, 100]!
 
 > **Hàm / cú pháp gợi ý:** `input`, `float`, `if`, `elif`, `else`, `or`, `<=`, `>=`
 
-### Bài 2 (BT2.2) – Kiểm tra giá trị ADC 12 bit và phân loại điện áp cảm biến `[M2 – Thực hiện | 25 phút]`
-- **Bối cảnh kỹ thuật:** Kế thừa BT1.2, trước khi quy đổi `ADC_Value` sang `Sensor_Output_V`, chương trình phải kiểm tra giá trị đọc được có thuộc dải 12 bit `[0, 4095]` hay không.
+### BT_TL_2.2 – Kiểm tra giá trị ADC 12 bit và phân loại điện áp cảm biến `[M2 – Thực hiện | 25 phút]`
+- **Bối cảnh kỹ thuật:** Kế thừa BT_TL_1.2, trước khi quy đổi `ADC_Value` sang `Sensor_Output_V`, chương trình phải kiểm tra giá trị đọc được có thuộc dải 12 bit `[0, 4095]` hay không.
 - **Mục tiêu:** Chặn giá trị ADC sai miền và phân loại mức tín hiệu ngõ ra cảm biến (`0 – 3.3 V`).
 - **Kiến thức và cú pháp sử dụng:** So sánh kép `0 <= adc <= 4095`, `if – elif – else`.
 - **Dữ liệu đầu vào:** `ADC_Value` (`int`, nhập từ bàn phím).
@@ -80,7 +80,7 @@ Lỗi: Giá trị ADC không hợp lệ (yêu cầu 0..4095).
 
 > **Hàm / cú pháp gợi ý:** `int`, `0 <= adc <= 4095`, `if`, `elif`, `else`, `f-string (:.4f)`
 
-### Bài 3 (BT2.3) – Đánh giá điện áp và dòng điện máy bơm theo khoảng mô phỏng `[M2 – Thực hiện | 30 phút]`
+### BT_TL_2.3 – Đánh giá điện áp và dòng điện máy bơm theo khoảng mô phỏng `[M2 – Thực hiện | 30 phút]`
 - **Bối cảnh kỹ thuật:** Khi máy bơm có lệnh `ON`, khối giám sát ghi nhận `Pump_Voltage_V` và `Pump_Current_A` tại đầu vào máy bơm để đối chiếu với khoảng mô phỏng bình thường (`11.4 – 12.6 V` và `1.20 – 1.80 A`, dòng định mức giả định `1.5 A`).
 - **Mục tiêu:** Đánh giá độc lập hai thông số điện và đưa ra kết luận tổng hợp ở mức *dấu hiệu bất thường trong dữ liệu mô phỏng*.
 - **Kiến thức và cú pháp sử dụng:** `if – elif – else`, `and`, `or`.
@@ -108,7 +108,7 @@ Kết luận : Có dấu hiệu bất thường cần kiểm tra
 
 > **Hàm / cú pháp gợi ý:** `float`, `if`, `elif`, `else`, `and`, `or`
 
-### Bài 4 (BT2.4) – Mô phỏng lệnh điều khiển máy bơm có vùng trễ (`Hysteresis`) `[M3 – Kết hợp | 35 phút]`
+### BT_TL_2.4 – Mô phỏng lệnh điều khiển máy bơm có vùng trễ (`Hysteresis`) `[M3 – Kết hợp | 35 phút]`
 - **Bối cảnh kỹ thuật:** Trong mô hình rời rạc đơn giản hóa theo giờ, khi độ ẩm đất nằm trong khoảng `(30%, 40%)`, chương trình **bắt buộc phải biết trạng thái lệnh trước đó** mới xác định được lệnh mới.
 - **Mục tiêu:** Cài đặt đúng logic vùng trễ hai ngưỡng `30% / 40%` dựa vào `SoilMoisture_pct` và `Prev_Command`.
 - **Kiến thức và cú pháp sử dụng:** `.strip().upper()`, `if – elif – else`, kiểm tra chuỗi `"ON"` / `"OFF"`.
@@ -133,7 +133,7 @@ Lệnh điều khiển mới: ON (giữ trạng thái trong vùng trễ 30% - 40
 
 > **Hàm / cú pháp gợi ý:** `.strip().upper()`, `in ("ON", "OFF")`, `if`, `elif`, `else`
 
-### Bài 5 (BT2.5) – Kiểm tra tính đồng bộ giữa 3 lớp thông tin tại một bản ghi `[M4 – Phân tích | 35 phút]`
+### BT_TL_2.5 – Kiểm tra tính đồng bộ giữa 3 lớp thông tin tại một bản ghi `[M4 – Phân tích | 35 phút]`
 - **Bối cảnh kỹ thuật:** Không được suy luận `Pump_Command = ON` chắc chắn đồng nghĩa máy bơm đang hoạt động bình thường; cần đối chiếu lệnh điều khiển với điện áp và dòng điện đo được.
 - **Mục tiêu:** Xây dựng bộ kiểm tra tính nhất quán giữa `Pump_Command`, `Pump_Voltage_V` và `Pump_Current_A`.
 - **Kiến thức và cú pháp sử dụng:** Điều kiện lồng nhau `if – elif – else`, `and`, `or`.
@@ -154,7 +154,7 @@ Lệnh điều khiển mới: ON (giữ trạng thái trong vùng trễ 30% - 40
 
 ## 6. Bài tập về nhà (Tự nghiên cứu)
 
-### Bài tập về nhà 1 (HW2.1 – Bài A – Củng cố (bắt buộc)) – Phân loại nhiệt độ môi trường tại trạm
+### BT_VN_2.1 (Bài A – Củng cố (bắt buộc)) – Phân loại nhiệt độ môi trường tại trạm
 - **Mục tiêu:** Củng cố kiểm tra miền vật lý và phân nhánh nhiều khoảng.
 - **Dữ liệu đầu vào:** `Temperature_C` (`float`, `°C`).
 - **Yêu cầu & Kiểm thử:** Kiểm tra miền `[-10, 60] °C` (ngoài miền báo lỗi cảm biến); nếu hợp lệ phân loại `< 20` (`Lạnh`), `20–32` (`Bình thường`), `> 32` (`Nhiệt độ cao`). Kiểm thử `-15.0`, `20.0`, `32.0`, `99.5`.
@@ -162,14 +162,14 @@ Lệnh điều khiển mới: ON (giữ trạng thái trong vùng trễ 30% - 40
 
 > **Hàm / cú pháp gợi ý:** `if`, `elif`, `else`, `or`
 
-### Bài tập về nhà 2 (HW2.2 – Bài B – Mở rộng (khuyến khích)) – Phân loại mức tải máy bơm theo tỷ số `K_I`
+### BT_VN_2.2 (Bài B – Mở rộng (khuyến khích)) – Phân loại mức tải máy bơm theo tỷ số `K_I`
 - **Mục tiêu:** Kết hợp công thức `K_I = I / 1.5` (Buổi 01) với cấu trúc phân nhánh (Buổi 02).
 - **Yêu cầu & Kiểm thử:** Nhập dòng đo `I` (`>= 0`) khi `ON`, tính `K_I = I / 1.5` và phân loại: `K_I == 0` (`Không có dòng`), `0 < K_I < 0.80` (`Dòng thấp`), `0.80 <= K_I <= 1.20` (`Trong khoảng mô phỏng`), `K_I > 1.20` (`Dòng cao`). Kiểm thử `0.0`, `1.20`, `1.80`, `2.45`.
 - **Câu hỏi nhận xét:** Khoảng `0.80 <= K_I <= 1.20` tương ứng với khoảng dòng điện nào tính theo Ampe khi `I_rated = 1.5 A`?
 
 > **Hàm / cú pháp gợi ý:** `if`, `elif`, `else`, `f-string (:.2f)`
 
-### Bài tập về nhà 3 (HW2.3 – Bài C – Chuẩn bị buổi sau (bắt buộc) – Cầu nối sang Buổi 03) – Cập nhật trạng thái vùng trễ qua 3 giờ liên tiếp
+### BT_VN_2.3 (Bài C – Chuẩn bị buổi sau (bắt buộc) – Cầu nối sang Buổi 03) – Cập nhật trạng thái vùng trễ qua 3 giờ liên tiếp
 - **Mục tiêu:** Nhận thấy nhu cầu tất yếu của vòng lặp khi phải lặp lại logic điều kiện trên nhiều mẫu theo thời gian.
 - **Yêu cầu & Kiểm thử:** Với trạng thái khởi tạo mẫu đầu theo quy tắc (`m0 <= 30 → ON`, ngược lại `OFF`), xét 3 mẫu liên tiếp `34.0%`, `29.0%`, `35.5%`. Cập nhật biến `cmd` tuần tự qua 3 bước (kết quả: `OFF → ON → ON`).
 - **Câu hỏi nhận xét:** Nếu phải xử lý 24 giờ cho 12 trạm (288 mẫu), việc viết lặp lại thủ công khối `if` có khả thi không?
@@ -187,4 +187,4 @@ Lệnh điều khiển mới: ON (giữ trạng thái trong vùng trễ 30% - 40
   - Cài đặt chính xác vùng trễ có xét `Prev_Command` và kiểm tra 3 lớp: `3.0 đ`
   - Kiểm thử đủ trường hợp bình thường, biên và lỗi: `1.5 đ`
   - Trình bày và trả lời câu hỏi nhận xét: `1.0 đ`
-- **Phân hóa mức độ:** *Cơ bản* (BT2.1–BT2.2) | *Khá* (BT2.3–BT2.4) | *Tốt* (BT2.5 hoàn chỉnh) | *Mở rộng* (đủ HW2.1–HW2.3).
+- **Phân hóa mức độ:** *Cơ bản* (BT_TL_2.1–BT_TL_2.2) | *Khá* (BT_TL_2.3–BT_TL_2.4) | *Tốt* (BT_TL_2.5 hoàn chỉnh) | *Mở rộng* (đủ BT_VN_2.1–BT_VN_2.3).

@@ -16,7 +16,7 @@ Sau buổi học, sinh viên có khả năng:
 ## 3. Kiến thức cần chuẩn bị
 | Đã học ở lý thuyết | Đã thực hành ở buổi trước | Mới dùng trong buổi này |
 | :--- | :--- | :--- |
-| `plt.plot`, `bar`, `hist`, `scatter`, `subplots`, `axhline`, `axhspan`, `annotate`, `savefig` (Chương 10) | Ma trận `(24, 12)`, `Boolean Mask`, cờ bất thường trên `measurements_missing.csv` (Buổi 08–09 & HW9.3) | Trực quan hóa đa góc nhìn tách trục đơn vị và diễn giải đồ thị kỹ thuật |
+| `plt.plot`, `bar`, `hist`, `scatter`, `subplots`, `axhline`, `axhspan`, `annotate`, `savefig` (Chương 10) | Ma trận `(24, 12)`, `Boolean Mask`, cờ bất thường trên `measurements_missing.csv` (Buổi 08–09 & BT_VN_9.3) | Trực quan hóa đa góc nhìn tách trục đơn vị và diễn giải đồ thị kỹ thuật |
 
 ## 4. Công cụ và dữ liệu sử dụng
 - **Thư viện:** `matplotlib.pyplot`, `numpy` (và `csv` chuẩn).
@@ -27,7 +27,7 @@ Sau buổi học, sinh viên có khả năng:
 
 ## 5. Nội dung bài tập thực hành tại lớp
 
-### Bài 1 (BT10.1) – Biểu đồ đường (`Line`) diễn biến nhiệt độ 24 giờ của 3 trạm `[M1 – Nhận biết | 25 phút]`
+### BT_TL_10.1 – Biểu đồ đường (`Line`) diễn biến nhiệt độ 24 giờ của 3 trạm `[M1 – Nhận biết | 25 phút]`
 - **Bối cảnh kỹ thuật:** Quan sát quy luật biến thiên nhiệt độ ngày–đêm và mức độ chênh lệch không gian giữa 3 hàng của khu vực hình chữ nhật.
 - **Mục tiêu:** Vẽ nhiều đường trên cùng một hệ trục có cùng đơn vị (`°C`), kèm chú thích điểm cực đại bằng `annotate()`.
 - **Kiến thức và cú pháp sử dụng:** `plt.figure()`, `plt.plot()`, `plt.xlabel()`, `plt.ylabel()`, `plt.grid()`, `plt.legend()`, `plt.annotate()`.
@@ -42,8 +42,8 @@ Sau buổi học, sinh viên có khả năng:
 
 > **Hàm / cú pháp gợi ý:** `plt.figure()`, `plt.plot()`, `plt.xlabel()`, `plt.ylabel()`, `plt.legend()`, `plt.annotate()`
 
-### Bài 2 (BT10.2) – Biểu đồ độ ẩm đất kèm dải vùng trễ `30% – 40%` và điểm bật bơm `[M2 – Thực hiện | 30 phút]`
-- **Bối cảnh kỹ thuật:** Kế thừa mảng `s01_moist` và mặt nạ `s01_on` ở HW9.3, ta trực quan hóa trực tiếp cơ chế điều khiển vùng trễ trên đồ thị 24 giờ.
+### BT_TL_10.2 – Biểu đồ độ ẩm đất kèm dải vùng trễ `30% – 40%` và điểm bật bơm `[M2 – Thực hiện | 30 phút]`
+- **Bối cảnh kỹ thuật:** Kế thừa mảng `s01_moist` và mặt nạ `s01_on` ở BT_VN_9.3, ta trực quan hóa trực tiếp cơ chế điều khiển vùng trễ trên đồ thị 24 giờ.
 - **Mục tiêu:** Kết hợp `plot()`, `axhline()`, `axhspan()` và `scatter()` để thể hiện rõ hai ngưỡng `30%`, `40%` và các thời điểm `Pump_Command == "ON"`.
 - **Kiến thức và cú pháp sử dụng:** `plt.plot()`, `plt.axhline()`, `plt.axhspan()`, `plt.scatter()`.
 - **Dữ liệu đầu vào:** Chuỗi 24 giờ `SoilMoisture_pct` và `Pump_Command` của trạm `S01` (hoặc `S04`) từ `measurements.csv`.
@@ -57,7 +57,7 @@ Sau buổi học, sinh viên có khả năng:
 
 > **Hàm / cú pháp gợi ý:** `plt.plot()`, `plt.axhline()`, `plt.axhspan()`, `plt.scatter()`, `plt.legend()`
 
-### Bài 3 (BT10.3) – Biểu đồ cột (`Bar`) so sánh độ ẩm đất trung bình của 12 trạm `[M3 – Kết hợp | 25 phút]`
+### BT_TL_10.3 – Biểu đồ cột (`Bar`) so sánh độ ẩm đất trung bình của 12 trạm `[M3 – Kết hợp | 25 phút]`
 - **Bối cảnh kỹ thuật:** Khi so sánh các đối tượng rời rạc (`S01`–`S12`), biểu đồ cột (`Bar`) phù hợp hơn biểu đồ đường.
 - **Mục tiêu:** Vẽ biểu đồ cột 12 trạm, tô màu nổi bật trạm khô nhất (`S11`), gắn nhãn số trên đầu cột và kẻ đường trung bình toàn hệ thống (`36.07%`).
 - **Kiến thức và cú pháp sử dụng:** `plt.bar()`, danh sách màu sắc theo điều kiện, `plt.text()`, `plt.axhline()`.
@@ -72,7 +72,7 @@ Sau buổi học, sinh viên có khả năng:
 
 > **Hàm / cú pháp gợi ý:** `plt.bar()`, `plt.axhline()`, `plt.text()`, `np.argmin()`
 
-### Bài 4 (BT10.4) – Biểu đồ tần suất (`Histogram`) phân bố độ ẩm đất và dòng điện `[M3 – Kết hợp | 30 phút]`
+### BT_TL_10.4 – Biểu đồ tần suất (`Histogram`) phân bố độ ẩm đất và dòng điện `[M3 – Kết hợp | 30 phút]`
 - **Bối cảnh kỹ thuật:** Cần quan sát phân bố tần suất xuất hiện của độ ẩm đất (288 mẫu) và dòng điện máy bơm khi `ON` (`61` mẫu).
 - **Mục tiêu:** Dùng `plt.subplots(1, 2)` vẽ hai biểu đồ `Histogram` đặt cạnh nhau kèm đường tham chiếu kỹ thuật.
 - **Kiến thức và cú pháp sử dụng:** `plt.subplots(1, 2)`, `ax.hist(..., bins=15, edgecolor="black")`, `ax.axvline()`.
@@ -87,7 +87,7 @@ Sau buổi học, sinh viên có khả năng:
 
 > **Hàm / cú pháp gợi ý:** `plt.subplots(1, 2)`, `ax.hist(..., bins=..., edgecolor="black")`, `ax.axvline()`, `plt.tight_layout()`
 
-### Bài 5 (BT10.5) – Hệ `Subplots` tách trục `Voltage – Current – Power` và đánh dấu dấu hiệu bất thường `[M5 – Tích hợp | 40 phút]`
+### BT_TL_10.5 – Hệ `Subplots` tách trục `Voltage – Current – Power` và đánh dấu dấu hiệu bất thường `[M5 – Tích hợp | 40 phút]`
 - **Bối cảnh kỹ thuật:** Kế thừa kết quả lọc bất thường ở Buổi 09 trên `measurements_missing.csv`, ta cần biểu diễn đồng thời `Pump_Voltage_V`, `Pump_Current_A` và `Power_W` mà **không trộn đơn vị**.
 - **Mục tiêu:** Thiết kế bảng 3 biểu đồ con xếp dọc (`3 × 1`, dùng chung trục hoành), đánh dấu nổi bật các mẫu bất thường và lưu tệp ảnh độ phân giải cao.
 - **Kiến thức và cú pháp sử dụng:** `plt.subplots(3, 1, sharex=True)`, `ax.axhspan()`, `ax.scatter()`, `plt.savefig(..., dpi=150)`.
@@ -107,23 +107,23 @@ Sau buổi học, sinh viên có khả năng:
 
 ## 6. Bài tập về nhà (Tự nghiên cứu)
 
-### Bài tập về nhà 1 (HW10.1 – Bài A – Củng cố (bắt buộc)) – Biểu đồ phân tán (`Scatter`) giữa nhiệt độ và độ ẩm đất
+### BT_VN_10.1 (Bài A – Củng cố (bắt buộc)) – Biểu đồ phân tán (`Scatter`) giữa nhiệt độ và độ ẩm đất
 - **Mục tiêu:** Rèn cách chọn biểu đồ `Scatter` để quan sát quan hệ giữa 2 đại lượng liên tục.
 - **Yêu cầu & Kiểm thử:** Vẽ `Scatter` (`Temperature_C` trục hoành, `SoilMoisture_pct` trục tung) cho 288 mẫu trong `measurements.csv`, phân 2 màu riêng cho `Pump_Command == "ON"` và `"OFF"`.
 - **Câu hỏi nhận xét:** Dựa trên đám mây điểm, khi nhiệt độ tăng cao vào ban ngày thì nhóm điểm `ON` tập trung ở vùng nào?
 
 > **Hàm / cú pháp gợi ý:** `plt.scatter()`, `alpha=0.7`, `plt.legend()`
 
-### Bài tập về nhà 2 (HW10.2 – Bài B – Mở rộng (khuyến khích)) – Bản đồ không gian 12 trạm trên lưới 4 × 3
+### BT_VN_10.2 (Bài B – Mở rộng (khuyến khích)) – Bản đồ không gian 12 trạm trên lưới 4 × 3
 - **Mục tiêu:** Biểu diễn đồng thời vị trí hình học `(X_m, Y_m)` và giá trị đo bằng thang màu (`colormap`).
 - **Yêu cầu & Kiểm thử:** Vẽ 12 điểm theo tọa độ từ `stations.csv`, tô màu theo độ ẩm đất trung bình (`cmap="YlGnBu"`), gắn nhãn `S01`–`S12` và thanh màu `plt.colorbar(label="Độ ẩm đất TB (%)")`.
 - **Câu hỏi nhận xét:** Có xuất hiện khu vực nào trên lưới 4 × 3 khô tập trung hơn các khu vực còn lại không?
 
 > **Hàm / cú pháp gợi ý:** `plt.scatter(x, y, c=..., cmap="YlGnBu")`, `plt.colorbar()`, `plt.annotate()`
 
-### Bài tập về nhà 3 (HW10.3 – Bài C – Chuẩn bị buổi sau (bắt buộc) – Cầu nối sang Buổi 11) – Làm quen gom nhóm nhanh bằng `Pandas`
+### BT_VN_10.3 (Bài C – Chuẩn bị buổi sau (bắt buộc) – Cầu nối sang Buổi 11) – Làm quen gom nhóm nhanh bằng `Pandas`
 - **Mục tiêu:** Thấy rõ sự tiện lợi của `DataFrame.groupby()` so với tính trung bình thủ công từng trạm trước khi vẽ.
-- **Yêu cầu:** Chạy 3 dòng lệnh sau và đối chiếu kết quả cột `SoilMoisture_pct` với biểu đồ cột ở BT10.3:
+- **Yêu cầu:** Chạy 3 dòng lệnh sau và đối chiếu kết quả cột `SoilMoisture_pct` với biểu đồ cột ở BT_TL_10.3:
 
 ```python
 import pandas as pd
@@ -145,4 +145,4 @@ print(df.groupby("Station_ID")[["Temperature_C", "SoilMoisture_pct"]].mean().rou
   - Biểu diễn chính xác dữ liệu, ngưỡng `30%/40%` và dấu hiệu bất thường: `3.0 đ`
   - Trình bày đầy đủ tiêu đề, nhãn trục, đơn vị, chú giải, lưới, không đè chữ: `2.5 đ`
   - Viết nhận xét kỹ thuật sắc nét từ biểu đồ: `2.0 đ`
-- **Phân hóa mức độ:** *Cơ bản* (BT10.1–BT10.2) | *Khá* (BT10.3–BT10.4) | *Tốt* (BT10.5 hoàn chỉnh + xuất ảnh) | *Mở rộng* (đủ HW10.1–HW10.3).
+- **Phân hóa mức độ:** *Cơ bản* (BT_TL_10.1–BT_TL_10.2) | *Khá* (BT_TL_10.3–BT_TL_10.4) | *Tốt* (BT_TL_10.5 hoàn chỉnh + xuất ảnh) | *Mở rộng* (đủ BT_VN_10.1–BT_VN_10.3).
