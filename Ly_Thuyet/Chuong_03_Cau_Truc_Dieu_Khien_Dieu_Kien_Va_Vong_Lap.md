@@ -253,6 +253,8 @@ except ValueError:
 
 ### Ví dụ 3.5: Thống kê chuỗi ADC hợp lệ kết hợp bắt lỗi nhập và kiểm tra miền
 
+**Bài toán và ý tưởng xử lý:** Khi thu thập một chuỗi giá trị ADC 12 bit chưa biết trước số lượng mẫu, người dùng có thể nhập nhầm ký tự chữ (`ValueError`), nhập số ngoài dải `0–4095`, hoặc dừng ngay bằng giá trị canh `-1` khi chưa có mẫu hợp lệ nào. Chương trình vì thế phải tách thành bốn bước nối tiếp trong vòng lặp `while True`: bọc `int()` bằng `try-except` để không dừng đột ngột, kiểm tra điều kiện dừng `-1` trước khi lọc miền, chỉ tích lũy các mẫu hợp lệ, và kiểm tra `count > 0` trước khi chia tính trung bình (tổng quát hóa ở Hình 3.2).
+
 <p align="center"><img src="assets/ch02/fig02_02_luong_vong_lap_sentinel_va_try_except.png" alt="Luồng vòng lặp while kết hợp try-except, sentinel và kiểm tra miền ADC" width="780"/></p>
 <p align="center"><em>Hình 3.2: Luồng xử lý bốn bước kết hợp <code>try-except ValueError</code>, kiểm tra sentinel <code>-1</code>, lọc miền <code>0–4095</code> và bảo vệ chia cho <code>0</code>.</em></p>
 
