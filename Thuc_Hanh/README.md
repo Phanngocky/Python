@@ -31,7 +31,7 @@ Mỗi tệp `Buoi_XX_...md` chứa đầy đủ **Bài tập thực hành tại 
 
 ## RUBRIC ĐÁNH GIÁ PROJECT CUỐI KỲ
 
-> **Công bố từ đầu học phần** để người học nắm rõ tiêu chí đánh giá và chủ động xây dựng kế hoạch học tập xuyên suốt 12 buổi.
+> **Công bố từ đầu học phần** để người học nắm rõ tiêu chí đánh giá và chủ động xây dựng kế hoạch học tập xuyên suốt 12 buổi. Đề bài chi tiết lưu riêng tại [`De_Bai_Tap_Ket_Thuc_Hoc_Phan.md`](De_Bai_Tap_Ket_Thuc_Hoc_Phan.md) (*chỉ công bố khi giảng viên giao bài*).
 
 ### 1. Cấu trúc đánh giá
 
