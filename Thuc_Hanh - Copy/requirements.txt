@@ -1,0 +1,10 @@
+# Thư viện cốt lõi cho học phần Python và Ứng dụng (Điện – Điện tử)
+# Môi trường đã kiểm thử: Python 3.11.9
+numpy>=1.26.0
+matplotlib>=3.8.0
+pandas>=2.1.0
+jupyter>=1.0.0
+
+# Thư viện tùy chọn / mở rộng (chỉ dùng cho phần giới thiệu mở rộng Chương 12 & kiểm thử tự động)
+# scikit-learn>=1.4.0
+# pytest>=8.0.0
